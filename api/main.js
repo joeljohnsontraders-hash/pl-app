@@ -118,6 +118,8 @@ function monthSums(list0, b, ym, full) {
 /* ---------- stock tracking helpers ---------- */
 const KN = { opening: "opening count", daily: "daily check", monthly: "monthly count", touch: "check after a sale", receive: "count before new stock" };
 const WO = ["Damaged", "Expired", "Tester", "Own use"];
+const ADJ = { out: ["Sold to staff", "Used in the salon", "Given free", "Other"], in: ["Returned by staff", "Returned by client", "Found while counting", "Other"] };
+const PAYS = ["Cash", "G-Pay", "Card", "From salary"];
 const hashN = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
 /* the 3 products to count at Close the day: costly ones, ones not counted for a while and ones that went missing before come up more often; nobody can tell which in advance */
 async function stkPicks(b, d, rows, q = sql) {
@@ -383,6 +385,18 @@ const API = {
         else await doneKey(tx, "tr|" + t.id);
         return stkState(b, tx);
       }
+      if (op === "out" || op === "in") {
+        const r = get(f.pid), q = pcs(f.q), c = Number(r.count) || 0, reason = ADJ[op].indexOf(f.reason) >= 0 ? f.reason : err("Pick the reason.");
+        if (!q) err("Type the pieces."); if (op === "out" && q > c) err("Only " + c + " in stock."); const note = String(f.note || "").trim().slice(0, 200);
+        if (reason === "Other" && !note) err("Write the reason.");
+        let text = reason;
+        if (reason === "Sold to staff") { const st = String(f.staff || "").trim().slice(0, 60); if (!st) err("Pick the staff."); const amt = Math.max(0, N(f.amount)); if (!amt) err("Type the amount."); const pay = PAYS.indexOf(f.pay) >= 0 ? f.pay : err("Pick how it was paid.");
+          text += " · " + st + " · ₹" + amt + " · " + pay; }
+        if (note) text += " · " + note;
+        await put(r, op === "out" ? c - q : c + q, op === "out" ? -q : q, op, text);
+        await alert(tx, b, "stockadj", b + (op === "out" ? " took out " : " put back ") + q + " × " + r.product + ": " + text);
+        return stkState(b, tx);
+      }
       if (op === "writeoff") {
         const r = get(f.pid), q = pcs(f.q), c = Number(r.count) || 0, reason = WO.indexOf(f.reason) >= 0 ? f.reason : err("Pick the reason.");
         if (!q) err("Type the pieces."); if (q > c) err("Only " + c + " in stock."); if (!f.photo) err("Add a photo of the product.");
@@ -397,20 +411,21 @@ const API = {
   /* the controller and the owner: everything for the stock reports */
   async appStockReport(tok, ym) {
     const u = await who(tok); if (role(u) === "manager") err("No access."); ym = /^\d{4}-\d{2}$/.test(String(ym)) ? ym : istDay().slice(0, 7);
-    const [pr, st, cn, pu, wo, tr, mv] = await Promise.all([
+    const [pr, st, cn, pu, wo, tr, mv, adj] = await Promise.all([
       sql`select pid, brand, name, size, mrp, disp, ord from app_products where active order by ord`, stock(),
       sql`select id, ts, date, branch, pid, product, kind, expected, counted, diff, value, by, status, note, decided_by from app_counts where (left(date, 7) = ${ym} and diff <> 0) or status = 'open' order by id desc limit 600`,
       sql`select id, ts, date, branch, source, photos, items, status, by, decided_by, decided_ts, note from app_purchases where left(date, 7) = ${ym} or status = 'pending' order by seq desc limit 300`,
       sql`select id, ts, date, branch, pid, product, qty, mrp, reason, photo, status, by, decided_by from app_writeoffs where left(date, 7) = ${ym} or status = 'pending' order by seq desc limit 300`,
       sql`select id, ts, date, from_b, to_b, items, status, by, recv_by, recv_ts from app_transfers where left(date, 7) = ${ym} or status = 'transit' order by seq desc limit 300`,
-      sql`select branch, coalesce(pid, '') as pid, product, kind, reason, sum(qty)::int as qty from app_moves where left(date, 7) = ${ym} group by branch, coalesce(pid, ''), product, kind, reason`]);
+      sql`select branch, coalesce(pid, '') as pid, product, kind, reason, sum(qty)::int as qty from app_moves where left(date, 7) = ${ym} group by branch, coalesce(pid, ''), product, kind, reason`,
+      sql`select ts, date, branch, product, qty, kind, reason, by from app_moves where kind in ('out', 'in') and left(date, 7) = ${ym} order by id desc limit 300`]);
     const days = {}, need = [...new Set(cn.filter((x) => Number(x.diff) < 0).map((x) => x.branch + "|" + x.date))];
     if (need.length) { const rs = await sql`select branch, date, att from app_days where (branch || '|' || date) = any(${sql.array(need)})`;
       rs.forEach((r) => { const a = r.att || {}; days[r.branch + "|" + r.date] = Object.keys(a.att || {}).filter((n) => (a.att[n] || {}).st === "in").concat((a.extra || []).map((x) => x.n)); }); }
     const sales = {}; mv.forEach((m) => { const k = m.branch + "|" + (m.pid || m.product), s = sales[k] = sales[k] || { sold: 0, bought: 0, tin: 0, tout: 0, wo: 0, cnt: 0 };
       const kd = m.kind || (/^Sold|^New product/.test(m.reason || "") ? "sale" : /^Sale removed/.test(m.reason || "") ? "sale" : /^Received/.test(m.reason || "") ? "purchase" : "other"), q = Number(m.qty) || 0;
-      if (kd === "sale") s.sold -= q; else if (kd === "purchase") s.bought += q; else if (kd === "transfer") { if (q > 0) s.tin += q; else s.tout -= q; } else if (kd === "writeoff") s.wo -= q; else if (kd === "count") s.cnt += q; });
-    return { ym, products: pr.map((x) => Object.assign({}, x, { mrp: Number(x.mrp) || 0 })), stock: st, counts: cn.map((x) => Object.assign({}, x, { value: Number(x.value) || 0, who: days[x.branch + "|" + x.date] || [] })), purchases: pu, writeoffs: wo.map((x) => Object.assign({}, x, { mrp: Number(x.mrp) || 0 })), transfers: tr, moves: sales };
+      if (kd === "sale") s.sold -= q; else if (kd === "purchase") s.bought += q; else if (kd === "out") s.out = (s.out || 0) - q; else if (kd === "in") s.back = (s.back || 0) + q; else if (kd === "transfer") { if (q > 0) s.tin += q; else s.tout -= q; } else if (kd === "writeoff") s.wo -= q; else if (kd === "count") s.cnt += q; });
+    return { ym, products: pr.map((x) => Object.assign({}, x, { mrp: Number(x.mrp) || 0 })), stock: st, counts: cn.map((x) => Object.assign({}, x, { value: Number(x.value) || 0, who: days[x.branch + "|" + x.date] || [] })), purchases: pu, writeoffs: wo.map((x) => Object.assign({}, x, { mrp: Number(x.mrp) || 0 })), transfers: tr, moves: sales, adj };
   },
   /* the manager's own arrangement of the closing tables (kept per branch) */
   /* month report targets for a branch (service and product, per staff), typed by the manager or the controller */
