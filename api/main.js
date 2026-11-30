@@ -53,7 +53,7 @@ async function settings(q = sql) { const o = Object.assign({}, DEFAULTS); (await
 async function staff(q = sql) { return (await q`select id, branch, name, section, target, added_by, note, des, pv from app_staff where status = 'active' order by ord`).map((x) => ({ id: x.id, branch: x.branch, name: x.name, g: x.section, t: x.target == null ? 0 : Number(x.target) || 0, des: x.des || "", pv: Number(x.pv) || 0,
   isNew: x.added_by !== "set-up" && x.added_by !== "controller" && String(x.note || "").indexOf("new") === 0 })); }
 async function stock(b, q = sql) { const rows = b ? await q`select * from app_stock where branch = ${b} order by ord` : await q`select * from app_stock order by ord`;
-  return rows.map((x) => ({ branch: x.branch, n: x.product, mrp: Number(x.mrp) || 0, c: Number(x.count) || 0, locked: !!x.locked, by: x.added_by || "" })); }
+  return rows.map((x) => ({ branch: x.branch, n: x.product, pid: x.pid || "", mrp: Number(x.mrp) || 0, c: Number(x.count) || 0, locked: !!x.locked, by: x.added_by || "" })); }
 async function alerts(n, q = sql) { return (await q`select id, ts, branch, type, text, key, done from app_alerts order by seq desc limit ${n}`); }
 async function getDay(b, d, q = sql) { const r = await q`select att, rep, clo, updated, by from app_days where branch = ${b} and date = ${d}`;
   return r.length ? { branch: b, date: d, att: r[0].att, rep: r[0].rep, clo: r[0].clo, updated: r[0].updated, by: r[0].by } : { branch: b, date: d, att: null, rep: null, clo: null }; }
@@ -115,6 +115,75 @@ function monthSums(list0, b, ym, full) {
 }
 
 /* ================================================================== calls */
+/* ---------- stock tracking helpers ---------- */
+const KN = { opening: "opening count", daily: "daily check", monthly: "monthly count", touch: "check after a sale", receive: "count before new stock" };
+const WO = ["Damaged", "Expired", "Tester", "Own use"];
+const hashN = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+/* the 3 products to count at Close the day: costly ones, ones not counted for a while and ones that went missing before come up more often; nobody can tell which in advance */
+async function stkPicks(b, d, rows, q = sql) {
+  const last = {}, miss = {}; (await q`select pid, max(date) as d, sum(case when diff < 0 then 1 else 0 end)::int as m from app_counts where branch = ${b} and pid is not null group by pid`).forEach((x) => { last[x.pid] = x.d; miss[x.pid] = Number(x.m) || 0; });
+  const days = (x) => x ? Math.max(0, (new Date(d) - new Date(x)) / 864e5) : 30;
+  const pool = rows.filter((r) => r.pid && Number(r.count) > 0); if (!pool.length) return [];
+  return pool.map((r) => ({ pid: r.pid, s: (1 + (Number(r.mrp) || 300) / 500) * (1 + days(last[r.pid]) / 5) * (1 + miss[r.pid] || 1) * (0.35 + (hashN(b + d + r.pid) % 1000) / 1000) }))
+    .sort((a, c) => c.s - a.s).slice(0, 3).map((x) => x.pid);
+}
+async function stkSummary(b, q = sql) {
+  const d = istDay(), rows = await q`select pid, product, count, mrp from app_stock where branch = ${b}`;
+  const k = await q`select kind, max(date) as d from app_counts where branch = ${b} group by kind`, has = {}; k.forEach((x) => { has[x.kind] = x.d; });
+  const tin = await q`select id, ts, from_b, items from app_transfers where to_b = ${b} and status = 'transit' order by seq`;
+  const pend = await q`select id, ts, source, items from app_purchases where branch = ${b} and status = 'pending' order by seq`;
+  return { opening: !!has.opening, monthly: !!has.monthly && String(has.monthly).slice(0, 7) === d.slice(0, 7), monthDue: !!has.opening && String(has.opening).slice(0, 7) !== d.slice(0, 7) && !(has.monthly && String(has.monthly).slice(0, 7) === d.slice(0, 7)),
+    daily: has.daily === d || has.monthly === d || has.opening === d, picks: has.opening ? await stkPicks(b, d, rows, q) : [], tin, pend };
+}
+async function stkState(b, q = sql) {
+  const [sk, sm, wo, tout, pu] = await Promise.all([stock(b, q), stkSummary(b, q),
+    q`select id, ts, date, pid, product, qty, mrp, reason, status, decided_by from app_writeoffs where branch = ${b} order by seq desc limit 20`,
+    q`select id, ts, to_b, items, status from app_transfers where from_b = ${b} order by seq desc limit 15`,
+    q`select id, ts, source, items, status, decided_by from app_purchases where branch = ${b} order by seq desc limit 15`]);
+  return Object.assign({ stock: sk, writeoffs: wo, sent: tout, purchases: pu }, sm);
+}
+/* the controller's decisions and the product list */
+async function stkCtrl(op, f, by) {
+  if (op === "decidePurchase") return lock("purchase|" + f.id, async (tx) => {
+    const p = (await tx`select * from app_purchases where id = ${String(f.id || "")}`)[0]; if (!p) err("Purchase not found."); if (p.status !== "pending") err("Already decided.");
+    if (f.ok) { const qn = {}; (Array.isArray(f.items) ? f.items : []).forEach((x) => { qn[x.pid] = Math.max(0, Math.round(N(x.q))); });
+      const items = (p.items || []).map((x) => Object.assign({}, x, { q: qn[x.pid] === undefined ? x.q : qn[x.pid] }));
+      for (const x of items) { if (!x.q) continue; const r = (await tx`select * from app_stock where branch = ${p.branch} and pid = ${x.pid}`)[0]; if (!r) continue;
+        await tx`update app_stock set count = ${(Number(r.count) || 0) + x.q}, updated = ${stamp()} where branch = ${p.branch} and product = ${r.product}`;
+        await tx`insert into app_moves (ts, date, branch, product, qty, reason, by, pid, kind) values (${stamp()}, ${istDay()}, ${p.branch}, ${r.product}, ${x.q}, ${"Purchase from " + p.source + " · approved"}, ${by}, ${x.pid}, 'purchase')`; }
+      await tx`update app_purchases set status = 'approved', items = ${J(items)}, decided_by = ${by}, decided_ts = ${stamp()} where id = ${p.id}`;
+      await note(tx, p.branch, "stock", "Stock from " + p.source + " approved", items.map((x) => x.n + " × " + x.q).join("\n") + "\nIt is now in your stock.", by); }
+    else { await tx`update app_purchases set status = 'rejected', decided_by = ${by}, decided_ts = ${stamp()}, note = ${String(f.note || "").slice(0, 300)} where id = ${p.id}`;
+      await note(tx, p.branch, "stock", "Stock from " + p.source + " not approved", (f.note ? String(f.note).slice(0, 300) + "\n" : "") + "Talk to the controller.", by); }
+    await doneKey(tx, "pur|" + p.id); return { ok: true };
+  });
+  if (op === "decideWriteoff") return lock("wo|" + f.id, async (tx) => {
+    const w = (await tx`select * from app_writeoffs where id = ${String(f.id || "")}`)[0]; if (!w) err("Write-off not found."); if (w.status !== "pending") err("Already decided.");
+    await tx`update app_writeoffs set status = ${f.ok ? "accepted" : "rejected"}, decided_by = ${by}, decided_ts = ${stamp()} where id = ${w.id}`;
+    if (!f.ok) { await tx`insert into app_counts (ts, date, branch, pid, product, kind, expected, counted, diff, value, by, status, note) values (${stamp()}, ${istDay()}, ${w.branch}, ${w.pid}, ${w.product}, 'writeoff', ${w.qty}, 0, ${-w.qty}, ${-w.qty * (Number(w.mrp) || 0)}, ${w.by}, 'open', ${"Write-off not accepted: " + w.reason})`;
+      await note(tx, w.branch, "stock", "Write-off not accepted", w.product + " × " + w.qty + " (" + w.reason + ") is counted as missing.", by); }
+    await doneKey(tx, "wo|" + w.id); return { ok: true };
+  });
+  if (op === "decideCount") { const st = ["accepted", "explained"].indexOf(f.status) >= 0 ? f.status : err("Pick what to do.");
+    await sql`update app_counts set status = ${st}, decided_by = ${by}, note = ${String(f.note || "").slice(0, 300)} where id = ${Number(f.id) || 0}`; return { ok: true }; }
+  if (op === "catalog") return lock("catalog", async (tx) => {
+    const p = (await tx`select * from app_products where pid = ${String(f.pid || "")}`)[0]; if (!p) err("Product not found.");
+    const name = String(f.name == null ? p.name : f.name).trim().replace(/\s+/g, " ") || err("Write the product name."), size = String(f.size == null ? p.size : f.size).trim().slice(0, 30), mrp = f.mrp == null ? Number(p.mrp) || 0 : Math.max(0, N(f.mrp));
+    const disp = String(f.disp || "").trim().replace(/\s+/g, " ") || p.disp;
+    if (disp !== p.disp && (await tx`select 1 from app_products where disp = ${disp} and pid <> ${p.pid}`).length) err("Another product already has this name.");
+    await tx`update app_products set name = ${name}, size = ${size}, mrp = ${mrp}, disp = ${disp}, aliases = ${disp !== p.disp ? sql.array([...new Set([...(p.aliases || []), p.disp])]) : sql.array(p.aliases || [])} where pid = ${p.pid}`;
+    await tx`update app_stock set product = ${disp}, mrp = ${mrp}, updated = ${stamp()} where pid = ${p.pid}`; return { ok: true };
+  });
+  if (op === "catadd") return lock("catalog", async (tx) => {
+    const name = String(f.disp || "").trim().replace(/\s+/g, " "); if (!name) err("Write the product name."); const mrp = Math.max(0, N(f.mrp)), grp = Math.min(9, Math.max(1, Math.round(N(f.group)) || 7));
+    if ((await tx`select 1 from app_products where disp = ${name}`).length) err("This product is already in the list.");
+    const n = (await tx`select coalesce(max(ord), ${grp * 100}) as m from app_products where ord >= ${grp * 100} and ord < ${grp * 100 + 100}`)[0].m, ord = Number(n) + 1, pid = "R-" + ord;
+    await tx`insert into app_products (pid, kind, brand, name, size, mrp, disp, ord) values (${pid}, 'retail', ${String(f.brand || "")}, ${name}, ${String(f.size || "")}, ${mrp}, ${name}, ${ord})`;
+    for (const b of BR) await tx`insert into app_stock (branch, product, mrp, count, locked, updated, pid) values (${b}, ${name}, ${mrp}, 0, true, ${stamp()}, ${pid}) on conflict (branch, product) do update set pid = excluded.pid, mrp = excluded.mrp`;
+    return { ok: true, pid };
+  });
+  err("Unknown change.");
+}
 const API = {
   async appPing() { return { ok: true, at: istTime() }; },
   async appBoot(tok) {
@@ -123,7 +192,7 @@ const API = {
     if (me.role === "manager") {
       if (!me.branch) err("No branch is set for you yet. Ask the controller.");
       const [s, st, sk, d0, d1, d2, m, aw, rq] = await Promise.all([settings(), staff(), stock(me.branch), getDay(me.branch, today), getDay(me.branch, yday), getDay(me.branch, before), sums(today.slice(0, 7), me.branch), awayOf(me.branch, today), reqList()]);
-      Object.assign(out, { settings: s, staff: st, stock: sk, day: d0, yesterday: d1, before: d2, month: monthSums(m, me.branch, today.slice(0, 7), false), away: aw, reqs: rq });
+      Object.assign(out, { settings: s, staff: st, stock: sk, day: d0, yesterday: d1, before: d2, month: monthSums(m, me.branch, today.slice(0, 7), false), away: aw, reqs: rq, stk: await stkSummary(me.branch) });
     } else { const [s, st, sk, al] = await Promise.all([settings(), staff(), stock(), alerts(80)]); Object.assign(out, { settings: s, staff: st, stock: sk, alerts: al }); }
     return out;
   },
@@ -210,8 +279,10 @@ const API = {
   async appStockOp(tok, b, op, f) {
     const u = await who(tok); can(u, b, true); f = f || {};
     return lock("stock|" + b, async (tx) => {
-      const r = (await tx`select * from app_stock where branch = ${b} and product = ${f.n || ""}`)[0];
-      const move = (qty, reason) => tx`insert into app_moves (ts, date, branch, product, qty, reason, by) values (${stamp()}, ${istDay()}, ${b}, ${f.n}, ${qty}, ${reason}, ${u.name || u.id})`;
+      let r = (await tx`select * from app_stock where branch = ${b} and product = ${f.n || ""}`)[0];
+      if (!r && f.n) { const p = (await tx`select pid from app_products where ${String(f.n)} = any(aliases)`)[0]; if (p) r = (await tx`select * from app_stock where branch = ${b} and pid = ${p.pid}`)[0]; }
+      if (r) f.n = r.product;
+      const move = (qty, reason, kind) => tx`insert into app_moves (ts, date, branch, product, qty, reason, by, pid, kind) values (${stamp()}, ${istDay()}, ${b}, ${f.n}, ${qty}, ${reason}, ${u.name || u.id}, ${r ? r.pid : null}, ${kind || ""})`;
       if (op === "ask") { const n = String(f.n || "").trim(); if (!n) err("Write the product name.");
         await alert(tx, b, "product", b + " asked to add \"" + n + "\" to the product list" + (f.note ? " · " + String(f.note).slice(0, 200) : "")); return stock(b, tx); }
       if (op === "add" && role(u) === "controller") { if (r) err("Already in the list.");
@@ -238,16 +309,108 @@ const API = {
       if (op === "mrp" && role(u) === "controller") await tx`update app_stock set mrp = ${N(f.mrp)}, updated = ${stamp()} where branch = ${b} and product = ${r.product}`;
       else {
         if (q <= 0) err("Pieces must be a whole number.");
+        if ((op === "plus" || op === "minus") && role(u) !== "controller") err("Use Receive stock or Write off in Stock.");
         if (op === "plus") { await tx`update app_stock set count = ${c + q}, updated = ${stamp()} where branch = ${b} and product = ${r.product}`; await move(q, "Received" + (f.bill ? " · bill " + f.bill : ""));
           await alert(tx, b, "stock", b + " received stock: " + f.n, "rcv|" + b + "|" + f.n + "|" + istDay()); }
         else if (op === "minus" || op === "sale") { if (op === "minus" && q > c) err("Only " + c + " in stock."); if (op === "minus" && !f.reason) err("Pick a reason.");
-          await tx`update app_stock set count = ${Math.max(0, c - q)}, updated = ${stamp()} where branch = ${b} and product = ${r.product}`; await move(-q, op === "sale" ? "Sold by " + (f.staff || "?") + (f.pay ? " · " + f.pay : "") : f.reason);
+          await tx`update app_stock set count = ${Math.max(0, c - q)}, updated = ${stamp()} where branch = ${b} and product = ${r.product}`; await move(-q, op === "sale" ? "Sold by " + (f.staff || "?") + (f.pay ? " · " + f.pay : "") : f.reason, op === "sale" ? "sale" : "");
+          if (op === "sale" && q > c) await alert(tx, b, "stockmiss", b + " sold " + q + " × " + r.product + " but the app had only " + c + " · stock that came in without being entered, or a count mistake", "zero|" + b + "|" + r.product + "|" + istDay());
           if (op === "minus") await alert(tx, b, "stock", b + " took " + q + " × " + f.n + " out of stock: " + f.reason); }
-        else if (op === "unsale") { await tx`update app_stock set count = ${c + q}, updated = ${stamp()} where branch = ${b} and product = ${r.product}`; await move(q, "Sale removed"); }
+        else if (op === "unsale") { await tx`update app_stock set count = ${c + q}, updated = ${stamp()} where branch = ${b} and product = ${r.product}`; await move(q, "Sale removed", "sale"); }
         else err("Unknown change.");
       }
       return stock(b, tx);
     });
+  },
+  /* ---------- stock tracking: every change is a record; counts are compared with what the app expects ---------- */
+  async appStock(tok, b, op, f) {
+    const u = await who(tok); f = f || {}; const by = u.name || u.id, isC = role(u) === "controller";
+    if (op === "state") { can(u, b, false); return stkState(b); }
+    if (op === "decidePurchase" || op === "decideWriteoff" || op === "decideCount" || op === "catalog" || op === "catadd") { ctrl(u); return stkCtrl(op, f, by); }
+    can(u, b, true); if (BR.indexOf(b) < 0) err("Pick the branch.");
+    return lock("stock|" + b, async (tx) => {
+      const rows = await tx`select * from app_stock where branch = ${b}`, byPid = {}; rows.forEach((r) => { if (r.pid) byPid[r.pid] = r; });
+      const get = (pid) => byPid[pid] || err("Product not found.");
+      const pcs = (v) => { const n = Math.round(N(v)); if (n < 0 || String(v).trim() === "") err("Type the number of pieces."); return n; };
+      const put = async (r, c, qty, kind, reason, ref) => { await tx`update app_stock set count = ${c}, updated = ${stamp()} where branch = ${b} and product = ${r.product}`; r.count = c;
+        if (qty) await tx`insert into app_moves (ts, date, branch, product, qty, reason, by, pid, kind) values (${stamp()}, ${istDay()}, ${b}, ${r.product}, ${qty}, ${reason}, ${by}, ${r.pid}, ${kind})`; };
+      const check = async (r, counted, kind, note) => { const exp = Number(r.count) || 0, diff = counted - exp, val = diff * (Number(r.mrp) || 0);
+        await tx`insert into app_counts (ts, date, branch, pid, product, kind, expected, counted, diff, value, by, status, note) values (${stamp()}, ${istDay()}, ${b}, ${r.pid}, ${r.product}, ${kind}, ${exp}, ${counted}, ${diff}, ${val}, ${by}, ${diff !== 0 && kind !== "opening" ? "open" : "ok"}, ${note || ""})`;
+        if (diff !== 0) await put(r, counted, diff, "count", (kind === "opening" ? "Opening count" : "Counted") + " · " + (diff > 0 ? "+" : "") + diff, "");
+        return { r, exp, diff, val }; };
+      const tell = async (list, kind) => { const bad = list.filter((x) => x.diff !== 0 && kind !== "opening"); if (!bad.length) return;
+        const miss = bad.filter((x) => x.diff < 0), mv = -miss.reduce((t, x) => t + x.val, 0), ex = bad.filter((x) => x.diff > 0);
+        await alert(tx, b, "stockmiss", b + (miss.length ? " · " + (-miss.reduce((t, x) => t + x.diff, 0)) + " piece(s) missing, ₹" + Math.round(mv) + ": " + miss.map((x) => x.r.product + " (" + x.diff + ")").join(", ") : "") + (ex.length ? (miss.length ? " · " : " · ") + "more than expected: " + ex.map((x) => x.r.product + " (+" + x.diff + ")").join(", ") : "") + " · " + KN[kind]); };
+      if (op === "count") {
+        const kind = ["opening", "daily", "monthly", "touch"].indexOf(f.kind) >= 0 ? f.kind : err("Pick the count.");
+        const items = Array.isArray(f.items) ? f.items : []; if (!items.length) err("Type the counts.");
+        if (kind === "opening" && (await tx`select 1 from app_counts where branch = ${b} and kind = 'opening' limit 1`).length) err("The opening count is already done.");
+        const out = []; for (const it of items) out.push(await check(get(it.pid), pcs(it.c), kind));
+        await tell(out, kind); return stkState(b, tx);
+      }
+      if (op === "receive") {
+        const src = ["CK", "Paris Corner", "Other"].indexOf(f.source) >= 0 ? f.source : err("Pick where the stock came from.");
+        const items = (Array.isArray(f.items) ? f.items : []).filter((x) => x && x.pid); if (!items.length) err("Add the products that came.");
+        const photos = (Array.isArray(f.photos) ? f.photos : []).slice(0, 6); if (!photos.length) err("Add a photo of the bill.");
+        const list = [], chk = [];
+        for (const it of items) { const r = get(it.pid), q = pcs(it.q); if (!q) err("Type how many came for " + r.product + "."); chk.push(await check(r, pcs(it.before), "receive", "before the new stock"));
+          list.push({ pid: r.pid, n: r.product, q, mrp: Number(r.mrp) || 0 }); }
+        await tell(chk, "receive");
+        const id = uid(), pc = list.reduce((t, x) => t + x.q, 0), val = list.reduce((t, x) => t + x.q * x.mrp, 0);
+        await tx`insert into app_purchases (id, ts, date, branch, source, photos, items, status, by, note) values (${id}, ${stamp()}, ${istDay()}, ${b}, ${src}, ${J(photos)}, ${J(list)}, 'pending', ${by}, ${String(f.note || "").slice(0, 300)})`;
+        await alert(tx, b, "purchase", b + " received stock from " + src + ": " + list.length + " product(s), " + pc + " piece(s), ₹" + Math.round(val) + " at MRP · waiting for your approval", "pur|" + id);
+        return stkState(b, tx);
+      }
+      if (op === "send") {
+        const to = BR.indexOf(f.to) >= 0 && f.to !== b ? f.to : err("Pick the branch it goes to.");
+        const items = (Array.isArray(f.items) ? f.items : []).filter((x) => x && x.pid); if (!items.length) err("Add the products you are sending.");
+        const list = []; for (const it of items) { const r = get(it.pid), q = pcs(it.q), c = Number(r.count) || 0; if (!q) err("Type how many for " + r.product + "."); if (q > c) err("Only " + c + " " + r.product + " in stock.");
+          await put(r, c - q, -q, "transfer", "Sent to " + to); list.push({ pid: r.pid, n: r.product, q, mrp: Number(r.mrp) || 0 }); }
+        const id = uid(); await tx`insert into app_transfers (id, ts, date, from_b, to_b, items, status, by) values (${id}, ${stamp()}, ${istDay()}, ${b}, ${to}, ${J(list)}, 'transit', ${by})`;
+        await note(tx, to, "stock", "Stock coming from " + b, list.map((x) => x.n + " × " + x.q).join("\n") + "\nConfirm what reaches you in Stock.", by, "tr|" + id);
+        await alert(tx, b, "transfer", b + " sent stock to " + to + ": " + list.map((x) => x.n + " × " + x.q).join(", "), "tr|" + id);
+        return stkState(b, tx);
+      }
+      if (op === "gotTransfer") {
+        const t = (await tx`select * from app_transfers where id = ${String(f.id || "")}`)[0]; if (!t || t.to_b !== b) err("Transfer not found."); if (t.status !== "transit") err("Already confirmed.");
+        const got = {}; (Array.isArray(f.items) ? f.items : []).forEach((x) => { got[x.pid] = pcs(x.got); });
+        const items = (t.items || []).map((x) => Object.assign({}, x, { got: got[x.pid] === undefined ? err("Type how many " + x.n + " reached you.") : got[x.pid] }));
+        for (const x of items) { const r = byPid[x.pid]; if (r && x.got) await put(r, (Number(r.count) || 0) + x.got, x.got, "transfer", "Received from " + t.from_b); }
+        const bad = items.filter((x) => x.got !== x.q), st = bad.length ? "mismatch" : "received";
+        await tx`update app_transfers set items = ${J(items)}, status = ${st}, recv_by = ${by}, recv_ts = ${stamp()} where id = ${t.id}`;
+        await tx`delete from app_inbox where key = ${"tr|" + t.id}`;
+        if (bad.length) await alert(tx, b, "transfer", "Transfer " + t.from_b + " → " + b + " does not match: " + bad.map((x) => x.n + " sent " + x.q + ", received " + x.got).join(" · ") + " · ₹" + Math.round(bad.reduce((s, x) => s + (x.q - x.got) * x.mrp, 0)), "tr|" + t.id);
+        else await doneKey(tx, "tr|" + t.id);
+        return stkState(b, tx);
+      }
+      if (op === "writeoff") {
+        const r = get(f.pid), q = pcs(f.q), c = Number(r.count) || 0, reason = WO.indexOf(f.reason) >= 0 ? f.reason : err("Pick the reason.");
+        if (!q) err("Type the pieces."); if (q > c) err("Only " + c + " in stock."); if (!f.photo) err("Add a photo of the product.");
+        await put(r, c - q, -q, "writeoff", reason);
+        const id = uid(); await tx`insert into app_writeoffs (id, ts, date, branch, pid, product, qty, mrp, reason, photo, status, by) values (${id}, ${stamp()}, ${istDay()}, ${b}, ${r.pid}, ${r.product}, ${q}, ${Number(r.mrp) || 0}, ${reason}, ${String(f.photo)}, 'pending', ${by})`;
+        await alert(tx, b, "writeoff", b + " wrote off " + q + " × " + r.product + " (" + reason + ", ₹" + Math.round(q * (Number(r.mrp) || 0)) + ") · accept or reject", "wo|" + id);
+        return stkState(b, tx);
+      }
+      err("Unknown change.");
+    });
+  },
+  /* the controller and the owner: everything for the stock reports */
+  async appStockReport(tok, ym) {
+    const u = await who(tok); if (role(u) === "manager") err("No access."); ym = /^\d{4}-\d{2}$/.test(String(ym)) ? ym : istDay().slice(0, 7);
+    const [pr, st, cn, pu, wo, tr, mv] = await Promise.all([
+      sql`select pid, brand, name, size, mrp, disp, ord from app_products where active order by ord`, stock(),
+      sql`select id, ts, date, branch, pid, product, kind, expected, counted, diff, value, by, status, note, decided_by from app_counts where (left(date, 7) = ${ym} and diff <> 0) or status = 'open' order by id desc limit 600`,
+      sql`select id, ts, date, branch, source, photos, items, status, by, decided_by, decided_ts, note from app_purchases where left(date, 7) = ${ym} or status = 'pending' order by seq desc limit 300`,
+      sql`select id, ts, date, branch, pid, product, qty, mrp, reason, photo, status, by, decided_by from app_writeoffs where left(date, 7) = ${ym} or status = 'pending' order by seq desc limit 300`,
+      sql`select id, ts, date, from_b, to_b, items, status, by, recv_by, recv_ts from app_transfers where left(date, 7) = ${ym} or status = 'transit' order by seq desc limit 300`,
+      sql`select branch, coalesce(pid, '') as pid, product, kind, reason, sum(qty)::int as qty from app_moves where left(date, 7) = ${ym} group by branch, coalesce(pid, ''), product, kind, reason`]);
+    const days = {}, need = [...new Set(cn.filter((x) => Number(x.diff) < 0).map((x) => x.branch + "|" + x.date))];
+    if (need.length) { const rs = await sql`select branch, date, att from app_days where (branch || '|' || date) = any(${sql.array(need)})`;
+      rs.forEach((r) => { const a = r.att || {}; days[r.branch + "|" + r.date] = Object.keys(a.att || {}).filter((n) => (a.att[n] || {}).st === "in").concat((a.extra || []).map((x) => x.n)); }); }
+    const sales = {}; mv.forEach((m) => { const k = m.branch + "|" + (m.pid || m.product), s = sales[k] = sales[k] || { sold: 0, bought: 0, tin: 0, tout: 0, wo: 0, cnt: 0 };
+      const kd = m.kind || (/^Sold|^New product/.test(m.reason || "") ? "sale" : /^Sale removed/.test(m.reason || "") ? "sale" : /^Received/.test(m.reason || "") ? "purchase" : "other"), q = Number(m.qty) || 0;
+      if (kd === "sale") s.sold -= q; else if (kd === "purchase") s.bought += q; else if (kd === "transfer") { if (q > 0) s.tin += q; else s.tout -= q; } else if (kd === "writeoff") s.wo -= q; else if (kd === "count") s.cnt += q; });
+    return { ym, products: pr.map((x) => Object.assign({}, x, { mrp: Number(x.mrp) || 0 })), stock: st, counts: cn.map((x) => Object.assign({}, x, { value: Number(x.value) || 0, who: days[x.branch + "|" + x.date] || [] })), purchases: pu, writeoffs: wo.map((x) => Object.assign({}, x, { mrp: Number(x.mrp) || 0 })), transfers: tr, moves: sales };
   },
   /* the manager's own arrangement of the closing tables (kept per branch) */
   /* month report targets for a branch (service and product, per staff), typed by the manager or the controller */
@@ -305,6 +468,7 @@ const API = {
       const noOut = ppl.filter((n) => { const x = (att.att || {})[n] || ((att.extra || []).find((y) => y.n === n) || {}); return !x.out; }); if (noOut.length) miss.push("out time for " + noOut.join(", "));
       if (String(att.ebEnd || "").trim() === "") miss.push("EB closing reading");
       if (["sent", "approved"].indexOf(clo.status) < 0) miss.push("closing report");
+      if (d === istDay()) { const sm = await stkSummary(b, tx); if (sm.opening && !sm.daily && sm.picks.length) miss.push("stock check"); }
       if (miss.length) err("Before closing the day, finish: " + miss.join(" · "));
       clo.closedAt = istTime() + (d !== istDay() ? ", next day" : ""); clo.closedBy = u.name || u.id; clo._v = (clo._v || 0) + 1;
       await putPart(tx, b, d, "clo", clo, u.name || u.id);
