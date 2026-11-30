@@ -1015,7 +1015,7 @@ body.cw-drag,body.cw-drag *{cursor:col-resize!important;user-select:none!importa
 .pcq{display:flex;align-items:baseline;gap:10px;margin:6px 0 14px;font-weight:700;color:var(--muted)}.pcq b{font-size:34px;color:var(--ink)}
 .sw{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px;display:grid;gap:8px}.swh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.swh b{font-size:14px}.swh small{color:var(--muted);font-weight:600;font-size:12px;margin-left:auto}
 .swi{display:flex;flex-wrap:wrap;gap:6px}.swi span{background:var(--soft);border-radius:10px;padding:5px 10px;font-size:12.5px;font-weight:600}.swf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.stt{display:grid;font-size:13px}.stth,.sttr{display:grid;grid-template-columns:minmax(220px,3fr) repeat(6,minmax(56px,1fr));gap:8px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--line)}
+.stt{display:grid;font-size:13px}.stth,.sttr{display:grid;grid-template-columns:minmax(220px,3fr) repeat(7,minmax(56px,1fr));gap:8px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--line)}
 .stth{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);position:sticky;top:0;background:var(--card)}.stth span:not(:first-child),.sttr>span:not(:first-child){text-align:center;font-variant-numeric:tabular-nums}
 .sttn b{display:block;font-size:13.5px}.sttn small{color:var(--muted);font-size:11.5px;font-weight:600}.lnk{background:none;border:0;color:var(--gt);font-weight:800;font-size:12px;padding:2px 0;cursor:pointer;margin-left:6px}
 @media (max-width:700px){.stth{display:none}.sttr{grid-template-columns:repeat(3,1fr);gap:6px 10px;padding:12px 2px}.sttr .sttn{grid-column:1/-1}.sttr>span:not(:first-child){text-align:left;font-size:13px}.sttr>span:not(:first-child)::before{content:attr(data-l);display:block;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.sttr>span:empty{display:none}}
@@ -1795,6 +1795,17 @@ const stkOf = pid => myStock().find(x => x.pid === pid) || null;
 const STK = () => S.stk || null;
 const KTITLE = { opening: 'Opening count', monthly: 'Monthly count', daily: "Today's stock check" };
 const WOR = ['Damaged', 'Expired', 'Tester', 'Own use'];
+const ADJR = { out: ['Sold to staff', 'Used in the salon', 'Given free', 'Damaged', 'Expired', 'Other'], in: ['Returned by staff', 'Returned by client', 'Found while counting', 'Other'] };
+/* − and + on a product: take out or put back, always with a reason; damaged or expired goes as a write-off with a photo */
+function adjHTML() {
+  const J = S.adj, x = stkOf(J.pid) || { n: J.pid, c: 0, mrp: 0 }, staff = J.reason === 'Sold to staff', wo = J.dir === 'out' && ['Damaged', 'Expired'].includes(J.reason);
+  return `<h3>${J.dir === 'out' ? 'Take out' : 'Put back'} · ${esc(x.n)}</h3><div class="sub">${x.c} in stock now${J.dir === 'in' ? ' · new stock from CK or Paris Corner goes through Receive stock' : ''}</div>
+    <div class="f2">${fl('aj_q', 'Pieces', J.q, 'n')}${fl('aj_r', 'Reason', J.reason, '', [['', 'Pick the reason']].concat(ADJR[J.dir].map(r => [r, r])))}</div>
+    ${staff ? `<div class="f2">${fl('aj_s', 'Staff', J.staff, '', [['', 'Pick the staff']].concat(people().map(p => [p.n, p.n])))}${fl('aj_a', 'Amount ₹', J.amount, 'n')}</div>${fl('aj_p', 'Paid by', J.pay, '', [['Cash', 'Cash'], ['G-Pay', 'G-Pay'], ['Card', 'Card'], ['From salary', 'From salary']])}` : ''}
+    ${wo ? `<div class="fl"><label>Photo of the product</label><div class="pgrid">${J.photo ? `<div class="ph"><img src="${S.photos[J.photo] || ''}" alt="Photo"><button data-a="adjphrm" aria-label="Remove photo">✕</button></div>` : `<label class="padd">${ic('camera')}<span>Add photo</span><input type="file" accept="image/*" data-up="stkadj"></label>`}</div></div>` : fl('aj_n', J.reason === 'Other' ? 'Reason' : 'Note (if any)', J.note)}
+    <div class="err" id="serr"></div><div class="sha"><button class="btn gh" data-a="close">Cancel</button><button class="btn" data-a="adjsave">${J.dir === 'out' ? '− Take out' : '+ Put back'}</button></div>`;
+}
+const adjGrab = () => { const J = S.adj; if (!J) return; [['q', 'aj_q'], ['reason', 'aj_r'], ['staff', 'aj_s'], ['amount', 'aj_a'], ['pay', 'aj_p'], ['note', 'aj_n']].forEach(([k, id]) => { const el = document.getElementById(id); if (el) J[k] = el.value; }); };
 function stkPut(r) { if (!r) return; if (r.stock) S.stock = mergeStock(r.stock);
   S.stk = { opening: r.opening, monthly: r.monthly, monthDue: r.monthDue, daily: r.daily, picks: r.picks || [], tin: r.tin || [], pend: r.pend || [] };
   if (r.writeoffs) S.stkx = { writeoffs: r.writeoffs, sent: r.sent || [], purchases: r.purchases || [] }; persist(); }
@@ -1813,7 +1824,7 @@ VIEWS.stock = () => {
   if (k && k.monthDue) top.push(`<section class="card stb"><div class="ct"><span class="ib y">${ic('cal')}</span><span>Monthly count<div class="cs" style="margin-top:2px">Count every product once this month.</div></span></div><button class="btn" data-a="stkcount" data-v="monthly">Start</button></section>`);
   if (k && k.opening && !k.daily && k.picks.length) top.push(`<section class="card stb"><div class="ct"><span class="ib g">${ic('box')}</span><span>Today's stock check<div class="cs" style="margin-top:2px">${k.picks.length} products to count · needed to close the day</div></span></div><button class="btn" data-a="stkcount" data-v="daily">Count</button></section>`);
   const pend = k ? k.pend : [];
-  const list = Object.keys(G).sort((a, b) => (G[a][0].pid || 'Z') < (G[b][0].pid || 'Z') ? -1 : 1).map(g => `<div class="stg" data-sg="1"><div class="stgh">${esc(g)}</div>${G[g].map(x => `<div class="row str" data-sn="${esc((x.n + ' ' + (x.pid || '')).toLowerCase())}"><div class="l"><b>${esc(x.n)}</b><small>${x.pid ? esc(x.pid) + ' · ' : ''}MRP ${x.mrp ? inr(x.mrp) : '–'}</small></div><b class="stc ${x.c > 0 && x.c <= 1 ? 'lo' : x.c ? '' : 'z'}">${x.c}</b></div>`).join('')}</div>`).join('');
+  const list = Object.keys(G).sort((a, b) => (G[a][0].pid || 'Z') < (G[b][0].pid || 'Z') ? -1 : 1).map(g => `<div class="stg" data-sg="1"><div class="stgh">${esc(g)}</div>${G[g].map(x => `<div class="row str" data-sn="${esc((x.n + ' ' + (x.pid || '')).toLowerCase())}"><div class="l"><b>${esc(x.n)}</b><small>${x.pid ? esc(x.pid) + ' · ' : ''}MRP ${x.mrp ? inr(x.mrp) : '–'}</small></div>${k && k.opening && x.pid ? `<div class="stp"><button data-a="stkadj" data-v="out" data-p="${esc(x.pid)}" aria-label="Take out ${esc(x.n)}">−</button><b class="${x.c > 0 && x.c <= 1 ? 'lo' : ''}">${x.c}</b><button class="pl" data-a="stkadj" data-v="in" data-p="${esc(x.pid)}" aria-label="Put back ${esc(x.n)}">+</button></div>` : `<b class="stc ${x.c > 0 && x.c <= 1 ? 'lo' : x.c ? '' : 'z'}">${x.c}</b>`}</div>`).join('')}</div>`).join('');
   const hist = x2 ? [].concat((x2.purchases || []).map(p => ({ ts: p.ts, t: 'Stock from ' + p.source, s: (p.items || []).map(i => i.n + ' × ' + i.q).join(' · '), st: p.status })), (x2.sent || []).map(p => ({ ts: p.ts, t: 'Sent to ' + p.to_b, s: (p.items || []).map(i => i.n + ' × ' + i.q + (i.got !== undefined && i.got !== i.q ? ' (they got ' + i.got + ')' : '')).join(' · '), st: p.status })), (x2.writeoffs || []).map(w => ({ ts: w.ts, t: 'Write-off · ' + w.reason, s: w.product + ' × ' + w.qty, st: w.status }))) : [];
   const SP = { pending: ['Waiting for the controller', 'p-warn'], approved: ['Approved', 'p-ok'], rejected: ['Not approved', 'p-bad'], accepted: ['Accepted', 'p-ok'], transit: ['On the way', 'p-info'], received: ['Received', 'p-ok'], mismatch: ['Did not match', 'p-bad'] };
   return { eb: 'Retail products', title: 'Stock', sub: esc(ME()), right: '',
@@ -1894,6 +1905,9 @@ document.addEventListener('input', e => { const t = e.target, d = t.dataset || {
 document.addEventListener('change', async e => { const t = e.target, d = t.dataset || {};
   if (t.id === 'rc_src' && S.rcv) S.rcv.src = t.value; else if (t.id === 'sn_to' && S.snd) S.snd.to = t.value;
   else if (t.id === 'wo_p' && S.wo) S.wo.pid = t.value; else if (t.id === 'wo_r' && S.wo) S.wo.reason = t.value;
+  if (/^aj_/.test(t.id || '')) { const er = document.getElementById('serr'); if (er) er.textContent = ''; }
+  if ((t.id === 'aj_r' || t.id === 'aj_q') && S.adj) { adjGrab(); if (t.id === 'aj_r' && S.adj.reason === 'Sold to staff' && !S.adj.amount) { const x = stkOf(S.adj.pid); if (x && x.mrp) S.adj.amount = String(x.mrp * (num(S.adj.q) || 1)); } if (t.id === 'aj_r') sheetUpdate(adjHTML()); }
+  else if (d.up === 'stkadj' && t.files && t.files.length && S.adj) { adjGrab(); const f = [...t.files]; t.value = ''; const ids = await upPhotos(f.slice(0, 1), 'writeoff'); if (ids[0]) S.adj.photo = ids[0]; sheetUpdate(adjHTML()); }
   else if (d.up === 'stkrcv' && t.files && t.files.length && S.rcv) { const f = [...t.files]; t.value = ''; S.rcv.photos.push(...await upPhotos(f, 'bill')); sheetUpdate(rcvHTML()); }
   else if (d.up === 'stkwo' && t.files && t.files.length && S.wo) { const f = [...t.files]; t.value = ''; const ids = await upPhotos(f.slice(0, 1), 'writeoff'); if (ids[0]) S.wo.photo = ids[0]; sheetUpdate(woHTML()); } });
 const stkErr = (x) => { const er = document.getElementById('serr'); if (er) er.textContent = typeof x === 'string' ? x : x instanceof NetErr ? 'No internet. Try again when online.' : (x.message || 'Something went wrong.'); busy(false); };
@@ -1924,6 +1938,16 @@ async function stkAct(a, v, el) {
     case 'wophrm': S.wo.photo = ''; sheetUpdate(woHTML()); return true;
     case 'wosave': { const W = S.wo; W.pid = val('wo_p'); W.q = val('wo_q'); W.reason = val('wo_r'); if (!W.pid) return stkErr('Pick the product.'), true; if (!/^\d+$/.test(String(W.q).trim()) || !num(W.q)) return stkErr('Type the pieces.'), true; if (!W.reason) return stkErr('Pick the reason.'), true; if (!W.photo) return stkErr('Add a photo of the product.'), true;
       busy(true); try { await stkCall('writeoff', { pid: W.pid, q: num(W.q), reason: W.reason, photo: W.photo }); S.wo = null; closeSheet(); render(); toast('Written off · the controller is told'); } catch (x) { stkErr(x); } return true; }
+    case 'stkadj': { const x = stkOf(el.dataset.p); if (!x) return true; if (v === 'out' && x.c <= 0) { toast('None in stock'); return true; } S.adj = { dir: v, pid: x.pid, q: '1', reason: '', staff: '', amount: '', pay: 'Cash', note: '', photo: '' }; openSheet(adjHTML()); return true; }
+    case 'adjphrm': adjGrab(); S.adj.photo = ''; sheetUpdate(adjHTML()); return true;
+    case 'adjsave': { adjGrab(); const J = S.adj, x = stkOf(J.pid) || { c: 0 }, q = String(J.q).trim();
+      if (!/^\d+$/.test(q) || !num(q)) return stkErr('Type the pieces.'), true; if (!J.reason) return stkErr('Pick the reason.'), true; if (J.dir === 'out' && num(q) > x.c) return stkErr('Only ' + x.c + ' in stock.'), true;
+      const wo = J.dir === 'out' && ['Damaged', 'Expired'].includes(J.reason);
+      if (wo && !J.photo) return stkErr('Add a photo of the product.'), true;
+      if (J.reason === 'Sold to staff' && !J.staff) return stkErr('Pick the staff.'), true; if (J.reason === 'Sold to staff' && !num(J.amount)) return stkErr('Type the amount.'), true;
+      if (J.reason === 'Other' && !String(J.note).trim()) return stkErr('Write the reason.'), true;
+      busy(true); try { if (wo) await stkCall('writeoff', { pid: J.pid, q: num(q), reason: J.reason, photo: J.photo }); else await stkCall(J.dir, { pid: J.pid, q: num(q), reason: J.reason, staff: J.staff, amount: num(J.amount), pay: J.pay, note: String(J.note || '').trim() });
+        S.adj = null; closeSheet(); render(); toast((J.dir === 'out' ? 'Taken out' : 'Put back') + ' · the controller is told' + (J.reason === 'Sold to staff' && J.pay !== 'From salary' ? '. Add the money in the closing accounts' : '')); } catch (x2) { stkErr(x2); } return true; }
     case 'pconfok': openSheet(SHEETS.prod(el.dataset.n)); return true;
     case 'pconfset': { const c = val('pc_c').trim(); if (!/^\d+$/.test(c)) return stkErr('Type how many are there.'), true;
       busy(true); try { await stkCall('count', { kind: 'touch', items: [{ pid: v, c: num(c) }] }); openSheet(SHEETS.prod(el.dataset.n)); toast('Count saved · the controller sees the difference'); } catch (x) { stkErr(x); } return true; }
@@ -2245,7 +2269,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the controller, app updates, and what is still to do ---------------- */
-const APP_VER = 16;
+const APP_VER = 17;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -3450,8 +3474,8 @@ function stkWaitCard(full) {
 }
 function stkTable(R) {
   const rows = []; obr().forEach(b => (R.stock || []).filter(x => x.branch === b && x.pid).forEach(x => { const m = (R.moves || {})[b + '|' + x.pid] || {}; rows.push(Object.assign({ b }, x, m)); }));
-  const by = {}; rows.forEach(r => { const o = by[r.pid] = by[r.pid] || { pid: r.pid, n: r.n, mrp: r.mrp, c: 0, sold: 0, bought: 0, tin: 0, tout: 0, wo: 0, cnt: 0, bs: [] };
-    ['c', 'sold', 'bought', 'tin', 'tout', 'wo', 'cnt'].forEach(k => { o[k] += Number(r[k]) || 0; }); if (r.c) o.bs.push(r.b + ' ' + r.c); });
+  const by = {}; rows.forEach(r => { const o = by[r.pid] = by[r.pid] || { pid: r.pid, n: r.n, mrp: r.mrp, c: 0, sold: 0, bought: 0, tin: 0, tout: 0, wo: 0, cnt: 0, out: 0, back: 0, bs: [] };
+    ['c', 'sold', 'bought', 'tin', 'tout', 'wo', 'cnt', 'out', 'back'].forEach(k => { o[k] += Number(r[k]) || 0; }); if (r.c) o.bs.push(r.b + ' ' + r.c); });
   return Object.values(by).sort((p, q) => (p.cnt - q.cnt) || (q.sold - p.sold) || (p.pid < q.pid ? -1 : 1));
 }
 OVIEWS.ostock = () => {
@@ -3477,10 +3501,11 @@ OVIEWS.ostock = () => {
       + `<section class="card"><div class="ch"><div class="ct"><span class="ib p">${ic('box')}</span>Missing</div><span class="cs">${miss.filter(x => x.status === 'open').length} open</span></div>${miss.map(mrow).join('') || '<div class="empty">Nothing missing.</div>'}</section>`
       + (flags.length ? `<section class="card"><div class="ch"><div class="ct"><span class="ib y">${ic('bell')}</span>Check these</div></div>${flags.map(f => `<div class="row"><div class="l"><small style="font-size:13px;color:var(--ink);font-weight:600">${f}</small></div></div>`).join('')}</section>` : '')
       + (extra.length ? `<section class="card"><div class="ch"><div class="ct"><span class="ib b">${ic('box')}</span>More than expected</div></div>${extra.map(x => `<div class="row"><div class="l"><b>${bdot(x.branch)} ${esc(x.product)} +${x.diff}</b><small>${esc(x.branch)} · ${dLabel(x.date)} · ${SKN[x.kind] || ''} · stock that came in without being entered, or a sale entered twice</small></div>${ctl ? `<button class="btn sm gh" data-a="scntok" data-v="${x.id}">OK</button>` : ''}</div>`).join('')}</section>` : '')
+      + ((R.adj || []).filter(a => obr().includes(a.branch)).length ? `<section class="card"><div class="ch"><div class="ct"><span class="ib n">${ic('box')}</span>Taken out and put back</div><span class="cs">with the reason</span></div>${(R.adj || []).filter(a => obr().includes(a.branch)).slice(0, 40).map(a => `<div class="row"><div class="l"><b>${bdot(a.branch)} ${esc(a.product)}</b><small>${esc(a.branch)} · ${esc(a.ts)} · ${esc(a.reason)} · ${esc(a.by)}</small></div><span class="pill ${num(a.qty) > 0 ? 'p-ok' : 'p-bad'}">${num(a.qty) > 0 ? '+' : ''}${a.qty}</span></div>`).join('')}</section>` : '')
       + `<section class="card"><div class="ch"><div class="ct"><span class="ib g">${ic('sheet')}</span>Every product · ${monthName(R.ym + '-01')}</div>${ctl ? `<button class="btn sm gh" data-a="scatadd">${ic('plus')}New product</button>` : ''}</div>
         <div class="fl" style="margin:0 0 6px"><input id="sfind2" placeholder="Find a product" autocomplete="off" aria-label="Find a product"></div>
-        <div class="stt" id="slist2"><div class="stth"><span>Product</span><span>In hand</span><span>Came in</span><span>Sold</span><span>Sent</span><span>Write-off</span><span>Count diff.</span></div>
-        ${T.map(x => `<div class="sttr" data-sn="${esc((x.n + ' ' + x.pid).toLowerCase())}"><span class="sttn"><b>${esc(x.n)}</b><small>${esc(x.pid)} · MRP ${x.mrp ? inr(x.mrp) : '<span style="color:var(--bad)">not set</span>'}${O.ob === 'All' && x.bs.length ? ' · ' + esc(x.bs.join(' · ')) : ''}</small>${ctl ? `<button class="lnk" data-a="scat" data-v="${esc(x.pid)}">Edit</button>` : ''}</span><span data-l="In hand"><b>${x.c}</b></span><span data-l="Came in">${x.bought + x.tin || ''}</span><span data-l="Sold">${x.sold || ''}</span><span data-l="Sent">${x.tout || ''}</span><span data-l="Write-off">${x.wo || ''}</span><span data-l="Count diff." style="${x.cnt < 0 ? 'color:var(--bad);font-weight:800' : x.cnt > 0 ? 'color:#9A6200;font-weight:800' : ''}">${x.cnt ? (x.cnt > 0 ? '+' : '') + x.cnt : ''}</span></div>`).join('')}</div></section>` };
+        <div class="stt" id="slist2"><div class="stth"><span>Product</span><span>In hand</span><span>Came in</span><span>Sold</span><span>Sent</span><span>Write-off</span><span>Out / back</span><span>Count diff.</span></div>
+        ${T.map(x => `<div class="sttr" data-sn="${esc((x.n + ' ' + x.pid).toLowerCase())}"><span class="sttn"><b>${esc(x.n)}</b><small>${esc(x.pid)} · MRP ${x.mrp ? inr(x.mrp) : '<span style="color:var(--bad)">not set</span>'}${O.ob === 'All' && x.bs.length ? ' · ' + esc(x.bs.join(' · ')) : ''}</small>${ctl ? `<button class="lnk" data-a="scat" data-v="${esc(x.pid)}">Edit</button>` : ''}</span><span data-l="In hand"><b>${x.c}</b></span><span data-l="Came in">${x.bought + x.tin || ''}</span><span data-l="Sold">${x.sold || ''}</span><span data-l="Sent">${x.tout || ''}</span><span data-l="Write-off">${x.wo || ''}</span><span data-l="Out / back">${x.out || x.back ? (x.out ? '−' + x.out : '') + (x.out && x.back ? ' / ' : '') + (x.back ? '+' + x.back : '') : ''}</span><span data-l="Count diff." style="${x.cnt < 0 ? 'color:var(--bad);font-weight:800' : x.cnt > 0 ? 'color:#9A6200;font-weight:800' : ''}">${x.cnt ? (x.cnt > 0 ? '+' : '') + x.cnt : ''}</span></div>`).join('')}</div></section>` };
 };
 Object.assign(OACT, {
   sym(el) { O.sym = el.dataset.v; O.srep = null; render(); stkRep(true); },
