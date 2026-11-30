@@ -996,6 +996,29 @@ body.cw-drag,body.cw-drag *{cursor:col-resize!important;user-select:none!importa
 .xs.fit .xsw{overflow-x:auto}
 
 .cvi.cwfix .cvrz{display:none}
+
+/* stock (v16) */
+.stb{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.stb .ct{flex:1 1 260px}
+.stact{display:flex;gap:10px;flex-wrap:wrap}.stpend{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.stg{padding-top:4px}.stgh{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:14px 2px 4px}
+.str .l small{font-variant-numeric:tabular-nums}.stc{min-width:44px;text-align:center;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;padding:6px 10px;border-radius:12px;background:var(--soft)}
+.stc.lo{color:var(--warn);background:var(--warns)}.stc.z{color:var(--muted)}
+.scl{display:grid;gap:2px;max-height:56vh;overflow:auto;margin:4px -4px 0;padding:0 4px}
+.scr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.scr span{min-width:0}.scr b{display:block;font-size:14px}.scr small{color:var(--muted);font-size:11.5px;font-weight:700}
+.scr input{width:84px;height:44px;flex:none;border:1.5px solid var(--line);border-radius:12px;text-align:center;font-size:18px;font-weight:800;background:var(--card);color:var(--ink)}
+.scr input:focus{outline:0;border-color:var(--gt);box-shadow:0 0 0 4px rgba(31,164,102,.15)}
+.rcl{display:grid;gap:10px;margin:6px 0}.rcr{border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:grid;gap:8px}
+.rcn{display:flex;align-items:center;gap:8px}.rcn b{flex:1;font-size:14px}.rcn small{color:var(--muted);font-weight:700;font-size:12px}
+.rcr .pf input,.rcr .pf{min-width:0}.rcr .pf input{width:100%;height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font-size:17px;font-weight:800;background:var(--card);color:var(--ink)}
+.rcr .pf span{font-size:11.5px;font-weight:800;color:var(--muted)}
+.rca{display:flex;gap:8px;align-items:center}.rca select{flex:1;min-width:0;height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 10px;background:var(--card);color:var(--ink);font-weight:700}
+.pcq{display:flex;align-items:baseline;gap:10px;margin:6px 0 14px;font-weight:700;color:var(--muted)}.pcq b{font-size:34px;color:var(--ink)}
+.sw{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px;display:grid;gap:8px}.swh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.swh b{font-size:14px}.swh small{color:var(--muted);font-weight:600;font-size:12px;margin-left:auto}
+.swi{display:flex;flex-wrap:wrap;gap:6px}.swi span{background:var(--soft);border-radius:10px;padding:5px 10px;font-size:12.5px;font-weight:600}.swf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.stt{display:grid;font-size:13px}.stth,.sttr{display:grid;grid-template-columns:minmax(220px,3fr) repeat(6,minmax(56px,1fr));gap:8px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--line)}
+.stth{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);position:sticky;top:0;background:var(--card)}.stth span:not(:first-child),.sttr>span:not(:first-child){text-align:center;font-variant-numeric:tabular-nums}
+.sttn b{display:block;font-size:13.5px}.sttn small{color:var(--muted);font-size:11.5px;font-weight:600}.lnk{background:none;border:0;color:var(--gt);font-weight:800;font-size:12px;padding:2px 0;cursor:pointer;margin-left:6px}
+@media (max-width:700px){.stth{display:none}.sttr{grid-template-columns:repeat(3,1fr);gap:6px 10px;padding:12px 2px}.sttr .sttn{grid-column:1/-1}.sttr>span:not(:first-child){text-align:left;font-size:13px}.sttr>span:not(:first-child)::before{content:attr(data-l);display:block;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.sttr>span:empty{display:none}}
 /* ---------- phone (v14) ---------- */
 @media (max-width:700px){
   .sh{max-height:90vh;max-height:90dvh}
@@ -1153,7 +1176,7 @@ const EXEC = 'https://script.google.com/macros/s/AKfycbxm8jk6F32nN2UcBahKh_6RQl8
 class NetErr extends Error {}
 /* fast server (Supabase) for the daily work; Google keeps logins, people and the P&L books */
 const SBAPI = 'https://wfklonhvjjmugzyquchf.supabase.co/functions/v1/api';
-const FAST = new Set(['appSkipSlot', 'appInbox', 'appMonthTarget', 'appMonthEdit', 'appLayout', 'appBoot', 'appDay', 'appSave', 'appSendSlot', 'appSendClosing', 'appStaffOp', 'appStockOp', 'appMoves', 'appMonthApi', 'appAlerts', 'appPhoto', 'appTell', 'appAll', 'appReview', 'appAlertDone', 'appSetting', 'appBeat', 'appWatch', 'appSend', 'appStaffPics', 'appReq', 'appAssets', 'appCloseDay', 'appColW']);
+const FAST = new Set(['appStock', 'appStockReport', 'appSkipSlot', 'appInbox', 'appMonthTarget', 'appMonthEdit', 'appLayout', 'appBoot', 'appDay', 'appSave', 'appSendSlot', 'appSendClosing', 'appStaffOp', 'appStockOp', 'appMoves', 'appMonthApi', 'appAlerts', 'appPhoto', 'appTell', 'appAll', 'appReview', 'appAlertDone', 'appSetting', 'appBeat', 'appWatch', 'appSend', 'appStaffPics', 'appReq', 'appAssets', 'appCloseDay', 'appColW']);
 const MOVED = 'The app was updated. Close it and open it again.';
 async function post(url, fn, args) {
   let r;
@@ -1296,7 +1319,7 @@ async function boot() {
     ls('gt_role', b.me.role);
     if (b.me.role !== 'manager') { S.me = b.me; S.booted = true; if (EMBED) S.page = EPAGE; try { O.all = JSON.parse(ls('gt_office') || 'null'); } catch (x) {} render(); loadAll(); return; }
     const keepDirty = {}; dirty.forEach(key => { const [d, p] = key.split('|'); if (S.days[d] && S.days[d][p]) keepDirty[key] = S.days[d][p]; });
-    S.me = b.me; S.today = b.today; S.yday = b.yday; S.settings = b.settings || {}; S.staff = b.staff || []; S.stock = b.stock || []; S.month = b.month || []; S.away = b.away || {}; S.reqs = b.reqs || [];
+    S.me = b.me; S.today = b.today; S.yday = b.yday; S.settings = b.settings || {}; S.staff = b.staff || []; S.stock = b.stock || []; S.month = b.month || []; S.away = b.away || {}; S.reqs = b.reqs || []; S.stk = b.stk || null; S.stkx = null;
     const old = S.days; S.days = {}; S.used = {};
     [b.day, b.yesterday, b.before].forEach(x => { if (!x) return; S.days[x.date] = { att: x.att, rep: x.rep, clo: x.clo }; S.used[x.date] = !!(x.att || x.rep || x.clo); });
     Object.keys(keepDirty).forEach(key => { const [d, p] = key.split('|'); S.days[d] = S.days[d] || {}; const sv = S.days[d][p] || {}; const loc = keepDirty[key]; loc._v = sv._v || 0; if (p === 'clo') KEEP.forEach(f => { if (sv[f] !== undefined) loc[f] = sv[f]; }); S.days[d][p] = loc; });
@@ -1762,16 +1785,152 @@ async function loadDay(d) { if (loading[d]) return; loading[d] = 1; try { const 
 async function loadPhotos(d) { const key = 'p' + d; if (loading[key]) return; loading[key] = 1; try { const out = await call('appPhoto', S.tok, ME(), d, 'list', S.days[d].clo.photos); Object.assign(S.photos, out); if (S.page === 'closing') render(); } catch (e) {} setTimeout(() => { delete loading[key]; }, 15000); }
 
 /* ---------------- STOCK ---------------- */
+const STK_BR = ['Potheri', 'Guduvanchery', 'Chengalpattu', 'Urapakkam'];
+/* ---------------- STOCK: one product list, counts, stock received, transfers, write-offs ---------------- */
+const BRN = { 1: "L'Oréal", 2: 'Lotus', 3: 'Wella SP', 4: 'QOD', 5: 'BC Bonacure', 6: 'Biolage' };
+const brOf = x => { const m = /^R-(\d)/.exec(x.pid || ''); return m ? (BRN[m[1]] || 'Others') : 'Others'; };
+const myStock = () => S.stock.filter(x => x.branch === ME());
+const tracked = () => myStock().filter(x => x.pid);
+const stkOf = pid => myStock().find(x => x.pid === pid) || null;
+const STK = () => S.stk || null;
+const KTITLE = { opening: 'Opening count', monthly: 'Monthly count', daily: "Today's stock check" };
+const WOR = ['Damaged', 'Expired', 'Tester', 'Own use'];
+function stkPut(r) { if (!r) return; if (r.stock) S.stock = mergeStock(r.stock);
+  S.stk = { opening: r.opening, monthly: r.monthly, monthDue: r.monthDue, daily: r.daily, picks: r.picks || [], tin: r.tin || [], pend: r.pend || [] };
+  if (r.writeoffs) S.stkx = { writeoffs: r.writeoffs, sent: r.sent || [], purchases: r.purchases || [] }; persist(); }
+async function stkCall(op, f) { const r = await call('appStock', S.tok, ME(), op, f || {}); stkPut(r); S.moves = null; return r; }
+async function stkLoad() { if (S.stkBusy) return; S.stkBusy = 1; try { await stkCall('state'); } catch (e) { S.stkx = S.stkx || { writeoffs: [], sent: [], purchases: [] }; } S.stkBusy = 0; if (S.page === 'stock' && !typing()) render(); }
+const pOpts = (sel, list, cnt) => `<option value="">Pick the product</option>${['Others'].concat(Object.values(BRN)).reverse().map(g => { const L = list.filter(x => brOf(x) === g); return L.length ? `<optgroup label="${esc(g)}">${L.map(x => `<option value="${esc(x.pid)}" ${x.pid === sel ? 'selected' : ''}>${esc(x.n)}${cnt ? ' · ' + x.c + ' in stock' : ''}</option>`).join('')}</optgroup>` : ''; }).reverse().join('')}`;
+
 VIEWS.stock = () => {
-  const items = S.stock.filter(x => x.branch === ME());
-  if (S.moves === null) loadMoves();
-  return { eb: 'Retail products', title: 'Stock', sub: esc(ME()) + (items.some(x => x.locked) ? ' · list locked by controller' : ''), right: items.some(x => x.locked) ? `<span class="pill p-mu">${ic('lock', 13)} Locked</span>` : '',
-    hx: `<div class="glass" style="margin-top:18px"><div class="gl"><small>Pieces</small><b>${sum(items.map(x => x.c))}</b></div><div class="gl"><small>Products</small><b>${items.length}</b></div><div class="gl"><small>Running low</small><b style="color:#FFC27A">${items.filter(x => x.c > 0 && x.c <= 2).length}</b></div></div>`,
-    body: assetCard() + `<section class="card"><div class="ch"><div class="ct"><span class="ib g">${ic('box')}</span>Products</div><button class="btn sm gh" data-a="sheet" data-v="newprod">Ask for a new product</button></div>
-    ${items.length ? `<div class="fl" style="margin:0 0 6px"><input id="sfind" placeholder="Find a product" autocomplete="off" aria-label="Find a product"></div>` : ''}
-    <div id="slist">${items.map(x => `<div class="row" data-sn="${esc(x.n.toLowerCase())}"><div class="l"><b>${esc(x.n)}</b><small>MRP ${inr(x.mrp)}${x.c > 0 && x.c <= 2 ? ' · <span style="color:var(--bad)">running low</span>' : ''}</small></div><div class="stp"><button data-a="sminus" data-n="${esc(x.n)}" aria-label="Remove one ${esc(x.n)}">−</button><b class="${x.c > 0 && x.c <= 2 ? 'lo' : ''}">${x.c}</b><button class="pl" data-a="splus" data-n="${esc(x.n)}" aria-label="Add one ${esc(x.n)}">+</button></div></div>`).join('') || '<div class="empty">No products yet. Ask the controller to add your list.</div>'}</div></section>
-    <section class="card"><div class="ch"><div class="ct"><span class="ib n">${ic('clock')}</span>Recent changes</div></div>${S.moves && S.moves.length ? S.moves.slice(0, 15).map(x => `<div class="row"><div class="l"><b>${esc(x.product)}</b><small>${esc(x.reason)} · ${esc(x.ts)}</small></div><span class="pill ${num(x.qty) > 0 ? 'p-ok' : 'p-bad'}">${num(x.qty) > 0 ? '+' : ''}${x.qty}</span></div>`).join('') : `<div class="empty">${S.moves === null ? 'Loading…' : 'Product sales, stock received and reductions show here.'}</div>`}</section>` };
+  const items = myStock(), k = STK(), x2 = S.stkx;
+  if (S.moves === null) loadMoves(); if ((!x2 || Date.now() - (S.stkAt || 0) > 8000) && !S.stkBusy) { S.stkAt = Date.now(); setTimeout(stkLoad, 0); }
+  const val = sum(items.map(x => x.c * x.mrp)), inS = items.filter(x => x.c > 0).length, G = {};
+  items.forEach(x => (G[brOf(x)] = G[brOf(x)] || []).push(x));
+  const top = [];
+  if (k && !k.opening) top.push(`<section class="card stb"><div class="ct"><span class="ib y">${ic('box')}</span><span>Count your shelf once to start<div class="cs" style="margin-top:2px">Type how many of each product you have now. This becomes your opening stock.</div></span></div><button class="btn" data-a="stkcount" data-v="opening">Start the count</button></section>`);
+  if (k) k.tin.forEach(t => top.push(`<section class="card stb"><div class="ct"><span class="ib b">${ic('send')}</span><span>Stock coming from ${esc(t.from_b)}<div class="cs" style="margin-top:2px">${(t.items || []).map(i => esc(i.n) + ' × ' + i.q).join(' · ')}</div></span></div><button class="btn" data-a="stkgot" data-v="${esc(t.id)}">Confirm what came</button></section>`));
+  if (k && k.monthDue) top.push(`<section class="card stb"><div class="ct"><span class="ib y">${ic('cal')}</span><span>Monthly count<div class="cs" style="margin-top:2px">Count every product once this month.</div></span></div><button class="btn" data-a="stkcount" data-v="monthly">Start</button></section>`);
+  if (k && k.opening && !k.daily && k.picks.length) top.push(`<section class="card stb"><div class="ct"><span class="ib g">${ic('box')}</span><span>Today's stock check<div class="cs" style="margin-top:2px">${k.picks.length} products to count · needed to close the day</div></span></div><button class="btn" data-a="stkcount" data-v="daily">Count</button></section>`);
+  const pend = k ? k.pend : [];
+  const list = Object.keys(G).sort((a, b) => (G[a][0].pid || 'Z') < (G[b][0].pid || 'Z') ? -1 : 1).map(g => `<div class="stg" data-sg="1"><div class="stgh">${esc(g)}</div>${G[g].map(x => `<div class="row str" data-sn="${esc((x.n + ' ' + (x.pid || '')).toLowerCase())}"><div class="l"><b>${esc(x.n)}</b><small>${x.pid ? esc(x.pid) + ' · ' : ''}MRP ${x.mrp ? inr(x.mrp) : '–'}</small></div><b class="stc ${x.c > 0 && x.c <= 1 ? 'lo' : x.c ? '' : 'z'}">${x.c}</b></div>`).join('')}</div>`).join('');
+  const hist = x2 ? [].concat((x2.purchases || []).map(p => ({ ts: p.ts, t: 'Stock from ' + p.source, s: (p.items || []).map(i => i.n + ' × ' + i.q).join(' · '), st: p.status })), (x2.sent || []).map(p => ({ ts: p.ts, t: 'Sent to ' + p.to_b, s: (p.items || []).map(i => i.n + ' × ' + i.q + (i.got !== undefined && i.got !== i.q ? ' (they got ' + i.got + ')' : '')).join(' · '), st: p.status })), (x2.writeoffs || []).map(w => ({ ts: w.ts, t: 'Write-off · ' + w.reason, s: w.product + ' × ' + w.qty, st: w.status }))) : [];
+  const SP = { pending: ['Waiting for the controller', 'p-warn'], approved: ['Approved', 'p-ok'], rejected: ['Not approved', 'p-bad'], accepted: ['Accepted', 'p-ok'], transit: ['On the way', 'p-info'], received: ['Received', 'p-ok'], mismatch: ['Did not match', 'p-bad'] };
+  return { eb: 'Retail products', title: 'Stock', sub: esc(ME()), right: '',
+    hx: `<div class="glass" style="margin-top:18px"><div class="gl"><small>Pieces</small><b>${sum(items.map(x => x.c))}</b></div><div class="gl"><small>Value at MRP</small><b>${inr(val)}</b></div><div class="gl"><small>Products in stock</small><b>${inS}</b></div></div>`,
+    body: top.join('') + `<section class="card"><div class="stact"><button class="btn" data-a="stkrcv" ${k && k.opening ? '' : 'disabled'}>${ic('plus')}Receive stock</button><button class="btn gh" data-a="stksend" ${k && k.opening ? '' : 'disabled'}>${ic('send')}Send to a branch</button><button class="btn gh" data-a="stkwo" ${k && k.opening ? '' : 'disabled'}>Write off</button></div>
+      ${pend.length ? `<div class="stpend">${pend.map(p => `<span class="pill p-warn">Waiting for the controller · stock from ${esc(p.source)} · ${(p.items || []).length} product${(p.items || []).length === 1 ? '' : 's'}</span>`).join('')}</div>` : ''}</section>`
+      + assetCard() + `<section class="card"><div class="ch"><div class="ct"><span class="ib g">${ic('box')}</span>Products</div><button class="btn sm gh" data-a="sheet" data-v="newprod">Ask for a new product</button></div>
+      ${items.length ? `<div class="fl" style="margin:0 0 6px"><input id="sfind" placeholder="Find a product" autocomplete="off" aria-label="Find a product"></div>` : ''}
+      <div id="slist">${list || '<div class="empty">No products yet.</div>'}</div></section>
+      ${hist.length ? `<section class="card"><div class="ch"><div class="ct"><span class="ib n">${ic('send')}</span>Stock received, sent and written off</div></div>${hist.slice(0, 12).map(h => `<div class="row"><div class="l"><b>${esc(h.t)}</b><small>${esc(h.s)} · ${esc(h.ts)}</small></div><span class="pill ${(SP[h.st] || ['', 'p-mu'])[1]}">${(SP[h.st] || [h.st])[0]}</span></div>`).join('')}</section>` : ''}
+      <section class="card"><div class="ch"><div class="ct"><span class="ib n">${ic('clock')}</span>Recent changes</div></div>${S.moves && S.moves.length ? S.moves.slice(0, 15).map(x => `<div class="row"><div class="l"><b>${esc(x.product)}</b><small>${esc(x.reason)} · ${esc(x.ts)}</small></div><span class="pill ${num(x.qty) > 0 ? 'p-ok' : 'p-bad'}">${num(x.qty) > 0 ? '+' : ''}${x.qty}</span></div>`).join('') : `<div class="empty">${S.moves === null || S.moves === undefined ? 'Loading…' : 'Sales, stock received and counts show here.'}</div>`}</section>` };
 };
+
+/* counting: the manager never sees what the app expects */
+function countHTML(kind) {
+  const k = STK() || { picks: [] }, pids = kind === 'daily' ? k.picks : tracked().map(x => x.pid), L = pids.map(stkOf).filter(Boolean), C = S.scnt = S.scnt || {};
+  const G = {}; L.forEach(x => (G[brOf(x)] = G[brOf(x)] || []).push(x)); const left = L.filter(x => blank(C[x.pid])).length;
+  return `<h3>${KTITLE[kind]}</h3><div class="sub">${kind === 'daily' ? 'Count these on the shelf and in the cupboard. ' : 'Count every product on the shelf and in the cupboard. '}Type 0 if there is none.</div>
+    <div class="scl">${Object.keys(G).map(g => `${kind === 'daily' ? '' : `<div class="stgh">${esc(g)}</div>`}${G[g].map(x => `<label class="scr"><span><b>${esc(x.n)}</b><small>${esc(x.pid)}</small></span><input data-sc="${esc(x.pid)}" inputmode="numeric" enterkeyhint="next" autocomplete="off" value="${esc(C[x.pid] === undefined ? '' : C[x.pid])}" aria-label="${esc(x.n)} count"></label>`).join('')}`).join('')}</div>
+    <div class="err" id="serr"></div><div class="sha">${kind === 'daily' ? '<button class="btn gh" data-a="close">Not now</button>' : `<button class="btn gh" data-a="sczero">Empty boxes → 0</button>`}<button class="btn" data-a="stkcountsave" data-v="${kind}" id="scsave">Save the count${left && kind !== 'daily' ? ' · ' + left + ' left' : ''}</button></div>`;
+}
+async function countSave(kind) {
+  const k = STK() || { picks: [] }, pids = kind === 'daily' ? k.picks : tracked().map(x => x.pid), C = S.scnt || {}, er = document.getElementById('serr');
+  const miss = pids.filter(p => blank(C[p]) || !/^\d+$/.test(String(C[p]).trim())); if (miss.length) { er.textContent = miss.length === pids.length ? 'Type the counts.' : 'Type a count for every product (' + miss.length + ' left). Use 0 if there is none.'; return; }
+  busy(true); try { await stkCall('count', { kind, items: pids.map(p => ({ pid: p, c: num(C[p]) })) }); S.scnt = {}; closeSheet(); render(); toast(KTITLE[kind] + ' saved');
+    if (S.closeAfter) { const d = S.closeAfter; S.closeAfter = null; openSheet(closeSheetHTML(d)); } }
+  catch (x) { er.textContent = x instanceof NetErr ? 'No internet. Try again when online.' : (x.message || 'Something went wrong.'); busy(false); }
+}
+
+/* stock received from CK / Paris Corner: counted before the new boxes are opened, added after the controller approves */
+function rcvHTML() {
+  const R0 = S.rcv = S.rcv || { src: 'CK', lines: [], photos: [] }, used = new Set(R0.lines.map(l => l.pid));
+  return `<h3>Receive stock</h3><div class="sub">The stock is added after the controller checks it with the bill.</div>
+    ${fl('rc_src', 'Came from', R0.src, '', [['CK', 'CK'], ['Paris Corner', 'Paris Corner'], ['Other', 'Other']])}
+    <div class="rcl">${R0.lines.map((l, i) => { const x = stkOf(l.pid) || { n: l.pid }; return `<div class="rcr"><div class="rcn"><b>${esc(x.n)}</b><button class="xb" data-a="rcvrm" data-v="${i}" aria-label="Remove">✕</button></div><div class="f2"><label class="pf"><span>Pieces that came</span><input data-rl="${i}|q" inputmode="numeric" value="${esc(l.q)}"></label><label class="pf"><span>On the shelf before opening</span><input data-rl="${i}|b" inputmode="numeric" value="${esc(l.b)}"></label></div></div>`; }).join('') || '<div class="empty" style="padding:6px 0">Add each product that came.</div>'}</div>
+    <div class="rca"><select id="rc_p" aria-label="Product">${pOpts('', tracked().filter(x => !used.has(x.pid)))}</select><button class="btn gh" data-a="rcvadd">${ic('plus')}Add</button></div>
+    <div class="fl" style="margin-top:12px"><label>Photo of the bill</label><div class="pgrid">${R0.photos.map((id, i) => `<div class="ph"><img src="${S.photos[id] || ''}" alt="Bill ${i + 1}"><button data-a="rcvphrm" data-v="${i}" aria-label="Remove photo">✕</button></div>`).join('')}<label class="padd">${ic('camera')}<span>${R0.photos.length ? 'Add more' : 'Add photo'}</span><input type="file" accept="image/*" multiple data-up="stkrcv"></label></div></div>
+    <div class="err" id="serr"></div><div class="sha"><button class="btn gh" data-a="close">Cancel</button><button class="btn" data-a="rcvsave">Send for approval</button></div>`;
+}
+/* sending to another branch: it leaves here now, the other branch confirms what reached */
+function sndHTML() {
+  const T = S.snd = S.snd || { to: '', lines: [] }, used = new Set(T.lines.map(l => l.pid));
+  return `<h3>Send to a branch</h3><div class="sub">The other branch confirms what reaches them. Until then it shows as on the way.</div>
+    ${fl('sn_to', 'Send to', T.to, '', [['', 'Pick the branch']].concat(STK_BR.filter(b => b !== ME()).map(b => [b, b])))}
+    <div class="rcl">${T.lines.map((l, i) => { const x = stkOf(l.pid) || { n: l.pid, c: 0 }; return `<div class="rcr"><div class="rcn"><b>${esc(x.n)}</b><small>${x.c} in stock</small><button class="xb" data-a="sndrm" data-v="${i}" aria-label="Remove">✕</button></div><label class="pf"><span>Pieces</span><input data-sl="${i}" inputmode="numeric" value="${esc(l.q)}"></label></div>`; }).join('') || '<div class="empty" style="padding:6px 0">Add each product you are sending.</div>'}</div>
+    <div class="rca"><select id="sn_p" aria-label="Product">${pOpts('', tracked().filter(x => x.c > 0 && !used.has(x.pid)), 1)}</select><button class="btn gh" data-a="sndadd">${ic('plus')}Add</button></div>
+    <div class="err" id="serr"></div><div class="sha"><button class="btn gh" data-a="close">Cancel</button><button class="btn" data-a="sndsave">${ic('send')}Send</button></div>`;
+}
+function gotHTML(id) {
+  const t = ((STK() || {}).tin || []).find(x => x.id === id); if (!t) return '<h3>Already confirmed</h3><div class="sha"><button class="btn" data-a="close">OK</button></div>';
+  return `<h3>Stock from ${esc(t.from_b)}</h3><div class="sub">Count what reached you and type it. If something is short, type the real number.</div>
+    <div class="scl">${(t.items || []).map(i => `<label class="scr"><span><b>${esc(i.n)}</b><small>${i.q} sent</small></span><input data-tg="${esc(i.pid)}" inputmode="numeric" aria-label="${esc(i.n)} received"></label>`).join('')}</div>
+    <div class="err" id="serr"></div><div class="sha"><button class="btn gh" data-a="close">Not now</button><button class="btn" data-a="stkgotsave" data-v="${esc(id)}">Confirm</button></div>`;
+}
+function woHTML() {
+  const W = S.wo = S.wo || { pid: '', q: '1', reason: '', photo: '' };
+  return `<h3>Write off</h3><div class="sub">For damaged, expired, tester or own-use pieces. The controller accepts or rejects it.</div>
+    <div class="fl"><label for="wo_p">Product</label><select id="wo_p">${pOpts(W.pid, tracked().filter(x => x.c > 0), 1)}</select></div>
+    <div class="f2">${fl('wo_q', 'Pieces', W.q, 'n')}${fl('wo_r', 'Reason', W.reason, '', [['', 'Pick the reason']].concat(WOR.map(r => [r, r])))}</div>
+    <div class="fl"><label>Photo of the product</label><div class="pgrid">${W.photo ? `<div class="ph"><img src="${S.photos[W.photo] || ''}" alt="Photo"><button data-a="wophrm" aria-label="Remove photo">✕</button></div>` : `<label class="padd">${ic('camera')}<span>Add photo</span><input type="file" accept="image/*" data-up="stkwo"></label>`}</div></div>
+    <div class="err" id="serr"></div><div class="sha"><button class="btn gh" data-a="close">Cancel</button><button class="btn" data-a="wosave">Write off</button></div>`;
+}
+/* after a sale: one glance at the shelf */
+function pconfHTML(staffN, pid) {
+  const x = stkOf(pid); if (!x) return '';
+  return `<h3>${esc(x.n)}</h3><div class="sub">Sold and taken off the stock.</div><div class="pcq"><span>Left now</span><b>${x.c}</b><span>Is that right?</span></div>
+    <div class="f2" style="align-items:end"><div class="fl" style="margin:0"><label for="pc_c">If not, how many are there?</label><input id="pc_c" inputmode="numeric" autocomplete="off"></div><button class="btn gh" data-a="pconfset" data-v="${esc(pid)}" data-n="${esc(staffN)}">Save the real count</button></div>
+    <div class="err" id="serr"></div><div class="sha"><button class="btn" data-a="pconfok" data-n="${esc(staffN)}">Yes, ${x.c} is right</button></div>`;
+}
+async function upPhotos(files, tag) { const out = []; toast('Uploading ' + files.length + ' photo' + (files.length > 1 ? 's' : '') + '…');
+  for (const f of files) { try { const data = await shrink(f, 1400, .7), r = await call('appPhoto', S.tok, ME(), tag + '-' + S.today, 'add', data); S.photos[r.id] = data; out.push(r.id); } catch (er) { toast(er instanceof NetErr ? 'No internet. Upload again when online.' : 'A photo could not be uploaded.'); } }
+  return out; }
+document.addEventListener('input', e => { const t = e.target, d = t.dataset || {};
+  if (d.sc !== undefined) { (S.scnt = S.scnt || {})[d.sc] = t.value.replace(/[^\d]/g, ''); const b = document.getElementById('scsave'); if (b && /left/.test(b.textContent)) { const k = b.dataset.v, pids = k === 'daily' ? STK().picks : tracked().map(x => x.pid), n = pids.filter(p => blank(S.scnt[p])).length; b.textContent = 'Save the count' + (n ? ' · ' + n + ' left' : ''); } }
+  else if (d.rl !== undefined && S.rcv) { const [i, f] = d.rl.split('|'); if (S.rcv.lines[+i]) S.rcv.lines[+i][f] = t.value.replace(/[^\d]/g, ''); }
+  else if (d.sl !== undefined && S.snd) { if (S.snd.lines[+d.sl]) S.snd.lines[+d.sl].q = t.value.replace(/[^\d]/g, ''); }
+  else if (t.id === 'wo_q' && S.wo) S.wo.q = t.value; });
+document.addEventListener('change', async e => { const t = e.target, d = t.dataset || {};
+  if (t.id === 'rc_src' && S.rcv) S.rcv.src = t.value; else if (t.id === 'sn_to' && S.snd) S.snd.to = t.value;
+  else if (t.id === 'wo_p' && S.wo) S.wo.pid = t.value; else if (t.id === 'wo_r' && S.wo) S.wo.reason = t.value;
+  else if (d.up === 'stkrcv' && t.files && t.files.length && S.rcv) { const f = [...t.files]; t.value = ''; S.rcv.photos.push(...await upPhotos(f, 'bill')); sheetUpdate(rcvHTML()); }
+  else if (d.up === 'stkwo' && t.files && t.files.length && S.wo) { const f = [...t.files]; t.value = ''; const ids = await upPhotos(f.slice(0, 1), 'writeoff'); if (ids[0]) S.wo.photo = ids[0]; sheetUpdate(woHTML()); } });
+const stkErr = (x) => { const er = document.getElementById('serr'); if (er) er.textContent = typeof x === 'string' ? x : x instanceof NetErr ? 'No internet. Try again when online.' : (x.message || 'Something went wrong.'); busy(false); };
+async function stkAct(a, v, el) {
+  switch (a) {
+    case 'stkcount': S.scnt = {}; openSheet(countHTML(v)); return true;
+    case 'sczero': { const pids = tracked().map(x => x.pid); S.scnt = S.scnt || {}; pids.forEach(p => { if (blank(S.scnt[p])) S.scnt[p] = '0'; }); sheetUpdate(countHTML(document.getElementById('scsave').dataset.v)); return true; }
+    case 'stkcountsave': await countSave(v); return true;
+    case 'stkrcv': S.rcv = { src: 'CK', lines: [], photos: [] }; openSheet(rcvHTML()); return true;
+    case 'rcvadd': { const p = val('rc_p'); if (!p) { stkErr('Pick the product.'); return true; } S.rcv.lines.push({ pid: p, q: '', b: '' }); sheetUpdate(rcvHTML()); const i = S.rcv.lines.length - 1, f = document.querySelector(`[data-rl="${i}|q"]`); if (f) f.focus(); return true; }
+    case 'rcvrm': S.rcv.lines.splice(+v, 1); sheetUpdate(rcvHTML()); return true;
+    case 'rcvphrm': S.rcv.photos.splice(+v, 1); sheetUpdate(rcvHTML()); return true;
+    case 'rcvsave': { const R0 = S.rcv; if (!R0.lines.length) return stkErr('Add the products that came.'), true;
+      const bad = R0.lines.find(l => !/^\d+$/.test(String(l.q)) || !num(l.q) || !/^\d+$/.test(String(l.b))); if (bad) return stkErr('Type the pieces that came and what was on the shelf before, for ' + ((stkOf(bad.pid) || {}).n || 'each product') + '.'), true;
+      if (!R0.photos.length) return stkErr('Add a photo of the bill.'), true;
+      busy(true); try { await stkCall('receive', { source: R0.src, photos: R0.photos, items: R0.lines.map(l => ({ pid: l.pid, q: num(l.q), before: num(l.b) })) }); S.rcv = null; closeSheet(); render(); toast('Sent to the controller for approval'); } catch (x) { stkErr(x); } return true; }
+    case 'stksend': S.snd = { to: '', lines: [] }; openSheet(sndHTML()); return true;
+    case 'sndadd': { const p = val('sn_p'); if (!p) { stkErr('Pick the product.'); return true; } S.snd.lines.push({ pid: p, q: '1' }); sheetUpdate(sndHTML()); return true; }
+    case 'sndrm': S.snd.lines.splice(+v, 1); sheetUpdate(sndHTML()); return true;
+    case 'sndsave': { const T = S.snd; if (!T.to) return stkErr('Pick the branch it goes to.'), true; if (!T.lines.length) return stkErr('Add the products you are sending.'), true;
+      const bad = T.lines.find(l => !num(l.q) || !/^\d+$/.test(String(l.q))); if (bad) return stkErr('Type the pieces for ' + ((stkOf(bad.pid) || {}).n || 'each product') + '.'), true;
+      busy(true); try { await stkCall('send', { to: T.to, items: T.lines.map(l => ({ pid: l.pid, q: num(l.q) })) }); S.snd = null; closeSheet(); render(); toast('Sent · ' + T.to + ' confirms what reaches them'); } catch (x) { stkErr(x); } return true; }
+    case 'stkgot': openSheet(gotHTML(v)); return true;
+    case 'stkgotsave': { const t = ((STK() || {}).tin || []).find(x => x.id === v); if (!t) { closeSheet(); return true; } const items = [];
+      for (const i of t.items || []) { const f = document.querySelector(`[data-tg="${CSS.escape(i.pid)}"]`), g = f ? f.value.trim() : ''; if (!/^\d+$/.test(g)) return stkErr('Type how many ' + i.n + ' reached you.'), true; items.push({ pid: i.pid, got: num(g) }); }
+      busy(true); try { await stkCall('gotTransfer', { id: v, items }); closeSheet(); render(); toast(items.every((x, k) => x.got === t.items[k].q) ? 'Added to your stock' : 'Added · the controller is told about the difference'); } catch (x) { stkErr(x); } return true; }
+    case 'stkwo': S.wo = { pid: '', q: '1', reason: '', photo: '' }; openSheet(woHTML()); return true;
+    case 'wophrm': S.wo.photo = ''; sheetUpdate(woHTML()); return true;
+    case 'wosave': { const W = S.wo; W.pid = val('wo_p'); W.q = val('wo_q'); W.reason = val('wo_r'); if (!W.pid) return stkErr('Pick the product.'), true; if (!/^\d+$/.test(String(W.q).trim()) || !num(W.q)) return stkErr('Type the pieces.'), true; if (!W.reason) return stkErr('Pick the reason.'), true; if (!W.photo) return stkErr('Add a photo of the product.'), true;
+      busy(true); try { await stkCall('writeoff', { pid: W.pid, q: num(W.q), reason: W.reason, photo: W.photo }); S.wo = null; closeSheet(); render(); toast('Written off · the controller is told'); } catch (x) { stkErr(x); } return true; }
+    case 'pconfok': openSheet(SHEETS.prod(el.dataset.n)); return true;
+    case 'pconfset': { const c = val('pc_c').trim(); if (!/^\d+$/.test(c)) return stkErr('Type how many are there.'), true;
+      busy(true); try { await stkCall('count', { kind: 'touch', items: [{ pid: v, c: num(c) }] }); openSheet(SHEETS.prod(el.dataset.n)); toast('Count saved · the controller sees the difference'); } catch (x) { stkErr(x); } return true; }
+  }
+  return false;
+}
+
 async function loadMoves() { S.moves = undefined; try { S.moves = await call('appMoves', S.tok, ME()); } catch (e) { S.moves = []; } if (S.page === 'stock') render(); }
 
 /* ---------------- INSIGHTS (sales only) ---------------- */
@@ -2086,7 +2245,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the controller, app updates, and what is still to do ---------------- */
-const APP_VER = 15;
+const APP_VER = 16;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -2101,6 +2260,9 @@ function todos() {
   if (closeDue(S.yday)) t.push({ i: 'lock', t: 'Accounts not closed · ' + dLabel(S.yday), s: 'Close the day', a: 'closesheet', v: S.yday, b: 'Open' });
   reqForMe().forEach(x => t.push({ i: 'box', t: x.branch + ' needs ' + x.qty + ' × ' + x.product, s: 'Answer: available or not', a: 'go', v: 'today', b: 'Answer' }));
   if (assetDue() && [0, 4, 5, 6].includes(dowOf(S.today))) t.push({ i: 'box', t: 'Weekly asset check', s: '', a: 'go', v: 'stock', b: 'Open' });
+  if (S.stk && !S.stk.opening) t.push({ i: 'box', t: 'Count your stock once to start', s: 'Opening count', a: 'go', v: 'stock', b: 'Open' });
+  if (S.stk) (S.stk.tin || []).forEach(x => t.push({ i: 'send', t: 'Stock coming from ' + x.from_b, s: 'Confirm what reached you', a: 'stkgot', v: x.id, b: 'Confirm' }));
+  if (S.stk && S.stk.monthDue) t.push({ i: 'box', t: 'Monthly stock count', s: '', a: 'stkcount', v: 'monthly', b: 'Start' });
   if (!a.attDone) {} else if (d && d !== 'cl') { const k = SLOTS.findIndex(x => x[0] === d), tm = slotTimes()[k]; if (tm) { const [h, m] = tm.split(':').map(Number); if (istMin() >= h * 60 + m - (num(S.settings.remindMin) || 5)) t.push({ i: 'sheet', t: slotName(d) + ' report is due', s: '', a: 'go', v: 'report', b: 'Open sheet' }); } }
   return t;
 }
@@ -2503,7 +2665,7 @@ const SAVE = {
     if (isNew && !p) throw 'Write the new product name.'; if (!p || (!it && !isNew)) throw 'Pick the product.'; const pr = num(val('pr')); if (!pr || pr < 0) throw 'Type the price.'; if (!q || q % 1 || q < 0) throw 'Pieces must be a whole number.';
     S.stock = mergeStock(await call('appStockOp', S.tok, ME(), 'sale', { n: it ? it.n : p, q, p: pr, staff: n, pay: val('pm'), isNew: !it }));
     const r = R(); r.rows[n] = r.rows[n] || blankRow(); r.rows[n].prod = Array.isArray(r.rows[n].prod) ? r.rows[n].prod : []; r.rows[n].prod.push({ n: p, q, p: pr, pay: val('pm') }); touch(S.today, 'rep'); S.moves = null;
-    toast(it ? `${p} added` : `${p} added · the controller is told`); if (!it) { const r2 = R().rows[n]; openSheet(SHEETS.prod(n)); } return 'stay'; },
+    toast(it ? `${p} added` : `${p} added · the controller is told`); if (it && it.pid && S.stk && S.stk.opening) { openSheet(pconfHTML(n, it.pid)); return 'keep'; } if (!it) { const r2 = R().rows[n]; openSheet(SHEETS.prod(n)); } return 'stay'; },
   async rmstaff() { const id = val('rm_p'), r = val('rm_r'); if (!r) throw 'Pick a reason.'; if (r === 'Other' && !val('rm_n').trim()) throw 'Write the reason in the note.';
     const p = people().find(x => x.id === id); S.staff = await call('appStaffOp', S.tok, ME(), 'remove', { id, reason: r, note: val('rm_n').trim() }); if (p) { delete A().att[p.n]; touch(S.today, 'att'); } persist(); toast((p ? p.n : 'Staff') + ' removed · controller told'); return true; },
   async newprod() { const n = val('n_p').trim(); if (!n) throw 'Write the product name.'; await call('appStockOp', S.tok, ME(), 'ask', { n, note: val('n_note').trim() }); toast('Sent to the controller'); return true; },
@@ -2569,7 +2731,7 @@ function dayChecks(d) {
   return [{ k: 'att', ok: !!a.attDone, t: 'Attendance saved' },
     { k: 'out', ok: !!a.attDone && !noOut.length, t: noOut.length ? 'Out time for ' + noOut.map(y => y.n).join(', ') : 'Out time for everyone present', miss: noOut },
     { k: 'eb', ok: !blank(a.ebEnd), t: 'EB closing reading' },
-    { k: 'clo', ok: ['sent', 'approved'].includes(c.status), t: 'Closing report sent (with the staff report)' }];
+    { k: 'clo', ok: ['sent', 'approved'].includes(c.status), t: 'Closing report sent (with the staff report)' }].concat(d === S.today && S.stk && S.stk.opening && (S.stk.picks || []).length ? [{ k: 'stk', ok: !!S.stk.daily, t: "Today's stock check" }] : []);
 }
 const dayClosed = d => !!(((S.days[d] || {}).clo || {}).closedAt);
 const closeDue = d => !!S.days[d] && !dayClosed(d) && ['sent', 'approved'].includes((S.days[d].clo || {}).status);
@@ -2577,10 +2739,10 @@ function closeSheetHTML(d) {
   if (!S.days[d]) return '';
   if (dayClosed(d)) return `<h3>${dLabel(d)} is closed</h3><div class="sub">Closed at ${esc(S.days[d].clo.closedAt)}</div><div class="sha"><button class="btn gh" data-a="close">OK</button></div>`;
   const ck = dayChecks(d), all = ck.every(x => x.ok), today = d === S.today, a = S.days[d].att || {};
-  const go = { att: 'att', out: 'att', eb: 'att', clo: 'closing' }, lab = { att: 'Attendance saved', out: 'Out time for everyone present', eb: 'EB closing reading', clo: 'Closing report sent (with the staff report)' };
+  const go = { att: 'att', out: 'att', eb: 'att', clo: 'closing' }, lab = { att: 'Attendance saved', out: 'Out time for everyone present', eb: 'EB closing reading', clo: 'Closing report sent (with the staff report)', stk: "Today's stock check · " + ((S.stk || {}).picks || []).length + ' products' };
   const fix = x => !today && x.k === 'out' && a.attDone ? `<div class="dco">${x.miss.map(y => `<label>${esc(y.n)}<input type="time" class="tin tt need" data-dco="${d}|${y.ex}|${esc(y.n)}" aria-label="${esc(y.n)} out time"></label>`).join('')}</div>`
     : !today && x.k === 'eb' ? `<input class="tin" style="width:130px" data-dceb="${d}" inputmode="decimal" placeholder="Reading" aria-label="EB closing reading">`
-    : x.k === 'clo' ? `<button class="btn sm gh" data-a="${today ? 'go' : 'ycl'}" data-v="closing">Open</button>` : today ? `<button class="btn sm gh" data-a="go" data-v="${go[x.k]}">Open</button>` : '';
+    : x.k === 'stk' ? `<button class="btn sm gh" data-a="stkcheck" data-v="${d}">Count</button>` : x.k === 'clo' ? `<button class="btn sm gh" data-a="${today ? 'go' : 'ycl'}" data-v="closing">Open</button>` : today ? `<button class="btn sm gh" data-a="go" data-v="${go[x.k]}">Open</button>` : '';
   return `<h3>Close the day</h3><div class="sub">${dLabel(d)} · every item needs a tick</div>
     <div class="dck">${ck.map(x => `<div class="dci ${x.ok ? 'ok' : ''}"><i>${x.ok ? '✓' : '✕'}</i><span class="dct"><b>${lab[x.k]}</b><small>${x.ok ? 'Done' : 'Not done yet' + (x.k === 'out' && x.miss.length ? ' · ' + esc(x.miss.map(y => y.n).join(', ')) : '')}</small></span>${x.ok ? '' : fix(x)}</div>`).join('')}</div>
     <div class="sha"><button class="btn gh" data-a="close">Not now</button><button class="btn" data-a="closeday" data-v="${d}" ${all ? '' : 'disabled'}>${ic('lock')}Close the day</button></div>`;
@@ -2660,6 +2822,8 @@ Object.assign(SAVE, {
 });
 document.addEventListener('click', async e => {
   const el = e.target.closest('[data-a]'); if (!el || !S.me || S.me.role !== 'manager') return; const a = el.dataset.a, v = el.dataset.v;
+  if (a === 'stkcheck') { S.closeAfter = v; S.scnt = {}; openSheet(countHTML('daily')); return; }
+  if (await stkAct(a, v, el)) return;
   if (a === 'closeday') closeDay(v, el);
   else if (a === 'closesheet') openSheet(closeSheetHTML(v));
   else if (a === 'reqnew') { openSheet(SHEETS.reqnew()); const f = document.getElementById('rq_p'); if (f) f.setAttribute('list', 'rqdl'); }
@@ -2773,6 +2937,7 @@ document.addEventListener('keydown', e => {
   let next = null;
   if (d.l) next = document.getElementById(`l_${d.l}_${+d.i + 1}_${d.k}`);
   else if (d.pe) { const ins = [...document.querySelectorAll('#layer [data-pe]')]; next = ins[ins.indexOf(t) + 1]; if (!next) { e.preventDefault(); const nb = document.querySelector('.pesha [data-a=pent]:last-child'); if (nb) nb.click(); else { t.blur(); } return; } }
+  else if (d.sc !== undefined) { const ins = [...document.querySelectorAll('#layer [data-sc]')]; next = ins[ins.indexOf(t) + 1]; if (!next) { e.preventDefault(); t.blur(); return; } }
   else if (d.x) { const ins = [...document.querySelectorAll(`[data-f="${d.f}"]`)]; next = ins[ins.indexOf(t) + 1]; }
   else if (d.den) { const i = DENOM.indexOf(+d.den); next = document.getElementById('dn' + DENOM[i + 1]); }
   if (next) { e.preventDefault(); next.focus(); next.select && next.select(); }
@@ -2938,7 +3103,7 @@ document.addEventListener('click', async e => {
     case 'clearrows': { const c = C(), before = c[v].length; c[v] = c[v].filter(filled); if (!c[v].length) c[v].push(blankL(v)); touch(CD(), 'clo'); render(); toast((before - c[v].length) + ' empty rows removed'); break; }
     case 'addrows': { const L = C()[v], st = L.length; for (let i = 0; i < 5; i++) L.push(blankL(v)); const tb = document.querySelector(`[data-lb="${v}"]`); if (tb) tb.insertAdjacentHTML('beforeend', L.slice(st).map((r, i) => lrow(v, st + i, r, +(tb.dataset.off || 0))).join('')); touch(CD(), 'clo'); toast('10 rows added'); break; }
     case 'sheet': openSheet(SHEETS[v]()); break;
-    case 'save': { const er = document.getElementById('serr'); busy(true); try { const r = await SAVE[v](); if (r === 'stay') openSheet(SHEETS[v](val('pn') || document.querySelector('.sh h3').textContent.split(' · ')[0])); else closeSheet(); render(); } catch (x) { if (er) er.textContent = typeof x === 'string' ? x : x instanceof NetErr ? 'No internet. Try again when online.' : (x.message || 'Something went wrong.'); busy(false); } break; }
+    case 'save': { const er = document.getElementById('serr'); busy(true); try { const r = await SAVE[v](); if (r === 'stay') openSheet(SHEETS[v](val('pn') || document.querySelector('.sh h3').textContent.split(' · ')[0])); else if (r !== 'keep') closeSheet(); render(); } catch (x) { if (er) er.textContent = typeof x === 'string' ? x : x instanceof NetErr ? 'No internet. Try again when online.' : (x.message || 'Something went wrong.'); busy(false); } break; }
     case 'submit': await submitClosing(); break;
   }
 });
@@ -3089,11 +3254,6 @@ OVIEWS.oadv = () => { const L2 = []; obr().forEach(b => mon(b).forEach(x => (x.a
       <div class="bmini" style="margin-left:47px">${x.items.sort((a, b) => a.d < b.d ? -1 : 1).map(i => `<span>${dLabel(i.d)} <b>${inr(i.a)}</b></span>`).join('')}</div></div>`).join('') || '<div class="empty">No advances this month.</div>'}</section>` }; };
 /* ---------- stock ---------- */
 function stockRows() { const by = {}; S.stock.filter(x => obr().includes(x.branch)).forEach(x => { const o = by[x.n] = by[x.n] || { n: x.n, mrp: x.mrp, c: 0, bs: [] }; o.c += x.c; o.bs.push(x.branch + ' ' + x.c); }); return Object.values(by).map(x => Object.assign(x, { bs: x.bs.join(' · ') })).sort((a, b) => a.n < b.n ? -1 : 1); }
-OVIEWS.ostock = () => { const ctl = oRole() === 'controller' && O.ob !== 'All', rows = ctl ? S.stock.filter(x => x.branch === O.ob).map(x => Object.assign({ bs: '' }, x)) : stockRows();
-  return { eb: 'Retail products', title: 'Stock', sub: O.ob === 'All' ? 'All branches' : O.ob, hx: segBar('ob', true) + `<div class="glass" style="margin-top:14px"><div class="gl"><small>Value at MRP</small><b>${lk(sum(rows.map(x => x.c * x.mrp)))}</b></div><div class="gl"><small>Pieces</small><b>${sum(rows.map(x => x.c))}</b></div><div class="gl"><small>Running low</small><b style="color:#FFC27A">${rows.filter(x => x.c > 0 && x.c <= 2).length}</b></div></div>`,
-    body: `${oRole() === 'controller' && O.ob === 'All' ? '<div class="note n-info">Pick a branch to lock its list, change MRPs or add products.</div>' : ''}${ctl ? `<section class="card"><div class="xbar" style="margin:0"><span class="cs">${rows.every(x => x.locked) ? 'List locked' : 'List not locked yet'}</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm gh" data-a="oprodadd">${ic('plus')}Add product</button>${rows.every(x => x.locked) ? '' : `<button class="btn sm" data-a="olock">${ic('lock')}Lock list</button>`}</div></div></section>` : ''}
-    <section class="card">${rows.map(x => `<div class="row"><div class="l"><b>${esc(x.n)}</b><small>MRP ${inr(x.mrp)} · value ${inr(x.c * x.mrp)}${x.bs ? ' · ' + x.bs : ''}</small></div><div style="display:flex;gap:8px;align-items:center">${x.by ? `<span class="pill p-warn">New · ${esc(x.by)}</span>` : ''}${ctl ? `<button class="btn sm gh" data-a="opedit" data-n="${esc(x.n)}" data-m="${x.mrp}">Edit</button><button class="btn sm gh" style="color:var(--bad)" data-a="opdel" data-n="${esc(x.n)}">Delete</button>` : ''}<span class="pill ${x.c > 0 && x.c <= 2 ? 'p-bad' : 'p-gt'}">${x.c} pcs</span></div></div>`).join('') || '<div class="empty">No products.</div>'}</section>` }; };
-
 /* ---------- review & approve ---------- */
 const STP = { open: ['Not sent', 'p-mu'], sent: ['Waiting for you', 'p-info'], approved: ['Approved', 'p-ok'], back: ['Sent back', 'p-bad'], changed: ['Changed, waiting', 'p-warn'] };
 OVIEWS.review = () => {
@@ -3102,7 +3262,7 @@ OVIEWS.review = () => {
   recent.sort((p, q) => p.date < q.date ? 1 : -1);
   const row = x => `<button class="row tap" data-a="rday" data-b="${x.b}" data-v="${x.date}"><div class="nm">${bdot(x.b)}<div><b>${x.b} · ${dLabel(x.date)}</b><small>${x.status === 'open' ? (x.waived ? 'Reminder deleted' : 'Closing not sent yet') : x.sentAt ? 'Sent ' + esc(x.sentAt) : ''}${(x.issues || []).length > 1 ? ' · ' + (x.issues.length - 1) + ' to check' : ''}</small></div></div><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${x.status !== 'open' ? (x.closed ? `<span class="pill p-ok">Day closed</span>` : `<span class="pill p-warn">Accounts not closed</span>`) : ''}<span class="pill ${(STP[x.status] || STP.open)[1]}">${(STP[x.status] || STP.open)[0]}</span></span></button>`;
   return { eb: 'Controller', title: 'Review & approve', sub: wait.length ? wait.length + ' day' + (wait.length > 1 ? 's' : '') + ' waiting' : 'Nothing waiting', hx: segBar('ob', true),
-    body: `<section class="card"><div class="ch"><div class="ct"><span class="ib b">${ic('sheet')}</span>Waiting for you</div></div>${wait.map(row).join('') || '<div class="empty">All caught up.</div>'}</section>
+    body: `${(setTimeout(() => stkRep(), 0), stkWaitCard())}<section class="card"><div class="ch"><div class="ct"><span class="ib b">${ic('sheet')}</span>Waiting for you</div></div>${wait.map(row).join('') || '<div class="empty">All caught up.</div>'}</section>
     <section class="card"><div class="ch"><div class="ct"><span class="ib n">${ic('clock')}</span>This month</div></div>${recent.slice(0, 40).map(row).join('') || '<div class="empty">Nothing yet.</div>'}</section>` };
 };
 async function openReview(b, d) { O.rd = { b, date: d }; O.rv = null; O.fix = {}; S.page = 'rday'; render();
@@ -3271,6 +3431,80 @@ async function enterBranch(b) {
 function leaveBranch() { S.asBranch = null; S.follow = false; S.days = {}; S.page = 'home'; lastPage = ''; loadAll(); }
 
 document.addEventListener('change', e => { if (e.target.id === 'mt_all') document.querySelectorAll('.mtb').forEach(x => { x.disabled = e.target.checked; if (e.target.checked) x.checked = false; }); });
+
+/* ---------- stock tracking for the controller and the owner ---------- */
+const SKN = { opening: 'Opening count', daily: 'Daily check', monthly: 'Monthly count', touch: 'Check after a sale', receive: 'Count before new stock', writeoff: 'Write-off not accepted' };
+async function stkRep(force) { if (O.sbusy) return; if (!force && O.srep && Date.now() - O.sat < 30000) return; O.sbusy = 1;
+  try { O.srep = await call('appStockReport', S.tok, O.sym || (O.all ? O.all.today.slice(0, 7) : '')); O.sat = Date.now(); } catch (e) { if (!O.srep) O.srep = { err: e.message }; } O.sbusy = 0;
+  if (['ostock', 'review'].includes(S.page) && !typing()) render(); }
+const stkWait = () => { const R = O.srep || {}; return { pu: (R.purchases || []).filter(x => x.status === 'pending' && obr().includes(x.branch)), wo: (R.writeoffs || []).filter(x => x.status === 'pending' && obr().includes(x.branch)) }; };
+function stkWaitCard(full) {
+  const R = O.srep; if (!R || R.err) return ''; const W = stkWait(), ctl = oRole() === 'controller'; if (!W.pu.length && !W.wo.length) return full ? '' : '';
+  const pu = p => { const v = sum((p.items || []).map(i => i.q * (i.mrp || 0))), ph = p.photos || [];
+    return `<div class="sw"><div class="swh">${bdot(p.branch)}<b>${esc(p.branch)} · stock from ${esc(p.source)}</b><small>${esc(p.ts)} · ${esc(p.by)}</small></div>
+      <div class="swi">${(p.items || []).map(i => `<span>${esc(i.n)} <b>× ${i.q}</b></span>`).join('')}</div><div class="swf"><span class="cs">${sum((p.items || []).map(i => i.q))} pieces · ${inr(v)} at MRP</span>
+      <span style="display:flex;gap:6px;flex-wrap:wrap">${ph.map((id, k) => `<button class="btn sm gh" data-a="sphoto" data-b="${esc(p.branch)}" data-d="${esc(p.date)}" data-v="${esc(id)}">${ic('img')}Bill${ph.length > 1 ? ' ' + (k + 1) : ''}</button>`).join('')}${ctl ? `<button class="btn sm gh" style="color:var(--bad)" data-a="spurno" data-v="${esc(p.id)}">Reject</button><button class="btn sm gh" data-a="spuredit" data-v="${esc(p.id)}">Change pieces</button><button class="btn sm" data-a="spurok" data-v="${esc(p.id)}">Approve</button>` : ''}</span></div></div>`; };
+  const wo = w => `<div class="sw"><div class="swh">${bdot(w.branch)}<b>${esc(w.branch)} · write-off · ${esc(w.reason)}</b><small>${esc(w.ts)} · ${esc(w.by)}</small></div><div class="swi"><span>${esc(w.product)} <b>× ${w.qty}</b></span></div>
+    <div class="swf"><span class="cs">${inr(w.qty * (w.mrp || 0))} at MRP</span><span style="display:flex;gap:6px;flex-wrap:wrap">${w.photo ? `<button class="btn sm gh" data-a="sphoto" data-b="${esc(w.branch)}" data-d="${esc(w.date)}" data-v="${esc(w.photo)}">${ic('img')}Photo</button>` : ''}${ctl ? `<button class="btn sm gh" style="color:var(--bad)" data-a="swono" data-v="${esc(w.id)}">Reject · count as missing</button><button class="btn sm" data-a="swook" data-v="${esc(w.id)}">Accept</button>` : ''}</span></div></div>`;
+  return `<section class="card"><div class="ch"><div class="ct"><span class="ib y">${ic('box')}</span>Stock waiting for you</div><span class="cs">${W.pu.length + W.wo.length}</span></div>${W.pu.map(pu).join('')}${W.wo.map(wo).join('')}</section>`;
+}
+function stkTable(R) {
+  const rows = []; obr().forEach(b => (R.stock || []).filter(x => x.branch === b && x.pid).forEach(x => { const m = (R.moves || {})[b + '|' + x.pid] || {}; rows.push(Object.assign({ b }, x, m)); }));
+  const by = {}; rows.forEach(r => { const o = by[r.pid] = by[r.pid] || { pid: r.pid, n: r.n, mrp: r.mrp, c: 0, sold: 0, bought: 0, tin: 0, tout: 0, wo: 0, cnt: 0, bs: [] };
+    ['c', 'sold', 'bought', 'tin', 'tout', 'wo', 'cnt'].forEach(k => { o[k] += Number(r[k]) || 0; }); if (r.c) o.bs.push(r.b + ' ' + r.c); });
+  return Object.values(by).sort((p, q) => (p.cnt - q.cnt) || (q.sold - p.sold) || (p.pid < q.pid ? -1 : 1));
+}
+OVIEWS.ostock = () => {
+  const R = O.srep; if (!R || Date.now() - (O.sat || 0) > 30000) setTimeout(() => stkRep(), 0);
+  const ctl = oRole() === 'controller', stockAll = S.stock.filter(x => obr().includes(x.branch)), val = sum(stockAll.map(x => x.c * x.mrp));
+  const miss = R && !R.err ? (R.counts || []).filter(x => obr().includes(x.branch) && Number(x.diff) < 0 && x.kind !== 'opening') : [], missV = -sum(miss.filter(x => String(x.date).slice(0, 7) === R.ym).map(x => Number(x.value) || 0));
+  const extra = R && !R.err ? (R.counts || []).filter(x => obr().includes(x.branch) && Number(x.diff) > 0 && x.kind !== 'opening' && x.status === 'open') : [];
+  const T = R && !R.err ? stkTable(R) : [], flags = [];
+  if (R && !R.err) {
+    (R.transfers || []).filter(t => t.status === 'mismatch' && (obr().includes(t.from_b) || obr().includes(t.to_b))).forEach(t => flags.push(`Transfer ${esc(t.from_b)} → ${esc(t.to_b)} (${esc(t.ts)}) did not match: ${(t.items || []).filter(i => i.got !== i.q).map(i => esc(i.n) + ' sent ' + i.q + ', received ' + i.got).join(' · ')}`));
+    (R.transfers || []).filter(t => t.status === 'transit' && (obr().includes(t.from_b) || obr().includes(t.to_b))).forEach(t => flags.push(`On the way since ${esc(t.ts)}: ${esc(t.from_b)} → ${esc(t.to_b)} · ${(t.items || []).map(i => esc(i.n) + ' × ' + i.q).join(', ')}`));
+    obr().forEach(b => { const w = (R.writeoffs || []).filter(x => x.branch === b && String(x.date).slice(0, 7) === R.ym); if (w.length >= 3) flags.push(`${b}: ${w.length} write-offs this month (${inr(sum(w.map(x => x.qty * (x.mrp || 0))))})`); });
+    const sb = {}; (R.stock || []).filter(x => x.pid).forEach(x => { const m = (R.moves || {})[x.branch + '|' + x.pid] || {}; (sb[x.pid] = sb[x.pid] || []).push({ b: x.branch, sold: m.sold || 0, bought: (m.bought || 0) + (m.tin || 0), n: x.n }); });
+    Object.values(sb).forEach(L => L.filter(x => obr().includes(x.b) && x.bought >= 3 && x.sold <= x.bought / 3).forEach(x => { if (L.some(y => y.b !== x.b && y.sold >= Math.max(2, y.bought * .7))) flags.push(`${esc(x.b)}: ${esc(x.n)} came in ${x.bought} but only ${x.sold} sold this month, while other branches sell most of what they get`); }));
+  }
+  const mrow = x => `<div class="row"><div class="l"><b>${bdot(x.branch)} ${esc(x.product)} <span style="color:var(--bad)">${x.diff}</span></b><small>${esc(x.branch)} · ${dLabel(x.date)} · ${SKN[x.kind] || esc(x.kind)} · counted ${x.counted}, app had ${x.expected} · ${inr(-x.value)}${(x.who || []).length ? ' · working: ' + esc(x.who.join(', ')) : ''}${x.note ? ' · ' + esc(x.note) : ''}</small></div>${x.status === 'open' ? (ctl ? `<span style="display:flex;gap:6px"><button class="btn sm gh" data-a="scntx" data-v="${x.id}">Explained</button><button class="btn sm" data-a="scntok" data-v="${x.id}">Accept loss</button></span>` : '<span class="pill p-bad">Open</span>') : `<span class="pill p-mu">${x.status === 'explained' ? 'Explained' : 'Accepted'}</span>`}</div>`;
+  const yms = [O.all.today.slice(0, 7), addDays(O.all.today.slice(0, 7) + '-01', -1).slice(0, 7)];
+  return { eb: 'Retail products', title: 'Stock', sub: (O.ob === 'All' ? 'All branches' : O.ob) + ' · ' + monthName((R && R.ym || O.all.today.slice(0, 7)) + '-01'),
+    hx: segBar('ob', true) + `<div class="glass" style="margin-top:14px"><div class="gl"><small>Value at MRP</small><b>${lk(val)}</b></div><div class="gl"><small>Pieces</small><b>${sum(stockAll.map(x => x.c))}</b></div><div class="gl"><small>Missing this month</small><b style="color:#FF9A9A">${R && !R.err ? lk(missV) : '–'}</b></div></div>`,
+    body: !R ? '<section class="card"><div class="empty">Loading…</div></section>' : R.err ? `<section class="card"><div class="empty">${esc(R.err)}</div></section>` :
+      `<div class="seg" style="margin-bottom:12px">${yms.map(m => `<button class="${(R.ym === m) ? 'on' : ''}" data-a="sym" data-v="${m}">${monthName(m + '-01')}</button>`).join('')}</div>`
+      + stkWaitCard(true)
+      + `<section class="card"><div class="ch"><div class="ct"><span class="ib p">${ic('box')}</span>Missing</div><span class="cs">${miss.filter(x => x.status === 'open').length} open</span></div>${miss.map(mrow).join('') || '<div class="empty">Nothing missing.</div>'}</section>`
+      + (flags.length ? `<section class="card"><div class="ch"><div class="ct"><span class="ib y">${ic('bell')}</span>Check these</div></div>${flags.map(f => `<div class="row"><div class="l"><small style="font-size:13px;color:var(--ink);font-weight:600">${f}</small></div></div>`).join('')}</section>` : '')
+      + (extra.length ? `<section class="card"><div class="ch"><div class="ct"><span class="ib b">${ic('box')}</span>More than expected</div></div>${extra.map(x => `<div class="row"><div class="l"><b>${bdot(x.branch)} ${esc(x.product)} +${x.diff}</b><small>${esc(x.branch)} · ${dLabel(x.date)} · ${SKN[x.kind] || ''} · stock that came in without being entered, or a sale entered twice</small></div>${ctl ? `<button class="btn sm gh" data-a="scntok" data-v="${x.id}">OK</button>` : ''}</div>`).join('')}</section>` : '')
+      + `<section class="card"><div class="ch"><div class="ct"><span class="ib g">${ic('sheet')}</span>Every product · ${monthName(R.ym + '-01')}</div>${ctl ? `<button class="btn sm gh" data-a="scatadd">${ic('plus')}New product</button>` : ''}</div>
+        <div class="fl" style="margin:0 0 6px"><input id="sfind2" placeholder="Find a product" autocomplete="off" aria-label="Find a product"></div>
+        <div class="stt" id="slist2"><div class="stth"><span>Product</span><span>In hand</span><span>Came in</span><span>Sold</span><span>Sent</span><span>Write-off</span><span>Count diff.</span></div>
+        ${T.map(x => `<div class="sttr" data-sn="${esc((x.n + ' ' + x.pid).toLowerCase())}"><span class="sttn"><b>${esc(x.n)}</b><small>${esc(x.pid)} · MRP ${x.mrp ? inr(x.mrp) : '<span style="color:var(--bad)">not set</span>'}${O.ob === 'All' && x.bs.length ? ' · ' + esc(x.bs.join(' · ')) : ''}</small>${ctl ? `<button class="lnk" data-a="scat" data-v="${esc(x.pid)}">Edit</button>` : ''}</span><span data-l="In hand"><b>${x.c}</b></span><span data-l="Came in">${x.bought + x.tin || ''}</span><span data-l="Sold">${x.sold || ''}</span><span data-l="Sent">${x.tout || ''}</span><span data-l="Write-off">${x.wo || ''}</span><span data-l="Count diff." style="${x.cnt < 0 ? 'color:var(--bad);font-weight:800' : x.cnt > 0 ? 'color:#9A6200;font-weight:800' : ''}">${x.cnt ? (x.cnt > 0 ? '+' : '') + x.cnt : ''}</span></div>`).join('')}</div></section>` };
+};
+Object.assign(OACT, {
+  sym(el) { O.sym = el.dataset.v; O.srep = null; render(); stkRep(true); },
+  async sphoto(el) { const id = el.dataset.v; if (!O.photos[id]) { toast('Opening the photo…'); try { Object.assign(O.photos, await call('appPhoto', S.tok, el.dataset.b, el.dataset.d, 'list', [id])); } catch (e) { toast(e.message); return; } }
+    openSheet(`<div class="imgbox"><img src="${O.photos[id] || ''}" alt="Photo"></div><div class="sha"><button class="btn gh" data-a="close">Close</button></div>`); },
+  async spurok(el) { el.disabled = true; try { await call('appStock', S.tok, '', 'decidePurchase', { id: el.dataset.v, ok: true }); toast('Approved · added to the branch stock'); await Promise.all([stkRep(true), loadAll(true)]); } catch (e) { el.disabled = false; toast(e.message); } },
+  async spurno(el) { const id = el.dataset.v; openSheet(`<h3>Reject this stock?</h3><div class="sub">The branch is told. Nothing is added to its stock.</div>${fl('sp_note', 'Reason (the branch sees it)', '')}<div class="err" id="serr"></div><div class="sha"><button class="btn gh" data-a="close">Cancel</button><button class="btn" style="background:var(--bad)" data-a="spurnox" data-v="${esc(id)}">Reject</button></div>`); },
+  async spurnox(el) { try { await call('appStock', S.tok, '', 'decidePurchase', { id: el.dataset.v, ok: false, note: val('sp_note').trim() }); closeSheet(); toast('Rejected · the branch is told'); await stkRep(true); } catch (e) { document.getElementById('serr').textContent = e.message; } },
+  spuredit(el) { const p = ((O.srep || {}).purchases || []).find(x => x.id === el.dataset.v); if (!p) return;
+    openSheet(`<h3>${esc(p.branch)} · stock from ${esc(p.source)}</h3><div class="sub">Change the pieces to match the bill, then approve.</div><div class="scl">${(p.items || []).map((i, k) => `<label class="scr"><span><b>${esc(i.n)}</b><small>branch typed ${i.q}</small></span><input id="spq_${k}" inputmode="numeric" value="${i.q}"></label>`).join('')}</div><div class="err" id="serr"></div><div class="sha"><button class="btn gh" data-a="close">Cancel</button><button class="btn" data-a="spureditx" data-v="${esc(p.id)}">Approve these pieces</button></div>`); },
+  async spureditx(el) { const p = ((O.srep || {}).purchases || []).find(x => x.id === el.dataset.v); if (!p) return; const items = (p.items || []).map((i, k) => ({ pid: i.pid, q: num(val('spq_' + k)) }));
+    try { await call('appStock', S.tok, '', 'decidePurchase', { id: p.id, ok: true, items }); closeSheet(); toast('Approved · added to the branch stock'); await Promise.all([stkRep(true), loadAll(true)]); } catch (e) { document.getElementById('serr').textContent = e.message; } },
+  async swook(el) { el.disabled = true; try { await call('appStock', S.tok, '', 'decideWriteoff', { id: el.dataset.v, ok: true }); toast('Write-off accepted'); await stkRep(true); } catch (e) { el.disabled = false; toast(e.message); } },
+  async swono(el) { el.disabled = true; try { await call('appStock', S.tok, '', 'decideWriteoff', { id: el.dataset.v, ok: false }); toast('Rejected · counted as missing'); await stkRep(true); } catch (e) { el.disabled = false; toast(e.message); } },
+  async scntok(el) { el.disabled = true; try { await call('appStock', S.tok, '', 'decideCount', { id: el.dataset.v, status: 'accepted' }); await stkRep(true); } catch (e) { el.disabled = false; toast(e.message); } },
+  scntx(el) { openSheet(`<h3>Explained</h3><div class="sub">Write what happened, for example a counting mistake.</div>${fl('sc_note', 'Note', '')}<div class="err" id="serr"></div><div class="sha"><button class="btn gh" data-a="close">Cancel</button><button class="btn" data-a="scntxx" data-v="${esc(el.dataset.v)}">Save</button></div>`); },
+  async scntxx(el) { const n = val('sc_note').trim(); if (!n) { document.getElementById('serr').textContent = 'Write what happened.'; return; } try { await call('appStock', S.tok, '', 'decideCount', { id: el.dataset.v, status: 'explained', note: n }); closeSheet(); await stkRep(true); } catch (e) { document.getElementById('serr').textContent = e.message; } },
+  scat(el) { const p = ((O.srep || {}).products || []).find(x => x.pid === el.dataset.v); if (!p) return;
+    openSheet(`<h3>${esc(p.pid)} · edit product</h3><div class="sub">Changes apply to all four branches.</div>${fl('ct_d', 'Name shown in the app', p.disp)}${fl('ct_m', 'MRP ₹', p.mrp || '', 'n')}<div class="err" id="serr"></div><div class="sha"><button class="btn gh" data-a="close">Cancel</button><button class="btn" data-a="scatx" data-v="${esc(p.pid)}">Save</button></div>`); },
+  async scatx(el) { try { await call('appStock', S.tok, '', 'catalog', { pid: el.dataset.v, disp: val('ct_d').trim(), mrp: val('ct_m') }); closeSheet(); toast('Saved for all branches'); await Promise.all([stkRep(true), loadAll(true)]); } catch (e) { document.getElementById('serr').textContent = e.message; } },
+  scatadd() { openSheet(`<h3>New product</h3><div class="sub">Added to all four branches with 0 in stock.</div>${fl('ca_d', 'Name with size, e.g. Biolage Smoothproof Serum 100 ml', '')}${fl('ca_m', 'MRP ₹', '', 'n')}${fl('ca_g', 'Brand', '6', '', [['1', "L'Oréal"], ['2', 'Lotus'], ['3', 'Wella SP'], ['4', 'QOD'], ['5', 'BC Bonacure'], ['6', 'Biolage'], ['7', 'Other']])}<div class="err" id="serr"></div><div class="sha"><button class="btn gh" data-a="close">Cancel</button><button class="btn" data-a="scataddx">Add</button></div>`); },
+  async scataddx() { try { const r = await call('appStock', S.tok, '', 'catadd', { disp: val('ca_d').trim(), mrp: val('ca_m'), group: val('ca_g') }); closeSheet(); toast(r.pid + ' added to all branches'); await Promise.all([stkRep(true), loadAll(true)]); } catch (e) { document.getElementById('serr').textContent = e.message; } },
+});
+document.addEventListener('input', e => { if (e.target.id === 'sfind2') { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll('#slist2 .sttr').forEach(r => r.style.display = !q || r.dataset.sn.includes(q) ? '' : 'none'); } });
 /* ---------- beats (which page is open), quiet refresh, reminders ---------- */
 let lastBeat = '', beatT = 0;
 function beatCheck() { const key = S.page + '|' + (isOffice() ? O.ob : ''); if (key !== lastBeat) { lastBeat = key; clearTimeout(beatT); beatT = setTimeout(beatNow, 400); } }
