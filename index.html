@@ -995,6 +995,7 @@ body.cw-drag,body.cw-drag *{cursor:col-resize!important;user-select:none!importa
 .xs.fit{width:max-content;max-width:100%}
 .xs.fit .xsw{overflow-x:auto}
 
+.cvi.cwfix .cvrz{display:none}
 /* ---------- phone (v14) ---------- */
 @media (max-width:700px){
   .sh{max-height:90vh;max-height:90dvh}
@@ -1359,7 +1360,16 @@ function gCard(o, sub, per) { const tot = o.G.svc + o.L.svc || 1, tile = (g, t, 
 /* ---------------- manager model ---------------- */
 const people = () => S.staff.filter(x => x.branch === ME()).map(x => ({ id: x.id, n: x.name, g: x.g, t: x.t, from: '', isNew: x.isNew }));
 const typedIn = n => { const v = (R().rows || {})[n]; return !!v && ['svc', 'man', 'bills', 'kids', 'mc', 'rev'].some(f => !blank(v[f])) || !!(v && Array.isArray(v.prod) && v.prod.length); };
-const present = () => people().filter(p => p.g !== 'H' && (typedIn(p.n) || (A().attDone ? (A().att[p.n] || {}).st === 'in' : !['off', 'lv', 'ob'].includes((A().att[p.n] || {}).st)))).concat(A().extra.map(x => ({ n: x.n, g: x.g, t: 0, from: x.from })));
+const isIn = p => A().attDone ? (A().att[p.n] || {}).st === 'in' : !['off', 'lv', 'ob'].includes((A().att[p.n] || {}).st);
+/* the report has one OM line, called OM, never the OM staff names; housekeeping is never in the report */
+const OMN = 'OM', omStaff = () => people().filter(p => p.g === 'O');
+const present = () => { const om = omStaff(), L = people().filter(p => p.g !== 'H' && p.g !== 'O' && (typedIn(p.n) || isIn(p)));
+  if (om.length && (typedIn(OMN) || om.some(p => typedIn(p.n) || isIn(p)))) L.push({ n: OMN, g: 'O', t: sum(om.map(p => num(p.t))), from: '', om: 1 });
+  return L.concat(A().extra.filter(x => x.g !== 'H').map(x => ({ n: x.n, g: x.g, t: 0, from: x.from }))); };
+/* figures typed under an OM's own name (before this change) move into the OM line */
+function omMerge(r) { const rows = r.rows || {}; omStaff().forEach(p => { const v = rows[p.n]; if (!v || p.n === OMN) return; if (typedIn(p.n)) { const o = rows[OMN] = rows[OMN] || blankRow();
+  ['svc', 'man', 'bills', 'kids', 'mc', 'rev'].forEach(f => { if (!blank(v[f])) o[f] = String(r2(num(o[f]) + num(v[f]))); }); if (Array.isArray(v.prod) && v.prod.length) o.prod = (Array.isArray(o.prod) ? o.prod : []).concat(v.prod.map(x => Object.assign({}, x, { s: OMN }))); }
+  delete rows[p.n]; }); }
 const strictAtt = () => !!((S.settings.strictAtt || {})[ME()]);
 function noAttTell() { const r = R(); if (A().attDone || r.noAtt || S.asBranch) return; r.noAtt = 1; call('appTell', S.tok, ME(), 'noatt', { date: S.today }).catch(() => { r.noAtt = 0; }); }
 const slotTimes = () => (S.settings.slots || ['12:00', '14:00', '17:00', '19:00']);
@@ -1367,7 +1377,7 @@ const slotName = key => { const i = SLOTS.findIndex(s => s[0] === key); return i
 const skipped = k => !!((R().skip || {})[k]);
 const due = () => { const s = SLOTS.find(([key]) => !R().snaps[key] && !skipped(key)); return s ? s[0] : null; };
 const mcRate = () => num(S.settings.mcRate) || 95;
-const liveCalc = () => { const r = R(), L = present(); L.forEach(p => { if (!r.rows[p.n]) r.rows[p.n] = blankRow(); }); r.list = L; r.mcAmt = String(sum(L.map(p => num((r.rows[p.n] || {}).mc))) * mcRate()); return sheetCalc(r.list, r.rows, r.mcAmt); };
+const liveCalc = () => { const r = R(); omMerge(r); const L = present(); L.forEach(p => { if (!r.rows[p.n]) r.rows[p.n] = blankRow(); }); r.list = L; r.mcAmt = String(sum(L.map(p => num((r.rows[p.n] || {}).mc))) * mcRate()); return sheetCalc(r.list, r.rows, r.mcAmt); };
 const repOf = d => (S.days[d] || {}).rep || repDef();
 const calcOf = d => { if (d === S.today) return liveCalc(); const r = repOf(d), sn = r.snaps && r.snaps.cl; const list = (sn && sn.list && sn.list.length) ? sn.list : (r.list || []); return sheetCalc(list, sn ? sn.data : r.rows, sn ? sn.mcAmt : r.mcAmt); };
 const markChanged = () => { const c = C(); if (['sent', 'approved'].includes(c.status)) c.status = 'changed'; };
@@ -1433,16 +1443,19 @@ const cvOn = () => cvMQ.matches;
 const cvKey = () => 'cloLayout|' + ME();
 const cvGet = () => { const v = S.settings && S.settings[cvKey()]; return v && typeof v === 'object' ? v : null; };
 const cvItem = (id, html) => `<div class="cvi" data-cv="${id}"><div class="cvbar" data-cvd="${id}"><span class="cvg">⠿</span><span>${CV[id]}</span></div>${html}<span class="cvrz" data-cvr="${id}" aria-hidden="true"></span></div>`;
+const cvNat = el => { const tb = el.querySelector('table[data-cw]'); return tb && tb.dataset.cwd && tb.style.width ? Math.ceil(Math.max(parseFloat(tb.style.width), tb.getBoundingClientRect().width)) : 0; };
+function cvFit() { if (document.getElementById('cvc')) { clearTimeout(cvFit.t); cvFit.t = setTimeout(() => cvPlace(false), 0); } }
 function cvPlace(save) {
   const box = document.getElementById('cvc'); if (!box) return; const G = 16, W = box.parentElement.clientWidth - 32, L = cvGet() || {}, els = [...box.querySelectorAll('.cvi')], has = Object.keys(L).length > 0;
-  const a = Math.round((W - G) * 0.58), b = W - G - a, colA = ['acc', 'gpay', 'photos'];
-  const P = {}; els.forEach(el => { const id = el.dataset.cv, q = L[id]; P[id] = q && isFinite(q.x) && isFinite(q.y) ? { x: +q.x, y: +q.y, w: Math.max(260, +q.w || 360) } : null; });
-  els.forEach(el => { const id = el.dataset.cv; el.style.width = (P[id] ? P[id].w : (colA.includes(id) ? a : b)) + 'px'; });
+  const colA = ['acc', 'gpay', 'photos'], N = {}; els.forEach(el => { N[el.dataset.cv] = cvNat(el); el.classList.toggle('cwfix', !!N[el.dataset.cv]); });
+  const a0 = Math.round((W - G) * 0.58), a = Math.max(a0, ...els.filter(el => colA.includes(el.dataset.cv)).map(el => N[el.dataset.cv])), b = Math.max(260, W - G - a);
+  const P = {}; els.forEach(el => { const id = el.dataset.cv, q = L[id]; P[id] = q && isFinite(q.x) && isFinite(q.y) ? { x: +q.x, y: +q.y, w: N[id] || Math.max(260, +q.w || 360) } : null; });
+  els.forEach(el => { const id = el.dataset.cv; el.style.width = (P[id] ? P[id].w : N[id] || (colA.includes(id) ? a : b)) + 'px'; });
   const H = {}; els.forEach(el => { H[el.dataset.cv] = el.offsetHeight; });
   const yc = { a: 0, b: 0 };
   els.forEach(el => { const id = el.dataset.cv; if (P[id]) return; const k = colA.includes(id) ? 'a' : 'b';
     const below = Object.keys(P).filter(i => P[i]).reduce((m, i) => Math.max(m, P[i].y + H[i] + G), 0);
-    P[id] = { x: k === 'a' ? 0 : a + G, y: has ? below : yc[k], w: k === 'a' ? a : b }; yc[k] = P[id].y + H[id] + G; });
+    P[id] = { x: k === 'a' ? 0 : a + G, y: has ? below : yc[k], w: N[id] || (k === 'a' ? a : b) }; yc[k] = P[id].y + H[id] + G; });
   /* no table sits on top of another: one that would overlap moves down below it */
   const ids = els.map(el => el.dataset.cv).sort((p, q) => P[p].y - P[q].y || P[p].x - P[q].x), done = [];
   ids.forEach(id => { const p = P[id]; let moved = true, n = 0;
@@ -1615,7 +1628,7 @@ function sheetHTML(branch, list, data, mcAmt, opt) {
   const Cc = sheetCalc(list, data, mcAmt), ed = opt.edit, prevD = opt.prev || {}, nc = ed ? 11 : 10;
   const inp = (n, f, v) => `<input id="x_${esc(n)}_${f}" data-x="${esc(n)}" data-f="${f}" inputmode="numeric" value="${esc((f === 'svc' || f === 'man') && /\.\d/.test(String(v || '')) ? String(Math.round(num(v))) : (v || ''))}" ${ed ? '' : 'disabled'} class="${prevD[n] && !blank(v) && num(v) < num(prevD[n][f]) ? 'low' : ''}" aria-label="${esc(n)} ${f === 'man' ? 'manual service' : f}">`;
   let sn = 0;
-  const row = ({ p, v }) => `<tr><td class="sn">${++sn}</td><td class="nmc">${esc(String(p.n).toUpperCase())}${p.from ? `<span class="fr">${esc(p.from)}</span>` : ''}</td><td class="lk">${ed ? `<input id="x_${esc(p.n)}_tgt" data-x="${esc(p.n)}" data-f="tgt" inputmode="numeric" value="${esc(v.tgt === undefined ? '' : v.tgt)}" placeholder="${p.t ? p.t : ''}" aria-label="${esc(p.n)} target">` : (tgtOf({ p, v }) ? fmt(tgtOf({ p, v })) : '')}</td>
+  const row = ({ p, v }) => `<tr><td class="sn">${++sn}</td><td class="nmc">${p.g === 'O' && !p.from ? 'OM' : esc(String(p.n).toUpperCase())}${p.from ? `<span class="fr">${esc(p.from)}</span>` : ''}</td><td class="lk">${ed ? `<input id="x_${esc(p.n)}_tgt" data-x="${esc(p.n)}" data-f="tgt" inputmode="numeric" value="${esc(v.tgt === undefined ? '' : v.tgt)}" placeholder="${p.t ? p.t : ''}" aria-label="${esc(p.n)} target">` : (tgtOf({ p, v }) ? fmt(tgtOf({ p, v })) : '')}</td>
     <td>${ed ? inp(p.n, 'svc', v.svc) : (sv(v) ? fmt(sv(v)) : '')}</td>${ed ? `<td class="man">${inp(p.n, 'man', v.man)}</td>` : ''}<td>${ed ? inp(p.n, 'bills', v.bills) : esc(v.bills || '')}</td><td class="cl" data-abv="${esc(p.n)}">${abv(sv(v), v.bills) === '–' ? '' : fmt(abv(sv(v), v.bills))}</td><td>${ed ? inp(p.n, 'kids', v.kids) : esc(v.kids || '')}</td>
     <td>${ed ? `<button class="pb" data-a="prod" data-v="${esc(p.n)}">${prodSum(v) ? fmt(prodSum(v)) : '<i>+</i>'}</button>` : (prodSum(v) ? fmt(prodSum(v)) : '')}</td><td>${ed ? inp(p.n, 'mc', v.mc) : esc(v.mc || '')}</td>
     <td>${ed ? inp(p.n, 'rev', v.rev) : (num(v.rev) ? fmt(v.rev) : '')}</td></tr>`;
@@ -1898,8 +1911,9 @@ function billCheck(B) {
   if (tot && p.svc >= 0) { const s = st.reduce((t, r) => t + r.v[p.svc], 0); if (Math.abs(s - tot.v[p.svc]) > 1) w.push(['warn', `The staff rows add up to ${bfmt(s)} but the billing total is ${bfmt(tot.v[p.svc])}. Some rows may be missing from the copy.`]); }
   return w;
 }
-function billCands() { const pr = present(), seen = new Set(pr.map(p => p.n)); return pr.map(p => ({ n: p.n, note: p.from ? p.from : '' })).concat(people().filter(p => !seen.has(p.n)).map(p => { const st = (A().att[p.n] || {}).st; return { n: p.n, note: st === 'off' ? 'week off today' : st === 'lv' ? 'leave today' : 'not marked In' }; })); }
+function billCands() { const pr = present(), seen = new Set(pr.map(p => p.n)); if (omStaff().length && !seen.has(OMN)) { pr.push({ n: OMN, g: 'O', t: 0, from: '' }); seen.add(OMN); } return pr.map(p => ({ n: p.n, note: p.from ? p.from : '' })).concat(people().filter(p => !seen.has(p.n) && p.g !== 'O' && p.g !== 'H').map(p => { const st = (A().att[p.n] || {}).st; return { n: p.n, note: st === 'off' ? 'week off today' : st === 'lv' ? 'leave today' : 'not marked In' }; })); }
 function billMatch(x, cands) {
+  const om = omStaff(); if (om.length && cands.some(c => c.n === OMN)) { const bt0 = bnrm(x.name).split(' ').filter(w => w.length > 1); if (om.some(p => { const ct = bnrm(p.n).split(' ').filter(Boolean); return ct.length && (ct.join(' ') === bt0.join(' ') || ct.every(w => bt0.includes(w))); })) return OMN; }
   const M = lsj(billKey()), k = M[bRowKey(x)]; if (k && cands.some(c => c.n === k)) return k;
   const bt = bnrm(x.name).split(' ').filter(w => w.length > 1), full = bt.join(' '); let best = '', bs = 0;
   cands.forEach(c => { const ct = bnrm(c.n).split(' ').filter(Boolean); let s = 0; if (!ct.length) return;
@@ -2072,7 +2086,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the controller, app updates, and what is still to do ---------------- */
-const APP_VER = 14;
+const APP_VER = 15;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -2512,13 +2526,18 @@ const cwGet = t => (S.settings[cwKey()] || {})[t] || null;
 /* Excel-like: once widths are set, the table is exactly as wide as its columns, and the sheet box shrinks with it (screen and image) */
 function cwFix(tb, ws) { const cols = [...tb.querySelectorAll(':scope > colgroup > col')]; cols.forEach((c, j) => { if (ws[j]) c.style.width = ws[j] + 'px'; });
   const tot = cols.reduce((t, c) => t + (parseFloat(c.style.width) || 0), 0); tb.style.width = tot + 'px'; tb.style.minWidth = '0'; const xs = tb.closest('.xs'); if (xs) xs.classList.add('fit'); return tot; }
+/* a column is never narrower than its heading: otherwise the heading breaks into many lines and the picture gets a tall header */
+const cwTx = (() => { let cx = null; return (t, cs) => { cx = cx || document.createElement('canvas').getContext('2d'); cx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; return cx.measureText(t).width + (parseFloat(cs.letterSpacing) || 0) * t.length; }; })();
+function cwMins(tb) { return [...tb.querySelectorAll(':scope > thead > tr:first-child > th')].map(th => { const inp = th.querySelector('input'), cs = getComputedStyle(inp || th);
+  let t = String(inp ? (inp.value || inp.placeholder || '') : th.textContent || '').trim(); if (cs.textTransform === 'uppercase') t = t.toUpperCase(); const pad = (parseFloat(getComputedStyle(th).paddingLeft) || 0) + (parseFloat(getComputedStyle(th).paddingRight) || 0);
+  return t ? Math.min(150, Math.max(/^s\.?\s*no$/i.test(t) ? 44 : 78, Math.ceil(cwTx(t, cs) + pad + 8))) : 34; }); }
 function cwApply(root, noHandles) {
   if (!noHandles && phone()) return;
   (root || document).querySelectorAll('table[data-cw]').forEach(tb => {
     const cols = [...tb.querySelectorAll(':scope > colgroup > col')], m = cwGet(tb.dataset.cw); if (!cols.length) return;
     if (m && !tb.dataset.cwd) { tb.dataset.cwd = '1';
       const ths = [...tb.querySelectorAll(':scope > thead > tr:first-child > th')], cur = ths.map(t => t.getBoundingClientRect().width);
-      cwFix(tb, cols.map((c, j) => c.dataset.k && m[c.dataset.k] ? m[c.dataset.k] : Math.round(parseFloat(c.style.width) || cur[j] || 100))); }
+      const mins = cwMins(tb); cwFix(tb, cols.map((c, j) => Math.max(mins[j] || 34, c.dataset.k && m[c.dataset.k] ? m[c.dataset.k] : Math.round(parseFloat(c.style.width) || cur[j] || 100)))); if (!noHandles) cvFit(); }
     if (noHandles) return;
     [...tb.querySelectorAll(':scope > thead > tr:first-child > th')].forEach((th, i) => { if (!cols[i] || !cols[i].dataset.k || th.querySelector(':scope > .cwh')) return;
       const h = document.createElement('span'); h.className = 'cwh'; h.dataset.i = i; h.title = 'Drag to change the width · double-click to reset'; th.appendChild(h); });
@@ -2532,9 +2551,10 @@ document.addEventListener('pointerdown', e => {
   const tb = h.closest('table'), cols = [...tb.querySelectorAll(':scope > colgroup > col')], i = +h.dataset.i, ths = [...tb.querySelectorAll(':scope > thead > tr:first-child > th')];
   const ws = ths.map(t => Math.round(t.getBoundingClientRect().width)); cwFix(tb, ws);
   const x0 = e.clientX, w0 = ws[i]; try { h.setPointerCapture(e.pointerId); } catch (x) {} document.body.classList.add('cw-drag'); h.classList.add('on');
-  const mv = ev => { ws[i] = Math.max(34, Math.round(w0 + ev.clientX - x0)); cwFix(tb, ws); };
+  const mins = cwMins(tb), cvi = tb.closest('.cvi');
+  const mv = ev => { ws[i] = Math.max(mins[i] || 34, Math.round(w0 + ev.clientX - x0)); const w = cwFix(tb, ws); if (cvi) { cvi.style.width = Math.ceil(w) + 'px'; cvGrow(); } };
   const up = () => { h.removeEventListener('pointermove', mv); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up); document.body.classList.remove('cw-drag'); h.classList.remove('on');
-    const m = Object.assign({}, cwGet(tb.dataset.cw) || {}); cols.forEach((c, j) => { if (c.dataset.k) m[c.dataset.k] = ws[j]; }); cwSave(tb.dataset.cw, m); };
+    const m = Object.assign({}, cwGet(tb.dataset.cw) || {}); cols.forEach((c, j) => { if (c.dataset.k) m[c.dataset.k] = ws[j]; }); cwSave(tb.dataset.cw, m); if (cvi) cvPlace(false); };
   h.addEventListener('pointermove', mv); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
 }, true);
 document.addEventListener('dblclick', e => { const h = e.target.closest && e.target.closest('.cwh'); if (!h) return; e.preventDefault(); cwSave(h.closest('table').dataset.cw, null); render(); toast('Column widths back to normal'); });
