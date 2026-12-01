@@ -61,6 +61,14 @@ const lock = (key, fn) => sql.begin(async (tx) => { await tx`select pg_advisory_
 
 /* ---------- data ---------- */
 async function settings(q = sql) { const o = Object.assign({}, DEFAULTS); (await q`select key, value from app_settings`).forEach((r) => { o[r.key] = r.value; }); return o; }
+/* a timed report opens 15 minutes before its time (2 pm opens at 1:45 pm) */
+async function slotGate(u, d, slot) {
+  if (role(u) !== "manager" || d !== istDay()) return;
+  const i = ["s12", "s2", "s5", "s7"].indexOf(slot), t = ((await settings()).slots || DEFAULTS.slots)[i]; if (!t) return;
+  const [h, m] = t.split(":").map(Number), open = h * 60 + m - 15;
+  const p = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date()).split(":").map(Number);
+  if (p[0] * 60 + p[1] < open) { const oh = Math.floor(open / 60), om = open % 60; err("The " + ({ s12: "12 pm", s2: "2 pm", s5: "5 pm", s7: "7 pm" }[slot]) + " report opens at " + ((oh % 12) || 12) + ":" + String(om).padStart(2, "0") + (oh < 12 ? " am" : " pm") + "."); }
+}
 async function staff(q = sql) { return (await q`select id, branch, name, section, target, added_by, note, des, pv from app_staff where status = 'active' order by ord`).map((x) => ({ id: x.id, branch: x.branch, name: x.name, g: x.section, t: x.target == null ? 0 : Number(x.target) || 0, des: x.des || "", pv: Number(x.pv) || 0,
   isNew: x.added_by !== "set-up" && x.added_by !== "controller" && String(x.note || "").indexOf("new") === 0 })); }
 async function stock(b, q = sql) { const rows = b ? await q`select * from app_stock where branch = ${b} order by ord` : await q`select * from app_stock order by ord`;
@@ -309,6 +317,7 @@ const API = {
   },
   async appSendSlot(tok, b, d, slot) {
     const u = await who(tok); can(u, b, true); if (["s12", "s2", "s5", "s7"].indexOf(slot) < 0) err("Unknown report time.");
+    await slotGate(u, d, slot);
     return lock(b + "|" + d, async (tx) => {
       const rep = (await getDay(b, d, tx)).rep || {}; rep.snaps = rep.snaps || {}; const was = !!rep.snaps[slot];
       rep.snaps[slot] = { at: was ? rep.snaps[slot].at : istTime(), fixed: was, data: rep.rows || {}, mcAmt: rep.mcAmt || "", list: rep.list || [] };
@@ -319,6 +328,7 @@ const API = {
   /* a manager skips a report time; the admin and the owner are told */
   async appSkipSlot(tok, b, d, slot) {
     const u = await who(tok); can(u, b, true); if (["s12", "s2", "s5", "s7"].indexOf(slot) < 0) err("Unknown report time.");
+    await slotGate(u, d, slot);
     return lock(b + "|" + d, async (tx) => {
       const rep = (await getDay(b, d, tx)).rep || {}; rep.snaps = rep.snaps || {}; rep.skip = rep.skip || {};
       if (rep.snaps[slot]) err("This report is already sent.");
