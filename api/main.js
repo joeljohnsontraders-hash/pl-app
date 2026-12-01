@@ -107,7 +107,7 @@ function daySum(att, rep, clo) {
   if (clo) { const sumL = (a, f) => (a || []).reduce((t, r) => t + N(r[f]), 0);
     Object.assign(o, { hasClo: true, den: DEN.reduce((t, d) => t + d * N((clo.den || {})[d]), 0), openTyped: String(clo.openTyped || "").trim(), tot: String(clo.totSales || "").trim() !== "" ? N(clo.totSales) : N(clo.grossAuto),
       exp: sumL(clo.exp, "a"), gp: sumL(clo.gpay, "a"), cd: sumL(clo.card, "a"), accC: sumL(clo.acc, "c"), accD: sumL(clo.acc, "d"),
-      adv: (clo.acc || []).filter((r) => r.s && N(r.d)).map((r) => ({ n: r.s, a: N(r.d), t: r.t || "" })), issues: clo.issues || [], note: clo.note || "", sentAt: clo.sentAt || "", closed: clo.closedAt || "" }); }
+      adv: (clo.acc || []).filter((r) => r.s && N(r.d)).map((r) => ({ n: r.s, a: N(r.d), t: r.t || "" })), expL: (clo.exp || []).filter((r) => N(r.a)).map((r) => ({ t: String(r.t || "").trim(), a: N(r.a) })), issues: clo.issues || [], note: clo.note || "", sentAt: clo.sentAt || "", closed: clo.closedAt || "" }); }
   return o;
 }
 async function sums(ym, b, q = sql) {
@@ -117,7 +117,7 @@ async function sums(ym, b, q = sql) {
 }
 function monthSums(list0, b, ym, full) {
   const list = list0.filter((x) => x.branch === b && String(x.date).slice(0, 7) === ym).sort((p, q) => p.date < q.date ? -1 : 1); let prev = null;
-  const cashKeys = ["den", "openTyped", "tot", "exp", "gp", "cd", "accC", "accD", "adv", "issues", "note", "sentAt", "closed"];
+  const cashKeys = ["den", "openTyped", "tot", "exp", "gp", "cd", "accC", "accD", "adv", "expL", "issues", "note", "sentAt", "closed"];
   return list.map((x) => { const o = Object.assign({}, x); delete o.branch; delete o.hasClo;
     if (x.hasClo) { if (full) { const open = x.openTyped !== "" ? N(x.openTyped) : (prev || 0), bal = open + x.tot + x.prod + x.accC - x.exp - x.accD - x.cd - x.gp;
         Object.assign(o, { open, opened: x.openTyped !== "", bal, ex: x.den ? x.den - bal : null }); } if (x.den) prev = x.den; }
@@ -212,6 +212,18 @@ const devRow = (d) => ({ uid: d.uid, dev: d.dev, name: d.name, role: d.role, bra
   last: d.last_at ? new Date(d.last_at).getTime() : 0, closed: !!d.closed, ip: d.ip, place: d.place, by: d.decided_by, at: d.decided_at ? new Date(d.decided_at).getTime() : 0 });
 
 const API = {
+  /* owner + admin: every stock movement of a month, newest first */
+  async appMovesAll(tok, ym) {
+    const u = await who(tok); if (role(u) === "manager") err("No access."); ym = /^\d{4}-\d{2}$/.test(String(ym)) ? ym : istDay().slice(0, 7);
+    return (await sql`select ts, date, branch, product, pid, qty, kind, reason, by from app_moves where left(date, 7) = ${ym} order by id desc limit 400`).map((m) => ({ ts: m.ts, d: m.date, b: m.branch, n: m.product, pid: m.pid || "", q: Number(m.qty) || 0, k: m.kind || "", r: m.reason || "", by: m.by || "" }));
+  },
+  /* owner + admin: sales month by month (last 12 months) */
+  async appMonths(tok) {
+    const u = await who(tok); if (role(u) === "manager") err("No access.");
+    const rows = await sql`select branch, left(date, 7) as ym, count(*)::int as days, sum(coalesce((sum->>'net')::numeric, 0))::float as net, sum(coalesce((sum->>'prod')::numeric, 0))::float as prod, sum(coalesce((sum->>'bills')::numeric, 0))::int as bills, sum(coalesce((sum->>'exp')::numeric, 0))::float as exp
+      from app_days where date >= to_char(now() - interval '12 months', 'YYYY-MM') group by branch, left(date, 7) order by 2`;
+    return rows.map((r) => ({ b: r.branch, ym: r.ym, days: r.days, net: r.net, prod: r.prod, bills: r.bills, exp: r.exp }));
+  },
   /* the app says which phone or computer it is on, once per login; a new one waits for the admin */
   async appDevice(tok, dev, info, ip) {
     const u = await who(tok, true); dev = String(dev || ""); if (!/^[a-z0-9]{16,64}$/i.test(dev)) err("This device could not be recognised.");
