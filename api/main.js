@@ -376,7 +376,7 @@ const API = {
     return lock(b + "|" + d, async (tx) => {
       const rep = (await getDay(b, d, tx)).rep || {}, sn = (rep.snaps || {})[slot]; if (!sn) err("This report is not sent yet.");
       if (order.slice(i + 1).some((k) => (rep.snaps || {})[k]) || (rep.snaps || {}).cl) err("The next report is already sent. This one can no longer be edited.");
-      const F = { svc: "service", man: "manual", bills: "bills", kids: "kids cut", mc: "mem cards", rev: "reviews" }, old = sn.data || {}, out = {}, ch = [], clean = (v) => { const x = String(v === undefined || v === null ? "" : v).replace(/[^\d.]/g, ""); return x; };
+      const F = { tgt: "target", svc: "service", man: "manual", bills: "bills", kids: "kids cut", mc: "mem cards", rev: "reviews" }, old = sn.data || {}, out = {}, ch = [], clean = (v) => { const x = String(v === undefined || v === null ? "" : v).replace(/[^\d.]/g, ""); return x; };
       [...new Set(Object.keys(old).concat((sn.list || []).map((p) => p.n)))].forEach((n) => { const o = old[n] || {}, nw = rows[n] || {}, r = Object.assign({}, o);
         Object.keys(F).forEach((f) => { if (!(f in nw)) return; const v = clean(nw[f]); if (String(o[f] || "") !== v && !(Number(o[f] || 0) === Number(v || 0))) ch.push(n + " " + F[f] + " " + (o[f] || 0) + " → " + (v || 0)); r[f] = v; });
         out[n] = r; });
