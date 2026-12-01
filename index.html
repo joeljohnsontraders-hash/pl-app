@@ -64,7 +64,7 @@ html:has(#gti:not(.out))::-webkit-scrollbar{display:none}
 <link rel="icon" href="/icon-96.png">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 /* Layout: deep navy shell with a glowing branded header; white sheets below; reports keep each branch's Excel colours */
 :root{
@@ -96,125 +96,291 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
 .lbtn{background:var(--gt);color:#fff;border-radius:16px;padding:15px;font-weight:800;font-size:15px;width:100%}
 .ldemo{margin-top:26px;display:grid;gap:10px}
 .ldemo button{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);color:#E3EBF3;border-radius:16px;padding:13px 14px;font-weight:700;text-align:left;display:flex;justify-content:space-between;align-items:center}
-.lerr{color:#FFB4A8;font-size:13px;min-height:18px}.lpick{display:grid;gap:10px;margin-top:2px}.lpt{font-size:13px;font-weight:700;color:#A9B9CA;text-align:center;letter-spacing:.02em}.lpb{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:16px;padding:14px;font-weight:800;font-size:15px;width:100%;cursor:pointer}.lpb:hover{background:rgba(37,184,119,.22);border-color:#25B877}/* ===== owner app (Green Trends owner app design) ===== */
-.ow{display:flex;min-height:100vh;min-height:100dvh;background:#EEF1F6;color:#0A1A2B;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
-:where(.ow) *{box-sizing:border-box}:where(.ow) button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
-.ow .num,.ow .fo{font-family:Outfit,system-ui,sans-serif}
-.owside{flex:0 0 244px;align-self:flex-start;background:#0A1A2B;color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;height:100dvh;overflow:auto;isolation:isolate}
-.owside:before{content:'';position:absolute;z-index:-1;left:-120px;bottom:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(closest-side,rgba(224,33,122,.18),rgba(224,33,122,0))}
-.owbrand{display:flex;align-items:center;gap:12px;padding:0 8px 26px}
-.owgt{flex:none;width:40px;height:40px;border-radius:12px;background:linear-gradient(140deg,#2BC27D,#1E9E63 55%,#12704A);display:grid;place-items:center;font:800 16px Outfit,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 16px rgba(30,158,99,.35)}
-.owbrand b{display:block;font:700 17px Outfit,sans-serif}.owbrand b span{color:#FF6FAE}.owbrand small{display:block;font-size:12px;color:#A3B3C7}
-.owi{position:relative;display:flex;align-items:center;gap:12px;height:44px;padding:0 14px;border-radius:14px;color:#B4C1D2;font-size:14.5px;font-weight:600;text-align:left;width:100%;transition:background .2s}
-.owi svg{width:20px;height:20px;color:#8D9CB0}.owi:hover{background:rgba(255,255,255,.05)}
-.owi.on{background:linear-gradient(90deg,#1F4063,#183452);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);color:#fff;font-weight:800}.owi.on svg{color:#7EE0AE}
-.owi.on:after{content:'';position:absolute;left:-16px;top:11px;width:4px;height:22px;border-radius:0 4px 4px 0;background:#7EE0AE}
-.owi .nb{margin-left:auto;min-width:20px;height:20px;border-radius:10px;background:#E0217A;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 6px}
-.ows{display:flex;align-items:center;gap:10px;height:35px;padding:0 14px 0 46px;border-radius:12px;color:#A3B3C7;font-size:13.5px;font-weight:600;width:100%;text-align:left}
-.ows:hover{color:#fff}.ows.on{background:rgba(255,255,255,.06);color:#fff;font-weight:800;padding-left:30px}.ows.on:before{content:'';width:6px;height:6px;border-radius:50%;background:#7EE0AE}
-.owacc{margin-top:auto;display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:linear-gradient(140deg,#16324F,#10263D);width:100%;text-align:left}
-.owav{flex:none;width:40px;height:40px;border-radius:50%;background:#1F3A5B;color:#fff;display:grid;place-items:center;font:700 14px Outfit,sans-serif;box-shadow:0 0 0 2px rgba(255,255,255,.08)}
-.owacc b{display:block;font-size:14px}.owacc small{display:block;font-size:12px;color:#A3B3C7}
-.owm{flex:1;min-width:0;position:relative}
-.owh{position:relative;background:#0A1A2B;color:#fff;padding:32px 48px 100px;overflow:hidden;isolation:isolate}
-.owh:before{content:'';position:absolute;z-index:-1;right:-180px;top:-260px;width:720px;height:620px;border-radius:50%;background:radial-gradient(closest-side,rgba(30,158,99,.42),rgba(30,158,99,0))}
-.owh:after{content:'';position:absolute;z-index:-1;left:-200px;bottom:-280px;width:600px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(224,33,122,.22),rgba(224,33,122,0))}
-.owh.pk:before{background:radial-gradient(closest-side,rgba(207,1,101,.45),rgba(207,1,101,0))}
-.owh .owring{position:absolute;z-index:-1;right:-90px;top:-120px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,255,255,.07)}
-.owin{max-width:1100px;margin:0 auto;position:relative}
-.owtop{display:flex;align-items:center;gap:18px}.owtop .tt{flex:1;min-width:0}
-.oweb{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#7EE0AE}.owgr{font-size:13px;color:#A3B3C7;font-weight:600}
-.owtitle{font:800 30px/1.15 Outfit,sans-serif;margin:2px 0 0;letter-spacing:-.01em}.owsub{font-size:13px;color:#A3B3C7;margin-top:3px}
-.owic{display:flex;gap:10px;align-items:center}.owcb{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;position:relative;color:#fff}
-.owcb svg{width:19px;height:19px}.owcb .wdot{position:absolute;right:9px;top:8px;width:8px;height:8px;border-radius:50%;background:#FF5FA6;box-shadow:0 0 0 2px #0A1A2B}.owcb.owavb{background:#1F3A5B;font:700 14px Outfit,sans-serif}
-.wcir{flex:none;width:64px;height:64px;border-radius:50%;background:#fff;color:#0A1A2B;display:grid;place-items:center;font:800 19px Outfit,sans-serif;box-shadow:0 0 0 3px var(--c),0 8px 24px rgba(0,0,0,.25)}
-.wcir.all{background:#0A1A2B;color:#fff;box-shadow:none;position:relative}.wcir.all:before{content:'';position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(#CF0165 0 25%,#7E9BD9 0 50%,#7FB960 0 75%,#E9915E 0);z-index:-1}
-.wcir.all:after{content:'';position:absolute;inset:0;border-radius:50%;background:#0A1A2B;z-index:-1}.wcir.all{isolation:isolate}
-.owchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;align-items:center}
-.owchip{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 15px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#fff!important;font-weight:700;font-size:13.5px;white-space:nowrap}
-.owchip i{width:8px;height:8px;border-radius:50%;flex:none}.owchip.on{background:#fff;color:#0A1A2B!important;border-color:#fff}
-.owchip .pie{width:10px;height:10px;border-radius:50%;background:conic-gradient(#CF0165 0 25%,#7E9BD9 0 50%,#7FB960 0 75%,#E9915E 0)}
-.owmon{margin-left:auto;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:13px}
-.owmon select{background:transparent;color:#fff;border:0;font:inherit;font-weight:700;outline:none;cursor:pointer}.owmon option{color:#0A1A2B}
-.owk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:22px}
-.owkc{background:linear-gradient(140deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 18px;min-width:0;backdrop-filter:blur(6px)}
-.owkc small{display:block;font-size:12px;color:#A3B3C7;font-weight:600}.owkc b{display:block;font:700 26px/1.25 Outfit,sans-serif;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.owkc .owrv .dots{font-size:20px;letter-spacing:3px}.owkc .owtap{height:28px;padding:0 10px;font-size:12px}.owkc b.wgd{color:#7EE0AE}.owkc b.wbd{color:#FFB4A8}.owkc b.wam{color:#FFC857}
-.owc{max-width:1100px;margin:-68px auto 0;padding:0 48px 60px;position:relative;display:grid;gap:18px}
-.owcard{background:#fff;border-radius:24px;padding:24px;box-shadow:0 1px 0 rgba(10,26,43,.04),0 10px 30px rgba(10,26,43,.04);min-width:0}
-.owch{display:flex;align-items:center;gap:12px;margin-bottom:16px}.owch .wt{font:600 18px Outfit,sans-serif;flex:1;min-width:0}.owch .wr{font-size:12.5px;color:#5A6779;font-weight:700}
-.owtile{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center}.owtile svg{width:18px;height:18px}
-.c-g{background:#E6F6EE;color:#1E9E63}.c-p{background:#FDE7F1;color:#E0217A}.c-b{background:#E8EEFB;color:#2D4E9E}.c-y{background:#FDF2DD;color:#B7791F}.c-n{background:#EEF1F6;color:#0A1A2B}.c-r{background:#FBE6E3;color:#B4362B}
-.owg2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.owg3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.owg21{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}
-.owrow{display:flex;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:18px 20px;box-shadow:0 1px 0 rgba(10,26,43,.04);text-align:left;width:100%;transition:box-shadow .25s}
-.owrow:hover{box-shadow:0 14px 34px rgba(10,26,43,.08)}.owrow .owtile{width:44px;height:44px;border-radius:13px}.owrow .owtile svg{width:21px;height:21px}
-.owrow b{display:block;font:600 17px Outfit,sans-serif}.owrow small{display:block;color:#5A6779;font-size:13px}.owrow .wchv{margin-left:auto;color:#97A3B4}
-.owl{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #EEF1F6}.owl:first-child{border-top:0}.owl .wx{flex:1;min-width:0}.owl b{font-weight:700}.owl small{display:block;color:#5A6779;font-size:12px}
-.owl .wv{font:700 15px Outfit,sans-serif;white-space:nowrap}
-.owtb{width:100%;border-collapse:collapse}.owtb th{font-size:11px;font-weight:800;color:#5A6779;text-transform:uppercase;letter-spacing:.06em;text-align:right;padding:8px 10px;border-bottom:1px solid #E5EAF1;white-space:nowrap}
-.owtb th:first-child,.owtb td:first-child{text-align:left}.owtb td{padding:12px 10px;border-bottom:1px solid #EEF1F6;text-align:right;font-weight:600;white-space:nowrap}.owtb td:first-child{font-weight:800}
-.owtb tr.tot td{background:#F6F8FB;font-weight:800}.owtb .lo{color:#B4362B;font-size:11.5px;font-weight:800}
-.owx{overflow-x:auto;scrollbar-width:thin}
-.owpill{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap}
-.wpg{background:#E6F6EE;color:#13804F}.wpa{background:#FDF2DD;color:#9A6200}.wpr{background:#FBE6E3;color:#B4362B}.wpn{background:#EEF1F6;color:#5A6779}.wpb{background:#E8EEFB;color:#2D4E9E}
-.owrv{display:inline-flex;align-items:center;gap:8px}.owrv .dots{letter-spacing:4px;font:800 18px Outfit,sans-serif}
-.owtap{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:12.5px;font-weight:800}.owtap svg{width:15px;height:15px}
-.owcard .owtap{background:#F2F4F8;color:#0A1A2B;border:1px solid #E2E7EF}
-.owslots{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.owsl{border-radius:16px;padding:14px 8px;text-align:center;background:#F6F8FB;border:1px solid #E8ECF2;color:#97A3B4}.owsl b{display:block;font:600 17px Outfit,sans-serif}.owsl small{display:block;font-size:11.5px;font-weight:700}
-.owsl.wok{background:#E6F6EE;border-color:#BFE7D1;color:#0A1A2B}.owsl.wok small{color:#13804F}.owsl.wms{background:#FBE6E3;border-color:#F3C9C3;color:#B4362B}.owsl.on{box-shadow:0 0 0 2px #0A1A2B}
-.owgrid{display:grid;grid-template-columns:150px repeat(5,minmax(120px,1fr));gap:8px;align-items:stretch;min-width:780px}
-.owgrid .wgh{font-size:12px;font-weight:800;color:#5A6779;padding:0 4px}.owgrid .bn{display:flex;align-items:center;gap:9px;font-weight:800;border-right:1px solid #EEF1F6}
-.owcell{border-radius:12px;padding:10px 12px;background:#F6F8FB;color:#97A3B4;text-align:left;font-weight:700;min-height:56px;display:flex;flex-direction:column;justify-content:center}
-.owcell b{font:700 16px Outfit,sans-serif;color:#0A1A2B}.owcell small{font-size:11.5px;font-weight:800;color:#13804F}.owcell.wok{background:#E6F6EE}.owcell.wms{background:#FBE6E3;color:#B4362B}.owcell.wms small{color:#B4362B}
-button.owcell:hover{filter:brightness(.97)}
-.owbars{display:flex;align-items:flex-end;gap:14px;height:180px;padding-top:10px}.owbars .bw{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;height:100%;justify-content:flex-end}
-.owbars .b{width:100%;border-radius:10px 10px 4px 4px;min-height:3px}.owbars small{font-size:11.5px;color:#5A6779;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.owbars.sm{height:120px;gap:5px}.owbars.sm .b{border-radius:4px 4px 2px 2px}
-.owheat{display:flex;gap:4px;flex-wrap:wrap}.owheat span{flex:1 0 22px;height:26px;border-radius:7px;background:#EEF1F6;max-width:34px}.owheat span.wtd{box-shadow:0 0 0 2px #0A1A2B}
-.owseg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.owseg button{height:34px;padding:0 14px;border-radius:999px;font-weight:700;font-size:13px;background:#F2F4F8;color:#0A1A2B}.owseg button.on{background:#0A1A2B;color:#fff}
-.owrk{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#5A6779}.owrk.r0{background:#F4C430;color:#5A3D00}.owrk.r1{background:#D5DAE2}.owrk.r2{background:#E3A57A;color:#5A2D10}
-.owbar{height:6px;border-radius:3px;background:#EEF1F6;overflow:hidden;margin-top:6px}.owbar i{display:block;height:100%;border-radius:3px}
-.owini{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:13px}
-.owcal{display:grid;grid-template-columns:150px repeat(var(--n),minmax(22px,1fr)) 46px;gap:4px;align-items:center;min-width:900px;font-size:12px}
-.owcal .wdh{text-align:center;font-size:10.5px;color:#5A6779;font-weight:700;line-height:1.2}.owcal .wdh b{display:block;font-size:12px;color:#0A1A2B}.owcal .wdh.wtd b{background:#0A1A2B;color:#fff;border-radius:6px}
-.owcal .wnm{display:flex;align-items:center;gap:8px;font-weight:800;min-width:0;white-space:nowrap;overflow:hidden}.owcal .sc{grid-column:1/-1;font-size:11px;font-weight:800;letter-spacing:.08em;color:#5A6779;text-transform:uppercase;padding-top:8px}
-.wmc{height:22px;border-radius:7px;display:grid;place-items:center;font-size:10px;font-weight:800}.wmc.wi{background:#1E9E63;color:#fff}.wmc.ww{background:#E6EDFB;color:#2D4E9E}.wmc.wl{background:#FBE6E3;color:#B4362B}.wmc.wbx{background:#FCEAD9;color:#B85A1B}.wmc.wf{border:1px dashed #D3DAE4}.wmc.wn{background:#F6F8FB}
-.owxs{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}.owxd{border-radius:10px;padding:6px 2px;text-align:center;font-size:11px;font-weight:800;background:#F6F8FB;color:#97A3B4}
-.owxd b{display:block;font-size:10.5px;color:#5A6779;font-weight:700}.owxd.wok{background:#E6F6EE;color:#13804F}.owxd.ex{background:#FDF2DD;color:#9A6200}.owxd.sh{background:#FBE6E3;color:#B4362B}
-.owexp{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.owexp button{background:#fff;border-radius:20px;padding:18px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:700;font-size:13.5px;box-shadow:0 1px 0 rgba(10,26,43,.04)}
-.owexp button:hover{box-shadow:0 14px 34px rgba(10,26,43,.08)}.owexp .owtile{width:52px;height:52px;border-radius:16px}.owexp .owtile svg{width:22px;height:22px}
-.owbc{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap}.owbc button{display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:700;position:relative}
-.owbc .wcir{width:76px;height:76px;font-size:22px}.owbc .wst{position:absolute;right:4px;top:2px;width:13px;height:13px;border-radius:50%;border:2px solid #fff}
-.owhero{max-width:560px;margin:30px auto 0;border-radius:24px;padding:30px 24px;text-align:center;background:linear-gradient(140deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);position:relative;overflow:hidden}
-.owhero small{color:#C9D3E0;font-weight:600}.owhero b{display:block;font:700 40px Outfit,sans-serif;margin-top:6px}.owhero .u{color:#A3B3C7;font-size:12px;margin-top:6px}
-.owsearch{display:flex;align-items:center;gap:12px;height:54px;padding:0 20px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#C9D3E0;font-weight:600;margin-top:22px;width:100%;text-align:left}.owsearch svg{width:19px;height:19px}
-.owsearch input{flex:1;background:transparent;border:0;color:#fff;font:inherit;font-size:15px;outline:none}
-.owfy{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.owfy button{display:flex;gap:12px;align-items:center;background:#fff;border-radius:20px;padding:16px;text-align:left;box-shadow:0 1px 0 rgba(10,26,43,.04)}.owfy button.wwarn{background:#FFF8E6;box-shadow:inset 0 0 0 1px #F6DFA4}
-.owfy b{display:block;font-weight:800;font-size:14px}.owfy small{display:block;color:#5A6779;font-size:12.5px}.owfy .wwarn small{color:#9A6200}
-.owsh{font:600 19px Outfit,sans-serif;margin:6px 0 -6px}
-.owdonut{position:relative;width:150px;height:150px;flex:none}.owdonut svg{width:100%;height:100%;transform:rotate(-90deg)}.owdonut .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}.owdonut .c b{font:700 22px Outfit,sans-serif;display:block}.owdonut .c small{font-size:11px;color:#5A6779;font-weight:700}
-.owlg{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}.owlg i{width:9px;height:9px;border-radius:3px;flex:none}
-.owalert{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 1px 0 rgba(10,26,43,.04)}.owalert i{width:8px;height:8px;border-radius:50%;margin-top:7px;flex:none}.owalert b{display:block;font-weight:700}.owalert small{color:#5A6779;font-size:12px}
-.owbanner{display:flex;align-items:center;gap:14px;background:linear-gradient(110deg,#16324F,#203F6A 60%,#2A2556);color:#fff;border-radius:22px;padding:18px 20px;text-align:left;width:100%;box-shadow:0 12px 30px rgba(10,26,43,.18)}.owbanner b{display:block;font:600 17px Outfit,sans-serif}.owbanner small{color:#A3B3C7}
-.owph{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.owph button{aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#EEF1F6}.owph img{width:100%;height:100%;object-fit:cover}
-.owsheet{border-radius:16px;overflow:hidden}.owsheet .xs{margin:0}
-.ownav{display:none}
-.owempty{color:#5A6779;font-weight:600;padding:18px 4px;text-align:center}
-@media (max-width:1100px){.owexp{grid-template-columns:repeat(4,1fr)}.owg21,.owg2{grid-template-columns:1fr}}
-@media (max-width:760px){
-  .owside{display:none}.owh{padding:18px 16px 84px}.owtitle{font-size:24px}.wcir{width:50px;height:50px;font-size:15px}.owc{padding:0 12px 120px;margin-top:-62px;gap:14px}
-  .owchips{flex-wrap:nowrap;overflow-x:auto;margin:16px -16px 0;padding:0 16px;scrollbar-width:none}.owmon{margin-left:0}
-  .owk{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}.owkc{padding:10px 12px;border-radius:14px}.owkc b{font-size:18px}.owkc small{font-size:11px}
-  .owcard{padding:16px;border-radius:20px}.owexp{grid-template-columns:repeat(4,1fr);gap:8px}.owexp button{padding:12px 4px;font-size:12px;box-shadow:none;background:transparent}
-  .owfy{grid-template-columns:1fr}.owg3{grid-template-columns:1fr}.owslots{grid-template-columns:repeat(5,minmax(58px,1fr));gap:6px;overflow-x:auto}.owsl{padding:10px 4px}.owsl b{font-size:14px}
-  .owbc{flex-wrap:nowrap;justify-content:space-between;gap:4px}.owbc button{font-size:12px;max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.owbc .wcir{width:54px;height:54px;font-size:16px}.owhero b{font-size:32px}
-  .ownav{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;background:#0F2236;border-radius:22px;padding:6px;box-shadow:0 14px 34px rgba(10,26,43,.35)}
-  .ownav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border-radius:16px;color:#A3B3C7;font-size:11px;font-weight:700;position:relative}.ownav svg{width:20px;height:20px}
-  .ownav button.on{background:#1F3A5B;color:#fff}.ownav button.on svg{color:#7EE0AE}.ownav .wdot{position:absolute;top:5px;right:calc(50% - 16px);width:8px;height:8px;border-radius:50%;background:#FF5FA6}
-}
-
-body:has(.ow){background:#EEF1F6}
+.lerr{color:#FFB4A8;font-size:13px;min-height:18px}.lpick{display:grid;gap:10px;margin-top:2px}.lpt{font-size:13px;font-weight:700;color:#A9B9CA;text-align:center;letter-spacing:.02em}.lpb{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:16px;padding:14px;font-weight:800;font-size:15px;width:100%;cursor:pointer}.lpb:hover{background:rgba(37,184,119,.22);border-color:#25B877}/* ===== owner app: pick a branch first; calm white sheets on a coloured header (phone first, iPhone safe areas) ===== */
+.ow{--c:#127A5A;--d:#08392B;--s:#E2F3EC;--ink:#101B2B;--mu:#6A7585;--ln:#E9EDF2;--fill:#F4F6F9;min-height:100vh;min-height:100dvh;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.35;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums;padding-bottom:calc(32px + env(safe-area-inset-bottom,0px));overflow-x:hidden;color-scheme:light}
+:where(.ow,.zbsheet,.zfv) button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;-webkit-appearance:none;appearance:none}
+:where(.ow,.zbsheet,.zfv) svg{flex:none}
+.ow .asbar{position:sticky;top:0;z-index:20}
+.zin{max-width:760px;margin:0 auto;position:relative}
+/* header */
+.zh{position:relative;color:#fff;background:linear-gradient(155deg,var(--c) 0%,var(--d) 100%);padding:calc(env(safe-area-inset-top,0px) + 8px) max(16px,env(safe-area-inset-left,0px)) 40px;overflow:hidden;isolation:isolate}
+.zh::before,.zh::after{content:"";position:absolute;border-radius:50%;z-index:-1;pointer-events:none}
+.zh::before{width:340px;height:340px;right:-120px;top:-170px;background:radial-gradient(closest-side,rgba(255,255,255,.22),rgba(255,255,255,0))}
+.zh::after{width:260px;height:260px;left:-110px;bottom:-150px;background:radial-gradient(closest-side,rgba(255,255,255,.12),rgba(255,255,255,0))}
+.zh.lift{padding-bottom:74px}
+.zh.lift .zhero+*,.zh.lift>.zin>.zbar:last-child{margin-bottom:0}
+.zbar{display:flex;align-items:center;gap:10px;min-height:52px}
+.zib{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);color:#fff;flex:none;transition:background .15s}
+.zib:active{background:rgba(255,255,255,.28)}
+.zib svg{width:21px;height:21px}
+.zdt{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:#FF5D5D;box-shadow:0 0 0 2px var(--c)}
+.zlogo{height:26px;width:auto;display:block;flex:none}
+.zbt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.zbt>b{font-size:18px;font-weight:700;line-height:1.2;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zbt>small{font-size:12.5px;opacity:.82;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zbsw{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:32px;padding:5px 11px 5px 9px;margin-top:3px;border-radius:999px;background:rgba(255,255,255,.18);font-size:13px;font-weight:600;color:#fff;white-space:nowrap}
+.zbsw i{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.5);flex:none}
+.zbsw svg{width:15px;height:15px;opacity:.85}
+.zbt>.zbsw:first-child{margin-top:0;font-size:15px;padding:7px 12px 7px 10px}
+.zbr{display:flex;align-items:center;gap:8px;flex:none}
+.zme{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--d);font-weight:700;font-size:14px;flex:none;box-shadow:0 4px 14px -6px rgba(0,0,0,.35)}
+.zme.big{width:60px;height:60px;font-size:20px;background:rgba(255,255,255,.95)}
+.zgreet{margin:14px 2px 0}
+.zgreet small{display:block;font-size:13.5px;opacity:.82}
+.zgreet b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zsrch{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;height:48px;padding:0 16px;border-radius:16px;background:rgba(255,255,255,.95);color:#7C8696;font-size:14.5px;box-shadow:0 6px 18px -10px rgba(0,0,0,.4)}
+.zsrch svg{width:19px;height:19px;color:var(--c)}
+.zsrch span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zsrch input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:16px;color:var(--ink);height:100%}
+.zhero{margin:14px 2px 0}
+.zhero>small{display:block;font-size:13.5px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zbig{font-size:36px;font-weight:700;letter-spacing:-.03em;line-height:1.12;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zhero.zname .zbig{font-size:28px}
+.zof{font-size:20px;font-weight:600;opacity:.75}
+.zneg2{color:#FFD0D0}
+.zhk{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.zhk span{padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.17);font-size:12.5px;font-weight:600;white-space:nowrap}
+.zmini{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:16px;padding:10px 4px;border-radius:18px;background:rgba(255,255,255,.12)}
+.zmini button{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.92);min-width:0}
+.zmini .zd{width:24px;height:24px}
+.zmini .zd.s-wait{border-color:rgba(255,255,255,.45)}
+.zmini .zd.s-skip{background:rgba(255,255,255,.25);color:#fff}
+.zprof{display:flex;align-items:center;gap:14px;margin:16px 2px 0}
+.zprof .zx b{display:block;font-size:22px;font-weight:700}
+.zprof .zx small{display:block;font-size:13px;opacity:.85;margin-top:2px}
+.zdp{display:flex;align-items:center;gap:8px;margin-top:14px;min-width:0}
+.zdp .zseg{flex:1;min-width:0}
+.zh .zseg{background:rgba(255,255,255,.16)}
+.zh .zseg button{color:rgba(255,255,255,.88)}
+.zh .zseg button.on{background:#fff;color:var(--d)}
+.zmon{position:relative;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:13px;background:var(--fill);color:var(--ink);font-size:13.5px;font-weight:600;flex:none;max-width:100%}
+.zmon select{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:16px}
+.zmon span{white-space:nowrap}
+.zhm{display:flex;margin-top:12px}
+.zprof .zx small{color:rgba(255,255,255,.82)}
+.zh .zmon{background:rgba(255,255,255,.16);color:#fff}
+.zh .zmon.on{background:#fff;color:var(--d)}
+.zmon svg{width:15px;height:15px}
+.zdp .zchips{flex:1;margin:0;padding:0;min-width:0}
+/* sheet */
+.zs{position:relative;margin-top:-24px;background:#fff;border-radius:26px 26px 0 0;padding:16px max(16px,env(safe-area-inset-left,0px)) 0;z-index:1}
+.zlift{position:relative;display:flex;align-items:center;gap:14px;width:100%;margin-top:-62px;padding:16px 16px;border-radius:22px;background:#fff;box-shadow:0 1px 2px rgba(16,27,43,.05),0 14px 34px -14px rgba(16,27,43,.30);text-align:left}
+.zlift.zl4{display:block;padding:12px}
+.zlift3{margin-top:-46px}
+.zlift2{margin-top:-6px}
+.zx{flex:1;min-width:0}
+.zx>small{display:block;font-size:12.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zx>b{display:block}
+.zbig2{display:block;font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zcta{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;font-size:12px;font-weight:600;color:var(--c)}
+.zcta svg{width:22px;height:22px;padding:13px;box-sizing:content-box;border-radius:50%;background:var(--s)}
+.zsec{margin-top:24px}
+.zsh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 12px;min-height:24px}
+.zsh h2{margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.zmore{display:inline-flex;align-items:center;gap:2px;font-size:13.5px;font-weight:600;color:var(--c);white-space:nowrap;flex:none;padding:6px 0}
+.zmore svg{width:16px;height:16px}
+.zcnt{font-size:13.5px;font-weight:600;color:var(--mu);white-space:nowrap;flex:none}
+.zlg{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--mu);white-space:nowrap;flex:none}
+.zlg .zd{width:16px;height:16px;font-size:9px}
+.zlg .zd svg{width:10px;height:10px}
+.zlg .zd+*,.zlg .zd{margin-left:4px}
+.zbox{background:var(--fill);border-radius:22px;padding:16px}
+.zempty{padding:22px 16px;border-radius:20px;background:var(--fill);text-align:center;color:var(--mu);font-size:14px}
+/* branch circles */
+.zbrs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.zbrs button{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:4px 0;border-radius:16px}
+.zbrs button:active{background:var(--fill)}
+.zrw{position:relative;width:68px;height:68px;display:grid;place-items:center;margin-bottom:4px}
+.zrg{position:absolute;inset:0;width:100%;height:100%}
+.zbav{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(155deg,var(--c),var(--d));color:#fff;font-weight:700;font-size:15px;letter-spacing:.02em;flex:none}
+.zbav.sm{width:40px;height:40px;font-size:13px}
+.zbrs b{font-size:13px;font-weight:600;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zbrs small{font-size:12.5px;color:var(--mu);font-weight:600}
+/* report dots */
+.zd{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;flex:none;box-sizing:border-box}
+.zd svg{width:14px;height:14px;stroke-width:3}
+.zd.s-ok{background:#1FA36A;color:#fff}
+.zd.s-miss{background:#FDEBD3;color:#B86400}
+.zd.s-skip{background:#E8ECF1;color:#7A8595}
+.zd.s-wait{border:2px dashed #CBD2DC}
+.zmx{display:grid;gap:2px}
+.zmr{display:grid;grid-template-columns:minmax(0,1fr) repeat(5,36px);align-items:center;justify-items:center;gap:2px;padding:8px 4px;border-radius:14px;width:100%}
+button.zmr:active{background:#fff}
+.zmh{padding-top:0;padding-bottom:4px}
+.zmh span{font-size:11.5px;font-weight:600;color:var(--mu);white-space:nowrap}
+.zmb{justify-self:start;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;min-width:0;max-width:100%}
+.zmb i{width:9px;height:9px;border-radius:50%;flex:none}
+.zmb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+/* icon grid */
+.zgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 4px}
+.zgrid button{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;font-size:12.5px;font-weight:600;color:#2B3647;text-align:center}
+.zgrid button span:last-child{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zi{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;flex:none;transition:transform .12s}
+.zi svg{width:23px;height:23px}
+.zi.sm{width:40px;height:40px}
+.zi.sm svg{width:19px;height:19px}
+.zgrid button:active .zi{transform:scale(.92)}
+/* lists */
+.zl{background:var(--fill);border-radius:22px;overflow:hidden}
+.zl.zflat{background:none;border-radius:0;margin-top:8px}
+.zr{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px;text-align:left;position:relative}
+.zr+.zr::before{content:"";position:absolute;top:0;left:66px;right:0;height:1px;background:var(--ln)}
+.zr.zrs+.zr.zrs::before{left:14px}
+.zl.zflat .zr{padding-left:2px;padding-right:2px}
+button.zr:active{background:#EBEEF2}
+.zr .zx>b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zr .zx>b em{font-style:normal;font-size:11.5px;font-weight:600;color:#3557B7;background:#E7EDFB;padding:2px 6px;border-radius:6px;margin-left:4px}
+.zr.w .zx>b{white-space:normal;font-weight:500;font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}
+.zr.w .zx>small{white-space:normal}
+.zr.zrs{min-height:48px;padding-top:8px;padding-bottom:8px}
+.zr.zrs .zx>b{font-weight:500;font-size:14.5px;white-space:normal;overflow-wrap:anywhere}
+.zr.zsum .zx>b,.zr.zsum .zv{font-weight:700}
+.zr.zsum{background:rgba(16,27,43,.035)}
+.zv{flex:none;text-align:right;font-size:15px;font-weight:700;white-space:nowrap;max-width:48%;overflow:hidden;text-overflow:ellipsis}
+.zv small{display:block;font-size:12px;font-weight:600;color:var(--mu);margin-top:2px}
+.zv .zsm{margin:0}
+.zchv{flex:none;color:#A6AFBC;display:grid;place-items:center}
+.zchv svg{width:18px;height:18px}
+.zr.zred .zx>b{color:#C2362B}
+.zst .zpb{margin-top:7px}
+.zini{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.zrk{width:22px;text-align:center;font-weight:700;font-size:14px;color:var(--mu);flex:none}
+.zrk.r0{color:#C98A00}.zrk.r1{color:#8A96A8}.zrk.r2{color:#B26A3A}
+.zdate{width:42px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;height:44px;border-radius:12px;background:#fff;line-height:1.05}
+.zdate b{font-size:16px;font-weight:700}
+.zdate small{font-size:10.5px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.zsw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:1px}
+/* stat tiles */
+.zk4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.zkc{min-width:0;padding:10px 6px;border-radius:14px;background:#fff;text-align:center}
+.zlift .zkc{background:var(--fill)}
+.zkc small{display:block;font-size:11.5px;font-weight:600;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zkc b{display:block;font-size:15.5px;font-weight:700;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zbox .zk4{margin-top:14px}
+.zk3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.zk3>div{min-width:0}
+.zk3 small{display:block;font-size:12px;font-weight:600;color:var(--mu)}
+.zk3 b{display:block;font-size:18px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zpos{color:#127A5A}.zneg{color:#C2362B}.zwarn{color:#9A6200}
+/* people row */
+.zppl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px;scroll-snap-type:x proximity}
+.zppl::-webkit-scrollbar,.zchips::-webkit-scrollbar{display:none}
+.zppl button{flex:none;width:76px;display:flex;flex-direction:column;align-items:center;gap:5px;scroll-snap-align:start}
+.zppl .zini{width:56px;height:56px;font-size:17px}
+.zppl b{font-size:13px;font-weight:600;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zppl small{font-size:12px;color:var(--mu);font-weight:600}
+/* segmented, chips, pills, buttons */
+.zseg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--fill)}
+.zseg button{flex:1;min-width:0;height:36px;padding:0 8px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--mu);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zseg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(16,27,43,.10)}
+.zchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px -16px 0;padding:2px 16px}
+.zchip{flex:none;height:36px;padding:0 14px;border-radius:999px;background:var(--fill);font-size:13.5px;font-weight:600;color:#3A4657;white-space:nowrap}
+.zchip.on{background:var(--ink);color:#fff}
+.zh .zchips{margin:0}
+.zh .zchip{background:rgba(255,255,255,.16);color:#fff}
+.zh .zchip.on{background:#fff;color:var(--d)}
+.zpill{display:inline-block;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;line-height:1.2}
+.zpill.t-g{background:#DDF3E8;color:#127A5A}.zpill.t-b{background:#E7EDFB;color:#3557B7}.zpill.t-r{background:#FBE7E4;color:#B4362B}.zpill.t-y{background:#FDF0D8;color:#9A6200}.zpill.t-n{background:#ECEFF4;color:#5B6676}
+.zbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.zbtn.zw{grid-column:1/-1}
+.zbtns>.zbtn:only-child{grid-column:1/-1}
+.zbtn{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 12px;min-width:0;overflow:hidden;text-overflow:ellipsis;border-radius:16px;background:var(--c);color:#fff;font-size:15px;font-weight:600;white-space:nowrap}
+.zbtn svg{width:18px;height:18px}
+.zbtn.gh{background:var(--fill);color:var(--ink)}
+.zbtn:active{filter:brightness(.94)}
+.zmrow{display:flex;justify-content:flex-end;margin-top:-4px}
+.zok{color:var(--c,#127A5A);flex:none}
+.zok svg{width:20px;height:20px;stroke-width:2.6}
+/* report steps */
+.zstep{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.zstep::before{content:"";position:absolute;left:10%;right:10%;top:17px;height:2px;background:#DDE2E9;z-index:0}
+.zsn{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:0 0 4px;border-radius:14px}
+.zsn .zd{width:36px;height:36px;font-size:15px;background-clip:padding-box}
+.zsn .zd.s-wait{background:var(--fill)}
+.zsn .zd.s-ok{box-shadow:0 0 0 4px var(--fill)}
+.zsn.on .zd.s-ok{background:var(--c);box-shadow:0 0 0 4px var(--fill),0 0 0 7px var(--c)}
+.zsn b{font-size:13px;font-weight:700;margin-top:4px;white-space:nowrap}
+.zsn small{font-size:11.5px;font-weight:600;color:var(--mu);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.zsn.on b{color:var(--c)}
+.zsn.s-miss small{color:#B86400}
+.zsn:disabled{cursor:default}
+.zrh{display:flex;align-items:flex-start;gap:12px}
+.zdelta{flex:none;text-align:right;font-size:15px;font-weight:700;color:#127A5A;padding-top:16px;white-space:nowrap}
+.zdelta small{display:block;font-size:11.5px;font-weight:600;color:var(--mu)}
+.ztg{margin-top:12px}
+.ztg>div{display:flex;justify-content:space-between;margin-top:6px;font-size:12.5px;color:var(--mu);font-weight:600}
+.ztg>div b{color:var(--ink)}
+.zpb{display:block;height:6px;border-radius:99px;background:rgba(16,27,43,.08);overflow:hidden}
+.zpb i{display:block;height:100%;border-radius:inherit;background:var(--c)}
+.zbox>.zpb,.ztg .zpb{height:8px}
+/* charts */
+.zch{display:block;width:100%;height:auto;margin-top:6px}
+.zbars{display:flex;align-items:flex-end;gap:5px;height:150px;padding-top:6px}
+.zbars.sm{gap:2px;height:120px}
+.zbars .bw{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}
+.zbars .b{width:100%;max-width:34px;border-radius:7px 7px 3px 3px;min-height:3px}
+.zbars.sm .b{border-radius:4px 4px 2px 2px}
+.zbars small{font-size:10.5px;font-weight:600;color:var(--mu);height:13px;white-space:nowrap}
+.zhb{display:grid;gap:14px}
+.zhbt{display:flex;justify-content:space-between;gap:10px;margin-bottom:7px;font-size:14px}
+.zhbt span{display:flex;align-items:center;gap:8px;font-weight:600;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zhbt i{width:9px;height:9px;border-radius:50%;flex:none}
+.zhbt b{flex:none;font-weight:700}
+.zhb .zpb{height:8px}
+.zdnw{display:flex;align-items:center;gap:18px}
+.zdn{position:relative;width:128px;height:128px;flex:none}
+.zdn svg{width:100%;height:100%;transform:none}
+.zdn .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.zdn .c b{font-size:20px;font-weight:700;line-height:1.1}
+.zdn .c small{font-size:11.5px;color:var(--mu);font-weight:600}
+.zbox>.zdnw{justify-content:center}
+.zlgd{flex:1;min-width:0;display:grid;gap:12px}
+.zlgd span{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mu)}
+.zlgd i{width:10px;height:10px;border-radius:3px;flex:none}
+.zlgd b{display:block;font-size:18px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* calendars */
+.zcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.zch2{text-align:center;font-size:11px;font-weight:700;color:var(--mu);padding-bottom:2px}
+.zcd{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:46px;border-radius:12px;background:#fff;min-width:0;padding:2px 0}
+.zcd b{font-size:13.5px;font-weight:700;line-height:1.1}
+.zcd small{font-size:9.5px;font-weight:700;line-height:1.2;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.zcd.c-in,.zcd.c-ok{background:#DDF3E8;color:#127A5A}
+.zcd.c-off{background:#E7EDFB;color:#3557B7}
+.zcd.c-lv,.zcd.c-sh{background:#FBE7E4;color:#B4362B}
+.zcd.c-ob,.zcd.c-ex{background:#FDF0D8;color:#9A6200}
+.zcd.c-f{background:transparent;color:#B9C1CC}
+button.zcd:disabled{cursor:default}
+/* closing */
+.zden{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.zden>div{background:var(--fill);border-radius:14px;padding:10px 12px;min-width:0}
+.zden small{display:block;font-size:12px;font-weight:600;color:var(--mu)}
+.zden b{display:block;font-size:15px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.zph button,.zphl{display:block;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--fill)}
+.zph img{width:100%;height:100%;object-fit:cover;display:block}
+/* change branch sheet */
+.zbsheet{color:#101B2B}
+.zbsheet h3{margin:0 0 14px;font-size:18px;font-weight:700}
+.zbsheet .zl{background:#F4F6F9;border-radius:20px;overflow:hidden}
+.zbsheet .zr.on{background:#EAF5EF}
+.zbsheet .zx small{color:#6A7585}
+/* full screen view */
+.zfv{position:fixed;inset:0;z-index:80;background:#fff;display:flex;flex-direction:column;color:#101B2B;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;animation:fd .18s ease}
+.zfvb{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 8px) max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px));border-bottom:1px solid #E9EDF2;background:#fff}
+.zfvb .zib{background:#F1F3F6;color:#101B2B}
+.zfvb b{flex:1;min-width:0;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zfz{display:inline-flex;align-items:center;gap:6px;flex:none;height:38px;padding:0 13px;border-radius:12px;background:#F1F3F6;font-size:13.5px;font-weight:600;white-space:nowrap}
+.zfvs{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 12px calc(24px + env(safe-area-inset-bottom,0px));background:#F4F6F9}
+.zfvw{position:relative;margin:0 auto}
+.zfvi{position:absolute;left:0;top:0;transform-origin:0 0;width:max-content;background:#fff}
+/* narrow phones */
+@media (max-width:374px){.zgrid{gap:16px 2px}.zi{width:48px;height:48px}.zgrid button{font-size:11.5px}.zk4{grid-template-columns:repeat(2,minmax(0,1fr))}.zbig{font-size:31px}.zbig2{font-size:26px}.zrw{width:60px;height:60px}.zbav{width:44px;height:44px;font-size:13.5px}.zmr{grid-template-columns:minmax(0,1fr) repeat(5,30px)}.zmr .zd{width:24px;height:24px}.zmb{font-size:12.5px}.zden{grid-template-columns:repeat(2,minmax(0,1fr))}.zdnw{gap:12px}.zdn{width:108px;height:108px}}
+@media (max-width:374px){.zdp .zmon span{display:none}.zdp .zmon{padding:0 10px}}
+/* tablets and computers */
+@media (min-width:760px){.zh{padding-left:24px;padding-right:24px}.zs{padding-left:24px;padding-right:24px}.zgrid{grid-template-columns:repeat(6,minmax(0,1fr))}.zbig{font-size:42px}.zrw{width:80px;height:80px}.zbav{width:60px;height:60px;font-size:17px}.zbrs b{font-size:14px}}
+@media (hover:hover){button.zr:hover,button.zmr:hover{background:#ECEFF3}.zbrs button:hover{background:var(--fill)}.zchip:hover{filter:brightness(.97)}}
+html.dark body:has(.ow){background:#fff}
+body:has(.ow){background:#FFFFFF}
 .dvst{display:inline-flex;align-items:center;gap:6px;font-weight:700}.dvst i{width:8px;height:8px;border-radius:50%;background:#A7B2C0;display:inline-block}.dvst.on{color:#1E9E63}.dvst.on i{background:#1E9E63;box-shadow:0 0 0 3px rgba(30,158,99,.18)}.dvvis{max-height:60vh;overflow:auto}.dvb{display:flex;gap:8px;flex-shrink:0;justify-content:flex-end}@media (max-width:700px){.dvr{flex-wrap:wrap}.dvb{width:100%;justify-content:flex-start;padding-left:46px}}.dvr .nm small{white-space:normal}#devwait{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;padding:24px;background:radial-gradient(900px 500px at 85% 0%,rgba(37,184,119,.28),transparent 60%),#0A1A2B;color:#fff;overflow:auto}#devwait .dwc{width:min(420px,100%);display:grid;gap:12px;text-align:left}#devwait h1{font-size:26px;font-weight:800;margin:6px 0 0}#devwait p{color:#A9B9CA;font-size:15px;line-height:1.5;margin:0 0 8px}
 
 /* shell */
@@ -1053,7 +1219,8 @@ html:not(.dark) .hd .gl small[style]{color:#7A8797}
 .a-ob{background:#CFEAF3;color:#0E6A86}
 html.dark .a-ob{background:#123847;color:#8FD3EA}
 .ini.hp{padding:0;overflow:hidden;background:var(--soft)!important}.ini.hp img{width:100%;height:100%;object-fit:cover;display:block}
-.ai.a3 table{width:560px}.ai .lv2.ob2{background:#CFEAF3}
+.ai.a3 table{width:560px}
+.ai.a3{background:var(--ab,#E2F0D9)}.ai.a3 td{border-color:var(--abd,#9DB58C)}.ai .lv2.ob2{background:#CFEAF3}
 .tm-prof{display:grid;gap:16px;margin-bottom:16px}
 .tm-pic{display:flex;gap:16px;align-items:center}.tm-pic .ini{width:76px;height:76px;font-size:24px;flex:none}.tm-pic b{display:block;font-family:var(--fd);font-size:20px;font-weight:600}.tm-pic small{display:block;color:var(--muted);font-weight:600;font-size:12.5px;margin-top:2px}
 .tm-pb{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.tm-pb label{cursor:pointer}
@@ -1093,7 +1260,7 @@ html.dark .xs .ftag{background:#ECEFF4;color:#5A6779}
   .att3 tr.gh5 td{padding:14px 0 2px!important}
 }
 
-.ai.a3 tr.sec td{background:#1F6B45;color:#fff;font-style:normal;letter-spacing:.06em;text-transform:uppercase;font-size:14px;border-color:#1F6B45}
+.ai.a3 tr.sec td{background:var(--asec,#1F6B45);color:#fff;font-style:normal;letter-spacing:.06em;text-transform:uppercase;font-size:14px;border-color:var(--asec,#1F6B45)}
 .cdb{gap:6px}.cdb svg{width:15px;height:15px}
 .dci .dct b{display:block;font-size:13.5px}.dci .dct small{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:1px}
 .dci:not(.ok)>i{background:var(--bad)}.dci:not(.ok){background:var(--bads)}
@@ -1316,7 +1483,14 @@ async function call(fn, ...args) {
   return j.result;
 }
 /* ---------------- devices: each phone or computer has its own id (kept on the device). A login on a new device waits until the admin allows it ---------------- */
-const devId = () => { let d = ls('gt_dev'); if (!d || !/^[a-f0-9]{32}$/.test(d)) { const a = new Uint8Array(16); crypto.getRandomValues(a); d = [...a].map(x => x.toString(16).padStart(2, '0')).join(''); ls('gt_dev', d); } return d; };
+/* the id must never change on a device: kept in memory, local storage, a cookie and the tab, so a phone whose storage is full or blocked keeps the same id */
+let devMem = '';
+const devId = () => { const ok = v => v && /^[a-f0-9]{32}$/.test(v) ? v : '';
+  let d = ok(devMem) || ok(ls('gt_dev')) || ok((/(?:^|;\s*)gt_dev=([a-f0-9]{32})/.exec(document.cookie) || [])[1]) || ok((/gtdev:([a-f0-9]{32})/.exec(window.name || '') || [])[1]);
+  if (!d) { const a = new Uint8Array(16); crypto.getRandomValues(a); d = [...a].map(x => x.toString(16).padStart(2, '0')).join(''); }
+  if (d !== devMem) { devMem = d; if (ls('gt_dev') !== d) ls('gt_dev', d); try { document.cookie = 'gt_dev=' + d + ';max-age=63072000;path=/;SameSite=Lax;Secure'; } catch (e) {}
+    try { if (!/gtdev:/.test(window.name || '')) window.name = ((window.name || '') + ' gtdev:' + d).trim(); } catch (e) {} }
+  return d; };
 async function devInfo() { const i = { ua: navigator.userAgent, plat: (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '', scr: screen.width + 'x' + screen.height, touch: navigator.maxTouchPoints > 1, lang: navigator.language || '' };
   try { if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) { const h = await navigator.userAgentData.getHighEntropyValues(['model']); i.model = h.model || ''; } } catch (e) {} return i; }
 let devP = null;
@@ -1347,7 +1521,9 @@ let clockOff = 0, clockRtt = 1e9;
 function clockSync(srv, t0, t1) { const rtt = t1 - t0; if (rtt > 8000 || rtt > clockRtt + 400) return; clockRtt = Math.min(clockRtt, rtt); const off = Math.round(srv - (t0 + t1) / 2); if (Math.abs(off - clockOff) > 1500) { clockOff = off; ls('gt_clk', String(off)); } else clockOff = off; }
 const nowMs = () => Date.now() + clockOff, nowD = () => new Date(nowMs());
 window.gtClock = () => ({ offsetSec: Math.round(clockOff / 1000), ist: now(), date: istToday() }); /* to check the app's clock from the browser console */
-const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } };
+const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {
+  /* storage full: drop what can be fetched again (staff photos, cached days) and try once more */
+  if (v !== undefined && v !== null && k !== 'gt_pics' && k !== 'gt_cache') { try { localStorage.removeItem('gt_pics'); if (k !== 'gt_q') localStorage.removeItem('gt_cache'); localStorage.setItem(k, v); } catch (e2) {} } return null; } };
 clockOff = parseFloat(ls('gt_clk')) || 0;
 
 /* ---------------- constants ---------------- */
@@ -1491,6 +1667,8 @@ function prepDays() {
   [S.today, S.yday, addDays(S.today, -2)].forEach(day);
   const a = A(), ya = S.days[S.yday].att;
   if (blank(a.ebY) && !blank(ya.ebEnd)) a.ebY = ya.ebEnd;
+  /* yesterday's closing EB reading is today's opening reading (still editable) */
+  if (S.me && S.me.role === 'manager' && blank(a.ebStart) && !blank(ya.ebEnd)) { a.ebStart = ya.ebEnd; touch(S.today, 'att'); }
   if (!S.cdate || (S.cdate !== S.today && S.cdate !== S.yday)) S.cdate = S.today;
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.me && S.me.role === 'manager' && S.today && istToday() !== S.today) { S.cdate = ''; boot(); } });
@@ -1545,6 +1723,9 @@ const slotTimes = () => (S.settings.slots || ['12:00', '14:00', '17:00', '19:00'
 const slotName = key => { const i = SLOTS.findIndex(s => s[0] === key); return i < 0 ? '' : i < 4 ? slotLabel(slotTimes()[i] || '') : 'Closing'; };
 const skipped = k => !!((R().skip || {})[k]);
 const due = () => { const s = SLOTS.find(([key]) => !R().snaps[key] && !skipped(key)); return s ? s[0] : null; };
+/* a timed report opens 15 minutes before its time (2 pm opens at 1:45 pm); '' when it is open */
+const slotWait = k => { const i = SLOTS.findIndex(x => x[0] === k); if (i < 0 || i > 3 || !mgrOnly()) return ''; const t = slotTimes()[i]; if (!t) return ''; const [h, m] = t.split(':').map(Number), o = h * 60 + m - 15;
+  return istMin() < o ? t12(String(Math.floor(o / 60)).padStart(2, '0') + ':' + String(o % 60).padStart(2, '0')) : ''; };
 const mcRate = () => num(S.settings.mcRate) || 95;
 const liveCalc = () => { const r = R(); omMerge(r); const L = present(); L.forEach(p => { if (!r.rows[p.n]) r.rows[p.n] = blankRow(); }); r.list = L; r.mcAmt = String(sum(L.map(p => num((r.rows[p.n] || {}).mc))) * mcRate()); return sheetCalc(r.list, r.rows, r.mcAmt); };
 const repOf = d => (S.days[d] || {}).rep || repDef();
@@ -1704,6 +1885,10 @@ const AST = { in: ['In', 'a-in'], off: ['Week off', 'a-off'], lv: ['Leave', 'a-l
 const monthDays = () => [...Array(dim(S.today))].map((_, i) => S.today.slice(0, 8) + String(i + 1).padStart(2, '0'));
 function attSummary(n) { let w = 0, o = 0, l = 0; monthDays().filter(d => d <= S.today).forEach(d => { const a = attOf(n, d); if (a.st === 'in' || a.st === 'ob') w++; else if (a.st === 'off') o++; else if (a.st === 'lv') l++; });
   const allowed = Math.min(num(S.settings.woMax) || 4, Math.floor(w / (num(S.settings.woPer) || 6))), extra = Math.max(0, o - allowed); return { w, o, l: l + extra, allowed, extra }; }
+/* each branch's attendance pictures carry its own colours */
+const ATH = { Potheri: { bg: '#FCE7F0', bd: '#DDA0BC', sec: '#A0124F', d1: '#4A0826', acc: '#FFB8D6' }, Guduvanchery: { bg: '#E6ECFA', bd: '#A3B4DD', sec: '#34508F', d1: '#16234A', acc: '#C3D2FF' },
+  Chengalpattu: { bg: '#E2F0D9', bd: '#9DB58C', sec: '#1F6B45', d1: '#0C3322', acc: '#7EE0AE' }, Urapakkam: { bg: '#FDEBDD', bd: '#E4B08C', sec: '#A9501A', d1: '#4E2208', acc: '#FFCFA8' } };
+const athOf = b => ATH[b] || ATH.Chengalpattu;
 function attImgHTML() {
   const a = A(), ppl = people();
   const tag = (t, cls) => `<td colspan="2"><span class="lv2 ${cls || ''}">${t}</span></td>`;
@@ -1713,7 +1898,8 @@ function attImgHTML() {
   const ext = a.extra.length ? `<tr class="sec"><td>From other branch</td><td>IN</td><td>OUT</td></tr>` + a.extra.map(x => `<tr><td>${esc(x.n)} (${esc(x.from)})</td><td>${x.in ? t12(x.in) : '–'}</td><td>${x.out ? t12(x.out) : '–'}</td></tr>`).join('') : '';
   const units = !blank(a.ebStart) && !blank(a.ebEnd) ? (num(a.ebEnd) - num(a.ebStart)).toFixed(1) : '';
   const eb = `<tr class="sec"><td>EB meter</td><td>STARTING</td><td>CLOSING</td></tr><tr><td>${dDash(S.today)}</td><td>${esc(a.ebStart || '–')}</td><td>${esc(a.ebEnd || '–')}</td></tr>${units ? `<tr><td>Units used</td><td colspan="2">${units}</td></tr>` : ''}`;
-  return `<div class="ai a3"><table><tr><td colspan="3" class="tt">${esc(ME())} Attendance · ${dDash(S.today)}</td></tr>${['G', 'L', 'O', 'H'].map(grp).join('')}${ext}${eb}</table></div>`;
+  const th0 = athOf(ME());
+  return `<div class="ai a3" style="--ab:${th0.bg};--abd:${th0.bd};--asec:${th0.sec}"><table><tr><td colspan="3" class="tt">${esc(ME())} Attendance · ${dDash(S.today)}</td></tr>${['G', 'L', 'O', 'H'].map(grp).join('')}${ext}${eb}</table></div>`;
 }
 function monthImgHTML() {
   /* one picture: the day-by-day grid on top and the month totals below (present, week off, leave, total = present + week off) */
@@ -1736,8 +1922,8 @@ function monthImgHTML() {
   const th = 'padding:11px 14px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;text-align:center';
   const leg = (b, t) => `<span style="display:inline-flex;align-items:center;gap:6px;margin-left:16px">${b}${t}</span>`;
   return `<div style="width:${W}px;background:#fff;color:#0A1A2B;${F};padding:0">
-    <div style="background:linear-gradient(120deg,#0A1A2B,#123A52);color:#fff;padding:22px 24px;display:flex;justify-content:space-between;align-items:flex-end">
-      <div><div style="font-size:11px;font-weight:800;letter-spacing:.16em;color:#7EE0AE">${esc(ME()).toUpperCase()} · ATTENDANCE</div><div style="font-size:28px;font-weight:800;margin-top:4px">${monthName(S.today)} ${S.today.slice(0, 4)}</div></div>
+    <div style="background:linear-gradient(120deg,${athOf(ME()).d1},${athOf(ME()).sec});color:#fff;padding:22px 24px;display:flex;justify-content:space-between;align-items:flex-end">
+      <div><div style="font-size:11px;font-weight:800;letter-spacing:.16em;color:${athOf(ME()).acc}">${esc(ME()).toUpperCase()} · ATTENDANCE</div><div style="font-size:28px;font-weight:800;margin-top:4px">${monthName(S.today)} ${S.today.slice(0, 4)}</div></div>
       <div style="font-size:13px;font-weight:700;color:#A9B9CA">Up to ${dLabel(S.today)}</div></div>
     <div style="padding:20px 24px 8px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><div style="font-size:16px;font-weight:800">Day by day</div>
@@ -1746,7 +1932,7 @@ function monthImgHTML() {
     <div style="padding:18px 24px 24px">
       <div style="font-size:16px;font-weight:800;margin-bottom:10px">Month summary</div>
       <table style="border-collapse:separate;border-spacing:0;width:100%;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #E2E7EF">
-        <tr style="background:#0A1A2B"><td style="${th};width:60px">S.No</td><td style="${th};text-align:left">Name</td><td style="${th}">Present</td><td style="${th}">Off</td><td style="${th}">Leave</td><td style="${th}">Total</td></tr>${sum}</table>
+        <tr style="background:${athOf(ME()).sec}"><td style="${th};width:60px">S.No</td><td style="${th};text-align:left">Name</td><td style="${th}">Present</td><td style="${th}">Off</td><td style="${th}">Leave</td><td style="${th}">Total</td></tr>${sum}</table>
       <div style="font-size:12px;color:#7A8797;font-weight:600;margin-top:10px">Present includes days at another branch. Total = present + week offs. Week offs beyond the allowed number are counted as leave.</div></div></div>`;
 }
 function monthCard() {
@@ -1844,13 +2030,13 @@ VIEWS.report = () => {
   const live = S.view === 'live', snap = live ? null : r.snaps[S.view], Cc = liveCalc();
   const last = SLOTS.map(s => s[0]).filter(key => r.snaps[key]).pop();
   const chips = `<div class="slots"><button class="sl ${live ? 'on' : ''} ${d ? 'due' : ''}" data-a="view" data-v="live"><b>Live sheet</b><small>${d ? (d === 'cl' ? 'Closing next' : slotName(d) + ' next') : 'All sent'}</small></button>${SLOTS.map(([id]) => { const s = r.snaps[id], t = slotName(id);
-    return s ? `<button class="sl sent ${S.view === id ? 'on' : ''}" data-a="view" data-v="${id}"><b>${t}</b><small>✓ ${s.at}</small></button>` : skipped(id) ? `<div class="sl skp"><b>${t}</b><small>Skipped</small></div>` : `<div class="sl" style="opacity:.55"><b>${t}</b><small>${id === d ? 'Next' : 'Later'}</small></div>`; }).join('')}</div>${live ? `<div class="skrow"><span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn sm" data-a="billopen">${ic('sheet')}Fill from billing</button>${phone() ? `<button class="btn sm gh" data-a="repsheet">${ic('sheet')}${S.repSheet ? 'Easy view' : 'Sheet view'}</button>` : `<button class="btn sm gh ${S.bref ? 'on' : ''}" data-a="brefshow">${S.bref ? 'Hide billing' : 'Show billing beside the report'}</button>`}</span>${d && d !== 'cl' ? `<button class="btn sm gh" data-a="skipask" data-v="${d}">Skip the ${slotName(d)} report</button>` : ''}</div>` : ''}`;
+    return s ? `<button class="sl sent ${S.view === id ? 'on' : ''}" data-a="view" data-v="${id}"><b>${t}</b><small>✓ ${s.at}</small></button>` : skipped(id) ? `<div class="sl skp"><b>${t}</b><small>Skipped</small></div>` : `<div class="sl" style="opacity:.55"><b>${t}</b><small>${id === d ? (slotWait(id) ? 'Opens ' + slotWait(id) : 'Next') : 'Later'}</small></div>`; }).join('')}</div>${live ? `<div class="skrow"><span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn sm" data-a="billopen">${ic('sheet')}Fill from billing</button>${phone() ? `<button class="btn sm gh" data-a="repsheet">${ic('sheet')}${S.repSheet ? 'Easy view' : 'Sheet view'}</button>` : `<button class="btn sm gh ${S.bref ? 'on' : ''}" data-a="brefshow">${S.bref ? 'Hide billing' : 'Show billing beside the report'}</button>`}</span>${d && d !== 'cl' && !slotWait(d) ? `<button class="btn sm gh" data-a="skipask" data-v="${d}">Skip the ${slotName(d)} report</button>` : ''}</div>` : ''}`;
   const hx = `<div class="glass" style="margin-top:18px"><div class="gl"><small>Target</small><b>${inr(Cc.G.tgt)}</b></div><div class="gl"><small>Service sale</small><b>${inr(Cc.G.svc)}</b></div><div class="gl"><small>Net sale</small><b>${inr(Cc.net)}</b></div></div>`;
   if (!a.attDone && strictAtt()) return { eb: 'Day target sheet', title: 'Report', sub: dLabel(S.today) + ' · ' + esc(ME()), hx, body: `<section class="card"><div class="ct">Mark attendance first</div><div class="empty" style="margin:6px 0 12px">Staff who are In become the rows of the sheet.</div><button class="btn" data-a="go" data-v="att">Go to attendance</button></section>` };
   const body = `<section class="card">${chips}</section>
     ${live && phoneRep() ? repPhoneHTML() : live ? `<div class="rsplit ${S.bref ? 'on' : ''}"><div class="rmain">${sheetHTML(ME(), present(), r.rows, r.mcAmt, { edit: true, prev: last ? r.snaps[last].data : null })}</div>${S.bref ? brefHTML() : ''}</div>` : sheetHTML(ME(), snap.list || [], snap.data || {}, snap.mcAmt, { edit: false, at: 'sent ' + snap.at })}
     <section class="card"><div class="xbar" style="margin:0">${live ? `<span class="saved" id="savedmark">Saved as you type</span>` : `<span class="cs">The ${slotName(S.view)} report as it was sent.</span>`}
-      <div style="display:flex;gap:8px;flex-wrap:wrap">${live ? `<button class="btn sm gh" data-a="addother">${ic('plus')}Staff from another branch</button>` : ''}${live && mgrOnly() ? repImgBtn() : `<button class="btn sm gh" data-a="img">${ic('img')}Image for WhatsApp</button>`}${live && d && d !== 'cl' ? `<button class="btn sm" data-a="sendslot">${ic('send')}Send ${slotName(d)} report</button>` : ''}${live && d === 'cl' ? `<button class="btn sm" data-a="go" data-v="closing">Closing report</button>` : ''}</div></div><div id="gwarn"></div></section>`;
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${live ? `<button class="btn sm gh" data-a="addother">${ic('plus')}Staff from another branch</button>` : ''}${live && mgrOnly() ? repImgBtn() : `<button class="btn sm gh" data-a="img">${ic('img')}Image for WhatsApp</button>`}${live && d && d !== 'cl' ? (slotWait(d) ? `<button class="btn sm off" disabled>${ic('clock')}${slotName(d)} report opens at ${slotWait(d)}</button>` : `<button class="btn sm" data-a="sendslot">${ic('send')}Send ${slotName(d)} report</button>`) : ''}${live && d === 'cl' ? `<button class="btn sm" data-a="go" data-v="closing">Closing report</button>` : ''}</div></div><div id="gwarn"></div></section>`;
   return { eb: 'Day target sheet', title: 'Report', sub: dLabel(S.today) + ' · ' + esc(ME()), hx, body };
 };
 
@@ -2428,7 +2614,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 22;
+const APP_VER = 23;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -3030,7 +3216,7 @@ document.addEventListener('input', e => { const t = e.target, d = t.dataset;
   else if (d.acn) { (S.acN = S.acN || {})[d.acn] = t.value; } });
 document.addEventListener('change', async e => { const t = e.target, d = t.dataset; if (!S.me || S.me.role !== 'manager') return;
   if (d.dco) { const [dd, ex, n] = d.dco.split('|'), a = S.days[dd] && S.days[dd].att; if (!a || !t.value) return; if (+ex >= 0) { if (a.extra[+ex]) a.extra[+ex].out = t.value; } else { (a.att[n] = a.att[n] || { st: 'in' }).out = t.value; } touch(dd, 'att'); render(); if (document.querySelector('#layer .sh')) sheetUpdate(closeSheetHTML(dd)); }
-  else if (d.dceb) { const a = S.days[d.dceb] && S.days[d.dceb].att; if (!a || !t.value.trim()) return; a.ebEnd = t.value.trim(); touch(d.dceb, 'att'); render(); if (document.querySelector('#layer .sh')) sheetUpdate(closeSheetHTML(d.dceb)); }
+  else if (d.dceb) { const a = S.days[d.dceb] && S.days[d.dceb].att; if (!a || !t.value.trim()) return; a.ebEnd = t.value.trim(); touch(d.dceb, 'att'); if (d.dceb === S.yday && S.days[S.today] && blank(S.days[S.today].att.ebStart)) { S.days[S.today].att.ebStart = a.ebEnd; touch(S.today, 'att'); } render(); if (document.querySelector('#layer .sh')) sheetUpdate(closeSheetHTML(d.dceb)); }
   else if (d.up === 'ast' && t.files && t.files.length) { const files = [...t.files]; t.value = ''; S.acPh = S.acPh || []; toast('Uploading ' + files.length + ' photo' + (files.length > 1 ? 's' : '') + '…');
     for (const f of files) { try { const data = await shrink(f, 1400, .7), r = await call('appPhoto', S.tok, ME(), 'asset-' + ((S.assets || {}).week || S.today), 'add', data); S.photos[r.id] = data; S.acPh.push(r.id); } catch (er) { toast(er instanceof NetErr ? 'No internet. Upload again when online.' : 'A photo could not be uploaded.'); } }
     sheetUpdate(SHEETS.assetcheck()); }
@@ -3144,7 +3330,7 @@ document.addEventListener('paste', e => {
 
 /* ---------------- actions ---------------- */
 async function sendSlot() {
-  const r = R(), d = due(), w = document.getElementById('gwarn'); if (!d || d === 'cl') return;
+  const r = R(), d = due(), w = document.getElementById('gwarn'); if (!d || d === 'cl') return; if (slotWait(d)) { toast('The ' + slotName(d) + ' report opens at ' + slotWait(d)); return; }
   const Cc = liveCalc(); if (!Cc.G.svc && !Cc.G.bills) { w.innerHTML = `<div class="note n-bad" style="margin-top:12px">Type at least one staff member's sale first.</div>`; return; }
   const last = SLOTS.map(s => s[0]).filter(kk => r.snaps[kk]).pop(), prev = last ? r.snaps[last].data : null;
   const lower = prev ? present().filter(p => prev[p.n] && ['svc', 'bills'].some(f => num((r.rows[p.n] || {})[f]) < num(prev[p.n][f]))).map(p => p.n) : [];
@@ -3759,7 +3945,7 @@ document.addEventListener('click', e => { const el = e.target.closest('[data-a=a
 /* inbox: check every minute, and when the app comes back to the front */
 setInterval(() => inboxLoad(), 60000); setTimeout(() => inboxLoad(), 2500);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') inboxLoad(); });
-try { const pv = num(ls('gt_ver')); if (pv && pv < APP_VER) setTimeout(() => toast('App updated · see what is new in Inbox'), 3000); ls('gt_ver', APP_VER); } catch (e) {}
+try { const pv = num(ls('gt_ver')); if (pv && pv < APP_VER) setTimeout(() => toast('App updated to the new version'), 3000); ls('gt_ver', APP_VER); } catch (e) {}
 /* ---------------- Excel tools in every table ----------------
    Fill handle: the small square on the corner of the cell you are in. Drag it down, up or sideways to copy the cell there.
    Ctrl+D fills down, Ctrl+R fills right. Shift+arrows or Shift+click pick a block of cells: Delete clears it,
@@ -3874,164 +4060,214 @@ function xDragStart(e) { const a = document.activeElement; if (!xOk(a)) return; 
       if (d && d.src.isConnected) d.src.focus({ preventScroll: true }); xhPlace(); };
   xh.addEventListener('pointermove', mv); xh.addEventListener('pointerup', up); xh.addEventListener('pointercancel', up); }
 
-/* ======================= OWNER APP — the Green Trends owner app design, filled from the managers' reports ======================= */
+/* ======================= OWNER APP — pick a branch first, then everything about that branch ======================= */
 I.search = '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'; I.star = '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>';
 I.branch = '<path d="M3 9 5 4h14l2 5M4 9v11h16V9M9 20v-6h6v6"/><path d="M3 9h18"/>'; I.sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
 I.share = '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>'; I.moves = '<path d="M7 7h11l-3-3M17 17H6l3 3"/>';
+I.chr = '<path d="m9 6 6 6-6 6"/>'; I.chl = '<path d="m15 6-6 6 6 6"/>'; I.chd = '<path d="m6 9 6 6 6-6"/>';
 I.warn = '<path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/>'; I.info = '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>';
+I.full = '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'; I.moon = '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>';
+I.xx = '<path d="M6 6l12 12M18 6 6 18"/>'; I.grid = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
 const BSH = { Potheri: 'PO', Guduvanchery: 'GU', Chengalpattu: 'CH', Urapakkam: 'UR' };
-const WNAV = [['whome', 'Home', 'home'], ['wbranch', 'Branches', 'branch'], ['wanalysis', 'Analysis', 'chart'], ['walerts', 'Alerts', 'bell'], ['wme', 'Me', 'user']];
-const WSUB = [['wtoday', 'Today'], ['wsales', 'Sales'], ['wpl', 'P&L'], ['wexp', 'Expenses'], ['wstaff', 'Staff'], ['watt', 'Attendance'], ['wstock', 'Stock'], ['wcash', 'Cash'], ['wadv', 'Advances'], ['wmonths', 'Months']];
-const WEXP = [['wtoday', 'Today', 'sun', 'g'], ['wsheet', 'Reports', 'sheet', 'n'], ['wsales', 'Sales', 'sales', 'g'], ['wpl', 'P&L', 'pl', 'p'], ['wexp', 'Expenses', 'receipt', 'y'], ['wstaff', 'Staff', 'staff', 'p'], ['watt', 'Attendance', 'clock', 'b'], ['wstock', 'Stock', 'box', 'y'], ['wcash', 'Cash', 'cash', 'g'], ['wadv', 'Advances', 'wallet', 'n'], ['wanalysis', 'Analysis', 'chart', 'b'], ['wmonths', 'Months', 'pl', 'p']];
-const W = { wb: 'All', sb: 'Potheri', ss: null, sd: '', cb: 'Potheri', cd: '', day: {}, ph: {}, mv: null, mvk: 'all', mo: null, sk: 'svc', p: null, rv: false, q: '', d0: '' };
-const wPar = p => p === 'whome' || p === 'wanalysis' || p === 'walerts' || p === 'wme' || p === 'wsearch' ? p : 'wbranch';
-const wbr = () => W.wb === 'All' ? BR : [W.wb];
-const wName = () => W.wb === 'All' ? 'All branches' : W.wb;
+/* each branch: main colour, deep colour, soft tint */
+const BTH = { Potheri: ['#C8105F', '#6E0736', '#FCE6F0'], Guduvanchery: ['#4466C0', '#1F357A', '#E7EDFB'], Chengalpattu: ['#2F8F45', '#145028', '#E3F3E5'], Urapakkam: ['#DB6A2C', '#8A3A0E', '#FDEBDD'] };
+const ZHOME = ['#127A5A', '#08392B', '#E2F3EC'];
+const zth = b => BTH[b] || ZHOME;
+const zthv = b => { const t = zth(b); return `--c:${t[0]};--d:${t[1]};--s:${t[2]}`; };
+const W = { wb: '', rd: '', rs: null, cd: '', day: {}, ph: {}, mv: null, mvk: 'all', mo: null, sk: 'svc', p: null, q: '', stk: [], sy: {}, hp: '', fit: 1, ax: 'today' };
+const ONE = ['wbranch', 'wrep', 'wclosing'];
+const ZPAR = { whome: '', wbranch: 'whome', wcompare: 'whome', walerts: 'whome', wme: 'whome', wsearch: 'whome', wprofile: 'wstaff' };
+const zPar = p => p in ZPAR ? ZPAR[p] : (W.wb && W.wb !== 'All' ? 'wbranch' : 'wcompare');
+const wbr = () => !W.wb || W.wb === 'All' ? BR : [W.wb];
+const wName = () => !W.wb || W.wb === 'All' ? 'All branches' : W.wb;
 const wMon = () => monthName(O.all.ym + '-01') + ' ' + O.all.ym.slice(0, 4);
 const wLive = () => O.all.ym === O.all.today.slice(0, 7);
 const wDays = b => mon(b).filter(x => x.date < O.all.today);
 const wAll = () => { const by = {}; wbr().forEach(b => wDays(b).forEach(x => { const o = by[x.date] = by[x.date] || { d: x.date, net: 0, prod: 0, bills: 0, exp: 0, st: [] }; o.net += x.net || 0; o.prod += x.prod || 0; o.bills += x.bills || 0; o.exp += x.exp || 0; o.st.push(x.status); })); return Object.values(by).sort((p, q) => p.d < q.d ? -1 : 1); };
 const wHM = () => { const [h, m] = istHM(); return h * 60 + m; };
 const wDue = i => { const t = slotTimes()[i]; if (!t) return 99999; const [h, m] = t.split(':').map(Number); return h * 60 + m + (num(S.settings.lateMin) || 30); };
-function wSlot(b, d, id, i) { const day = dayOf(b, d), sn = (day.rep || {}).snaps || {}, x = sn[id];
+const SLB = ['12 pm', '2 pm', '5 pm', '7 pm', 'Closing'];
+const zSl = i => i < 4 ? slotName(SLOTS[i][0]) : 'Closing';
+/* a day's data: today and yesterday come with the app; other days load once */
+function wLoadDay(b, d) { const k2 = b + '|' + d, x = dayOf(b, d); if (x.rep || x.clo || x.att || W.day[k2]) return; W.day[k2] = 'loading'; call('appDay', S.tok, b, d).then(r => { W.day[k2] = r || {}; render(); }).catch(e => { W.day[k2] = { err: e.message }; render(); }); }
+const zDay = (b, d) => { const x = dayOf(b, d); if (x.rep || x.clo || x.att) return x; const y = W.day[b + '|' + d]; return y && y !== 'loading' ? y : {}; };
+const zSnaps = (b, d) => (zDay(b, d).rep || {}).snaps || {};
+function wSlot(b, d, id, i) { const day = zDay(b, d), sn = (day.rep || {}).snaps || {}, x = sn[id];
   if (x) { const c = snapCalc(x); return { st: 'ok', net: c.net, bills: c.G.bills, at: x.at }; }
   if (((day.rep || {}).skip || {})[id]) return { st: 'skip' };
   if (d < O.all.today || (i < 4 && wHM() > wDue(i))) return { st: id === 'cl' && d === O.all.today ? 'wait' : 'miss' };
   return { st: 'wait' }; }
 const wTodayNet = b => { const s = lastSnap(b, O.all.today); return s ? snapCalc(s).net : 0; };
-const wMoney = (v, cls) => W.rv ? `<span class="${cls || ''}">${v}</span>` : `<span class="owrv"><span class="dots">••••••</span><button class="owtap" data-a="wrv">${ic('eye')}Tap to view</button></span>`;
-const wcir = b => b === 'All' ? `<span class="wcir all">All</span>` : `<span class="wcir" style="--c:${BCOL[b]}">${BSH[b]}</span>`;
-const wtile = (i, c) => `<span class="owtile c-${c}">${ic(i)}</span>`;
-const wch = (i, c, t, r) => `<div class="owch">${wtile(i, c)}<div class="wt">${t}</div>${r ? `<div class="wr">${r}</div>` : ''}</div>`;
 const wpct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const zk = n => '₹' + k(Math.max(0, n || 0));
+const zm = v => v ? '−' + inr(v).slice(1) : '0';
+const zsgn = v => v === null || v === undefined ? '–' : v === 0 ? '0' : (v > 0 ? '+' : '−') + inr(Math.abs(v)).slice(1);
+/* ---------- small parts ---------- */
+const TINT = { g: ['#E2F3EC', '#127A5A'], b: ['#E7EDFB', '#3557B7'], p: ['#FCE6F0', '#B8155F'], y: ['#FDF1DA', '#9A6200'], v: ['#EEE9FB', '#6243B8'], t: ['#DDF2F1', '#0D7470'], r: ['#FBE7E4', '#B4362B'], n: ['#ECEFF4', '#33445A'] };
+const zi = (i, t, cls) => { const c = TINT[t] || TINT.n; return `<span class="zi ${cls || ''}" style="background:${c[0]};color:${c[1]}">${ic(i)}</span>`; };
+const zbav = (b, cls) => `<span class="zbav ${cls || ''}" style="${zthv(b)}">${BSH[b] || 'All'}</span>`;
+const zini = (n, b) => { const t = zth(b); return `<span class="zini" style="background:${t[2]};color:${t[0]}">${esc(ini(n))}</span>`; };
+const zrow = (at, lead, t, s, r, rs, cls) => { const tag = at ? 'button' : 'div'; return `<${tag} class="zr ${cls || ''}" ${at || ''}>${lead || ''}<span class="zx"><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span>${r !== undefined && r !== '' ? `<span class="zv">${r}${rs ? `<small>${rs}</small>` : ''}</span>` : ''}${at ? `<span class="zchv">${ic('chr')}</span>` : ''}</${tag}>`; };
+const zsec = (t, more, body) => `<section class="zsec"><div class="zsh"><h2>${t}</h2>${more || ''}</div>${body}</section>`;
+const zmore = (at, t) => `<button class="zmore" ${at}>${t}${ic('chr')}</button>`;
+const zk4 = L => `<div class="zk4">${L.map(([l, v, c]) => `<div class="zkc"><small>${l}</small><b class="${c || ''}">${v}</b></div>`).join('')}</div>`;
+const zempty = t => `<div class="zempty">${t}</div>`;
+const zspin = () => '<div class="spin dk" style="margin:28px auto"></div>';
+const zseg = (L, cur, act) => `<div class="zseg">${L.map(([v, t]) => `<button class="${cur === v ? 'on' : ''}" data-a="${act}" data-v="${v}">${t}</button>`).join('')}</div>`;
+const zchips = (L, cur, act) => `<div class="zchips">${L.map(([v, t]) => `<button class="zchip ${cur === v ? 'on' : ''}" data-a="${act}" data-v="${v}">${t}</button>`).join('')}</div>`;
+const zbar = (p, col) => `<span class="zpb"><i style="width:${Math.max(0, Math.min(100, p))}%;${col ? 'background:' + col : ''}"></i></span>`;
+/* the five report times of a branch as a ring around its circle */
+function zring(b, d) { const L = SLOTS.map(([id], i) => wSlot(b, d, id, i)), C = { ok: '#1FA36A', miss: '#F0A030', skip: '#B7C0CC', wait: 'rgba(15,27,45,.10)' };
+  const r = 30, c = 2 * Math.PI * r, seg = c / 5, gap = 4;
+  return `<svg class="zrg" viewBox="0 0 68 68" aria-hidden="true">${L.map((x, i) => `<circle cx="34" cy="34" r="${r}" fill="none" stroke="${C[x.st]}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${seg - gap} ${c - seg + gap}" stroke-dashoffset="${-(i * seg) + c / 4}"/>`).join('')}</svg>`; }
+const zdot = st => `<span class="zd s-${st}">${st === 'ok' ? ic('check') : st === 'miss' ? '!' : st === 'skip' ? '–' : ''}</span>`;
+/* every branch × every report time for one day */
+function zMatrix(d) { return `<div class="zmx"><div class="zmr zmh"><span></span>${SLB.map(t => `<span>${t === 'Closing' ? 'Close' : t}</span>`).join('')}</div>${BR.map(b => `<button class="zmr" data-a="wrepgo" data-b="${b}" data-d="${d}"><span class="zmb"><i style="background:${zth(b)[0]}"></i><span>${b}</span></span>${SLOTS.map(([id], i) => zdot(wSlot(b, d, id, i).st)).join('')}</button>`).join('')}</div>`; }
 /* ---------- charts ---------- */
 function wSmooth(pts) { if (pts.length < 2) return pts.length ? `M${pts[0][0]} ${pts[0][1]}` : ''; let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
   for (let i = 0; i < pts.length - 1; i++) { const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
     d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`; } return d; }
-function wArea(vals, labels, col, h) { col = col || '#CF0165'; h = h || 190; if (!vals.length) return '<div class="owempty">Shows here once days are closed.</div>';
-  const Wd = 640, mx = Math.max(...vals) * 1.12 || 1, sx = i => 6 + i * (Wd - 12) / Math.max(1, vals.length - 1), sy = v => h - 28 - v / mx * (h - 44), pts = vals.map((v, i) => [sx(i), sy(v)]), line = wSmooth(pts), id = 'g' + Math.random().toString(36).slice(2, 7);
-  return `<svg viewBox="0 0 ${Wd} ${h}" style="width:100%;height:auto;display:block" role="img" aria-label="Chart"><defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
-    <path d="${line} L${pts[pts.length - 1][0]} ${h - 28} L${pts[0][0]} ${h - 28} Z" fill="url(#${id})"/><path d="${line}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round"/>${vals.length === 1 ? `<circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="5" fill="${col}"/>` : ''}
-    <text x="6" y="${h - 6}" font-size="12" font-weight="700" fill="#5A6779">${labels[0] || ''}</text><text x="${Wd - 6}" y="${h - 6}" font-size="12" font-weight="700" fill="#5A6779" text-anchor="end">${labels[labels.length - 1] || ''}</text></svg>`; }
-const wBars = (items, cls) => { const mx = Math.max(1, ...items.map(x => x.v)); return `<div class="owbars ${cls || ''}">${items.map(x => `<div class="bw" title="${esc(x.t || '')}"><div class="b" style="height:${Math.max(2, x.v / mx * 100)}%;background:${x.c || '#7E9BD9'}"></div>${x.l !== undefined ? `<small>${x.l}</small>` : ''}</div>`).join('')}</div>`; };
+function wArea(vals, labels, col, h) { col = col || zth(W.wb)[0]; h = h || 170; if (!vals.length) return zempty('Shows here once days are closed.');
+  const Wd = 640, mx = Math.max(...vals) * 1.12 || 1, sx = i => 8 + i * (Wd - 16) / Math.max(1, vals.length - 1), sy = v => h - 30 - v / mx * (h - 46), pts = vals.map((v, i) => [sx(i), sy(v)]), line = wSmooth(pts), id = 'g' + Math.random().toString(36).slice(2, 7);
+  return `<svg class="zch" viewBox="0 0 ${Wd} ${h}" role="img" aria-label="Chart"><defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+    <path d="${line} L${pts[pts.length - 1][0]} ${h - 30} L${pts[0][0]} ${h - 30} Z" fill="url(#${id})"/><path d="${line}" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round"/><circle cx="${pts[pts.length - 1][0]}" cy="${pts[pts.length - 1][1]}" r="6" fill="#fff" stroke="${col}" stroke-width="3"/>
+    <text x="8" y="${h - 6}" font-size="17" font-weight="600" fill="#8A94A3">${labels[0] || ''}</text><text x="${Wd - 8}" y="${h - 6}" font-size="17" font-weight="600" fill="#8A94A3" text-anchor="end">${labels[labels.length - 1] || ''}</text></svg>`; }
+const wBars = (items, cls) => { const mx = Math.max(1, ...items.map(x => x.v)); return `<div class="zbars ${cls || ''}">${items.map(x => `<div class="bw" title="${esc(x.t || '')}"><div class="b" style="height:${Math.max(3, x.v / mx * 100)}%;background:${x.c || '#9FB3E6'}"></div>${x.l !== undefined ? `<small>${x.l}</small>` : ''}</div>`).join('')}</div>`; };
 function wDonut(parts, center, sub) { const tot = sum(parts.map(p => p.v)) || 1, R = 15.9155; let off = 0;
-  return `<div class="owdonut"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="${R}" fill="none" stroke="#EEF1F6" stroke-width="4.2"/>${parts.map(p => { const L = p.v / tot * 100, s = `<circle cx="18" cy="18" r="${R}" fill="none" stroke="${p.c}" stroke-width="4.2" stroke-dasharray="${L} ${100 - L}" stroke-dashoffset="${-off}"/>`; off += L; return s; }).join('')}</svg><div class="c"><div><b>${center}</b><small>${sub || ''}</small></div></div></div>`; }
-/* ---------- shell ---------- */
-function wHead(o) { const al = (O.all.alerts || []).length;
-  return `<header class="owh ${o.pink ? 'pk' : ''}"><span class="owring"></span><div class="owin"><div class="owtop">${o.cir ? wcir(o.cir) : ''}<div class="tt">${o.gr ? `<div class="owgr">${o.gr}</div>` : ''}${o.eb ? `<div class="oweb">${o.eb}</div>` : ''}<div class="owtitle">${o.title}</div>${o.sub ? `<div class="owsub">${o.sub}</div>` : ''}</div>
-    <div class="owic"><button class="owcb" data-a="wgo" data-v="walerts" aria-label="Alerts">${ic('bell')}${al ? '<span class="wdot"></span>' : ''}</button><button class="owcb owavb" data-a="wgo" data-v="wme" aria-label="Account">${esc(ini(S.me.name || 'JT'))}</button></div></div>
-    ${o.chips ? `<div class="owchips">${(o.chips === 'b' ? BR : ['All'].concat(BR)).map(b => `<button class="owchip ${(o.key ? W[o.key] : W.wb) === b ? 'on' : ''}" data-a="wpick" data-k="${o.key || 'wb'}" data-v="${b}">${b === 'All' ? '<span class="pie"></span>All' : `<i style="background:${BCOL[b]}"></i>${b}`}</button>`).join('')}${o.month ? wMonSel() : ''}</div>` : ''}
-    ${o.k ? `<div class="owk">${o.k.map(x => `<div class="owkc"><small>${x[0]}</small><b class="${x[2] || ''}">${x[1]}</b></div>`).join('')}</div>` : ''}${o.extra || ''}</div></header>`; }
-function wMonSel() { const L = (W.mo || []).map(x => x.ym), cur = O.all.today.slice(0, 7); const ms = [...new Set(L.concat([cur, O.all.ym]))].sort().reverse();
-  return `<label class="owmon">${ic('cal')}<select data-wmon="1" aria-label="Month">${ms.map(m => `<option value="${m}" ${m === O.all.ym ? 'selected' : ''}>${monthName(m + '-01')} ${m.slice(0, 4)}</option>`).join('')}</select></label>`; }
+  return `<div class="zdn"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="${R}" fill="none" stroke="#EDF0F4" stroke-width="3.6"/>${parts.map(p => { const L = p.v / tot * 100, s = `<circle cx="18" cy="18" r="${R}" fill="none" stroke="${p.c}" stroke-width="3.6" stroke-dasharray="${L} ${100 - L}" stroke-dashoffset="${25 - off}"/>`; off += L; return s; }).join('')}</svg><div class="c"><b>${center}</b><small>${sub || ''}</small></div></div>`; }
+const zhbars = L => { const mx = Math.max(1, ...L.map(x => Math.abs(x.v))); return `<div class="zhb">${L.map(x => `<div class="zhbr"><div class="zhbt"><span><i style="background:${x.c}"></i>${x.t}</span><b>${x.s || inr(x.v)}</b></div>${zbar(Math.abs(x.v) / mx * 100, x.c)}</div>`).join('')}</div>`; };
+/* ---------- the header: back, title (tap to change branch), alerts and profile ---------- */
+function zHead(o) { const al = (O.all.alerts || []).length, back = !o.home;
+  const bell = `<button class="zib" data-a="wgo" data-v="walerts" aria-label="Alerts">${ic('bell')}${al ? '<span class="zdt"></span>' : ''}</button>`, me = `<button class="zme" data-a="wgo" data-v="wme" aria-label="Profile">${esc(ini(S.me.name || 'JT'))}</button>`;
+  const sw = o.sw ? `<button class="zbsw" data-a="wbsw" data-all="${o.sw === 'all' ? 1 : ''}">${W.wb && W.wb !== 'All' ? `<i style="background:${zth(W.wb)[0]}"></i>` : ''}${esc(wName())}${ic('chd')}</button>` : '';
+  return `<header class="zh ${o.lift ? 'lift' : ''}"><div class="zin"><div class="zbar">${back ? `<button class="zib" data-a="wback" aria-label="Back">${ic('chl')}</button>` : `<img class="zlogo" src="${LOGO}" alt="Green Trends">`}
+    <div class="zbt">${o.title ? `<b>${o.title}</b>` : ''}${sw || (o.sub ? `<small>${o.sub}</small>` : '')}</div><div class="zbr">${o.noBell ? '' : bell}${o.noMe ? '' : me}</div></div>${o.hero || ''}${o.month ? `<div class="zhm">${zMonSel()}</div>` : ''}</div></header>`; }
+const zHero = (small, big, chips, cls) => `<div class="zhero ${cls || ''}"><small>${small}</small><div class="zbig">${big}</div>${chips && chips.length ? `<div class="zhk">${chips.map(c => `<span>${c}</span>`).join('')}</div>` : ''}</div>`;
+const zMonSel = () => { const L = (W.mo || []).map(x => x.ym), cur = O.all.today.slice(0, 7), ms = [...new Set(L.concat([cur, O.all.ym]))].sort().reverse();
+  return `<label class="zmon">${ic('cal', 15)}<span>${monthName(O.all.ym + '-01')} ${O.all.ym.slice(0, 4)}</span><select data-wmon="1" aria-label="Month">${ms.map(m => `<option value="${m}" ${m === O.all.ym ? 'selected' : ''}>${monthName(m + '-01')} ${m.slice(0, 4)}</option>`).join('')}</select>${ic('chd', 14)}</label>`; };
 const WV = {};
 function renderOwner() {
   const app = document.getElementById('app'); if (!WV[S.page]) S.page = 'whome';
-  if (!W.mo && !W.moBusy) { W.moBusy = 1; call('appMonths', S.tok).then(r => { W.mo = r; }).catch(() => { W.mo = []; }); }
-  const y = window.scrollY, same = W.lastP === S.page, html = WV[S.page](), par = wPar(S.page), al = (O.all.alerts || []).length; W.lastP = S.page; ls('gt_page', S.page);
-  app.innerHTML = `<div class="ow"><aside class="owside"><div class="owbrand"><span class="owgt">GT</span><div><b>Green <span>Trends</span></b><small>Owner · view only</small></div></div>
-    ${WNAV.map(([id, t, i]) => `<button class="owi ${par === id ? 'on' : ''}" data-a="wgo" data-v="${id}">${ic(i)}${t}${id === 'walerts' && al ? `<span class="nb">${al}</span>` : ''}</button>${id === 'wbranch' ? WSUB.map(([s, n]) => `<button class="ows ${S.page === s || (s === 'wtoday' && (S.page === 'wsheet' || S.page === 'wclosing')) || (s === 'wstaff' && S.page === 'wprofile') ? 'on' : ''}" data-a="wgo" data-v="${s}">${n}</button>`).join('') : ''}`).join('')}
-    <button class="owacc" data-a="wgo" data-v="wme"><span class="owav">${esc(ini(S.me.name || 'JT'))}</span><span><b>${esc(S.me.name || 'JJ Traders')}</b><small>Owner · view only</small></span></button></aside>
-    <main class="owm">${O.mirror ? `<div class="asbar"><span>${ic('eye', 15)} The owner's screen</span><button class="btn sm" data-a="mirroroff">Back</button></div>` : ''}${html}</main>
-    <nav class="ownav">${WNAV.map(([id, t, i]) => `<button class="${par === id ? 'on' : ''}" data-a="wgo" data-v="${id}">${ic(i)}${t}${id === 'walerts' && al ? '<span class="wdot"></span>' : ''}</button>`).join('')}</nav></div>`;
-  window.scrollTo(0, same ? y : 0);
+  if (ONE.includes(S.page) && (!W.wb || W.wb === 'All')) { if (S.page === 'wbranch') S.page = W.wb === 'All' ? 'wcompare' : 'whome'; else W.wb = W.wb === 'All' ? 'Potheri' : W.wb || 'Potheri'; }
+  if (!W.mo && !W.moBusy) { W.moBusy = 1; call('appMonths', S.tok).then(r => { W.mo = r; if (['wmonths', 'wsales', 'wexp', 'wstaff', 'watt', 'wcash', 'wadv'].includes(S.page)) render(); }).catch(() => { W.mo = []; }); }
+  const same = W.lastP === S.page, y = same ? window.scrollY : (W.pop ? W.sy[S.page] || 0 : 0); if (W.lastP && !same) W.sy[W.lastP] = window.scrollY;
+  if (S.me.role === 'owner' && !O.mirror && W.hp !== S.page) { try { if (W.hp && !W.pop) { history.pushState({ w: S.page }, ''); W.stk.push(W.hp); } else history.replaceState({ w: S.page }, ''); } catch (x) {} W.hp = S.page; } W.pop = 0;
+  const html = WV[S.page](); W.lastP = S.page; ls('gt_page', S.page);
+  const home = ['whome', 'wcompare', 'walerts', 'wme', 'wsearch'].includes(S.page), pb = S.page === 'wprofile' ? (S.staff.find(x => x.id === W.p) || {}).branch : W.wb;
+  app.innerHTML = `<div class="ow" style="${zthv(home || !pb || pb === 'All' ? '' : pb)}">${O.mirror ? `<div class="asbar"><span>${ic('eye', 15)} The owner's screen</span><button class="btn sm" data-a="mirroroff">Back</button></div>` : ''}${html}</div>`;
+  window.scrollTo({ top: y, left: 0, behavior: 'instant' });
 }
-/* ---------- home ---------- */
+window.addEventListener('popstate', e => { if (!S.me || S.me.role !== 'owner' || O.mirror || !isOffice()) return; const p = e.state && e.state.w; closeSheet(); if (!p || !WV[p]) return; W.stk.pop(); W.pop = 1; W.hp = p; S.page = p; render(); });
+/* ---------- home: pick a branch ---------- */
 WV.whome = () => {
-  const tot = sum(BR.map(wTodayNet)), last = BR.map(b => lastSnap(b, O.all.today)).filter(Boolean).map(x => x.at), yd = O.all.yday;
-  const stDot = b => { const L = SLOTS.map(([id], i) => wSlot(b, O.all.today, id, i)); return L.some(x => x.st === 'miss') ? '#F4A51C' : L.some(x => x.st === 'ok') ? '#1E9E63' : ''; };
-  const fy = [`<button data-a="wnight">${wtile('spark', 'n')}<span><b>Night summary · ${dLabel(yd)}</b><small>Share as image</small></span></button>`];
-  BR.forEach(b => SLOTS.forEach(([id], i) => { if (fy.length < 3 && wSlot(b, O.all.today, id, i).st === 'miss' && id !== 'cl') fy.push(`<button class="wwarn" data-a="wsheet" data-b="${b}" data-v="">${wtile('warn', 'y')}<span><b>${b} · ${slotName(id)} report missing</b><small>Not sent yet</small></span></button>`); }));
-  (O.all.alerts || []).slice(0, 3 - fy.length).forEach(a => fy.push(`<button data-a="wgo" data-v="walerts">${wtile('info', 'b')}<span><b>${esc(a.text)}</b><small>${esc(a.ts)}</small></span></button>`));
-  return wHead({ gr: 'Good ' + (greet().split(',')[0].split(' ')[1] || 'day'), title: 'JJ Traders', extra: `<button class="owsearch" data-a="wgo" data-v="wsearch">${ic('search')}Search staff, branch, product, expense</button>
-    <div class="owhero"><small>Today across 4 branches</small>${W.rv ? `<b>${inr(tot)}</b><div class="u">${last.length ? 'Updated ' + last.sort().pop() : 'No report yet today'}</div>` : `<div style="margin-top:14px"><span class="owrv"><span class="dots" style="font-size:22px">••••••</span><button class="owtap" data-a="wrv">${ic('eye')}Tap to view</button></span></div>`}</div>` })
-    + `<div class="owc"><section class="owcard"><div class="owch"><div class="wt">Branches</div><button class="wr" style="color:#1E9E63" data-a="wpickgo" data-v="All" data-p="wbranch">Compare all</button></div><div class="owbc">${['All'].concat(BR).map(b => `<button data-a="wpickgo" data-v="${b}" data-p="wbranch">${wcir(b)}${b !== 'All' && stDot(b) ? `<span class="wst" style="background:${stDot(b)}"></span>` : ''}${b === 'All' ? 'All' : b}</button>`).join('')}</div></section>
-    <div class="owsh">Explore</div><div class="owexp">${WEXP.map(([p, t, i, c]) => `<button data-a="wgo" data-v="${p}">${wtile(i, c)}${t}</button>`).join('')}</div>
-    <div class="owsh">For you</div><div class="owfy">${fy.join('')}</div></div>`;
+  const hr = istHM()[0], hi = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening', td = O.all.today;
+  const tot = sum(BR.map(wTodayNet)), last = BR.map(b => lastSnap(b, td)).filter(Boolean).map(x => x.at), sentB = BR.filter(b => lastSnap(b, td)).length;
+  const fy = []; BR.forEach(b => SLOTS.forEach(([id], i) => { if (fy.length < 3 && id !== 'cl' && wSlot(b, td, id, i).st === 'miss') fy.push(zrow(`data-a="wrepgo" data-b="${b}" data-d="${td}"`, zi('warn', 'y', 'sm'), b, `${zSl(i)} report not sent yet`, '')); }));
+  (O.all.alerts || []).slice(0, Math.max(0, 4 - fy.length)).forEach(a => fy.push(zrow('data-a="wgo" data-v="walerts"', a.b && BTH[a.b] ? zbav(a.b, 'sm') : zi('info', 'b'), esc(a.text), esc(a.ts), '', '', 'w')));
+  return zHead({ home: 1, lift: 1, hero: `<div class="zgreet"><small>${hi}</small><b>${esc((S.me.name || 'Welcome').split(' ')[0])}</b></div><button class="zsrch" data-a="wgo" data-v="wsearch">${ic('search')}<span>Search staff, product or expense</span></button>` })
+    + `<main class="zs"><div class="zin"><button class="zlift" data-a="wpickgo" data-v="All" data-p="wcompare"><span class="zx"><small>All branches · today so far</small><b class="zbig2">${inr(tot)}</b><small>${sentB ? sentB + ' of 4 branches reported · last ' + last.sort().pop() : 'No report yet today'}</small></span><span class="zcta">${ic('chart')}<span>Compare</span></span></button>
+    ${zsec('Choose a branch', '', `<div class="zbrs">${BR.map(b => `<button data-a="wpickgo" data-v="${b}" data-p="wbranch"><span class="zrw">${zring(b, td)}${zbav(b)}</span><b>${b}</b><small>${zk(wTodayNet(b))}</small></button>`).join('')}</div>`)}
+    ${zsec('Today\'s reports', `<span class="zlg">${zdot('ok')}Sent ${zdot('miss')}Missing</span>`, `<div class="zbox">${zMatrix(td)}</div>`)}
+    ${zsec('Quick look', '', `<div class="zgrid">${[['wnight', '', 'moon', 'v', 'Last night'], ['wpickgo', 'wcompare', 'chart', 'b', 'Compare'], ['wpickgo', 'wpl', 'pl', 'g', 'P&L'], ['wpickgo', 'wstaff', 'staff', 'p', 'Staff']].map(([a, p, i, t, l]) => `<button data-a="${a}" ${p ? `data-v="All" data-p="${p}"` : ''}>${zi(i, t)}<span>${l}</span></button>`).join('')}</div>`)}
+    ${fy.length ? zsec('For you', zmore('data-a="wgo" data-v="walerts"', 'All alerts'), `<div class="zl">${fy.join('')}</div>`) : ''}</div></main>`;
 };
-/* ---------- branch overview ---------- */
-WV.wbranch = () => {
-  const days = wAll(), month = sum(days.map(x => x.net + x.prod)), tdy = sum(wbr().map(wTodayNet)), one = W.wb !== 'All', b = W.wb;
-  const slots = one ? `<div class="owslots">${SLOTS.map(([id], i) => { const s = wSlot(b, O.all.today, id, i); return `<button class="owsl ${s.st === 'ok' ? 'wok' : s.st === 'miss' ? 'wms' : ''}" data-a="wsheet" data-b="${b}" data-v="${id}"><b>${slotName(id)}</b><small>${s.st === 'ok' ? '✓ ' + s.at : s.st === 'miss' ? 'Missing' : s.st === 'skip' ? 'Skipped' : 'Waiting'}</small>${s.st === 'ok' ? `<b style="font-size:14px;margin-top:4px">${inr(s.net)}</b>` : ''}</button>`; }).join('')}</div>` : wGrid(O.all.today);
-  const ontime = one && !SLOTS.some(([id], i) => wSlot(b, O.all.today, id, i).st === 'miss');
-  const att = (() => { let i = 0, o = 0, l = 0; wbr().forEach(bb => { const a = ((dayOf(bb, O.all.today).att || {}).att) || {}; Object.values(a).forEach(x => { if (x.st === 'in') i++; else if (x.st === 'off') o++; else if (x.st === 'lv') l++; }); }); return `${i} in today · ${o} week off · ${l} leave`; })();
-  const exT = sum(wbr().map(bb => exStats(bb).net)), adv = []; wbr().forEach(bb => mon(bb).forEach(x => (x.adv || []).forEach(a => adv.push(a))));
-  const brd = wBoard(), low = S.stock.filter(x => wbr().includes(x.branch) && x.pid && x.c > 0 && x.c <= 1).length;
-  const pl = wPL();
-  return wHead({ cir: b, eb: 'Branch', title: wName(), chips: 'a', pink: one && b === 'Potheri', k: [['Today so far', inr(tdy)], ['This month', lk(month)], ['Profit · month', pl.profit === null ? '–' : wMoney(lk(pl.profit))]] })
-    + `<div class="owc"><section class="owcard">${wch('sun', 'g', 'Today', one ? `<span class="owpill ${ontime ? 'wpg' : 'wpa'}">${ontime ? '✓ On time' : 'Report missing'}</span>` : '<span>Tap a cell to open the sheet</span>')}${one ? slots : `<div class="owx">${slots}</div>`}</section>
-    <div class="owg21"><div class="owcard" role="button" tabindex="0" style="text-align:left;cursor:pointer" data-a="wgo" data-v="wsales">${wch('sales', 'g', 'Sales', '›')}<div class="num" style="font:700 30px Outfit">${inr(month)}</div><div class="cs" style="margin:2px 0 8px">${days.length} days closed · ${wMon()}</div>${wArea(days.map(x => x.net + x.prod), days.length ? [dnum(days[0].d) + ' ' + monthName(days[0].d).slice(0, 3), dnum(days[days.length - 1].d) + ' ' + monthName(days[0].d).slice(0, 3)] : [])}</div>
-      <div class="owcard" role="button" tabindex="0" style="text-align:left;cursor:pointer" data-a="wgo" data-v="wpl">${wch('pl', 'p', 'P&L', '›')}<div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">${wDonut(pl.sales && pl.profit !== null && W.rv ? [{ v: Math.max(0, pl.profit), c: '#1E9E63' }, { v: Math.max(0, pl.sales - pl.profit), c: '#E2E7EF' }] : [], W.rv && pl.sales && pl.profit !== null ? wpct(pl.profit, pl.sales) + '%' : '••%', W.rv ? 'margin' : 'Tap to view')}<div><div class="cs">Costs</div><div style="font:700 22px Outfit">${pl.costs === null ? '–' : lk(pl.costs)}</div><div class="cs" style="margin-top:8px">Profit</div>${pl.profit === null ? '<b>–</b>' : wMoney(lk(pl.profit))}</div></div></div></div>
-    <div class="owg3">${[['wexp', 'receipt', 'y', 'Expenses', inr(sum(days.map(x => x.exp))) + ' this month'], ['watt', 'clock', 'b', 'Attendance', att], ['wcash', 'cash', 'g', 'Cash', 'Net ' + (exT >= 0 ? '+' : '−') + inr(Math.abs(exT))],
-      ['wstaff', 'staff', 'p', 'Staff', S.staff.filter(x => wbr().includes(x.branch)).length + ' staff' + (brd[0] && brd[0].svc ? ' · ' + brd[0].n + ' leads' : '')], ['wstock', 'box', 'y', 'Stock', 'Running low: ' + low], ['wadv', 'wallet', 'n', 'Advances', inr(sum(adv.map(a => a.a))) + ' to ' + new Set(adv.map(a => a.n)).size + ' staff']]
-      .map(([p, i, c, t, s]) => `<button class="owrow" data-a="wgo" data-v="${p}">${wtile(i, c)}<span><b>${t}</b><small>${s}</small></span><span class="wchv">›</span></button>`).join('')}</div></div>`;
-};
-/* ---------- today: reports grid ---------- */
-function wGrid(d) { return `<div class="owgrid"><span></span>${SLOTS.map(([id]) => `<span class="wgh">${slotName(id)}</span>`).join('')}${wbr().map(b => `<span class="bn"><i style="width:9px;height:9px;border-radius:50%;background:${BCOL[b]}"></i>${b}</span>${SLOTS.map(([id], i) => { const s = wSlot(b, d, id, i);
-  return s.st === 'ok' ? `<button class="owcell wok" data-a="wsheet" data-b="${b}" data-v="${id}" data-d="${d}"><b>${inr(s.net)}</b><small>${s.bills} bills · ${s.at}</small></button>` : s.st === 'miss' ? `<div class="owcell wms"><b style="color:#B4362B;font-size:14px">⚠ Missing</b><small>Due ${id === 'cl' ? 'tonight' : slotName(id)}</small></div>` : `<div class="owcell">${s.st === 'skip' ? 'Skipped' : 'Waiting'}</div>`; }).join('')}`).join('')}</div>`; }
-WV.wtoday = () => { const d = W.d0 === O.all.yday ? O.all.yday : O.all.today, L = wbr().flatMap(b => SLOTS.map(([id], i) => wSlot(b, d, id, i))), net = sum(wbr().map(b => { const s = lastSnap(b, d); return s ? snapCalc(s).net : 0; }));
-  return wHead({ cir: W.wb, eb: (d === O.all.today ? 'Today · ' : 'Yesterday · ') + dLabel(d), title: wName(), chips: 'a', k: [['Net so far', inr(net)], ['Reports in', L.filter(x => x.st === 'ok').length + ' of ' + L.length], ['Missing', L.filter(x => x.st === 'miss').length, L.some(x => x.st === 'miss') ? 'wam' : '']] })
-    + `<div class="owc"><section class="owcard">${wch('sheet', 'n', 'Reports', `<span class="owseg" style="margin:0">${[[O.all.today, 'Today'], [O.all.yday, 'Yesterday']].map(([v, t]) => `<button class="${d === v ? 'on' : ''}" data-a="wday0" data-v="${v}">${t}</button>`).join('')}</span>`)}<div class="owx">${wGrid(d)}</div></section>
-    <section class="owcard">${wch('sales', 'g', d === O.all.today ? 'Today so far' : 'Yesterday')}${wBars(wbr().map(b => { const s = lastSnap(b, d); return { v: s ? snapCalc(s).net : 0, c: BCOL[b], l: b, t: b }; }))}</section></div>`; };
-/* ---------- report sheet ---------- */
-WV.wsheet = () => { const b = W.sb, d = W.sd || O.all.today, sn = snapsOf(b, d), keys = SLOTS.map(s => s[0]).filter(id => sn[id]); if (!keys.includes(W.ss)) W.ss = keys[keys.length - 1] || null; const x = W.ss ? sn[W.ss] : null, c = x ? snapCalc(x) : null;
-  return wHead({ cir: b, eb: 'Report sheet · ' + dLabel(d), title: b, chips: 'b', key: 'sb', k: [['Latest', c ? inr(c.net) : '–'], ['Reports in', keys.length + ' of 5'], ['Bills', c ? c.G.bills : '–']] })
-    + `<div class="owc"><section class="owcard"><div class="owseg">${SLOTS.map(([id], i) => { const s = wSlot(b, d, id, i); return `<button class="${W.ss === id ? 'on' : ''}" ${sn[id] ? `data-a="wss" data-v="${id}"` : 'disabled style="opacity:.55"'}>${slotName(id)} <small style="font-weight:700;opacity:.8">${s.st === 'ok' ? '✓ ' + s.at : s.st === 'miss' ? 'missing' : 'waiting'}</small></button>`; }).join('')}</div>
-    ${x ? `<div class="owsheet">${sheetHTML(b, x.list || [], x.data || {}, x.mcAmt, { edit: false, at: 'sent ' + x.at, date: d })}</div><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap"><button class="owtap" data-a="wclo" data-b="${b}" data-d="${d}">${ic('receipt')}Closing report</button><button class="owtap" data-a="wsheetimg">${ic('share')}Share as image</button></div>` : '<div class="owempty">No report sent yet.</div>'}</section></div>`; };
+/* ---------- one branch ---------- */
+const ZACT = [['wrep', 'sheet', 'b', 'Reports'], ['wclosing', 'wallet', 'p', 'Closing'], ['wsales', 'sales', 'g', 'Sales'], ['wpl', 'pl', 't', 'P&L'], ['wexp', 'receipt', 'y', 'Expenses'], ['wstaff', 'staff', 'v', 'Staff'], ['watt', 'clock', 'b', 'Attendance'], ['wstock', 'box', 'y', 'Stock'], ['wcash', 'cash', 'g', 'Cash'], ['wadv', 'card', 'p', 'Advances'], ['wmonths', 'cal', 't', 'Months'], ['walerts', 'bell', 'n', 'Alerts']];
+WV.wbranch = () => { const b = W.wb, td = O.all.today, sn = zSnaps(b, td), lk2 = SLOTS.map(s => s[0]).filter(id => sn[id]).pop(), c = lk2 ? snapCalc(sn[lk2]) : null;
+  const att = ((zDay(b, td).att || {}).att) || {}, inN = Object.values(att).filter(x => x.st === 'in').length, days = wAll(), month = sum(days.map(x => x.net + x.prod)), pl = wPL(), brd = wBoard().filter(x => x.svc > 0).slice(0, 8);
+  const al = (O.all.alerts || []).filter(a => a.b === b).slice(0, 3);
+  const steps = `<div class="zmini">${SLOTS.map(([id], i) => { const s = wSlot(b, td, id, i); return `<button data-a="wrepgo" data-b="${b}" data-d="${td}" data-s="${s.st === 'ok' ? id : ''}">${zdot(s.st)}<span>${SLB[i] === 'Closing' ? 'Close' : SLB[i]}</span></button>`; }).join('')}</div>`;
+  return zHead({ sw: 1, lift: 1, hero: zHero(lk2 ? 'Today so far · ' + zSl(SLOTS.findIndex(s => s[0] === lk2)) + ' report' : 'Today so far', inr(c ? c.net : 0)) + steps })
+    + `<main class="zs"><div class="zin"><div class="zlift zl4">${zk4([['Bills', c ? fmt(c.G.bills) : '–'], ['ABV', c && c.G.bills ? inr(c.G.svc / c.G.bills) : '–'], ['Target', c && c.G.tgt ? wpct(c.G.svc, c.G.tgt) + '%' : '–'], ['Staff in', inN || '–']])}</div>
+    <div class="zgrid zsec">${ZACT.map(([p, i, t, l]) => `<button data-a="wgo" data-v="${p}">${zi(i, t)}<span>${l}</span></button>`).join('')}</div>
+    ${zsec(wMon(), zmore('data-a="wgo" data-v="wsales"', 'Sales'), `<div class="zbox"><div class="zk3"><div><small>Sales</small><b>${lk(month)}</b></div><div><small>Expenses</small><b>${lk(sum(days.map(x => x.exp)))}</b></div><div><small>Profit</small><b class="${pl.profit < 0 ? 'zneg' : 'zpos'}">${pl.profit === null ? (pl.ready ? '–' : '…') : lk(pl.profit)}</b></div></div>${wArea(days.map(x => x.net + x.prod), days.length ? [dLabel(days[0].d).slice(5), dLabel(days[days.length - 1].d).slice(5)] : [], undefined, 150)}</div>`)}
+    ${zsec('Top staff this month', zmore('data-a="wgo" data-v="wstaff"', 'All staff'), brd.length ? `<div class="zppl">${brd.map(x => `<button data-a="wprof" data-v="${esc(x.id)}">${zini(x.n, b)}<b>${esc(x.n.split(' ')[0])}</b><small>${zk(x.svc)}</small></button>`).join('')}</div>` : zempty('No sales yet this month.'))}
+    ${al.length ? zsec('Alerts', zmore('data-a="wgo" data-v="walerts"', 'All'), `<div class="zl">${al.map(a => zrow('', zi('info', 'b'), esc(a.text), esc(a.ts), '', '', 'w')).join('')}</div>`) : ''}</div></main>`; };
+/* ---------- all branches side by side ---------- */
+WV.wcompare = () => { W.wb = 'All'; const td = O.all.today, tot = sum(BR.map(wTodayNet)), mm = BR.map(b => ({ b, v: sum(wDays(b).map(x => (x.net || 0) + (x.prod || 0))) }));
+  return zHead({ title: 'All branches', sub: dLabel(td), hero: zHero('Today so far · 4 branches', inr(tot), [wMon() + ' · ' + lk(sum(mm.map(x => x.v)))]) })
+    + `<main class="zs"><div class="zin">${zsec('Today\'s reports', `<span class="zlg">${zdot('ok')}Sent ${zdot('miss')}Missing</span>`, `<div class="zbox">${zMatrix(td)}</div>`)}
+    ${zsec('Today so far', '', `<div class="zbox">${zhbars(BR.map(b => ({ t: b, v: wTodayNet(b), c: zth(b)[0] })))}</div>`)}
+    ${zsec(wMon(), '', `<div class="zbox">${zhbars(mm.map(x => ({ t: x.b, v: x.v, c: zth(x.b)[0], s: lk(x.v) })))}</div>`)}
+    ${zsec('Look across branches', '', `<div class="zgrid">${ZACT.filter(x => !['wrep', 'wclosing', 'walerts'].includes(x[0])).map(([p, i, t, l]) => `<button data-a="wgo" data-v="${p}">${zi(i, t)}<span>${l}</span></button>`).join('')}</div>`)}</div></main>`; };
+/* ---------- reports: the five report times, shown short; the full sheet opens on tap ---------- */
+function zDayPick(b, d, act) { const md = monthDays().filter(x => x <= O.all.today && x >= O.all.today.slice(0, 7) + '-01').reverse(), opts = [O.all.today, O.all.yday].concat(md.filter(x => x !== O.all.today && x !== O.all.yday));
+  return `<div class="zdp">${zseg([[O.all.today, 'Today'], [O.all.yday, 'Yesterday']], d, act)}<label class="zmon ${d !== O.all.today && d !== O.all.yday ? 'on' : ''}">${ic('cal', 15)}<span>${d !== O.all.today && d !== O.all.yday ? dLabel(d).slice(5) : 'Other day'}</span><select data-wday="${act}" aria-label="Day">${[...new Set(opts)].map(x => `<option value="${x}" ${x === d ? 'selected' : ''}>${dLabel(x)}</option>`).join('')}</select>${ic('chd', 14)}</label></div>`; }
+WV.wrep = () => { const b = W.wb, d = W.rd || O.all.today; wLoadDay(b, d); const busy = W.day[b + '|' + d] === 'loading', sn = zSnaps(b, d), keys = SLOTS.map(s => s[0]).filter(id => sn[id]);
+  if (!keys.includes(W.rs)) W.rs = keys[keys.length - 1] || null; const id = W.rs, x = id ? sn[id] : null, c = x ? snapCalc(x) : null, i0 = SLOTS.findIndex(s => s[0] === id);
+  const pk = keys.slice(0, keys.indexOf(id)).pop(), pc = pk ? snapCalc(sn[pk]) : null;
+  const step = `<div class="zstep">${SLOTS.map(([sid], i) => { const s = wSlot(b, d, sid, i); return `<button class="zsn s-${s.st} ${id === sid ? 'on' : ''}" ${s.st === 'ok' ? `data-a="wss" data-v="${sid}"` : 'disabled'}>${zdot(s.st)}<b>${SLB[i]}</b><small>${s.st === 'ok' ? zk(s.net) : s.st === 'miss' ? 'Missing' : s.st === 'skip' ? 'Skipped' : 'Waiting'}</small></button>`; }).join('')}</div>`;
+  let body = '';
+  if (busy) body = zspin();
+  else if (!c) body = zempty(d === O.all.today ? 'No report sent yet today.' : 'No report for this day.');
+  else { const st = []; c.groups.forEach(g => { if (g.g === 'O') { const t = g.t; if (t.svc || t.bills || t.tgt) st.push({ n: 'OM', svc: t.svc, bills: t.bills, tgt: t.tgt, om: 1 }); } else g.rows.forEach(r => st.push({ n: r.p.n, from: r.p.from, svc: sv(r.v), bills: num(r.v.bills), tgt: tgtOf(r) })); });
+    st.sort((p, q) => q.svc - p.svc); const pr = []; c.groups.forEach(g => g.rows.forEach(r => (Array.isArray(r.v.prod) ? r.v.prod : []).forEach(q => pr.push({ n: q.n, q: num(q.q), a: num(q.q) * num(q.p), s: g.g === 'O' ? 'OM' : r.p.n }))));
+    const pt = c.G.tgt ? wpct(c.G.svc, c.G.tgt) : 0;
+    body = `<div class="zbox"><div class="zrh"><div class="zx"><small>${zSl(i0)} report · sent ${esc(x.at)}</small><b class="zbig2">${inr(c.net)}</b></div>${pc ? `<span class="zdelta">+${inr(Math.max(0, c.net - pc.net)).slice(1)}<small>since ${zSl(SLOTS.findIndex(s => s[0] === pk))}</small></span>` : ''}</div>
+      ${c.G.tgt ? `<div class="ztg">${zbar(pt, pt >= 100 ? '#1FA36A' : undefined)}<div><span>Target ${inr(c.G.tgt)}</span><b>${pt}%</b></div></div>` : ''}
+      ${zk4([['Bills', fmt(c.G.bills)], ['ABV', c.G.bills ? inr(c.G.svc / c.G.bills) : '–'], ['Product', c.G.prod ? inr(c.G.prod) : '–'], ['Mem cards', c.G.mc || '–']])}</div>
+      ${zsec('Staff', `<span class="zcnt">${st.length}</span>`, `<div class="zl">${st.map(s => { const p2 = s.tgt ? wpct(s.svc, s.tgt) : 0; return `<div class="zr zst">${s.om ? zi('user', 'n', 'sm') : zini(s.n, b)}<span class="zx"><b>${esc(s.n)}${s.from ? ` <em>${esc(s.from)}</em>` : ''}</b><small>${s.bills} bill${s.bills === 1 ? '' : 's'}${s.tgt ? ' · target ' + inr(s.tgt) : ''}</small>${s.tgt ? zbar(p2, p2 >= 100 ? '#1FA36A' : undefined) : ''}</span><span class="zv">${inr(s.svc)}${s.tgt ? `<small>${p2}%</small>` : ''}</span></div>`; }).join('')}</div>`)}
+      ${pr.length ? zsec('Products sold', `<span class="zcnt">${inr(sum(pr.map(p => p.a)))}</span>`, `<div class="zl">${pr.map(p => zrow('', zi('box', 'y', 'sm'), esc(p.n || 'Product'), esc(p.s) + ' · ' + p.q + ' pc' + (p.q === 1 ? '' : 's'), inr(p.a))).join('')}</div>`) : ''}
+      <div class="zbtns"><button class="zbtn zw" data-a="wfull" data-k="rep">${ic('full')}Full sheet</button><button class="zbtn gh" data-a="wsheetimg">${ic('share')}Share image</button><button class="zbtn gh" data-a="wclo" data-b="${b}" data-d="${d}">${ic('wallet')}Closing</button></div>`; }
+  return zHead({ title: 'Reports', sw: 1, hero: zDayPick(b, d, 'wrd') }) + `<main class="zs"><div class="zin"><div class="zbox zlift2">${step}</div>${body}</div></main>`; };
 /* ---------- closing report ---------- */
-function wLoadDay(b, d) { const k2 = b + '|' + d; if (W.day[k2] || dayOf(b, d).clo) return; W.day[k2] = 'loading'; call('appDay', S.tok, b, d).then(r => { W.day[k2] = r || {}; if (S.page === 'wclosing') render(); }).catch(e => { W.day[k2] = { err: e.message }; if (S.page === 'wclosing') render(); }); }
-WV.wclosing = () => { const b = W.cb, closed = mon(b).filter(x => x.status && x.status !== 'open' || x.den).map(x => x.date).reverse(), d = W.cd || closed[0] || O.all.yday; wLoadDay(b, d);
-  const day = dayOf(b, d).clo || dayOf(b, d).rep ? dayOf(b, d) : (W.day[b + '|' + d] || {}), clo = day.clo || {}, ms = mon(b).find(x => x.date === d) || {}, cl = ((day.rep || {}).snaps || {}).cl;
+WV.wclosing = () => { const b = W.cb = W.wb, closed = mon(b).filter(x => x.status && x.status !== 'open' || x.den).map(x => x.date).reverse(), d = W.cd || closed[0] || O.all.yday; wLoadDay(b, d);
+  const day = zDay(b, d), clo = day.clo || {}, ms = mon(b).find(x => x.date === d) || {}, cl = ((day.rep || {}).snaps || {}).cl;
   const L = (a, f) => sum((a || []).map(r => num(r[f]))), exp = L(clo.exp, 'a'), gp = L(clo.gpay, 'a'), cd = L(clo.card, 'a'), den = DENOM.reduce((t, x) => t + x * num((clo.den || {})[x]), 0), bal = ms.bal, ex = ms.ex;
-  const stp = { approved: ['Approved by admin', 'wpg'], sent: ['Sent', 'wpb'], back: ['Sent back', 'wpr'], changed: ['Changed', 'wpa'], open: ['Not sent yet', 'wpn'] }[clo.status || 'open'] || ['–', 'wpn'];
-  const li = (rows) => rows.map(([t, v, s]) => `<div class="owl"><span class="wx">${t}</span><span class="wv" ${s ? `style="${s}"` : ''}>${v}</span></div>`).join('');
-  if (W.day[b + '|' + d] === 'loading' && !dayOf(b, d).clo) return wHead({ cir: b, eb: 'Closing', title: b, chips: 'b', key: 'cb' }) + `<div class="owc"><section class="owcard"><div class="spin dk" style="margin:30px auto"></div></section></div>`;
-  return wHead({ cir: b, eb: 'Closing · ' + dLabel(d), title: b, chips: 'b', key: 'cb', k: [['Closing balance', bal === undefined ? '–' : inr(bal)], ['Cash counted', den ? inr(den) : '–'], ['Excess', ex === null || ex === undefined ? '–' : ex === 0 ? '✓ 0' : (ex > 0 ? '+' : '−') + fmt(Math.abs(ex)), ex > 0 ? 'wam' : ex < 0 ? 'wbd' : 'wgd']],
-    extra: `<div style="display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap"><span class="owpill ${stp[1]}">${stp[0]}</span>${clo.sentAt ? `<span class="owsub" style="margin:0">sent ${esc(clo.sentAt)}</span>` : ''}<label class="owmon" style="margin-left:auto">${ic('cal')}<select data-wcd="1" aria-label="Day">${(closed.includes(d) ? closed : [d].concat(closed)).map(x => `<option value="${x}" ${x === d ? 'selected' : ''}>${dLabel(x)}</option>`).join('')}</select></label></div>` })
-    + `<div class="owc">${cl ? `<section class="owcard">${wch('sheet', 'n', 'Day target sheet · closing')}<div class="owsheet">${sheetHTML(b, cl.list || [], cl.data || {}, cl.mcAmt, { edit: false, at: 'closing', date: d })}</div></section>` : ''}
-    ${day.err ? `<section class="owcard"><div class="owempty">${esc(day.err)}</div></section>` : !day.clo ? `<section class="owcard"><div class="owempty">No closing report for ${dLabel(d)} yet.</div></section>` : `<div class="owg2"><section class="owcard">${wch('wallet', 'p', 'Accounts')}${li([['Opening cash', ms.open !== undefined ? inr(ms.open) : '–'], ['Total sales', inr(ms.tot || 0)], ['Product sales', inr(ms.prod || 0)], ...(clo.acc || []).filter(r => num(r.c) || num(r.d)).map(r => [esc((r.t || '') + (r.s ? ' · advance ' + r.s : '')) || 'Entry', (num(r.c) ? '+' + inr(r.c) : '−' + inr(r.d))]), ['Total expenses', '−' + inr(exp)], ['Card sales', '−' + inr(cd)], ['G-Pay sales', '−' + inr(gp)], ['<b>Closing balance</b>', bal === undefined ? '–' : '<b>' + inr(bal) + '</b>'], ['Cash in denominations', inr(den)], ['<b>' + (ex < 0 ? 'Short' : 'Excess') + '</b>', ex === 0 ? '✓ Matches' : ex === null || ex === undefined ? '–' : (ex > 0 ? '+' : '−') + inr(Math.abs(ex)), ex === 0 ? 'color:#13804F' : ex < 0 ? 'color:#B4362B' : 'color:#9A6200']])}</section>
-      <div style="display:grid;gap:18px;align-content:start"><section class="owcard">${wch('receipt', 'y', 'Expenses')}${li((clo.exp || []).filter(r => num(r.a)).map(r => [esc(r.t || '–'), inr(r.a)]).concat([['<b>Total</b>', '<b>' + inr(exp) + '</b>']]))}</section>
-      <section class="owcard">${wch('cash', 'g', 'Cash in denominations')}${li(DENOM.filter(x => num((clo.den || {})[x])).map(x => ['₹' + x + ' × ' + num(clo.den[x]), inr(x * num(clo.den[x]))]).concat([['<b>Total</b>', '<b>' + inr(den) + '</b>']]))}</section></div></div>
-    <div class="owg2"><section class="owcard">${wch('upi', 'p', 'G-Pay', (clo.gpay || []).filter(r => num(r.a)).length + ' bills')}${li((clo.gpay || []).filter(r => num(r.a)).map(r => [`<span class="cs" style="margin-right:8px">${esc(r.b || '')}</span>${esc(r.c || '')}${r.x ? ' · ' + esc(r.x) : ''}`, inr(r.a)]).concat([['<b>List total</b>', '<b>' + inr(gp) + '</b>']]))}</section>
-      <section class="owcard">${wch('card', 'b', 'Card', clo.noCard ? 'No card sales' : '')}${li((clo.card || []).filter(r => num(r.a)).map(r => [`<span class="cs" style="margin-right:8px">${esc(r.b || '')}</span>${esc(r.c || '')}${r.x ? ' · ' + esc(r.x) : ''}`, inr(r.a)]).concat([['<b>List total</b>', '<b>' + inr(cd) + '</b>']]))}</section></div>
-    ${wPhotos(b, d, clo.photos || [])}`}</div>`; };
+  const stp = { approved: ['Approved', 'g'], sent: ['Sent', 'b'], back: ['Sent back', 'r'], changed: ['Changed', 'y'], open: ['Not sent yet', 'n'] }[clo.status || 'open'] || ['–', 'n'];
+  const li = rows => `<div class="zl">${rows.map(([t, v, cls]) => `<div class="zr zrs ${cls || ''}"><span class="zx"><b>${t}</b></span><span class="zv">${v}</span></div>`).join('')}</div>`;
+  const opts = (closed.includes(d) ? closed : [d].concat(closed)).slice(0, 40);
+  const pick = `<div class="zdp"><div class="zchips zdark">${opts.slice(0, 2).concat(opts.slice(2).includes(d) ? [d] : []).map(x => `<button class="zchip ${x === d ? 'on' : ''}" data-a="wcd" data-v="${x}">${x === O.all.yday ? 'Yesterday' : x === O.all.today ? 'Today' : dLabel(x)}</button>`).join('')}</div>${opts.length > 2 ? `<label class="zmon">${ic('cal', 15)}<span>Other day</span><select data-wcd="1" aria-label="Day">${opts.map(x => `<option value="${x}" ${x === d ? 'selected' : ''}>${dLabel(x)}</option>`).join('')}</select>${ic('chd', 14)}</label>` : ''}</div>`;
+  let body;
+  if (W.day[b + '|' + d] === 'loading') body = zspin();
+  else if (day.err) body = zempty(esc(day.err));
+  else if (!day.clo) body = zempty('No closing report for ' + dLabel(d) + ' yet.');
+  else body = `<div class="zbox zlift2"><div class="zrh"><div class="zx"><small>Closing balance · ${dLabel(d)}</small><b class="zbig2">${bal === undefined ? '–' : inr(bal)}</b></div><span class="zpill t-${stp[1]}">${stp[0]}</span></div>
+      ${zk4([['Cash counted', den ? inr(den) : '–'], [ex < 0 ? 'Short' : 'Excess', ex === null || ex === undefined ? '–' : ex === 0 ? '✓ 0' : zsgn(ex), ex > 0 ? 'zwarn' : ex < 0 ? 'zneg' : 'zpos'], ['Expenses', inr(exp)], ['Sent', clo.sentAt ? esc(clo.sentAt) : '–']])}</div>
+    ${cl ? `<div class="zbtns"><button class="zbtn" data-a="wfull" data-k="cl">${ic('full')}Closing sheet</button><button class="zbtn gh" data-a="wrepgo" data-b="${b}" data-d="${d}">${ic('sheet')}Reports</button></div>` : ''}
+    ${zsec('Accounts', '', li([['Opening cash', ms.open !== undefined ? inr(ms.open) : '–'], ['Total sales', inr(ms.tot || 0)], ['Product sales', inr(ms.prod || 0)], ...(clo.acc || []).filter(r => num(r.c) || num(r.d)).map(r => [esc((r.t || '') + (r.s ? ' · advance ' + r.s : '')) || 'Entry', num(r.c) ? '+' + inr(r.c).slice(1) : '−' + inr(r.d).slice(1)]), ['Total expenses', zm(exp)], ['Card sales', zm(cd)], ['G-Pay sales', zm(gp)], ['Closing balance', bal === undefined ? '–' : inr(bal), 'zsum'], ['Cash in hand', inr(den)], [ex < 0 ? 'Short' : 'Excess', ex === 0 ? '✓ Matches' : ex === null || ex === undefined ? '–' : zsgn(ex), 'zsum']]))}
+    ${zsec('Expenses', `<span class="zcnt">${inr(exp)}</span>`, (clo.exp || []).filter(r => num(r.a)).length ? li((clo.exp || []).filter(r => num(r.a)).map(r => [esc(r.t || '–'), inr(r.a)])) : zempty('No expenses.'))}
+    ${zsec('Cash in denominations', `<span class="zcnt">${inr(den)}</span>`, DENOM.some(x => num((clo.den || {})[x])) ? `<div class="zden">${DENOM.filter(x => num((clo.den || {})[x])).map(x => `<div><small>₹${x} × ${num(clo.den[x])}</small><b>${inr(x * num(clo.den[x]))}</b></div>`).join('')}</div>` : zempty('Not counted.'))}
+    ${zsec('G-Pay', `<span class="zcnt">${inr(gp)}</span>`, (clo.gpay || []).filter(r => num(r.a)).length ? li((clo.gpay || []).filter(r => num(r.a)).map(r => [esc([r.b, r.c, r.x].filter(Boolean).join(' · ') || 'Bill'), inr(r.a)])) : zempty('None.'))}
+    ${zsec('Card', `<span class="zcnt">${inr(cd)}</span>`, clo.noCard ? zempty('No card sales.') : (clo.card || []).filter(r => num(r.a)).length ? li((clo.card || []).filter(r => num(r.a)).map(r => [esc([r.b, r.c, r.x].filter(Boolean).join(' · ') || 'Bill'), inr(r.a)])) : zempty('None.'))}
+    ${wPhotos(b, d, clo.photos || [])}`;
+  return zHead({ title: 'Closing', sw: 1, hero: pick }) + `<main class="zs"><div class="zin">${body}</div></main>`; };
 function wPhotos(b, d, ids) { if (!ids.length) return ''; const k2 = b + '|' + d; if (!W.ph[k2]) { W.ph[k2] = 'loading'; call('appPhoto', S.tok, b, d, 'list', ids).then(r => { W.ph[k2] = r || {}; if (S.page === 'wclosing') render(); }).catch(() => { W.ph[k2] = {}; }); }
-  const P = W.ph[k2] === 'loading' ? {} : W.ph[k2]; return `<section class="owcard">${wch('camera', 'p', 'Photos', ids.length + ' photo' + (ids.length > 1 ? 's' : ''))}<div class="owph">${ids.map(id => P[id] ? `<button data-a="wphoto" data-v="${esc(id)}" data-k="${esc(k2)}"><img src="${P[id]}" alt="Closing photo"></button>` : '<button aria-label="Loading"></button>').join('')}</div></section>`; }
+  const P = W.ph[k2] === 'loading' ? {} : W.ph[k2]; return zsec('Photos', `<span class="zcnt">${ids.length}</span>`, `<div class="zph">${ids.map(id => P[id] ? `<button data-a="wphoto" data-v="${esc(id)}" data-k="${esc(k2)}"><img src="${P[id]}" alt="Closing photo"></button>` : '<span class="zphl"></span>').join('')}</div>`); }
 /* ---------- sales ---------- */
-WV.wsales = () => { const days = wAll(), net = sum(days.map(x => x.net)), prod = sum(days.map(x => x.prod)), bills = sum(days.map(x => x.bills)), lab = days.length ? [dnum(days[0].d) + ' ' + monthName(days[0].d).slice(0, 3), dnum(days[days.length - 1].d) + ' ' + monthName(days[0].d).slice(0, 3)] : [];
-  const mx = Math.max(1, ...days.map(x => x.net + x.prod)), best = days.slice().sort((a, b) => (b.net + b.prod) - (a.net + a.prod))[0];
-  const heat = monthDays().map(d => { const x = days.find(y => y.d === d), v = x ? (x.net + x.prod) / mx : 0; return `<span class="${d === O.all.today ? 'wtd' : ''}" title="${dLabel(d)}${x ? ' · ' + inr(x.net + x.prod) : ''}" style="${x ? `background:rgba(30,158,99,${(.18 + v * .82).toFixed(2)})` : ''}"></span>`; }).join('');
-  const wk = [0, 1, 2, 3, 4, 5, 6].map(w => { const L = days.filter(x => dowOf(x.d) === w); return { v: L.length ? sum(L.map(x => x.net + x.prod)) / L.length : 0, l: DOW[w], c: w === 0 || w === 6 ? '#1E9E63' : '#BFE7D1' }; });
-  const stp = x => { const a = x.st.filter(s => s === 'approved').length, n = x.st.length; return a === n ? '<span class="owpill wpg">✓ All approved</span>' : `<span class="owpill pa">${a} of ${n} approved</span>`; };
-  return wHead({ cir: W.wb, eb: 'Sales · ' + wMon(), title: wName(), chips: 'a', month: 1, k: [['This month', lk(net + prod)], ['Per day', days.length ? inr((net + prod) / days.length) : '–'], ['ABV', bills ? inr(net / bills) : '–']] })
-    + `<div class="owc"><div class="owg21"><section class="owcard">${wch('sales', 'g', 'Net sale', best ? 'Best: ' + dLabel(best.d) : '')}${wArea(days.map(x => x.net + x.prod), lab, '#1E9E63')}</section>
-      <section class="owcard">${wch('chart', 'n', 'Branches')}${wBars(BR.map(b => ({ v: sum(wDays(b).map(x => (x.net || 0) + (x.prod || 0))), c: BCOL[b], l: b.slice(0, 5), t: b })))}</section></div>
-    <section class="owcard">${wch('cal', 'g', 'Every day')}<div class="owheat">${heat}</div><div style="display:flex;justify-content:space-between;margin-top:8px" class="cs"><span>1 ${monthName(O.all.ym + '-01').slice(0, 3)}</span>${best ? `<span>Best: ${dLabel(best.d)}</span>` : ''}<span>${monthDays().length} ${monthName(O.all.ym + '-01').slice(0, 3)}</span></div></section>
-    <div class="owg2"><section class="owcard">${wch('receipt', 'p', 'Services vs product')}<div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">${wDonut([{ v: net, c: '#1E9E63' }, { v: prod, c: '#E0217A' }], wpct(prod, net + prod) + '%', 'product')}<div style="display:grid;gap:10px"><div><div class="owlg"><i style="background:#1E9E63"></i>Services</div><b class="num" style="font-size:20px">${inr(net)}</b></div><div><div class="owlg"><i style="background:#E0217A"></i>Product</div><b class="num" style="font-size:20px">${inr(prod)}</b></div></div></div></section>
-      <section class="owcard">${wch('sales', 'b', 'ABV', bills ? inr(net / bills) : '')}${wArea(days.map(x => x.bills ? x.net / x.bills : 0), lab, '#2D4E9E', 150)}</section></div>
-    <div class="owg2"><section class="owcard">${wch('sheet', 'b', 'Bills', fmt(bills))}${wBars(days.map(x => ({ v: x.bills, c: '#9FB3E6', l: dnum(x.d), t: dLabel(x.d) + ' · ' + x.bills + ' bills' })), 'sm')}</section>
-      <section class="owcard">${wch('cal', 'y', 'Weekdays', 'average a day')}${wBars(wk, 'sm')}</section></div>
-    <section class="owcard">${wch('sheet', 'n', 'Days')}<div class="owx"><table class="owtb"><thead><tr><th>Day</th><th>Net</th><th>Bills</th><th>ABV</th><th>Product</th><th>Status</th></tr></thead><tbody>${days.slice().reverse().map(x => `<tr><td>${dLabel(x.d)}</td><td>${inr(x.net)}</td><td>${x.bills}</td><td>${x.bills ? inr(x.net / x.bills) : '–'}</td><td>${inr(x.prod)}</td><td>${stp(x)}</td></tr>`).join('')}${days.length ? `<tr class="tot"><td>Total</td><td>${inr(net)}</td><td>${fmt(bills)}</td><td>${bills ? inr(net / bills) : '–'}</td><td>${inr(prod)}</td><td></td></tr>` : ''}</tbody></table></div>${days.length ? '' : '<div class="owempty">No closed days yet this month.</div>'}</section></div>`; };
+WV.wsales = () => { const days = wAll(), net = sum(days.map(x => x.net)), prod = sum(days.map(x => x.prod)), bills = sum(days.map(x => x.bills)), lab = days.length ? [dLabel(days[0].d).slice(5), dLabel(days[days.length - 1].d).slice(5)] : [];
+  const best = days.slice().sort((a, b) => (b.net + b.prod) - (a.net + a.prod))[0], col = zth(W.wb)[0];
+  const wk = [1, 2, 3, 4, 5, 6, 0].map(w => { const L = days.filter(x => dowOf(x.d) === w); return { v: L.length ? sum(L.map(x => x.net + x.prod)) / L.length : 0, l: DOW[w].slice(0, 2), c: w === 0 || w === 6 ? col : zth(W.wb)[2], t: DOW[w] }; });
+  const stp = x => { const a = x.st.filter(s => s === 'approved').length, n = x.st.length; return a === n ? 'Approved' : a + ' of ' + n + ' approved'; };
+  return zHead({ title: 'Sales', sw: 'all', month: 1, hero: zHero(wMon(), lk(net + prod), [(days.length ? inr((net + prod) / days.length) : '–') + ' a day', 'ABV ' + (bills ? inr(net / bills) : '–'), fmt(bills) + ' bills']) })
+    + `<main class="zs"><div class="zin">
+    ${zsec('Day by day', best ? `<span class="zcnt">Best ${dLabel(best.d)}</span>` : '', `<div class="zbox">${wArea(days.map(x => x.net + x.prod), lab, col)}</div>`)}
+    ${W.wb === 'All' ? zsec('By branch', '', `<div class="zbox">${zhbars(BR.map(b => ({ t: b, v: sum(wDays(b).map(x => (x.net || 0) + (x.prod || 0))), c: zth(b)[0] })).map(x => Object.assign(x, { s: lk(x.v) })))}</div>`) : ''}
+    ${zsec('Services and products', '', `<div class="zbox zdnw">${wDonut([{ v: net, c: col }, { v: prod, c: '#F0A030' }], wpct(prod, net + prod) + '%', 'product')}<div class="zlgd"><div><span><i style="background:${col}"></i>Services</span><b>${inr(net)}</b></div><div><span><i style="background:#F0A030"></i>Products</span><b>${inr(prod)}</b></div></div></div>`)}
+    ${zsec('Average by weekday', '', `<div class="zbox">${wBars(wk)}</div>`)}
+    ${zsec('Days', '', days.length ? `<div class="zl">${days.slice().reverse().map(x => zrow('', `<span class="zdate"><b>${dnum(x.d)}</b><small>${DOW[dowOf(x.d)].slice(0, 3)}</small></span>`, inr(x.net + x.prod), `${x.bills} bills · ABV ${x.bills ? inr(x.net / x.bills) : '–'}${x.prod ? ' · product ' + inr(x.prod) : ''}`, `<small class="zsm">${stp(x)}</small>`)).join('')}</div>` : zempty('No closed days yet this month.'))}</div></main>`; };
 /* ---------- P&L (from the branch P&L books) ---------- */
-function wPL(list) { list = list || wbr(); list.forEach(loadPL); const ready = list.every(b => O.pl[b] && O.pl[b] !== 'loading'); if (!ready) return { ready: false, sales: null, profit: null, costs: null, order: [], lines: {} };
+function wPL(list) { list = list || wbr(); list.forEach(loadPL); const ready = list.every(b => O.pl[b] && O.pl[b] !== 'loading'); if (!ready) return { ready: false, sales: null, profit: null, costs: null, order: [], lines: {}, per: {}, errs: [] };
   const lines = {}, order = [], per = {}; list.forEach(b => { per[b] = {}; (O.pl[b].pl || []).forEach(([n, v]) => { if (!(n in lines)) { lines[n] = null; order.push(n); } if (v !== null) { lines[n] = (lines[n] || 0) + v; per[b][n] = v; } }); });
   const find = re => { const n = order.find(x => re.test(x)); return n ? lines[n] : null; }, sales = find(/total (sales|income)|^sales$/i), profit = find(/net profit|^profit/i);
   return { ready, lines, order, per, sales, profit, costs: sales !== null && profit !== null ? sales - profit : find(/total (cost|expense)/i), errs: list.filter(b => O.pl[b] && O.pl[b].err) }; }
-WV.wpl = () => { const P = wPL(), big = n => /total|profit|loss/i.test(n), prof = n => /profit|loss/i.test(n);
-  return wHead({ cir: W.wb, eb: 'P&L · ' + wMon(), title: wName(), chips: 'a', k: [['Sales', P.sales === null ? '–' : lk(P.sales)], ['Costs', P.costs === null ? '–' : lk(P.costs)], ['Profit', P.profit === null ? '–' : wMoney(lk(P.profit))]] })
-    + `<div class="owc">${!P.ready ? `<section class="owcard"><div class="spin dk" style="margin:30px auto"></div></section>` : `${P.errs.length ? `<div class="note n-warn">${P.errs.map(b => b + ': ' + esc(O.pl[b].err)).join('<br>')}</div>` : ''}
-    <div class="owg21"><section class="owcard">${wch('pl', 'g', 'Statement', 'from the P&L books')}${P.order.map(n => `<div class="owl"><span class="wx" style="${big(n) ? 'font:600 16px Outfit' : ''}">${esc(n)}</span><span class="wv">${P.lines[n] === null ? '' : prof(n) ? wMoney(inr(P.lines[n])) : inr(P.lines[n])}</span></div>`).join('') || '<div class="owempty">The P&L books have no figures yet.</div>'}</section>
-      <section class="owcard">${wch('chart', 'p', 'Margin')}<div style="display:grid;place-items:center;padding:10px 0">${wDonut(W.rv && P.sales && P.profit !== null ? [{ v: Math.max(0, P.profit), c: '#1E9E63' }, { v: Math.max(0, P.sales - P.profit), c: '#E2E7EF' }] : [], W.rv && P.sales && P.profit !== null ? wpct(P.profit, P.sales) + '%' : '••%', W.rv ? 'margin' : 'Tap to view')}${W.rv ? '' : `<button class="owtap" style="margin-top:12px" data-a="wrv">${ic('eye')}Tap to view</button>`}</div></section></div>
-    ${W.wb === 'All' ? `<section class="owcard">${wch('chart', 'n', 'By branch')}<div class="owx"><table class="owtb"><thead><tr><th>Line</th>${BR.map(b => `<th>${b}</th>`).join('')}</tr></thead><tbody>${P.order.map(n => `<tr class="${big(n) ? 'tot' : ''}"><td>${esc(n)}</td>${BR.map(b => { const v = (P.per[b] || {})[n]; return `<td>${v === undefined ? '' : prof(n) && !W.rv ? '••••••' : inr(v)}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div></section>` : ''}`}</div>`; };
+WV.wpl = () => { const P = wPL(), big = n => /total|profit|loss/i.test(n), prof = n => /profit|loss/i.test(n), col = zth(W.wb)[0];
+  const pf = (b, re) => { const L = (O.pl[b] && O.pl[b].pl) || []; const r = L.find(([n]) => re.test(n)); return r ? r[1] : null; };
+  return zHead({ title: 'P&L', sw: 'all', hero: zHero('Profit · ' + wMon(), P.profit === null ? (P.ready ? '–' : '…') : `<span class="${P.profit < 0 ? 'zneg2' : ''}">${P.profit < 0 ? '−' : ''}${lk(Math.abs(P.profit))}</span>`, [`Sales ${P.sales === null ? '–' : lk(P.sales)}`, `Costs ${P.costs === null ? '–' : lk(P.costs)}`, `Margin ${P.sales && P.profit !== null ? wpct(P.profit, P.sales) + '%' : '–'}`]) })
+    + `<main class="zs"><div class="zin">${!P.ready ? zspin() : `${P.errs.length ? `<div class="note n-warn">${P.errs.map(b => b + ': ' + esc(O.pl[b].err)).join('<br>')}</div>` : ''}
+    ${P.sales ? `<div class="zbox zdnw zlift2">${wDonut([{ v: Math.max(0, P.profit || 0), c: col }, { v: Math.max(0, P.sales - (P.profit || 0)), c: '#E4E8EE' }], wpct(P.profit, P.sales) + '%', 'margin')}<div class="zlgd"><div><span><i style="background:${col}"></i>Profit</span><b class="${P.profit < 0 ? 'zneg' : ''}">${inr(P.profit)}</b></div><div><span><i style="background:#C9D0DA"></i>Costs</span><b>${inr(P.costs)}</b></div></div></div>` : ''}
+    ${W.wb === 'All' ? zsec('Profit by branch', '', `<div class="zbox">${zhbars(BR.map(b => { const v = pf(b, /net profit|^profit/i); return { t: b, v: v || 0, c: (v || 0) < 0 ? '#D64545' : zth(b)[0], s: v === null ? '–' : (v < 0 ? '−' : '') + lk(Math.abs(v)) }; }))}</div>`) : ''}
+    ${zsec('Statement', '', P.order.length ? `<div class="zl">${P.order.map(n => `<div class="zr zrs ${big(n) ? 'zsum' : ''}"><span class="zx"><b>${esc(n)}</b></span><span class="zv ${prof(n) && P.lines[n] !== null ? (P.lines[n] < 0 ? 'zneg' : 'zpos') : ''}">${P.lines[n] === null ? '' : inr(P.lines[n])}</span></div>`).join('')}</div>` : zempty('The P&L books have no figures yet.'))}`}</div></main>`; };
 /* ---------- expenses ---------- */
-const WCOL = ['#1E9E63', '#2D4E9E', '#E0217A', '#B7791F', '#7E9BD9', '#7FB960', '#E9915E', '#8B5CF6', '#14B8A6', '#94A3B8'];
+const WCOL = ['#127A5A', '#3557B7', '#C8105F', '#D08A00', '#6243B8', '#0D7470', '#DB6A2C', '#8FA23A', '#5B6B80', '#B8A1E3'];
 function wCat(t) { const r = S.settings.catRules || {}, s = String(t || '').toLowerCase().trim(); if (r[s]) return r[s]; const k2 = Object.keys(r).find(x => x && s.includes(String(x).toLowerCase())); return k2 ? r[k2] : (s ? s.replace(/^\w/, c => c.toUpperCase()) : 'Other'); }
 WV.wexp = () => { const L = []; wbr().forEach(b => mon(b).forEach(x => (x.expL || []).forEach(e => L.push({ b, d: x.date, t: e.t, a: e.a, c: wCat(e.t) })))); const tot = sum(L.map(x => x.a)), by = {};
-  L.forEach(x => { by[x.c] = (by[x.c] || 0) + x.a; }); const cats = Object.entries(by).sort((a, b) => b[1] - a[1]), top = cats.slice(0, 9), rest = sum(cats.slice(9).map(x => x[1])); if (rest) top.push(['Other', rest]);
-  return wHead({ cir: W.wb, eb: 'Expenses · ' + wMon(), title: wName(), chips: 'a', month: 1, k: [['Day-to-day', inr(tot)], ['Lines', L.length], ['Days', new Set(L.map(x => x.b + x.d)).size]] })
-    + `<div class="owc"><div class="owg21"><section class="owcard">${wch('receipt', 'y', 'By category', 'from the closing reports')}<div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap">${wDonut(top.map(([n, v], i) => ({ v, c: WCOL[i % 10] })), tot >= 100000 ? lk(tot) : '₹' + k(tot), 'day-to-day')}<div style="flex:1;min-width:220px">${top.map(([n, v], i) => `<div class="owl"><span class="owlg wx"><i style="background:${WCOL[i % 10]}"></i>${esc(n)}</span><span class="cs">${wpct(v, tot)}%</span><span class="wv">${inr(v)}</span></div>`).join('') || '<div class="owempty">No expenses yet.</div>'}</div></div></section>
-      <section class="owcard">${wch('chart', 'n', 'By branch')}${wBars(BR.map(b => ({ v: sum(L.filter(x => x.b === b).map(x => x.a)), c: BCOL[b], l: b.slice(0, 5), t: b })))}</section></div>
-    <section class="owcard">${wch('warn', 'r', 'Biggest single')}${L.slice().sort((a, b) => b.a - a.a).slice(0, 8).map(x => `<div class="owl"><i style="width:8px;height:8px;border-radius:50%;background:${BCOL[x.b]}"></i><span class="wx"><b>${esc(x.t)}</b><small>${dLabel(x.d)} · ${esc(x.c)} · ${x.b}</small></span><span class="wv">${inr(x.a)}</span></div>`).join('') || '<div class="owempty">No expenses yet.</div>'}</section></div>`; };
+  L.forEach(x => { by[x.c] = (by[x.c] || 0) + x.a; }); const cats = Object.entries(by).sort((a, b) => b[1] - a[1]), top = cats.slice(0, 8), rest = sum(cats.slice(8).map(x => x[1])); if (rest) top.push(['Other', rest]);
+  return zHead({ title: 'Expenses', sw: 'all', month: 1, hero: zHero('Day-to-day · ' + wMon(), inr(tot), [L.length + ' entries', new Set(L.map(x => x.b + x.d)).size + ' days']) })
+    + `<main class="zs"><div class="zin">
+    ${zsec('By category', '', top.length ? `<div class="zbox"><div class="zdnw">${wDonut(top.map(([n, v], i) => ({ v, c: WCOL[i % 10] })), zk(tot), 'total')}</div><div class="zl zflat">${top.map(([n, v], i) => `<div class="zr zrs"><span class="zx"><b><i class="zsw" style="background:${WCOL[i % 10]}"></i>${esc(n)}</b></span><span class="zv">${inr(v)}<small>${wpct(v, tot)}%</small></span></div>`).join('')}</div></div>` : zempty('No expenses yet.'))}
+    ${W.wb === 'All' ? zsec('By branch', '', `<div class="zbox">${zhbars(BR.map(b => ({ t: b, v: sum(L.filter(x => x.b === b).map(x => x.a)), c: zth(b)[0] })))}</div>`) : ''}
+    ${zsec('Biggest single', '', L.length ? `<div class="zl">${L.slice().sort((a, b) => b.a - a.a).slice(0, 10).map(x => zrow(`data-a="wclo" data-b="${x.b}" data-d="${x.d}"`, zi('receipt', 'y', 'sm'), esc(x.t), dLabel(x.d) + ' · ' + esc(x.c) + (W.wb === 'All' ? ' · ' + x.b : ''), inr(x.a))).join('')}</div>` : zempty('No expenses yet.'))}</div></main>`; };
 /* ---------- staff ---------- */
 const WSK = [['svc', 'Service sale'], ['pct', 'Target %'], ['abv', 'ABV'], ['prod', 'Product'], ['mc', 'Mem cards'], ['rev', 'Reviews']];
 function wBoard() { const out = []; wbr().forEach(b => S.staff.filter(x => x.branch === b && (x.g === 'G' || x.g === 'L')).forEach(p => { let svc = 0, bills = 0, mc = 0, rev = 0, prod = 0, days = 0, here = 0, away = 0;
@@ -4039,106 +4275,129 @@ function wBoard() { const out = []; wbr().forEach(b => S.staff.filter(x => x.bra
     (x.prods || []).forEach(q => { if (q.staff === p.name) prod += num(q.q) * num(q.p); }); if (b2 === b && ((x.att || {})[p.name] || {}).st === 'in') days++; }));
   if (wLive()) BR.forEach(b2 => { const r = ((dayOf(b2, O.all.today).rep || {}).rows || {})[p.name]; if (r) { const v = sv(r); svc += v; if (b2 === b) here += v; bills += num(r.bills); mc += num(r.mc); rev += num(r.rev); (r.prod || []).forEach(q => prod += num(q.q) * num(q.p)); } });
   const tgt = p.t * Math.max(1, days); out.push({ id: p.id, n: p.name, g: p.g, b, svc, bills, mc, rev, prod, days, lent: svc - here, away, tgt, pct: tgt ? Math.round(svc / tgt * 100) : 0, abv: bills ? Math.round(svc / bills) : 0 }); })); return out.sort((a, b) => b.svc - a.svc); }
-const wini = (n, b) => `<span class="owini" style="background:${BCOL[b]}22;color:${BCOL[b]}">${esc(ini(n))}</span>`;
-WV.wstaff = () => { const L = wBoard(), k2 = W.sk, top = L.slice().sort((a, b) => b[k2] - a[k2]).slice(0, 10), mx = Math.max(1, ...top.map(x => x[k2])), show = (x, kk) => kk === 'pct' ? x.pct + '%' : kk === 'svc' || kk === 'abv' || kk === 'prod' ? inr(x[kk]) : x[kk];
-  return wHead({ cir: W.wb, eb: 'Staff · ' + wMon(), title: wName(), chips: 'a', month: 1, k: [['Staff', S.staff.filter(x => wbr().includes(x.branch)).length], ['Leader', L[0] && L[0].svc ? esc(L[0].n) : '–'], ['Above target', L.filter(x => x.pct >= 100).length]] })
-    + `<div class="owc"><section class="owcard">${wch('star', 'y', 'Top 10 · ' + wName().toLowerCase())}<div class="owseg">${WSK.map(([kk, t]) => `<button class="${k2 === kk ? 'on' : ''}" data-a="wsk" data-v="${kk}">${t}</button>`).join('')}</div>
-    ${top.map((x, i) => `<button class="owl" style="width:100%;text-align:left" data-a="wprof" data-v="${esc(x.id)}"><span class="owrk ${i < 3 ? 'r' + i : ''}">${i + 1}</span>${wini(x.n, x.b)}<span class="wx"><b>${esc(x.n)}</b> <small style="display:inline;color:${BCOL[x.b]}">● ${x.b}</small>${x.lent ? `<small style="color:#2D4E9E">incl. ${inr(x.lent)} at other branches · ${x.away} day${x.away > 1 ? 's' : ''}</small>` : ''}<div class="owbar"><i style="width:${Math.round(x[k2] / mx * 100)}%;background:${x.pct >= 100 || k2 !== 'svc' ? '#1E9E63' : x.pct >= 75 ? '#8DD3AE' : '#F2C35E'}"></i></div></span><span style="text-align:right"><span class="wv" style="display:block">${show(x, k2)}</span><small>${x.tgt ? x.pct + '% of target' : ''}</small></span></button>`).join('') || '<div class="owempty">No sales yet this month.</div>'}</section>
-    <section class="owcard">${wch('staff', 'p', 'Everyone')}${wbr().map(b => `<div class="cs" style="margin:10px 0 2px;font-weight:800;color:${BCOL[b]}">${b}</div>${S.staff.filter(x => x.branch === b).map(p => `<button class="owl" style="width:100%;text-align:left" data-a="wprof" data-v="${esc(p.id)}">${wini(p.name, b)}<span class="wx"><b>${esc(p.name)}</b><small>${GN[p.g]}${p.des ? ' · ' + esc(p.des) : ''}</small></span><span class="wchv">›</span></button>`).join('')}`).join('')}</section></div>`; };
+WV.wstaff = () => { const L = wBoard(), k2 = W.sk, top = L.slice().sort((a, b) => b[k2] - a[k2]), mx = Math.max(1, ...top.map(x => x[k2])), show = (x, kk) => kk === 'pct' ? x.pct + '%' : kk === 'svc' || kk === 'abv' || kk === 'prod' ? inr(x[kk]) : x[kk];
+  const n = S.staff.filter(x => wbr().includes(x.branch)).length;
+  return zHead({ title: 'Staff', sw: 'all', month: 1, hero: zHero('Leader · ' + wMon(), L[0] && L[0].svc ? esc(L[0].n) : '–', [n + ' staff', L.filter(x => x.pct >= 100).length + ' above target'], 'zname') })
+    + `<main class="zs"><div class="zin">${zchips(WSK, k2, 'wsk')}
+    ${zsec('Ranking', '', top.length ? `<div class="zl">${top.map((x, i) => `<button class="zr zst" data-a="wprof" data-v="${esc(x.id)}"><span class="zrk ${i < 3 ? 'r' + i : ''}">${i + 1}</span>${zini(x.n, x.b)}<span class="zx"><b>${esc(x.n)}</b><small>${W.wb === 'All' ? x.b + ' · ' : ''}${x.tgt ? x.pct + '% of target' : GN[x.g]}${x.lent ? ' · ' + inr(x.lent) + ' at other branches' : ''}</small>${zbar(x[k2] / mx * 100, zth(x.b)[0])}</span><span class="zv">${show(x, k2)}</span></button>`).join('')}</div>` : zempty('No sales yet this month.'))}
+    ${zsec('Everyone', '', `<div class="zl">${wbr().map(b => S.staff.filter(x => x.branch === b).map(p => zrow(`data-a="wprof" data-v="${esc(p.id)}"`, zini(p.name, b), esc(p.name), GN[p.g] + (p.des ? ' · ' + esc(p.des) : '') + (W.wb === 'All' ? ' · ' + b : ''), '')).join('')).join('')}</div>`)}</div></main>`; };
 WV.wprofile = () => { const p = S.staff.find(x => x.id === W.p); if (!p) { S.page = 'wstaff'; return WV.wstaff(); } const b = p.branch, md = monthDays(), all = [];
   md.forEach(d => { BR.forEach(b2 => { const x = mon(b2).find(y => y.date === d); let v = x ? num((x.staff || {})[p.name]) : 0; if (d === O.all.today && wLive()) v = sv((((dayOf(b2, d).rep || {}).rows) || {})[p.name]); if (v) all.push({ d, b: b2, v }); }); });
   const svc = sum(all.map(x => x.v)), att = d => { const x = mon(b).find(y => y.date === d); return x ? ((x.att || {})[p.name] || {}) : d === O.all.today ? ((((dayOf(b, d).att || {}).att) || {})[p.name] || {}) : {}; };
-  const daysIn = md.filter(d => att(d).st === 'in').length, wo = md.filter(d => att(d).st === 'off').length, B = wBoard().find(x => x.id === p.id) || { pct: 0, abv: 0, mc: 0, rev: 0 }, prods = {}, adv = [];
+  const daysIn = md.filter(d => att(d).st === 'in').length, wo = md.filter(d => att(d).st === 'off').length, lv = md.filter(d => att(d).st === 'lv').length, B = wWith(b, wBoard).find(x => x.id === p.id) || { pct: 0, abv: 0, mc: 0, rev: 0 }, prods = {}, adv = [];
   BR.forEach(b2 => mon(b2).forEach(x => (x.prods || []).forEach(q => { if (q.staff === p.name) { const o = prods[q.n] = prods[q.n] || { q: 0, a: 0 }; o.q += num(q.q); o.a += num(q.q) * num(q.p); } })));
   mon(b).forEach(x => (x.adv || []).forEach(a => { if (a.n === p.name) adv.push({ d: x.date, a: a.a }); }));
-  const where = {}; all.forEach(x => where[x.b] = (where[x.b] || 0) + x.v), mxw = Math.max(1, ...Object.values(where));
-  const first = dowOf(md[0]), cal = Array(first).fill('<span></span>').concat(md.map(d => { const a = att(d), s = a.st; return `<span class="owxd ${s === 'in' ? 'wok' : s === 'off' ? '' : s === 'lv' ? 'sh' : s === 'ob' ? 'ex' : ''}" style="${s === 'off' ? 'background:#E6EDFB;color:#2D4E9E' : ''}"><b>${dnum(d)}</b>${s === 'in' ? esc(a.in || '✓') : s === 'off' ? 'W/O' : s === 'lv' ? 'Leave' : s === 'ob' ? 'Away' : ''}</span>`; })).join('');
-  return wHead({ eb: 'Staff · ' + GN[p.g] + ' · ' + b, title: esc(p.name), pink: b === 'Potheri', k: [['Month sales', inr(svc)], ['Target', B.pct + '%'], ['ABV', B.abv ? inr(B.abv) : '–'], ['Days worked', daysIn], ['Week offs', wo]] })
-    + `<div class="owc"><div class="owg21"><section class="owcard">${wch('sales', 'g', 'Daily sales', '<span class="owlg"><i style="background:#E9915E"></i>At another branch</span>')}${wBars(md.filter(d => d <= O.all.today).map(d => { const L = all.filter(x => x.d === d); return { v: sum(L.map(x => x.v)), c: L.some(x => x.b !== b) ? '#E9915E' : '#1E9E63', l: dnum(d) % 2 ? dnum(d) : '', t: dLabel(d) }; }), 'sm')}</section>
-      <section class="owcard">${wch('branch', 'n', 'Where ' + (p.g === 'L' ? 'she' : 'he') + ' sold')}${Object.entries(where).map(([b2, v]) => `<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-weight:700"><span class="owlg"><i style="background:${BCOL[b2]};border-radius:50%"></i>${b2}</span><span class="num">${inr(v)}</span></div><div class="owbar"><i style="width:${v / mxw * 100}%;background:${BCOL[b2]}"></i></div></div>`).join('') || '<div class="owempty">No sales yet.</div>'}</section></div>
-    <div class="owg2"><section class="owcard">${wch('cal', 'n', 'Attendance')}<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px">${DOW.map(x => `<span class="cs" style="text-align:center;font-weight:800">${x}</span>`).join('')}${cal}</div></section>
-      <div style="display:grid;gap:14px;align-content:start"><section class="owcard">${wch('receipt', 'p', 'Products sold')}${Object.entries(prods).map(([n, o]) => `<div class="owl"><span class="wx"><b>${esc(n)}</b></span><span class="cs">${o.q} pcs</span><span class="wv">${inr(o.a)}</span></div>`).join('') || '<div class="owempty">None this month.</div>'}</section>
-      <div class="owrow">${wtile('card', 'b')}<span><b>Mem cards</b><small>This month</small></span><b class="num" style="margin-left:auto;font-size:20px">${B.mc}</b></div><div class="owrow">${wtile('star', 'y')}<span><b>Google reviews</b><small>This month</small></span><b class="num" style="margin-left:auto;font-size:20px">${B.rev} ★</b></div>
-      <div class="owrow">${wtile('wallet', 'n')}<span><b>Advances</b><small>${adv.map(a => dnum(a.d) + ' ' + monthName(a.d).slice(0, 3) + ' ' + inr(a.a)).join(' · ') || 'None'}</small></span><b class="num" style="margin-left:auto;font-size:20px">${inr(sum(adv.map(a => a.a)))}</b></div></div></div></div>`; };
-/* ---------- attendance ---------- */
-WV.watt = () => { const md = monthDays(), td = O.all.today; let inT = 0, ppl = 0, wo = 0, lv = 0;
-  const cell = (b, n, d) => { const x = d === td ? { att: ((dayOf(b, d).att || {}).att) || {} } : mon(b).find(y => y.date === d), a = x ? ((x.att || {})[n] || {}) : {}, s = a.st;
-    if (s === 'in') { if (d === td) inT++; return `<span class="wmc wi" title="${dLabel(d)} · in ${esc(a.in || '')}${a.out ? ' – ' + esc(a.out) : ''}"></span>`; } if (s === 'off') { wo++; return '<span class="wmc ww">W</span>'; } if (s === 'lv') { lv++; return '<span class="wmc wl">L</span>'; }
-    if (s === 'ob') return `<span class="wmc wbx" title="${esc(a.at || 'Other branch')}">${esc(String(a.at || 'B').slice(0, 1))}</span>`; return `<span class="wmc ${d > td ? 'wf' : 'wn'}"></span>`; };
-  const body = wbr().map(b => { const L = S.staff.filter(x => x.branch === b); ppl += L.length;
-    return `<section class="owcard">${wch('cal', 'n', b + ' · ' + wMon())}<div style="display:flex;gap:14px;flex-wrap:wrap;margin:-6px 0 12px" class="cs"><span class="owlg"><i style="background:#1E9E63"></i>In</span><span class="owlg"><i style="background:#E6EDFB"></i>W · Week off</span><span class="owlg"><i style="background:#FBE6E3"></i>L · Leave</span><span class="owlg"><i style="background:#FCEAD9"></i>At another branch</span></div>
-      <div class="owx"><div class="owcal" style="--n:${md.length}"><span></span>${md.map(d => `<span class="wdh ${d === td ? 'wtd' : ''}">${DOW[dowOf(d)].slice(0, 1)}<b>${dnum(d)}</b></span>`).join('')}<span class="wdh">In</span>
-      ${['G', 'L', 'O', 'H'].map(g => { const P = L.filter(x => x.g === g); return P.length ? `<span class="sc">${GN[g]}</span>` + P.map(p => { const cs = md.map(d => cell(b, p.name, d)); return `<span class="wnm">${wini(p.name, b)}${esc(p.name)}</span>${cs.join('')}<b style="text-align:center">${cs.filter(c => c.includes('wmc wi')).length}</b>`; }).join('') : ''; }).join('')}</div></div></section>`; }).join('');
-  return wHead({ cir: W.wb, eb: 'Attendance · ' + wMon(), title: wName(), chips: 'a', month: 1, k: [['In today', wLive() ? inT + ' of ' + ppl : '–'], ['Week offs used', wo], ['Leave days', lv, lv ? 'wbd' : '']] }) + `<div class="owc">${body}</div>`; };
+  const where = {}; all.forEach(x => where[x.b] = (where[x.b] || 0) + x.v); const col = zth(b)[0];
+  const first = (dowOf(md[0]) + 6) % 7, cal = Array(first).fill('<span></span>').concat(md.map(d => { const a = att(d), s = a.st; return `<span class="zcd ${s ? 'c-' + s : d > O.all.today ? 'c-f' : ''}" title="${dLabel(d)}"><b>${dnum(d)}</b><small>${s === 'in' ? esc(a.in ? t12(a.in).replace(' ', '') : '✓') : s === 'off' ? 'Off' : s === 'lv' ? 'Leave' : s === 'ob' ? 'Away' : ''}</small></span>`; })).join('');
+  return zHead({ title: esc(p.name), sub: GN[p.g] + (p.des ? ' · ' + esc(p.des) : '') + ' · ' + b, hero: zHero('Service sale · ' + wMon(), inr(svc), [B.pct + '% of target', 'ABV ' + (B.abv ? inr(B.abv) : '–'), daysIn + ' days worked']) })
+    + `<main class="zs"><div class="zin"><div class="zbox zlift2">${zk4([['Mem cards', B.mc], ['Reviews', B.rev + ' ★'], ['Week offs', wo], ['Leave', lv, lv ? 'zneg' : '']])}</div>
+    ${zsec('Daily sales', Object.keys(where).length > 1 ? '<span class="zlg"><i class="zsw" style="background:#F0A030"></i>At another branch</span>' : '', `<div class="zbox">${wBars(md.filter(d => d <= O.all.today).map(d => { const L = all.filter(x => x.d === d); return { v: sum(L.map(x => x.v)), c: L.some(x => x.b !== b) ? '#F0A030' : col, l: dnum(d) % 5 === 1 ? dnum(d) : '', t: dLabel(d) }; }), 'sm')}</div>`)}
+    ${Object.keys(where).length > 1 ? zsec('Where ' + (p.g === 'L' ? 'she' : 'he') + ' sold', '', `<div class="zbox">${zhbars(Object.entries(where).map(([b2, v]) => ({ t: b2, v, c: zth(b2)[0] })))}</div>`) : ''}
+    ${zsec('Attendance', '', `<div class="zbox"><div class="zcal">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<span class="zch2">${x}</span>`).join('')}${cal}</div></div>`)}
+    ${zsec('Products sold', '', Object.keys(prods).length ? `<div class="zl">${Object.entries(prods).map(([n, o]) => zrow('', zi('box', 'y', 'sm'), esc(n), o.q + ' pcs', inr(o.a))).join('')}</div>` : zempty('None this month.'))}
+    ${zsec('Advances', `<span class="zcnt">${inr(sum(adv.map(a => a.a)))}</span>`, adv.length ? `<div class="zl">${adv.map(a => zrow('', zi('card', 'p', 'sm'), dLabel(a.d), '', inr(a.a))).join('')}</div>` : zempty('None this month.'))}</div></main>`; };
+const wWith = (b, f) => { const s0 = W.wb; W.wb = b; try { return f(); } finally { W.wb = s0; } };
+/* ---------- attendance: today first, the month grid opens full screen ---------- */
+const AST2 = { in: ['In', 'g'], off: ['Week off', 'b'], lv: ['Leave', 'r'], ob: ['Other branch', 'y'] };
+function zAttCell(b, n, d) { const td = O.all.today, x = d === td ? { att: ((dayOf(b, d).att || {}).att) || {} } : mon(b).find(y => y.date === d); return x ? ((x.att || {})[n] || {}) : {}; }
+WV.watt = () => { const md = monthDays().filter(d => d <= O.all.today || !wLive()), td = O.all.today; let inT = 0, ppl = 0;
+  const secs = wbr().map(b => { const L = S.staff.filter(x => x.branch === b); ppl += L.length;
+    const rows = L.map(p => { const a = wLive() ? zAttCell(b, p.name, td) : {}, s = a.st, m = { w: 0, o: 0, l: 0 }; md.forEach(d => { const c = zAttCell(b, p.name, d).st; if (c === 'in' || c === 'ob') m.w++; else if (c === 'off') m.o++; else if (c === 'lv') m.l++; }); if (s === 'in') inT++;
+      return `<div class="zr zst">${zini(p.name, b)}<span class="zx"><b>${esc(p.name)}</b><small>${m.w} present · ${m.o} off${m.l ? ' · ' + m.l + ' leave' : ''}</small></span><span class="zv">${wLive() ? s ? `<span class="zpill t-${AST2[s][1]}">${s === 'in' ? (a.in ? t12(a.in) : 'In') + (a.out ? ' – ' + t12(a.out) : '') : AST2[s][0]}</span>` : '<span class="zpill t-n">Not marked</span>' : ''}</span></div>`; }).join('');
+    return zsec(W.wb === 'All' ? b : 'Staff', `<button class="zmore" data-a="wattgrid" data-b="${b}">Month grid${ic('chr')}</button>`, L.length ? `<div class="zl">${rows}</div>` : zempty('No staff.')); }).join('');
+  return zHead({ title: 'Attendance', sw: 'all', month: 1, hero: zHero(wLive() ? 'In today · ' + dLabel(td) : wMon(), wLive() ? inT + ' <span class="zof">of ' + ppl + '</span>' : ppl + ' staff') }) + `<main class="zs"><div class="zin">${secs}</div></main>`; };
+function zAttGrid(b) { const md = monthDays(), td = O.all.today, L = S.staff.filter(x => x.branch === b), C = { in: '#1FA36A', off: '#DCE6F7', lv: '#F9D6D1', ob: '#FCE3C8' };
+  const cell = (n, d) => { const a = zAttCell(b, n, d), s = a.st; return `<td><span style="display:block;width:22px;height:22px;margin:auto;border-radius:6px;line-height:22px;font-size:10px;font-weight:800;text-align:center;background:${s ? C[s] : d > td ? '#fff' : '#F1F3F6'};color:${s === 'in' ? '#fff' : s === 'off' ? '#3557B7' : s === 'lv' ? '#B4362B' : '#9A5A00'};${d > td ? 'box-shadow:inset 0 0 0 1px #EEF1F5' : ''}">${s === 'off' ? 'W' : s === 'lv' ? 'L' : s === 'ob' ? 'B' : ''}</span></td>`; };
+  return `<table style="border-collapse:collapse;font-family:-apple-system,Inter,'Segoe UI',sans-serif;color:#0F1B2D;background:#fff"><tr><td style="padding:10px 12px;font-weight:800;font-size:15px;white-space:nowrap">${b} · ${wMon()}</td>${md.map(d => `<td style="text-align:center;font-size:10px;font-weight:700;color:${d === td ? zth(b)[0] : '#8A94A3'};padding:6px 2px">${DOW[dowOf(d)][0]}<br><b style="font-size:12px;color:${d === td ? zth(b)[0] : '#0F1B2D'}">${dnum(d)}</b></td>`).join('')}</tr>
+    ${['G', 'L', 'O', 'H'].map(g => { const P = L.filter(x => x.g === g); return P.length ? `<tr><td colspan="${md.length + 1}" style="padding:10px 12px 4px;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#8A94A3;text-transform:uppercase">${GN[g]}</td></tr>` + P.map(p => `<tr><td style="padding:3px 12px;font-weight:700;font-size:13px;white-space:nowrap">${esc(p.name)}</td>${md.map(d => cell(p.name, d)).join('')}</tr>`).join('') : ''; }).join('')}</table>`; }
 /* ---------- stock ---------- */
 const WMK = [['all', 'All'], ['purchase', 'Received'], ['sale', 'Sold'], ['writeoff', 'Written off'], ['transfer', 'Sent / got'], ['out', 'Taken out'], ['in', 'Put back'], ['count', 'Counts']];
 WV.wstock = () => { if (!W.mv && !W.mvBusy) { W.mvBusy = 1; call('appMovesAll', S.tok, O.all.ym).then(r => { W.mv = r; W.mvBusy = 0; if (S.page === 'wstock') render(); }).catch(() => { W.mv = []; W.mvBusy = 0; }); }
   const P = {}; S.stock.filter(x => x.pid).forEach(x => { const o = P[x.pid] = P[x.pid] || { pid: x.pid, n: x.n, mrp: x.mrp, by: {}, c: 0 }; o.by[x.branch] = x.c; if (wbr().includes(x.branch)) o.c += x.c; });
-  const L = Object.values(P).filter(x => x.c > 0).sort((a, b) => b.c * b.mrp - a.c * a.mrp), val = sum(L.map(x => x.c * x.mrp)), low = Object.values(P).filter(x => wbr().some(b => (x.by[b] || 0) > 0 && x.by[b] <= 1)).length;
-  const mv = (W.mv || []).filter(m => wbr().includes(m.b) && (W.mvk === 'all' || m.k === W.mvk));
-  return wHead({ cir: W.wb, eb: 'Stock · retail products', title: wName(), chips: 'a', k: [['Value at MRP', inr(val)], ['Products in stock', L.length], ['Running low', low, low ? 'wam' : '']] })
-    + `<div class="owc"><section class="owcard">${wch('box', 'y', 'Products', 'counted ≤ 1 shows low')}<div class="owx"><table class="owtb"><thead><tr><th>Product</th>${wbr().map(b => `<th>${b}</th>`).join('')}<th>Value at MRP</th></tr></thead><tbody>${L.map(x => `<tr><td style="white-space:normal;min-width:220px">${esc(x.n)}<small class="cs" style="display:block;font-weight:600">${x.pid} · ${inr(x.mrp)}</small></td>${wbr().map(b => { const c = x.by[b] || 0; return `<td>${c <= 1 ? `<span class="lo">${c} low</span>` : c}</td>`; }).join('')}<td>${inr(x.c * x.mrp)}</td></tr>`).join('')}</tbody></table></div>${L.length ? '' : '<div class="owempty">No stock counted yet.</div>'}</section>
-    <section class="owcard">${wch('moves', 'n', 'Movements', wMon())}<div class="owseg">${WMK.map(([kk, t]) => `<button class="${W.mvk === kk ? 'on' : ''}" data-a="wmvk" data-v="${kk}">${t}</button>`).join('')}</div>
-    ${!W.mv ? '<div class="spin dk" style="margin:20px auto"></div>' : mv.slice(0, 80).map(m => `<div class="owl"><span class="cs" style="width:52px;font-weight:800">${dnum(m.d)} ${monthName(m.d).slice(0, 3)}</span><i style="width:8px;height:8px;border-radius:50%;background:${BCOL[m.b] || '#999'}"></i><span class="wx"><b>${esc(m.n)}</b><small>${esc(m.r || m.k)}${m.by ? ' · ' + esc(m.by) : ''}</small></span><span class="owpill ${m.q > 0 ? 'wpg' : 'wpr'}">${m.q > 0 ? '+' : ''}${m.q}</span></div>`).join('') || '<div class="owempty">Nothing moved yet.</div>'}</section></div>`; };
+  const L = Object.values(P).filter(x => x.c > 0).sort((a, b) => b.c * b.mrp - a.c * a.mrp), val = sum(L.map(x => x.c * x.mrp)), low = Object.values(P).filter(x => wbr().some(b => (x.by[b] || 0) > 0 && x.by[b] <= 1));
+  const mv = (W.mv || []).filter(m => wbr().includes(m.b) && (W.mvk === 'all' || m.k === W.mvk)), tab = W.ax === 'mv' ? 'mv' : W.ax === 'low' ? 'low' : 'all', show = tab === 'low' ? low : L;
+  return zHead({ title: 'Stock', sw: 'all', hero: zHero('Retail stock at MRP', inr(val), [L.length + ' products', low.length + ' running low']) })
+    + `<main class="zs"><div class="zin">${zseg([['all', 'In stock'], ['low', 'Running low'], ['mv', 'Movements']], tab, 'wax')}
+    ${tab === 'mv' ? `${zchips(WMK, W.mvk, 'wmvk')}${!W.mv ? zspin() : mv.length ? `<div class="zl" style="margin-top:12px">${mv.slice(0, 120).map(m => `<div class="zr zst"><span class="zdate"><b>${dnum(m.d)}</b><small>${monthName(m.d).slice(0, 3)}</small></span><span class="zx"><b>${esc(m.n)}</b><small>${esc(m.r || m.k)}${m.by ? ' · ' + esc(m.by) : ''}${W.wb === 'All' ? ' · ' + m.b : ''}</small></span><span class="zpill ${m.q > 0 ? 't-g' : 't-r'}">${m.q > 0 ? '+' : ''}${m.q}</span></div>`).join('')}</div>` : zempty('Nothing moved yet.')}`
+    : show.length ? `<div class="zl" style="margin-top:14px">${show.map(x => `<div class="zr zst">${zi('box', 'y', 'sm')}<span class="zx"><b>${esc(x.n)}</b><small>${esc(x.pid)} · MRP ${inr(x.mrp)}${W.wb === 'All' ? ' · ' + BR.filter(b => x.by[b]).map(b => BSH[b] + ' ' + x.by[b]).join(' · ') : ''}</small></span><span class="zv">${x.c}<small>${inr(x.c * x.mrp)}</small></span></div>`).join('')}</div>` : zempty(tab === 'low' ? 'Nothing running low.' : 'No stock counted yet.')}</div></main>`; };
 /* ---------- cash ---------- */
 WV.wcash = () => { const T = wbr().map(exStats), ex = sum(T.map(x => x.ex)), sh = sum(T.map(x => x.sh));
-  return wHead({ cir: W.wb, eb: 'Cash · excess and short', title: wName(), chips: 'a', month: 1, k: [['Excess', '+' + inr(ex), 'wgd'], ['Short', '−' + inr(sh), 'wbd'], ['Net', (ex - sh >= 0 ? '+' : '−') + inr(Math.abs(ex - sh))]] })
-    + `<div class="owc">${wbr().map((b, i) => { const t = T[i]; return `<section class="owcard"><div class="owch">${wtile('cash', 'g')}<div class="wt">${b}</div><i style="width:10px;height:10px;border-radius:50%;background:${BCOL[b]}"></i></div><div class="owxs">${monthDays().filter(d => d < O.all.today || !wLive()).map(d => { const x = mon(b).find(m => m.date === d), v = x ? x.ex : null; const c = v === null || v === undefined ? '' : v > 0 ? 'ex' : v < 0 ? 'sh' : 'wok'; return `<button class="owxd ${c}" data-a="wclo" data-b="${b}" data-d="${d}"><b>${dnum(d)}</b>${v === null || v === undefined ? '–' : v === 0 ? '✓' : (v > 0 ? '+' : '−') + fmt(Math.abs(v))}</button>`; }).join('')}</div>
-      <div style="display:flex;gap:18px;margin-top:12px;font-weight:800;font-size:13px;flex-wrap:wrap"><span style="color:#9A6200">Excess +${inr(t.ex)}</span><span style="color:#B4362B">Short −${inr(t.sh)}</span><span>Net ${t.net >= 0 ? '+' : '−'}${inr(Math.abs(t.net))}</span></div></section>`; }).join('')}</div>`; };
+  return zHead({ title: 'Cash', sw: 'all', month: 1, hero: zHero('Excess and short · ' + wMon(), zsgn(ex - sh), ['Excess +' + inr(ex).slice(1), 'Short −' + inr(sh).slice(1)]) })
+    + `<main class="zs"><div class="zin">${wbr().map((b, i) => { const t = T[i]; return zsec(W.wb === 'All' ? b : 'Day by day', `<span class="zcnt">${zsgn(t.net)}</span>`, `<div class="zbox"><div class="zcal">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<span class="zch2">${x}</span>`).join('')}${Array((dowOf(monthDays()[0]) + 6) % 7).fill('<span></span>').join('')}${monthDays().map(d => { const x = mon(b).find(m => m.date === d), v = x ? x.ex : null, has = v !== null && v !== undefined; return `<button class="zcd ${!has ? (d > O.all.today ? 'c-f' : '') : v > 0 ? 'c-ex' : v < 0 ? 'c-sh' : 'c-ok'}" ${has ? `data-a="wclo" data-b="${b}" data-d="${d}"` : 'disabled'}><b>${dnum(d)}</b><small>${!has ? '' : v === 0 ? '✓' : (v > 0 ? '+' : '−') + k(Math.abs(v))}</small></button>`; }).join('')}</div></div>`); }).join('')}</div></main>`; };
 /* ---------- advances ---------- */
 WV.wadv = () => { const L2 = []; wbr().forEach(b => mon(b).forEach(x => (x.adv || []).forEach(a => L2.push({ b, n: a.n, d: x.date, a: a.a })))); const by = {}; L2.forEach(x => { const k3 = x.b + '|' + x.n; (by[k3] = by[k3] || { b: x.b, n: x.n, t: 0, items: [] }); by[k3].t += x.a; by[k3].items.push(x); });
-  const arr = Object.values(by).sort((a, b) => b.t - a.t), bt = BR.map(b => sum(L2.filter(x => x.b === b).map(x => x.a))), mx = Math.max(1, ...bt);
-  return wHead({ cir: W.wb, eb: 'Advances · ' + wMon(), title: wName(), chips: 'a', month: 1, k: [['Total', inr(sum(L2.map(x => x.a)))], ['Staff', arr.length], ['Entries', L2.length]] })
-    + `<div class="owc"><section class="owcard">${wch('wallet', 'n', 'Staff with advances')}${arr.map(x => `<div class="owl" style="align-items:flex-start">${wini(x.n, x.b)}<span class="wx"><b>${esc(x.n)}</b> <small style="display:inline;color:${BCOL[x.b]}">● ${x.b}</small><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${x.items.sort((a, b) => a.d < b.d ? -1 : 1).map(i => `<span class="owpill pn">${dnum(i.d)} ${monthName(i.d).slice(0, 3)} · ${inr(i.a)}</span>`).join('')}</div></span><span class="wv">${inr(x.t)}</span></div>`).join('') || '<div class="owempty">No advances this month.</div>'}</section>
-    ${W.wb === 'All' ? `<section class="owcard">${wch('chart', 'b', 'By branch')}${BR.map((b, i) => `<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-weight:700"><span class="owlg"><i style="background:${BCOL[b]};border-radius:50%"></i>${b}</span><span class="num">${inr(bt[i])}</span></div><div class="owbar"><i style="width:${bt[i] / mx * 100}%;background:${BCOL[b]}"></i></div></div>`).join('')}</section>` : ''}</div>`; };
+  const arr = Object.values(by).sort((a, b) => b.t - a.t);
+  return zHead({ title: 'Advances', sw: 'all', month: 1, hero: zHero('Salary advances · ' + wMon(), inr(sum(L2.map(x => x.a))), [arr.length + ' staff', L2.length + ' entries']) })
+    + `<main class="zs"><div class="zin">
+    ${W.wb === 'All' && L2.length ? zsec('By branch', '', `<div class="zbox">${zhbars(BR.map(b => ({ t: b, v: sum(L2.filter(x => x.b === b).map(x => x.a)), c: zth(b)[0] })))}</div>`) : ''}
+    ${zsec('Staff', '', arr.length ? `<div class="zl">${arr.map(x => `<div class="zr zst">${zini(x.n, x.b)}<span class="zx"><b>${esc(x.n)}</b><small>${x.items.sort((a, b) => a.d < b.d ? -1 : 1).map(i => dnum(i.d) + ' ' + monthName(i.d).slice(0, 3) + ' · ' + inr(i.a)).join('  ·  ')}${W.wb === 'All' ? ' · ' + x.b : ''}</small></span><span class="zv">${inr(x.t)}</span></div>`).join('')}</div>` : zempty('No advances this month.'))}</div></main>`; };
 /* ---------- months ---------- */
 WV.wmonths = () => { const M = (W.mo || []).filter(x => wbr().includes(x.b)), yms = [...new Set(M.map(x => x.ym))].sort(), row = ym => { const L = M.filter(x => x.ym === ym); return { ym, net: sum(L.map(x => x.net + x.prod)), bills: sum(L.map(x => x.bills)), exp: sum(L.map(x => x.exp)), svc: sum(L.map(x => x.net)) }; };
-  const R = yms.map(row), best = R.slice().sort((a, b) => b.net - a.net)[0], low = R.slice().sort((a, b) => a.net - b.net)[0], mx = Math.max(1, ...M.map(x => x.net + x.prod)) * 1.1;
-  const lines = BR.filter(b => wbr().includes(b)).map(b => { const pts = yms.map((ym, i) => { const x = M.find(y => y.b === b && y.ym === ym); return [30 + i * 580 / Math.max(1, yms.length - 1), 190 - ((x ? x.net + x.prod : 0) / mx) * 170]; }); return `<path d="${wSmooth(pts)}" fill="none" stroke="${BCOL[b]}" stroke-width="3"/>${pts.length ? `<circle cx="${pts[pts.length - 1][0]}" cy="${pts[pts.length - 1][1]}" r="5" fill="#fff" stroke="${BCOL[b]}" stroke-width="2.5"/>` : ''}`; }).join('');
-  return wHead({ cir: W.wb, eb: 'Months', title: wName(), chips: 'a', k: [['Best month', best ? monthName(best.ym + '-01').slice(0, 3) : '–'], ['Lowest', low ? monthName(low.ym + '-01').slice(0, 3) : '–'], ['Best sales', best ? lk(best.net) : '–']] })
-    + `<div class="owc">${!W.mo ? `<section class="owcard"><div class="spin dk" style="margin:30px auto"></div></section>` : `<section class="owcard">${wch('pl', 'g', 'Sales by month')}${yms.length > 1 ? `<svg viewBox="0 0 640 220" style="width:100%;height:auto">${lines}${yms.map((ym, i) => `<text x="${30 + i * 580 / Math.max(1, yms.length - 1)}" y="214" font-size="12" font-weight="700" fill="#5A6779" text-anchor="middle">${monthName(ym + '-01').slice(0, 3)}</text>`).join('')}</svg>` : '<div class="owempty">The line shows once there are two months of reports.</div>'}</section>
-    <section class="owcard">${wch('sheet', 'n', 'Table')}<div class="owx"><table class="owtb"><thead><tr><th>Month</th><th>Sales</th><th>Expenses</th><th>Bills</th><th>ABV</th></tr></thead><tbody>${R.slice().reverse().map(r => `<tr><td>${monthName(r.ym + '-01')} ${r.ym.slice(0, 4)} ${best && r.ym === best.ym && R.length > 1 ? '<span class="owpill wpg">Best</span>' : ''}${low && r.ym === low.ym && R.length > 1 ? '<span class="owpill pa">Lowest</span>' : ''}</td><td>${inr(r.net)}</td><td>${inr(r.exp)}</td><td>${fmt(r.bills)}</td><td>${r.bills ? inr(r.svc / r.bills) : '–'}</td></tr>`).join('')}</tbody></table></div></section>`}</div>`; };
-/* ---------- analysis, alerts, me, search ---------- */
-WV.wanalysis = () => { const days = (() => { const s = W.wb; W.wb = 'All'; const r = wAll(); W.wb = s; return r; })(), spark = (vals, c) => vals.length > 1 ? `<svg viewBox="0 0 120 34" style="width:100%;height:34px"><path d="${wSmooth(vals.map((v, i) => [2 + i * 116 / (vals.length - 1), 32 - v / (Math.max(...vals) || 1) * 28]))}" fill="none" stroke="${c}" stroke-width="2"/></svg>` : '<div style="height:34px"></div>';
-  const C = [['wsales', 'Sales', 'sales', 'g', days.map(x => x.net), '#1E9E63'], ['wsales', 'Retail', 'receipt', 'p', days.map(x => x.prod), '#E0217A'], ['wpl', 'P&L', 'pl', 'g', days.map(x => x.net - x.exp), '#1E9E63'], ['wexp', 'Expenses', 'receipt', 'y', days.map(x => x.exp), '#B7791F'], ['wstaff', 'Staff', 'staff', 'p', days.map(x => x.bills), '#E0217A'], ['watt', 'Attendance', 'clock', 'b', days.map(x => x.bills), '#2D4E9E'], ['wadv', 'Advances', 'wallet', 'n', days.map(x => x.exp), '#0A1A2B'], ['wstock', 'Stock', 'box', 'y', days.map(x => x.prod), '#B7791F'], ['wcash', 'Cash', 'cash', 'g', days.map(x => x.net), '#1E9E63'], ['wbranch', 'Branches', 'branch', 'n', days.map(x => x.net), '#0A1A2B'], ['wmonths', 'Months', 'pl', 'p', days.map(x => x.net + x.prod), '#E0217A']];
-  return wHead({ eb: 'Analysis', title: 'Analysis', sub: 'All four branches · ' + wMon() }) + `<div class="owc"><div class="owg3" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">${C.map(([p, t, i, c, v, col]) => `<button class="owcard" style="text-align:left;padding:18px" data-a="wpickgo" data-v="All" data-p="${p}"><div style="display:flex;justify-content:space-between">${wtile(i, c)}<span class="cs">›</span></div><b style="display:block;font:600 16px Outfit;margin:10px 0 4px">${t}</b>${spark(v, col)}</button>`).join('')}</div></div>`; };
+  const R = yms.map(row), best = R.slice().sort((a, b) => b.net - a.net)[0], mx = Math.max(1, ...R.map(r => r.net));
+  return zHead({ title: 'Months', sw: 'all', hero: zHero('Best month', best ? monthName(best.ym + '-01') + ' ' + best.ym.slice(0, 4) : '–', best ? ['Sales ' + lk(best.net)] : []) })
+    + `<main class="zs"><div class="zin">${!W.mo ? zspin() : R.length ? `${zsec('Sales by month', '', `<div class="zbox">${wBars(R.map(r => ({ v: r.net, c: zth(W.wb)[0], l: monthName(r.ym + '-01').slice(0, 3), t: lk(r.net) })))}</div>`)}
+    ${zsec('Every month', '', `<div class="zl">${R.slice().reverse().map(r => zrow('', `<span class="zdate"><b>${monthName(r.ym + '-01').slice(0, 3)}</b><small>${r.ym.slice(0, 4)}</small></span>`, lk(r.net), 'Expenses ' + inr(r.exp) + ' · ' + fmt(r.bills) + ' bills · ABV ' + (r.bills ? inr(r.svc / r.bills) : '–'), '', '')).join('')}</div>`)}` : zempty('Shows once a month has reports.')}</div></main>`; };
+/* ---------- alerts, night summary, profile, search ---------- */
 const wNightRows = d => BR.map(b => { const x = mon(b).find(m => m.date === d) || {}; return { b, net: (x.net || 0) + (x.prod || 0), bills: x.bills || 0, abv: x.bills ? Math.round(x.net / x.bills) : 0, ex: x.ex }; });
 WV.walerts = () => { const A = O.all.alerts || [], yd = O.all.yday, R = wNightRows(yd);
-  return wHead({ eb: 'Alerts', title: 'Alerts', sub: A.length + ' new' }) + `<div class="owc"><button class="owbanner" data-a="wnight">${wtile('spark', 'n')}<span style="flex:1"><b>Night summary · ${dLabel(yd)}</b><small>4 branches · ${inr(sum(R.map(r => r.net)))} net</small></span>›</button>
-    <div style="display:grid;gap:10px">${A.map(a => `<div class="owalert"><i style="background:${BCOL[a.b] || '#1E9E63'}"></i><span><b>${esc(a.text)}</b><small>${esc(a.ts)}</small></span></div>`).join('') || '<section class="owcard"><div class="owempty">Nothing new.</div></section>'}</div></div>`; };
+  return zHead({ title: 'Alerts', sub: A.length ? A.length + ' new' : 'All caught up', noBell: 1, lift: 1 }) + `<main class="zs"><div class="zin"><button class="zlift zlift3" data-a="wnight">${zi('moon', 'v')}<span class="zx"><b>Night summary</b><small>${dLabel(yd)} · ${inr(sum(R.map(r => r.net)))} across 4 branches</small></span><span class="zchv">${ic('chr')}</span></button>
+    ${A.length ? zsec('New', '', `<div class="zl">${A.map(a => zrow('', a.b && BTH[a.b] ? zbav(a.b, 'sm') : zi('info', 'b', 'sm'), esc(a.text), esc(a.ts), '', '', 'w')).join('')}</div>`) : zempty('Nothing new.')}</div></main>`; };
 function wNightHTML(d) { const R = wNightRows(d), tn = sum(R.map(r => r.net)), tb = sum(R.map(r => r.bills)), te = sum(R.map(r => r.ex || 0));
-  return `<div style="width:640px;background:#fff;font-family:'Plus Jakarta Sans',sans-serif;color:#0A1A2B;border-radius:18px;overflow:hidden;border:1px solid #E5EAF1"><div style="background:linear-gradient(120deg,#0A1A2B,#123A52 70%,#1E6B4A);color:#fff;padding:20px 22px"><div style="font-size:11px;font-weight:800;letter-spacing:.14em;color:#7EE0AE">NIGHT SUMMARY</div><div style="font:700 24px Outfit,sans-serif;margin-top:4px">${dLabel(d)}</div></div>
-    <table style="width:100%;border-collapse:collapse;font-size:14px"><tr style="font-size:11px;color:#5A6779;text-transform:uppercase;letter-spacing:.05em"><th style="text-align:left;padding:10px 18px">Branch</th><th style="text-align:right;padding:10px">Net sale</th><th style="text-align:right;padding:10px">Bills</th><th style="text-align:right;padding:10px">ABV</th><th style="text-align:right;padding:10px 18px">Excess/short</th></tr>
-    ${R.map(r => `<tr style="border-top:1px solid #EEF1F6"><td style="padding:12px 18px;font-weight:800"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${BCOL[r.b]};margin-right:8px"></span>${r.b}</td><td style="text-align:right;padding:12px 10px;font-weight:700">${inr(r.net)}</td><td style="text-align:right;padding:12px 10px">${r.bills}</td><td style="text-align:right;padding:12px 10px">${r.abv ? inr(r.abv) : '–'}</td><td style="text-align:right;padding:12px 18px;font-weight:800;color:${r.ex > 0 ? '#9A6200' : r.ex < 0 ? '#B4362B' : '#13804F'}">${r.ex === null || r.ex === undefined ? '–' : r.ex === 0 ? '✓ 0' : (r.ex > 0 ? '+' : '−') + fmt(Math.abs(r.ex))}</td></tr>`).join('')}
-    <tr style="background:#0A1A2B;color:#fff;font-weight:800"><td style="padding:12px 18px">Total</td><td style="text-align:right;padding:12px 10px">${inr(tn)}</td><td style="text-align:right;padding:12px 10px">${tb}</td><td style="text-align:right;padding:12px 10px">${tb ? inr(tn / tb) : '–'}</td><td style="text-align:right;padding:12px 18px">${te ? (te > 0 ? '+' : '−') + fmt(Math.abs(te)) : '0'}</td></tr></table><div style="text-align:right;font-size:11px;color:#97A3B4;padding:8px 18px">Green Trends · JJ Traders</div></div>`; }
-WV.wme = () => wHead({ eb: 'Me', title: 'Account' }) + `<div class="owc"><section class="owcard" style="display:flex;gap:16px;align-items:center"><span class="owav" style="width:64px;height:64px;font-size:22px;background:#0A1A2B">${esc(ini(S.me.name || 'JT'))}</span><div><b style="font:700 20px Outfit">${esc(S.me.name || 'JJ Traders')}</b><div class="cs">Owner · view only</div><div style="display:flex;gap:5px;margin-top:6px;align-items:center">${BR.map(b => `<i style="width:9px;height:9px;border-radius:50%;background:${BCOL[b]}"></i>`).join('')}<span class="cs" style="margin-left:4px">4 branches</span></div></div></section>
-  <section class="owcard">${wch('lock', 'n', 'PIN and password')}<div class="cs">To change your PIN or password, ask the admin.</div></section><section class="owcard"><button class="owtap" style="width:100%;justify-content:center;height:44px" data-a="logout">${ic('out')}Sign out</button></section></div>`;
+  return `<div style="width:640px;background:#fff;font-family:-apple-system,Inter,'Segoe UI',sans-serif;color:#0F1B2D;border-radius:18px;overflow:hidden;border:1px solid #E5EAF1"><div style="background:linear-gradient(135deg,#127A5A,#08392B);color:#fff;padding:20px 22px"><div style="font-size:11px;font-weight:800;letter-spacing:.14em;color:#9BE7C4">NIGHT SUMMARY</div><div style="font-size:24px;font-weight:700;margin-top:4px">${dLabel(d)}</div></div>
+    <table style="width:100%;border-collapse:collapse;font-size:14px"><tr style="font-size:11px;color:#6B7686;text-transform:uppercase;letter-spacing:.05em"><th style="text-align:left;padding:10px 18px">Branch</th><th style="text-align:right;padding:10px">Net sale</th><th style="text-align:right;padding:10px">Bills</th><th style="text-align:right;padding:10px">ABV</th><th style="text-align:right;padding:10px 18px">Excess/short</th></tr>
+    ${R.map(r => `<tr style="border-top:1px solid #EEF1F6"><td style="padding:12px 18px;font-weight:700"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${zth(r.b)[0]};margin-right:8px"></span>${r.b}</td><td style="text-align:right;padding:12px 10px;font-weight:700">${inr(r.net)}</td><td style="text-align:right;padding:12px 10px">${r.bills}</td><td style="text-align:right;padding:12px 10px">${r.abv ? inr(r.abv) : '–'}</td><td style="text-align:right;padding:12px 18px;font-weight:700;color:${r.ex > 0 ? '#9A6200' : r.ex < 0 ? '#B4362B' : '#127A5A'}">${r.ex === null || r.ex === undefined ? '–' : r.ex === 0 ? '✓ 0' : (r.ex > 0 ? '+' : '−') + fmt(Math.abs(r.ex))}</td></tr>`).join('')}
+    <tr style="background:#0F1B2D;color:#fff;font-weight:700"><td style="padding:12px 18px">Total</td><td style="text-align:right;padding:12px 10px">${inr(tn)}</td><td style="text-align:right;padding:12px 10px">${tb}</td><td style="text-align:right;padding:12px 10px">${tb ? inr(tn / tb) : '–'}</td><td style="text-align:right;padding:12px 18px">${te ? (te > 0 ? '+' : '−') + fmt(Math.abs(te)) : '0'}</td></tr></table><div style="text-align:right;font-size:11px;color:#97A3B4;padding:8px 18px">Green Trends · JJ Traders</div></div>`; }
+WV.wme = () => zHead({ title: 'Profile', noMe: 1, hero: `<div class="zprof"><span class="zx"><b>${esc(S.me.name || 'JJ Traders')}</b>${S.me.phone ? `<small>${esc(S.me.phone)}</small>` : ''}<small>Owner · view only</small></span><span class="zme big">${esc(ini(S.me.name || 'JT'))}</span></div>` })
+  + `<main class="zs"><div class="zin"><div class="zl zlift2">${zrow('data-a="wnight"', zi('moon', 'v', 'sm'), 'Night summary', dLabel(O.all.yday))}${zrow('data-a="wgo" data-v="walerts"', zi('bell', 'b', 'sm'), 'Alerts', (O.all.alerts || []).length ? (O.all.alerts || []).length + ' new' : 'Nothing new')}${zrow('data-a="wpickgo" data-v="All" data-p="wcompare"', zi('chart', 'g', 'sm'), 'All branches', 'Side by side')}</div>
+    ${zsec('Branches', '', `<div class="zl">${BR.map(b => zrow(`data-a="wpickgo" data-v="${b}" data-p="wbranch"`, zbav(b, 'sm'), b, 'Today ' + inr(wTodayNet(b)), '')).join('')}</div>`)}
+    ${zsec('Account', '', `<div class="zl">${zrow('', zi('lock', 'y', 'sm'), 'PIN and password', 'The admin changes these')}${zrow('data-a="logout"', zi('out', 'r', 'sm'), 'Sign out', '', '', '', 'zred')}</div>`)}</div></main>`;
 WV.wsearch = () => { const q = W.q.trim().toLowerCase(), R = [];
-  if (q) { BR.filter(b => b.toLowerCase().includes(q)).forEach(b => R.push(['wpickgo', b, 'wbranch', 'branch', b, 'Branch'])); S.staff.filter(p => p.name.toLowerCase().includes(q)).forEach(p => R.push(['wprof', p.id, '', 'staff', p.name, GN[p.g] + ' · ' + p.branch]));
-    const seen = new Set(); S.stock.filter(x => x.pid && (x.n.toLowerCase().includes(q) || x.pid.toLowerCase() === q)).forEach(x => { if (seen.has(x.pid)) return; seen.add(x.pid); R.push(['wgo', 'wstock', '', 'box', x.n, x.pid + ' · ' + inr(x.mrp)]); });
-    BR.forEach(b => mon(b).forEach(x => (x.expL || []).forEach(e => { if (e.t.toLowerCase().includes(q)) R.push(['wclo', b, x.date, 'receipt', e.t + ' · ' + inr(e.a), b + ' · ' + dLabel(x.date)]); }))); }
-  return wHead({ eb: 'Search', title: 'Search', extra: `<label class="owsearch">${ic('search')}<input id="wq" value="${esc(W.q)}" placeholder="Staff, branch, product or expense" autocomplete="off"></label>` }) + `<div class="owc"><section class="owcard">${R.slice(0, 60).map(([a, v, p, i, t, s]) => `<button class="owl" style="width:100%;text-align:left" data-a="${a}" data-v="${esc(v)}" ${a === 'wclo' ? `data-b="${esc(v)}" data-d="${p}"` : `data-p="${p}"`}>${wtile(i, 'n')}<span class="wx"><b>${esc(t)}</b><small>${esc(s)}</small></span><span class="wchv">›</span></button>`).join('') || `<div class="owempty">${q ? 'Nothing found.' : 'Type to search.'}</div>`}</section></div>`; };
+  if (q) { BR.filter(b => b.toLowerCase().includes(q)).forEach(b => R.push([`data-a="wpickgo" data-v="${b}" data-p="wbranch"`, zbav(b, 'sm'), b, 'Branch']));
+    S.staff.filter(p => p.name.toLowerCase().includes(q)).forEach(p => R.push([`data-a="wprof" data-v="${esc(p.id)}"`, zini(p.name, p.branch), esc(p.name), GN[p.g] + ' · ' + p.branch]));
+    const seen = new Set(); S.stock.filter(x => x.pid && (x.n.toLowerCase().includes(q) || x.pid.toLowerCase() === q)).forEach(x => { if (seen.has(x.pid)) return; seen.add(x.pid); R.push([`data-a="wpickgo" data-v="All" data-p="wstock"`, zi('box', 'y', 'sm'), esc(x.n), esc(x.pid) + ' · MRP ' + inr(x.mrp)]); });
+    BR.forEach(b => mon(b).forEach(x => (x.expL || []).forEach(e => { if (String(e.t).toLowerCase().includes(q)) R.push([`data-a="wclo" data-b="${b}" data-d="${x.date}"`, zi('receipt', 'y', 'sm'), esc(e.t) + ' · ' + inr(e.a), b + ' · ' + dLabel(x.date)]); }))); }
+  return zHead({ title: 'Search', hero: `<label class="zsrch zin2">${ic('search')}<input id="wq" value="${esc(W.q)}" placeholder="Staff, branch, product or expense" autocomplete="off" enterkeyhint="search"></label>` })
+    + `<main class="zs"><div class="zin">${R.length ? `<div class="zl">${R.slice(0, 60).map(([a, l, t, s]) => zrow(a, l, t, s, '')).join('')}</div>` : zempty(q ? 'Nothing found.' : 'Type a name, a product or an expense.')}</div></main>`; };
+/* ---------- full-screen view: fits the width, tap Actual size to zoom ---------- */
+function zFull(title, html, img) { closeSheet(); W.fit = 1; document.getElementById('layer').innerHTML = `<div class="zfv" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="zfvb"><button class="zib" data-a="close" aria-label="Close">${ic('xx')}</button><b>${esc(title)}</b>${img ? `<button class="zfz" data-a="${img}">${ic('share', 16)}Share</button>` : ''}<button class="zfz" data-a="wfz" id="zfzb">Actual size</button></div><div class="zfvs" id="zfvs"><div class="zfvw" id="zfvw"><div class="zfvi" id="zfvi">${html}</div></div></div></div>`;
+  const host = document.getElementById('zfvi'); if (host && host.querySelector('table[data-cw]')) { try { cwApply(host, true); const tb = host.querySelector('table[data-cw]'), f = host.firstElementChild; if (f) f.style.width = Math.ceil(tb.getBoundingClientRect().width) + 'px'; } catch (e) {} }
+  requestAnimationFrame(zFit); }
+function zFit() { const s = document.getElementById('zfvs'), w = document.getElementById('zfvw'), i = document.getElementById('zfvi'), bt = document.getElementById('zfzb'); if (!s || !i) return;
+  i.style.transform = ''; w.style.width = ''; w.style.height = ''; const iw = i.scrollWidth, ih = i.scrollHeight, aw = s.clientWidth - 24, sc = W.fit ? Math.min(1, aw / iw) : 1;
+  i.style.transform = sc < 1 ? `scale(${sc})` : ''; w.style.width = Math.ceil(iw * sc) + 'px'; w.style.height = Math.ceil(ih * sc) + 'px'; if (bt) { bt.textContent = W.fit ? 'Actual size' : 'Fit to screen'; bt.style.display = iw <= aw ? 'none' : ''; } }
+window.addEventListener('resize', () => { if (document.getElementById('zfvs')) zFit(); });
+const zSW = '<div style="width:900px">';
+const zSheetOf = () => { const b = W.wb, d = W.rd || O.all.today, x = zSnaps(b, d)[W.rs]; return x ? { b, d, x, t: zSl(SLOTS.findIndex(s => s[0] === W.rs)) + ' report · ' + b } : null; };
 /* ---------- actions ---------- */
 Object.assign(OACT, {
   wgo(el) { S.page = el.dataset.v; closeSheet(); render(); },
-  wpick(el) { W[el.dataset.k] = el.dataset.v; if (el.dataset.k === 'sb') W.ss = null; if (el.dataset.k === 'cb') W.cd = ''; render(); },
-  wpickgo(el) { W.wb = el.dataset.v; S.page = el.dataset.p || 'wbranch'; render(); },
-  wrv() { W.rv = !W.rv; render(); },
-  wday0(el) { W.d0 = el.dataset.v; render(); },
-  wsheet(el) { W.sb = el.dataset.b || (W.wb === 'All' ? 'Potheri' : W.wb); W.ss = el.dataset.v || null; W.sd = el.dataset.d || O.all.today; S.page = 'wsheet'; render(); },
-  wss(el) { W.ss = el.dataset.v; render(); },
-  wsheetimg() { const x = snapsOf(W.sb, W.sd || O.all.today)[W.ss]; if (x) snapImage(`<div style="width:900px">${sheetHTML(W.sb, x.list || [], x.data || {}, x.mcAmt, { edit: false, at: x.at, date: W.sd })}</div>`, slotName(W.ss) + ' report ' + W.sb); },
-  wclo(el) { W.cb = el.dataset.b; W.cd = el.dataset.d || ''; S.page = 'wclosing'; render(); },
-  wphoto(el) { const P = W.ph[el.dataset.k] || {}; openSheet(`<img src="${P[el.dataset.v]}" alt="Closing photo" style="width:100%;border-radius:14px;display:block"><div class="sha"><button class="btn" data-a="close">Close</button></div>`); },
+  wpickgo(el) { W.wb = el.dataset.v; W.rs = null; W.cd = ''; S.page = el.dataset.p || 'wbranch'; closeSheet(); render(); },
+  wbsw(el) { const all = !!el.dataset.all, L = (all ? ['All'] : []).concat(BR);
+    openSheet(`<div class="zbsheet"><h3>Choose a branch</h3><div class="zl">${L.map(b => `<button class="zr ${W.wb === b ? 'on' : ''}" data-a="wbset" data-v="${b}">${b === 'All' ? zi('grid', 'n', 'sm') : zbav(b, 'sm')}<span class="zx"><b>${b === 'All' ? 'All branches' : b}</b><small>Today ${inr(b === 'All' ? sum(BR.map(wTodayNet)) : wTodayNet(b))}</small></span>${W.wb === b ? `<span class="zok">${ic('check')}</span>` : ''}</button>`).join('')}</div></div>`); },
+  wbset(el) { W.wb = el.dataset.v; W.rs = null; W.cd = ''; closeSheet(); if (W.wb === 'All' && S.page === 'wbranch') S.page = 'wcompare'; render(); },
+  wback() { if (W.stk.length && history.state && history.state.w === S.page) history.back(); else { S.page = zPar(S.page) || 'whome'; render(); } },
+  wrepgo(el) { W.wb = el.dataset.b; W.rd = el.dataset.d === O.all.today ? '' : el.dataset.d || ''; W.rs = el.dataset.s || null; S.page = 'wrep'; render(); },
+  wrd(el) { W.rd = el.dataset.v === O.all.today ? '' : el.dataset.v; W.rs = null; render(); },
+  wss(el) { W.rs = el.dataset.v; render(); },
+  wfull(el) { if (el.dataset.k === 'cl') { const b = W.wb, d = W.cd || '', day = zDay(b, d || ((mon(b).filter(x => x.status && x.status !== 'open' || x.den).map(x => x.date).reverse())[0] || O.all.yday)), x = ((day.rep || {}).snaps || {}).cl; if (x) zFull('Closing sheet · ' + b, zSW + sheetHTML(b, x.list || [], x.data || {}, x.mcAmt, { edit: false, at: 'closing' }) + '</div>'); return; }
+    const s = zSheetOf(); if (s) zFull(s.t, zSW + sheetHTML(s.b, s.x.list || [], s.x.data || {}, s.x.mcAmt, { edit: false, at: 'sent ' + s.x.at, date: s.d }) + '</div>', 'wsheetimg'); },
+  wfz() { W.fit = W.fit ? 0 : 1; zFit(); },
+  wsheetimg() { const s = zSheetOf(); if (s) snapImage(`<div style="width:900px">${sheetHTML(s.b, s.x.list || [], s.x.data || {}, s.x.mcAmt, { edit: false, at: s.x.at, date: s.d })}</div>`, s.t); },
+  wclo(el) { W.wb = el.dataset.b; W.cd = el.dataset.d || ''; S.page = 'wclosing'; render(); },
+  wcd(el) { W.cd = el.dataset.v; render(); },
+  wphoto(el) { const P = W.ph[el.dataset.k] || {}; zFull('Closing photo', `<img src="${P[el.dataset.v]}" alt="Closing photo" style="display:block;max-width:none;width:${Math.min(1200, innerWidth * 2)}px">`); },
   wsk(el) { W.sk = el.dataset.v; render(); },
   wprof(el) { W.p = el.dataset.v; S.page = 'wprofile'; render(); },
   wmvk(el) { W.mvk = el.dataset.v; render(); },
-  wnight() { const d = O.all.yday; openSheet(`<h3>Night summary</h3><div class="sub">${dLabel(d)} · all branches</div><div style="overflow-x:auto">${wNightHTML(d)}</div><div class="sha"><button class="btn gh" data-a="close">Close</button><button class="btn" data-a="wnightimg">${ic('share')}Share as image</button></div>`); },
+  wax(el) { W.ax = el.dataset.v; render(); },
+  wattgrid(el) { zFull('Attendance · ' + el.dataset.b, zAttGrid(el.dataset.b)); },
+  wnight() { zFull('Night summary · ' + dLabel(O.all.yday), wNightHTML(O.all.yday), 'wnightimg'); },
   wnightimg() { snapImage(wNightHTML(O.all.yday), 'Night summary'); }
 });
-document.addEventListener('change', async e => { const t = e.target; if (!t || !isOffice()) return;
-  if (t.dataset && t.dataset.wcd) { W.cd = t.value; render(); }
-  if (t.dataset && t.dataset.wmon) { const ym = t.value; try { const r = await call('appAll', S.tok, ym); r.people = O.all.people; O.all = r; W.mv = null; render(); } catch (x) { toast(x.message); } } });
+document.addEventListener('change', async e => { const t = e.target; if (!t || !isOffice() || !t.dataset) return;
+  if (t.dataset.wcd) { W.cd = t.value; render(); }
+  if (t.dataset.wday) { W.rd = t.value === O.all.today ? '' : t.value; W.rs = null; render(); }
+  if (t.dataset.wmon) { const ym = t.value; try { const r = await call('appAll', S.tok, ym); r.people = O.all.people; O.all = r; W.mv = null; render(); } catch (x) { toast(x.message); } } });
 document.addEventListener('input', e => { if (e.target && e.target.id === 'wq') { W.q = e.target.value; const p = e.target.selectionStart; render(); const n = document.getElementById('wq'); if (n) { n.focus(); n.setSelectionRange(p, p); } } });
 
 if ('serviceWorker' in navigator && !EMBED) navigator.serviceWorker.register('/sw.js').catch(() => {});
