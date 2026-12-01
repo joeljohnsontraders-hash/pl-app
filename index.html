@@ -96,7 +96,7 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
 .lbtn{background:var(--gt);color:#fff;border-radius:16px;padding:15px;font-weight:800;font-size:15px;width:100%}
 .ldemo{margin-top:26px;display:grid;gap:10px}
 .ldemo button{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);color:#E3EBF3;border-radius:16px;padding:13px 14px;font-weight:700;text-align:left;display:flex;justify-content:space-between;align-items:center}
-.lerr{color:#FFB4A8;font-size:13px;min-height:18px}
+.lerr{color:#FFB4A8;font-size:13px;min-height:18px}.lpick{display:grid;gap:10px;margin-top:2px}.lpt{font-size:13px;font-weight:700;color:#A9B9CA;text-align:center;letter-spacing:.02em}.lpb{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:16px;padding:14px;font-weight:800;font-size:15px;width:100%;cursor:pointer}.lpb:hover{background:rgba(37,184,119,.22);border-color:#25B877}
 
 /* shell */
 .shell{display:flex;min-height:100%}
@@ -1999,11 +1999,24 @@ function cloClone(id) {
   cl.style.borderRadius = '0'; cl.querySelectorAll('.xsw').forEach(x => { x.style.overflow = 'visible'; }); cl.querySelectorAll('td.nmc').forEach(x => { x.style.position = 'static'; });
   return cl;
 }
+/* every picture: the table decides the width. Columns without cells are dropped, the table is measured as painted,
+   and the whole picture (title bar included) is made exactly that wide, so the header can never stick out past the table. */
+function shotFit(root) {
+  if (!root) return; const tabs = [...root.querySelectorAll('table.xt')]; if (!tabs.length || root.querySelectorAll('table').length !== tabs.length) return;
+  tabs.forEach(t => { const n = Math.max(0, ...[...t.rows].map(r => [...r.cells].reduce((s, c) => s + (c.colSpan || 1), 0))), cg = t.querySelector('colgroup');
+    if (cg) { while (cg.children.length > n) cg.lastElementChild.remove(); const cs = [...cg.children]; if (cs.length && cs.every(c => parseFloat(c.style.width) > 0)) t.style.width = cs.reduce((s, c) => s + parseFloat(c.style.width), 0) + 'px'; } });
+  let W = 0; tabs.forEach(t => { const L = t.getBoundingClientRect().left; let R = L; [...t.rows].forEach(r => [...r.cells].forEach(c => { R = Math.max(R, c.getBoundingClientRect().right); }));
+    const w = Math.ceil(R - L); if (w > 0) { t.style.width = w + 'px'; t.style.minWidth = w + 'px'; t.style.maxWidth = w + 'px'; W = Math.max(W, w); } });
+  if (!W) return; const cs = getComputedStyle(root), ex = cs.boxSizing === 'border-box' ? (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0) + (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) : 0;
+  root.style.width = (W + ex) + 'px'; root.style.minWidth = root.style.maxWidth = root.style.width; if (root.parentElement) root.parentElement.style.width = 'max-content';
+  root.querySelectorAll('.xsh,.xsw').forEach(x => { x.style.width = W + 'px'; x.style.maxWidth = W + 'px'; x.style.boxSizing = 'border-box'; x.style.overflow = 'hidden'; });
+}
 async function cloCanvas(id) {
   const cl = cloClone(id); if (!cl) return null; const host = document.createElement('div');
   const tw = parseFloat((cl.querySelector('table') || {}).style ? cl.querySelector('table').style.width : 0) || 0;
   host.style.cssText = `position:fixed;left:-9999px;top:0;background:#fff;width:${tw || (id === 'acc' ? 760 : id === 'den' ? 460 : 620)}px`; host.appendChild(cl); document.body.appendChild(host);
   if (tw) { const t2 = cl.querySelector('table'); if (t2) host.style.width = Math.ceil(t2.getBoundingClientRect().width) + 'px'; }
+  shotFit(cl);
   try { return await html2canvas(cl, { scale: 2, backgroundColor: '#ffffff' }); } finally { host.remove(); }
 }
 const cloName = l => `${ME()} ${l} ${CD()}.png`;
@@ -2269,7 +2282,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the controller, app updates, and what is still to do ---------------- */
-const APP_VER = 17;
+const APP_VER = 18;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -2647,12 +2660,20 @@ document.addEventListener('keydown', e => {
   if (!to) return; e.preventDefault(); if (to.tagName === 'INPUT') to.dataset.navsel = '1'; to.focus({ preventScroll: true }); to.scrollIntoView({ block: 'nearest', inline: 'nearest' }); if (to.tagName === 'INPUT' || to.tagName === 'TEXTAREA') to.select();
 }, true);
 
+/* one mobile number can hold more than one login (controller, owner, a branch manager): when the PIN fits more than one, pick which */
+function showPick(ch) { const f = document.getElementById('lform'); if (!f) return; let p = document.getElementById('lpick'); if (!p) { p = document.createElement('div'); p.id = 'lpick'; p.className = 'lpick'; f.appendChild(p); }
+  p.innerHTML = `<div class="lpt">Sign in as</div>${ch.map(c => `<button type="button" class="lpb" data-lpick="${esc(c.id)}">${esc(c.label)}</button>`).join('')}`; const b = document.getElementById('lbtn'); if (b) b.style.display = 'none'; }
+function hidePick() { const p = document.getElementById('lpick'); if (p) p.remove(); const b = document.getElementById('lbtn'); if (b) b.style.display = ''; }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-lpick]'); if (!b) return; e.preventDefault(); S.pickId = b.dataset.lpick; hidePick(); const f = document.getElementById('lform'); if (f) f.requestSubmit(); });
+document.addEventListener('input', e => { if (e.target && (e.target.id === 'lph' || e.target.id === 'lpin')) { S.pickId = ''; hidePick(); } });
+
 /* ---------------- images for WhatsApp ---------------- */
 async function snapImage(html, label) {
   openSheet(`<h3>${label}</h3><div class="sub">Copy it and paste it in WhatsApp</div><div class="imgbox" id="imgbox"><div class="empty">Making the image…</div></div><div class="err" id="serr"></div><div class="sha"><button class="btn gh" data-a="close">Close</button><button class="btn gh" data-a="dlimg">Download</button><button class="btn" data-a="copyimg">Copy image</button></div>`);
   const host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-9999px;top:0;background:#fff'; host.innerHTML = html; document.body.appendChild(host);
   cwApply(host, true); { const tb = host.querySelector('table[data-cw]'), w = tb ? parseFloat(tb.style.width) || 0 : 0, f = host.firstElementChild; if (w && f) { f.style.width = w + 'px'; f.style.width = Math.ceil(tb.getBoundingClientRect().width) + 'px'; } }
   host.querySelectorAll('.xs').forEach(x => x.style.borderRadius = '0'); host.querySelectorAll('.xt td.nmc').forEach(x => x.style.position = 'static');
+  shotFit(host.firstElementChild);
   try { if (!window.html2canvas) throw 0; const cv = await html2canvas(host.firstElementChild, { scale: 2, backgroundColor: '#ffffff' }); window.__img = cv; window.__imgName = label; const box = document.getElementById('imgbox'); if (box) box.innerHTML = `<img alt="${label}" src="${cv.toDataURL('image/png')}">`; }
   catch (e) { const box = document.getElementById('imgbox'); if (box) box.innerHTML = '<div class="empty">The image could not be made. Check the internet and try again.</div>'; }
   host.remove();
@@ -2947,7 +2968,8 @@ document.addEventListener('submit', async e => { if (e.target.id !== 'lform') re
   const ph = val('lph').replace(/\D/g, ''), pin = val('lpin'), er = document.getElementById('lerr'), bt = document.getElementById('lbtn');
   if (ph.length !== 10) { er.textContent = 'Enter your 10-digit mobile number.'; return; } if (!/^\d{4}$/.test(pin)) { er.textContent = 'Enter your 4-digit PIN.'; return; }
   er.textContent = ''; bt.disabled = true; bt.textContent = 'Signing in…';
-  try { const r = await call('login', ph, pin);
+  try { const r = await call('login', ph, pin, S.pickId || ''); S.pickId = '';
+    if (r.state === 'pick') { showPick(r.choices || []); bt.disabled = false; bt.textContent = 'Sign in'; return; }
     if (r.state === 'ok') { S.tok = r.token; ls('gt_tok', r.token); const role = r.me.role === 'viewer' ? 'owner' : r.me.role === 'owner' ? 'controller' : r.me.role; if (role === 'controller') { toController(r.token); return; } ls('gt_role', role); S.me = Object.assign({}, r.me, { role }); S.page = ''; S.booted = false; render(); await boot(); return; }
     if (r.state === 'password') { S.ticket = r.ticket; document.getElementById('lform').outerHTML = `<form class="lf" id="pform"><input id="lpw" type="password" placeholder="Password" autocomplete="current-password"><div class="lerr" id="lerr"></div><button class="lbtn" type="submit" id="lbtn">Sign in</button></form>`; const pw = document.getElementById('lpw'); if (pw) pw.focus(); return; }
     er.textContent = r.state === 'waiting' ? 'This number is not set up yet. Ask the controller.' : 'This number cannot sign in.'; }
@@ -3348,6 +3370,8 @@ OVIEWS.people = () => { const P2 = (O.all.people || []).filter(p => p.role !== '
   const grp = (t, list) => `<div class="gh4">${t}</div>${list.map(row).join('') || '<div class="empty">None yet.</div>'}`;
   return { eb: 'Controller', title: 'People & PINs', sub: 'Who can sign in', body: `${req.length ? `<section class="card"><div class="ch"><div class="ct"><span class="ib y">${ic('bell')}</span>Waiting to get in</div><span class="pill p-warn">${req.length}</span></div>${req.map(p => `<div class="row"><div class="nm"><span class="ini">${esc(ini(p.phone || '?'))}</span><div><b>${esc(p.phone)}</b><small>Tried to sign in${p.created ? ' · ' + esc(p.created) : ''}</small></div></div><div style="display:flex;gap:8px"><button class="btn sm gh" data-a="oreject" data-v="${esc(p.id)}">Reject</button><button class="btn sm" data-a="oletin" data-v="${esc(p.id)}">Let in</button></div></div>`).join('')}</section>` : ''}
     <section class="card"><div class="ch"><div class="ct"><span class="ib g">${ic('user')}</span>Logins</div><button class="btn sm" data-a="oaddmgr">${ic('plus')}Add a person</button></div>${grp('Branch managers', P2.filter(p => p.role === 'manager'))}${grp('Owner', P2.filter(p => p.role === 'owner'))}</section>` }; };
+/* the owner is for all four branches: no branch box for them */
+document.addEventListener('change', e => { const t = e.target; if (!t || (t.id !== 'm_r' && t.id !== 'l_r')) return; const w = document.getElementById(t.id === 'm_r' ? 'm_bw' : 'l_bw'); if (w) w.style.display = t.value === 'owner' ? 'none' : ''; });
 /* ---------- settings ---------- */
 /* messages to the managers' inbox */
 const KN = { update: 'App update', msg: 'Message', flag: 'Important', back: 'Sent back', ok: 'Approved', stock: 'Stock', info: 'Note' };
@@ -3407,11 +3431,11 @@ const OACT = {
   async osendgo(el) { try { await call('appSend', S.tok, el.dataset.u, el.dataset.v); closeSheet(); toast('Sent · it moves within 20 seconds'); } catch (e) { toast(e.message); } },
   mirroron() { O.mirror = true; S.page = 'home'; render(); pollWatch(); },
   mirroroff() { O.mirror = false; S.page = 'home'; render(); },
-  oaddmgr() { openSheet(`<h3>Add a person</h3><div class="sub">They sign in at pl.jjtraders.top with this mobile number and PIN</div>${fl('m_r', 'They are', 'manager', '', [['manager', 'Branch manager'], ['owner', 'Owner (view only)']])}${fl('m_n', 'Name', '')}${fl('m_p', 'Mobile number', '', 'n')}<div class="f2">${fl('m_b', 'Branch (managers)', 'Potheri', '', BR.map(b => [b, b]))}${fl('m_pin', '4-digit PIN', '', 'n')}</div><div class="err" id="serr"></div><div class="sha"><button class="btn gh" data-a="close">Cancel</button><button class="btn" data-a="osavemgr">Add</button></div>`); },
-  oletin(el) { const p = (O.all.people || []).find(x => x.id === el.dataset.v); if (!p) return; openSheet(`<h3>Let ${esc(p.phone)} in</h3><div class="sub">They keep the PIN they typed</div>${fl('l_r', 'They are', 'manager', '', [['manager', 'Branch manager'], ['owner', 'Owner (view only)']])}${fl('l_n', 'Name', '')}${fl('l_b', 'Branch (managers)', 'Potheri', '', BR.map(b => [b, b]))}<input type="hidden" id="l_id" value="${esc(p.id)}"><div class="err" id="serr"></div><div class="sha"><button class="btn gh" data-a="close">Cancel</button><button class="btn" data-a="oletsave">Let in</button></div>`); },
-  async oletsave() { busy(true); try { O.all.people = await call('appUserOp', S.tok, 'approve', { id: val('l_id'), role: val('l_r'), name: val('l_n').trim(), branch: val('l_b') }); closeSheet(); toast('Let in'); render(); } catch (e) { document.getElementById('serr').textContent = e.message; busy(false); } },
+  oaddmgr() { openSheet(`<h3>Add a person</h3><div class="sub">They sign in at pl.jjtraders.top with this mobile number and PIN</div>${fl('m_r', 'They are', 'manager', '', [['manager', 'Branch manager'], ['owner', 'Owner (view only)']])}${fl('m_n', 'Name', '')}${fl('m_p', 'Mobile number', '', 'n')}<div class="f2"><div id="m_bw">${fl('m_b', 'Branch', 'Potheri', '', BR.map(b => [b, b]))}</div>${fl('m_pin', '4-digit PIN', '', 'n')}</div><div class="err" id="serr"></div><div class="sha"><button class="btn gh" data-a="close">Cancel</button><button class="btn" data-a="osavemgr">Add</button></div>`); },
+  oletin(el) { const p = (O.all.people || []).find(x => x.id === el.dataset.v); if (!p) return; openSheet(`<h3>Let ${esc(p.phone)} in</h3><div class="sub">They keep the PIN they typed</div>${fl('l_r', 'They are', 'manager', '', [['manager', 'Branch manager'], ['owner', 'Owner (view only)']])}${fl('l_n', 'Name', '')}<div id="l_bw">${fl('l_b', 'Branch', 'Potheri', '', BR.map(b => [b, b]))}</div><input type="hidden" id="l_id" value="${esc(p.id)}"><div class="err" id="serr"></div><div class="sha"><button class="btn gh" data-a="close">Cancel</button><button class="btn" data-a="oletsave">Let in</button></div>`); },
+  async oletsave() { busy(true); try { O.all.people = await call('appUserOp', S.tok, 'approve', { id: val('l_id'), role: val('l_r'), name: val('l_n').trim(), branch: val('l_r') === 'owner' ? '' : val('l_b') }); closeSheet(); toast('Let in'); render(); } catch (e) { document.getElementById('serr').textContent = e.message; busy(false); } },
   async oreject(el) { try { O.all.people = await call('appUserOp', S.tok, 'reject', { id: el.dataset.v }); toast('Rejected'); render(); } catch (e) { toast(e.message); } },
-  async osavemgr() { busy(true); try { O.all.people = await call('appAddManager', S.tok, { role: val('m_r'), name: val('m_n').trim(), phone: val('m_p'), branch: val('m_b'), pin: val('m_pin') }); closeSheet(); toast('Added'); render(); } catch (e) { document.getElementById('serr').textContent = e.message; busy(false); } },
+  async osavemgr() { busy(true); try { O.all.people = await call('appAddManager', S.tok, { role: val('m_r'), name: val('m_n').trim(), phone: val('m_p'), branch: val('m_r') === 'owner' ? '' : val('m_b'), pin: val('m_pin') }); closeSheet(); toast('Added'); render(); } catch (e) { document.getElementById('serr').textContent = e.message; busy(false); } },
   ouser(el) { const p = (O.all.people || []).find(x => x.id === el.dataset.v); if (!p) return; openSheet(`<h3>${esc(p.name || p.phone)}</h3><div class="sub">${p.role === 'manager' ? 'Branch manager' : 'Owner'} · ${esc(p.phone)}</div><div class="f2">${fl('u_pin', 'New PIN', '', 'n')}${p.role === 'manager' ? fl('u_b', 'Branch', p.branch, '', BR.map(b => [b, b])) : ''}</div><input type="hidden" id="u_id" value="${esc(p.id)}"><div class="err" id="serr"></div><div class="sha"><button class="btn gh" style="color:var(--bad)" data-a="ouserop" data-v="remove">Remove</button>${p.role === 'manager' ? `<button class="btn gh" data-a="ouserop" data-v="branch">Save branch</button>` : ''}<button class="btn" data-a="ouserop" data-v="pin">Save PIN</button></div>`); },
   async ouserop(el) { const op = el.dataset.v, er = document.getElementById('serr'); if (op === 'remove' && er.dataset.ok !== '1') { er.dataset.ok = '1'; er.textContent = 'Press Remove again to remove this login.'; return; } busy(true);
     try { O.all.people = await call('appUserOp', S.tok, op, { id: val('u_id'), pin: val('u_pin'), branch: val('u_b') }); closeSheet(); toast('Saved'); render(); } catch (e) { er.textContent = e.message; busy(false); } },
