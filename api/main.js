@@ -27,7 +27,7 @@ async function gas(fn, args) {
   const j = await r.json(); if (j.error) throw new Error(j.error); return j.result;
 }
 /* who is calling: the login is checked with Google once, then kept here and re-checked in the background every 10 minutes */
-/* devices: every manager and owner login is tied to the phone or computer it is used on. A new device waits until the controller allows it.
+/* devices: every manager and owner login is tied to the phone or computer it is used on. A new device waits until the admin allows it.
    Logins made before the device check keep working on apps that are not updated yet, until GRACE_END. */
 const GATED = (u) => u && (u.role === "manager" || u.role === "viewer");
 const GRACE_END = Date.parse("2026-12-02T18:30:00Z");
@@ -56,7 +56,7 @@ function can(u, b, write) {
 let READY = false;
 async function ready() { if (READY) return true; READY = (await sql`select 1 from app_meta where key = 'imported'`).length > 0; return READY; }
 const OPEN = ["appPing", "appTick", "appAll", "appImport"];
-const ctrl = (u) => { if (u.role !== "owner") err("Only the controller can do this."); return u; };
+const ctrl = (u) => { if (u.role !== "owner") err("Only the admin can do this."); return u; };
 const lock = (key, fn) => sql.begin(async (tx) => { await tx`select pg_advisory_xact_lock(hashtext(${key}))`; return fn(tx); });
 
 /* ---------- data ---------- */
@@ -155,7 +155,7 @@ async function stkState(b, q = sql) {
     q`select id, ts, source, items, status, decided_by from app_purchases where branch = ${b} order by seq desc limit 15`]);
   return Object.assign({ stock: sk, writeoffs: wo, sent: tout, purchases: pu }, sm);
 }
-/* the controller's decisions and the product list */
+/* the admin's decisions and the product list */
 async function stkCtrl(op, f, by) {
   if (op === "decidePurchase") return lock("purchase|" + f.id, async (tx) => {
     const p = (await tx`select * from app_purchases where id = ${String(f.id || "")}`)[0]; if (!p) err("Purchase not found."); if (p.status !== "pending") err("Already decided.");
@@ -167,7 +167,7 @@ async function stkCtrl(op, f, by) {
       await tx`update app_purchases set status = 'approved', items = ${J(items)}, decided_by = ${by}, decided_ts = ${stamp()} where id = ${p.id}`;
       await note(tx, p.branch, "stock", "Stock from " + p.source + " approved", items.map((x) => x.n + " × " + x.q).join("\n") + "\nIt is now in your stock.", by); }
     else { await tx`update app_purchases set status = 'rejected', decided_by = ${by}, decided_ts = ${stamp()}, note = ${String(f.note || "").slice(0, 300)} where id = ${p.id}`;
-      await note(tx, p.branch, "stock", "Stock from " + p.source + " not approved", (f.note ? String(f.note).slice(0, 300) + "\n" : "") + "Talk to the controller.", by); }
+      await note(tx, p.branch, "stock", "Stock from " + p.source + " not approved", (f.note ? String(f.note).slice(0, 300) + "\n" : "") + "Talk to the admin.", by); }
     await doneKey(tx, "pur|" + p.id); return { ok: true };
   });
   if (op === "decideWriteoff") return lock("wo|" + f.id, async (tx) => {
@@ -207,12 +207,12 @@ function devLabel(i) { i = i || {}; const ua = String(i.ua || "");
 async function ipPlace(ip) { if (!ip || /^(10\.|127\.|192\.168\.|::1)/.test(ip)) return "";
   try { const j = await (await fetch("https://ipwho.is/" + encodeURIComponent(ip), { signal: AbortSignal.timeout(2500) })).json(); if (!j || j.success === false) return "";
     return [[j.city, j.region].filter(Boolean).join(", "), j.connection && (j.connection.isp || j.connection.org)].filter(Boolean).join(" · ").slice(0, 120); } catch (e) { return ""; } }
-const roleName = (u) => { const r = role(u); return r === "manager" ? (u.branch || "") + " manager" : r === "owner" ? "owner" : "controller"; };
+const roleName = (u) => { const r = role(u); return r === "manager" ? (u.branch || "") + " manager" : r === "owner" ? "owner" : "admin"; };
 const devRow = (d) => ({ uid: d.uid, dev: d.dev, name: d.name, role: d.role, branch: d.branch, phone: d.phone, label: d.label, status: d.status, first: d.first_at ? new Date(d.first_at).getTime() : 0,
   last: d.last_at ? new Date(d.last_at).getTime() : 0, closed: !!d.closed, ip: d.ip, place: d.place, by: d.decided_by, at: d.decided_at ? new Date(d.decided_at).getTime() : 0 });
 
 const API = {
-  /* the app says which phone or computer it is on, once per login; a new one waits for the controller */
+  /* the app says which phone or computer it is on, once per login; a new one waits for the admin */
   async appDevice(tok, dev, info, ip) {
     const u = await who(tok, true); dev = String(dev || ""); if (!/^[a-z0-9]{16,64}$/i.test(dev)) err("This device could not be recognised.");
     info = info && typeof info === "object" ? info : {};
@@ -253,7 +253,7 @@ const API = {
     if (Math.random() < 0.02) await sql`delete from app_visits where open_at < now() - interval '90 days'`;
     return { ok: true };
   },
-  /* controller: every device of every login, who is using the app now, and the visits of the last 14 days */
+  /* admin: every device of every login, who is using the app now, and the visits of the last 14 days */
   async appDevices(tok) {
     ctrl(await who(tok));
     const ds = await sql`select * from app_devices order by first_at desc`;
@@ -263,7 +263,7 @@ const API = {
   async appDevOp(tok, op, f) {
     const me = ctrl(await who(tok)); f = f || {};
     const d = (await sql`select * from app_devices where uid = ${String(f.uid || "")} and dev = ${String(f.dev || "")}`)[0]; if (!d) err("Not found.");
-    if (op === "allow" || op === "block") await sql`update app_devices set status = ${op === "allow" ? "allowed" : "blocked"}, decided_by = ${me.name || "Controller"}, decided_at = now() where uid = ${d.uid} and dev = ${d.dev}`;
+    if (op === "allow" || op === "block") await sql`update app_devices set status = ${op === "allow" ? "allowed" : "blocked"}, decided_by = ${me.name || "Admin"}, decided_at = now() where uid = ${d.uid} and dev = ${d.dev}`;
     else if (op === "forget") { await sql`delete from app_devices where uid = ${d.uid} and dev = ${d.dev}`; await sql`delete from app_visits where uid = ${d.uid} and dev = ${d.dev}`; }
     else err("Unknown change.");
     if (op === "block" || op === "forget") await sql`delete from app_sessions where dev = ${d.dev} and u->>'id' = ${d.uid}`;
@@ -275,7 +275,7 @@ const API = {
     const u = await who(tok), me = meOf(u), today = istDay(), yday = ydayOf(), before = istDay(new Date(Date.now() - 2 * 864e5));
     const out = { me, today, yday, now: istTime(), branches: BR };
     if (me.role === "manager") {
-      if (!me.branch) err("No branch is set for you yet. Ask the controller.");
+      if (!me.branch) err("No branch is set for you yet. Ask the admin.");
       const [s, st, sk, d0, d1, d2, m, aw, rq] = await Promise.all([settings(), staff(), stock(me.branch), getDay(me.branch, today), getDay(me.branch, yday), getDay(me.branch, before), sums(today.slice(0, 7), me.branch), awayOf(me.branch, today), reqList()]);
       Object.assign(out, { settings: s, staff: st, stock: sk, day: d0, yesterday: d1, before: d2, month: monthSums(m, me.branch, today.slice(0, 7), false), away: aw, reqs: rq, stk: await stkSummary(me.branch) });
     } else { const [s, st, sk, al] = await Promise.all([settings(), staff(), stock(), alerts(80)]); Object.assign(out, { settings: s, staff: st, stock: sk, alerts: al }); }
@@ -287,7 +287,7 @@ const API = {
     return lock(b + "|" + d, async (tx) => {
       const cur = (await getDay(b, d, tx))[part], cv = cur && cur._v || 0;
       if ((obj._v || 0) !== cv) return { conflict: true, part, data: cur };
-      if (role(u) === "manager" && part === "clo" && cur && cur.status === "approved") err("This day is already approved. Ask the controller to change it.");
+      if (role(u) === "manager" && part === "clo" && cur && cur.status === "approved") err("This day is already approved. Ask the admin to change it.");
       obj._v = cv + 1;
       if (role(u) === "manager" && part === "clo" && cur && (cur.status === "sent" || cur.status === "approved")) obj.status = "changed";
       await putPart(tx, b, d, part, obj, u.name || u.id);
@@ -304,7 +304,7 @@ const API = {
       return { ok: true, at: rep.snaps[slot].at, _v: rep._v };
     });
   },
-  /* a manager skips a report time; the controller and the owner are told */
+  /* a manager skips a report time; the admin and the owner are told */
   async appSkipSlot(tok, b, d, slot) {
     const u = await who(tok); can(u, b, true); if (["s12", "s2", "s5", "s7"].indexOf(slot) < 0) err("Unknown report time.");
     return lock(b + "|" + d, async (tx) => {
@@ -371,7 +371,7 @@ const API = {
       if (op === "ask") { const n = String(f.n || "").trim(); if (!n) err("Write the product name.");
         await alert(tx, b, "product", b + " asked to add \"" + n + "\" to the product list" + (f.note ? " · " + String(f.note).slice(0, 200) : "")); return stock(b, tx); }
       if (op === "add" && role(u) === "controller") { if (r) err("Already in the list.");
-        await tx`insert into app_stock (branch, product, mrp, count, locked, updated) values (${b}, ${f.n}, ${N(f.mrp)}, ${Math.round(N(f.q))}, true, ${stamp()})`; await move(Math.round(N(f.q)), "Added by controller"); return stock(b, tx); }
+        await tx`insert into app_stock (branch, product, mrp, count, locked, updated) values (${b}, ${f.n}, ${N(f.mrp)}, ${Math.round(N(f.q))}, true, ${stamp()})`; await move(Math.round(N(f.q)), "Added by admin"); return stock(b, tx); }
       if (op === "lock" && role(u) === "controller") { await tx`update app_stock set locked = true where branch = ${b}`; return stock(b, tx); }
       if (op === "sale" && !r && f.isNew) {
         const n = String(f.n || "").trim().replace(/\s+/g, " "), pr = N(f.p), q = Math.max(1, Math.round(N(f.q))); if (!n) err("Write the product name."); if (!pr) err("Type the price.");
@@ -383,11 +383,11 @@ const API = {
         if (nn !== r.product && (await tx`select 1 from app_stock where branch = ${b} and product = ${nn}`).length) err("A product with this name is already in the list.");
         const nm = N(f.mrp) || Number(r.mrp) || 0;
         await tx`update app_stock set product = ${nn}, mrp = ${nm}, added_by = '', updated = ${stamp()} where branch = ${b} and product = ${r.product}`;
-        if (nn !== r.product || nm !== Number(r.mrp)) await note(tx, b, "stock", "Product changed by the controller", r.product + " · ₹" + Number(r.mrp) + "  →  " + nn + " · ₹" + nm, u.name);
+        if (nn !== r.product || nm !== Number(r.mrp)) await note(tx, b, "stock", "Product changed by the admin", r.product + " · ₹" + Number(r.mrp) + "  →  " + nn + " · ₹" + nm, u.name);
         await tx`update app_alerts set done = true where key = ${"np|" + b + "|" + r.product.toLowerCase()}`; return stock(b, tx); }
       if (op === "premove" && role(u) === "controller") { if (!r) err("Product not found.");
-        await tx`delete from app_stock where branch = ${b} and product = ${r.product}`; await move(0, "Removed from the list by the controller");
-        await note(tx, b, "stock", "Product removed by the controller", r.product + " is no longer in your list.", u.name);
+        await tx`delete from app_stock where branch = ${b} and product = ${r.product}`; await move(0, "Removed from the list by the admin");
+        await note(tx, b, "stock", "Product removed by the admin", r.product + " is no longer in your list.", u.name);
         await tx`update app_alerts set done = true where key = ${"np|" + b + "|" + r.product.toLowerCase()}`; return stock(b, tx); }
       if (!r) err("Product not found.");
       const c = Number(r.count) || 0, q = Math.round(N(f.q));
@@ -491,7 +491,7 @@ const API = {
       err("Unknown change.");
     });
   },
-  /* the controller and the owner: everything for the stock reports */
+  /* the admin and the owner: everything for the stock reports */
   async appStockReport(tok, ym) {
     const u = await who(tok); if (role(u) === "manager") err("No access."); ym = /^\d{4}-\d{2}$/.test(String(ym)) ? ym : istDay().slice(0, 7);
     const [pr, st, cn, pu, wo, tr, mv, adj] = await Promise.all([
@@ -511,7 +511,7 @@ const API = {
     return { ym, products: pr.map((x) => Object.assign({}, x, { mrp: Number(x.mrp) || 0 })), stock: st, counts: cn.map((x) => Object.assign({}, x, { value: Number(x.value) || 0, who: days[x.branch + "|" + x.date] || [] })), purchases: pu, writeoffs: wo.map((x) => Object.assign({}, x, { mrp: Number(x.mrp) || 0 })), transfers: tr, moves: sales, adj };
   },
   /* the manager's own arrangement of the closing tables (kept per branch) */
-  /* month report targets for a branch (service and product, per staff), typed by the manager or the controller */
+  /* month report targets for a branch (service and product, per staff), typed by the manager or the admin */
   async appMonthTarget(tok, b, ym, T) {
     const u = await who(tok); can(u, b, true); if (!/^\d{4}-\d{2}$/.test(String(ym))) err("Pick the month."); T = T && typeof T === "object" ? T : {};
     const clean = {}; Object.keys(T).slice(0, 60).forEach((n) => { const x = T[n] || {}; clean[String(n).slice(0, 60)] = { s: Math.max(0, N(x.s)), p: Math.max(0, N(x.p)) }; });
@@ -632,7 +632,7 @@ const API = {
       return list(tx);
     });
   },
-  /* controller + owner: everything for all four branches (the people list comes from Google separately) */
+  /* admin + owner: everything for all four branches (the people list comes from Google separately) */
   async appAll(tok, ym) {
     const u = await who(tok), r = role(u); if (r === "manager") err("No access.");
     if (!(await ready())) { if (r !== "controller") err("NOT_READY"); await API.appImport(tok); }
@@ -648,7 +648,7 @@ const API = {
     if (r === "controller") { out.noatt = {}; all.forEach((a) => { const k = String(a.key || ""); if (k.indexOf("noatt|") === 0 && String(k.split("|")[2]).slice(0, 7) === ym) out.noatt[a.branch] = (out.noatt[a.branch] || 0) + 1; }); }
     return out;
   },
-  /* controller: preview / approve (Google writes the P&L book) / send back / clear a reminder */
+  /* admin: preview / approve (Google writes the P&L book) / send back / clear a reminder */
   async appReview(tok, b, d, act, f) {
     const u = ctrl(await who(tok)); f = f || {}; if (BR.indexOf(b) < 0) err("Pick the branch.");
     if (act === "preview") { const [day, s] = await Promise.all([getDay(b, d), settings()]); const r = await gas("appBookPreview", [tok, b, d, day, s, f.fix || {}]); return { day, lines: r.lines, cats: r.cats }; }
@@ -679,7 +679,7 @@ const API = {
     }
     err("Unknown.");
   },
-  /* inbox. Managers: list / read / peek. Controller: send / sent / del */
+  /* inbox. Managers: list / read / peek. Admin: send / sent / del */
   async appInbox(tok, op, x) {
     const u = await who(tok), r = role(u); x = x || {};
     const ver = async () => { const v = (await sql`select value from app_settings where key = 'appVer'`)[0]; return v ? v.value : { v: 0 }; };
@@ -691,13 +691,13 @@ const API = {
         return { items: rows.map((y) => Object.assign({}, y, { seq: Number(y.seq) })), read: rd.length ? Number(rd[0].value.seq) || 0 : 0, ver: v };
       }
       if (op === "read") { await setSetting(sql, rk, { seq: Number(x.seq) || 0, name: u.name || "", branch: b, at: stamp() }); return { ok: true }; }
-      err("Only the controller can do this.");
+      err("Only the admin can do this.");
     }
     ctrl(u);
     if (op === "send") {
       const text = String(x.text || "").trim(); if (!text) err("Type the message."); const to = x.to === "*" ? ["*"] : (Array.isArray(x.to) ? x.to : []).filter((b) => BR.indexOf(b) >= 0);
-      if (!to.length) err("Pick the branch."); const kind = x.important ? "flag" : "msg", title = String(x.title || "").trim() || "Message from " + (u.name || "the controller");
-      for (const b of to) await note(sql, b, kind, title, text, u.name || "Controller");
+      if (!to.length) err("Pick the branch."); const kind = x.important ? "flag" : "msg", title = String(x.title || "").trim() || "Message from " + (u.name || "the admin");
+      for (const b of to) await note(sql, b, kind, title, text, u.name || "Admin");
       return { ok: true };
     }
     if (op === "sent") {
@@ -730,7 +730,7 @@ const API = {
     return { beats: bt.map((r) => r.data).filter((b) => b && b.role !== "controller"), ownerLog: lg.map((r) => ({ ts: r.ts, who: r.who, page: r.detail, sub: r.branch })), now: Date.now() };
   },
   async appSend(tok, id, page) { ctrl(await who(tok)); await sql`insert into app_beats (id, cmd, cmd_at) values (${String(id)}, ${String(page || "").slice(0, 30)}, now()) on conflict (id) do update set cmd = excluded.cmd, cmd_at = now()`; return { ok: true }; },
-  /* one-time copy of the Google sheet data (pulled from Google with the controller's login, on the controller's first open) */
+  /* one-time copy of the Google sheet data (pulled from Google with the admin's login, on the admin's first open) */
   async appImport(tok) {
     ctrl(await who(tok));
     if (await ready()) return { already: true };
