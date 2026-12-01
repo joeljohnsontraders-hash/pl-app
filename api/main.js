@@ -220,6 +220,49 @@ const devRow = (d) => ({ uid: d.uid, dev: d.dev, name: d.name, role: d.role, bra
   last: d.last_at ? new Date(d.last_at).getTime() : 0, closed: !!d.closed, ip: d.ip, place: d.place, by: d.decided_by, at: d.decided_at ? new Date(d.decided_at).getTime() : 0 });
 
 const API = {
+  /* consumables (things the salon uses up): each branch keeps its own count; the manager writes what was used, what came in, and counts */
+  async appCons(tok, b, op, f) {
+    const u = await who(tok); f = f || {}; const by = u.name || u.id, r = role(u), ym = istDay().slice(0, 7);
+    const items = async (q = sql) => (await q`select cid, grp, name, ord from app_cons_items where active order by ord`).map((x) => ({ cid: x.cid, g: x.grp, n: x.name }));
+    if (op === "all") { if (r === "manager") err("No access.");
+      const [it, st, us] = await Promise.all([items(), sql`select branch, cid, count from app_cons_stock`, sql`select branch, cid, kind, sum(qty)::int as q from app_cons_moves where left(date, 7) = ${ym} and kind in ('used', 'received', 'count') group by branch, cid, kind`]);
+      const S = {}, U = {}; st.forEach((x) => { (S[x.branch] = S[x.branch] || {})[x.cid] = x.count === null ? null : Number(x.count); });
+      us.forEach((x) => { const o = (U[x.branch] = U[x.branch] || {}); (o[x.cid] = o[x.cid] || {})[x.kind] = Number(x.q) || 0; });
+      return { items: it, stock: S, month: U, ym }; }
+    if (BR.indexOf(b) < 0) err("Pick the branch.");
+    const state = async (q = sql) => { const [it, st, us, mv] = await Promise.all([items(q), q`select cid, count from app_cons_stock where branch = ${b}`,
+      q`select cid, kind, sum(qty)::int as q from app_cons_moves where branch = ${b} and left(date, 7) = ${ym} and kind in ('used', 'received', 'count') group by cid, kind`,
+      q`select ts, name, qty, kind, reason, by from app_cons_moves where branch = ${b} order by id desc limit 40`]);
+      const S = {}, U = {}; st.forEach((x) => { S[x.cid] = x.count === null ? null : Number(x.count); }); us.forEach((x) => { (U[x.cid] = U[x.cid] || {})[x.kind] = Number(x.q) || 0; });
+      return { items: it, stock: S, month: U, moves: mv.map((m) => ({ ts: m.ts, n: m.name, q: Number(m.qty) || 0, k: m.kind, r: m.reason, by: m.by })) }; };
+    if (op === "state") { can(u, b, false); return state(); }
+    can(u, b, true);
+    if (op === "add") { ctrl(u); const n = String(f.n || "").trim().slice(0, 80); if (!n) err("Type the name."); const g = f.g === "ck" ? "ck" : "salon";
+      return lock("cons", async (tx) => { if ((await tx`select 1 from app_cons_items where lower(name) = ${n.toLowerCase()}`).length) err("This item is already in the list.");
+        const base = g === "ck" ? 0 : 100, m = Number((await tx`select coalesce(max(ord), ${base}) as m from app_cons_items where ord >= ${base} and ord < ${base + 100}`)[0].m) + 1, cid = "C-" + String(m).padStart(3, "0");
+        await tx`insert into app_cons_items (cid, grp, name, ord) values (${cid}, ${g}, ${n}, ${m})`;
+        for (const x of BR) await tx`insert into app_cons_stock (branch, cid, count, updated) values (${x}, ${cid}, null, '') on conflict do nothing`;
+        b = b || BR[0]; return state(tx); }); }
+    return lock("cons|" + b, async (tx) => {
+      const rows = await tx`select s.cid, s.count, i.name from app_cons_stock s join app_cons_items i using (cid) where s.branch = ${b}`, by2 = {}; rows.forEach((x) => { by2[x.cid] = x; });
+      const list = (Array.isArray(f.items) ? f.items : []).filter((x) => x && by2[x.cid]).map((x) => ({ r: by2[x.cid], v: Math.round(Number(x.q)) })).filter((x) => Number.isFinite(x.v) && x.v >= 0);
+      const put = async (r, c, qty, kind, reason) => { await tx`update app_cons_stock set count = ${c}, updated = ${stamp()} where branch = ${b} and cid = ${r.cid}`; r.count = c;
+        if (qty || kind === "count") await tx`insert into app_cons_moves (ts, date, branch, cid, name, qty, kind, reason, by) values (${stamp()}, ${istDay()}, ${b}, ${r.cid}, ${r.name}, ${qty}, ${kind}, ${reason}, ${by})`; };
+      if (op === "use") { const L = list.filter((x) => x.v > 0); if (!L.length) err("Type how many were used.");
+        for (const x of L) { const c = x.r.count === null ? null : Number(x.r.count); if (c === null) err(x.r.name + " is not counted yet. Count it first."); if (x.v > c) err("Only " + c + " " + x.r.name + " left."); }
+        for (const x of L) await put(x.r, Number(x.r.count) - x.v, -x.v, "used", "Used in the salon"); return state(tx); }
+      if (op === "receive") { const src = ["CK", "Paris Corner", "Other"].indexOf(f.source) >= 0 ? f.source : err("Pick where it came from."); const L = list.filter((x) => x.v > 0); if (!L.length) err("Type how many came.");
+        for (const x of L) await put(x.r, (Number(x.r.count) || 0) + x.v, x.v, "received", "Received from " + src + (f.bill ? " · bill " + String(f.bill).slice(0, 40) : ""));
+        await alert(tx, b, "cons", b + " received consumables from " + src + ": " + L.map((x) => x.r.name + " × " + x.v).join(", "));
+        return state(tx); }
+      if (op === "count") { if (!list.length) err("Type the counts."); const diff = [];
+        for (const x of list) { const c = x.r.count === null ? null : Number(x.r.count); if (c === x.v) { await put(x.r, x.v, 0, "count", "Counted · matches"); continue; }
+          await put(x.r, x.v, c === null ? x.v : x.v - c, "count", c === null ? "First count" : "Counted · " + (x.v - c > 0 ? "+" : "") + (x.v - c)); if (c !== null) diff.push(x.r.name + " " + (x.v - c > 0 ? "+" : "") + (x.v - c)); }
+        if (diff.length && r === "manager") await alert(tx, b, "cons", b + " counted consumables · not as expected: " + diff.join(", "));
+        return state(tx); }
+      err("Unknown change.");
+    });
+  },
   /* owner + admin: every stock movement of a month, newest first */
   async appMovesAll(tok, ym) {
     const u = await who(tok); if (role(u) === "manager") err("No access."); ym = /^\d{4}-\d{2}$/.test(String(ym)) ? ym : istDay().slice(0, 7);
