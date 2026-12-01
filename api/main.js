@@ -648,6 +648,7 @@ const API = {
     return lock(b + "|" + d, async (tx) => {
       const day = await getDay(b, d, tx), clo = day.clo || {}, att = day.att || {}, miss = [];
       if (!att.attDone) miss.push("attendance");
+      { const lt = Object.keys(att.att || {}).filter((n) => (att.att[n] || {}).later && !(att.att[n] || {}).st); if (lt.length) miss.push("attendance for " + lt.join(", ")); }
       const ppl = Object.keys(att.att || {}).filter((n) => (att.att[n] || {}).st === "in").concat((att.extra || []).map((x) => x.n));
       const noOut = ppl.filter((n) => { const x = (att.att || {})[n] || ((att.extra || []).find((y) => y.n === n) || {}); return !x.out; }); if (noOut.length) miss.push("out time for " + noOut.join(", "));
       if (String(att.ebEnd || "").trim() === "") miss.push("EB closing reading");
