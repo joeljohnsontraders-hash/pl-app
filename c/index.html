@@ -847,10 +847,10 @@ async function refresh() {
 }
 setInterval(() => { if (!document.hidden && D && TOKEN && !$("#sheet")) refresh(); }, 60000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden && D && TOKEN && !$("#sheet")) refresh(); });
-/* who is who: role "owner" in the book = the CONTROLLER (edits, approves, manages people);
+/* who is who: role "owner" in the book = the ADMIN (edits, approves, manages people);
    role "viewer" = the OWNER (sees every branch, changes nothing). Managers have no app — they use their branch's Entry Sheet. */
 const isOwner = () => ME && ME.role === "owner";
-const roleName = r => r === "owner" ? "Controller" : "Owner";
+const roleName = r => r === "owner" ? "Admin" : "Owner";
 const THEMES = {"Potheri":{"#0E0C2B":"#0B1D2E","#1E1B4B":"#15304A","#312E81":"#15304A","#0B0A1C":"#071521","#16152D":"#0F2132","#26254A":"#1B3349","#1F1E3C":"#15304A","#2A2952":"#1B3349","#1B2547":"#15304A","#05040F":"#050E17","#3730A3":"#10664B","#4F46E5":"#14805E","#6366F1":"#308F71","#818CF8":"#5EB293","#A5B4FC":"#8FD3B6","#B9C0F5":"#8FD3B6","#C7D2FE":"#BDDBD2","#C7CCF9":"#C2DED5","#E0E7FF":"#E0EEEA","#EEF2FF":"#EFF6F4","#EEF1FF":"#ECF5F2","#F6F7FB":"#F3F4F7","#E7E9F3":"#E9ECF1","#E4E7F2":"#E6EAF0","#6B6F8C":"#5B6878","#5A5E7D":"#4A5868","#ECEEFF":"#F2F6FA","#A3A7CC":"#9AA8B8","#1E3A8A":"#3F4B5A","#1D4ED8":"#5B6878","#2563EB":"#8B97A6","#3B82F6":"#8B97A6","#60A5FA":"#A9B4C1","#93C5FD":"#C3CBD6","#BFDBFE":"#D9DFE7","#DBEAFE":"#E6EAF0","14,12,43":"11,29,46","91,91,247":"20,128,94","79,70,229":"20,128,94","96,165,250":"139,151,166","165,180,252":"143,211,182","56,189,248":"143,211,182","49,46,129":"21,48,74","22,21,45":"15,33,50"},"Guduvanchery":{"#0E0C2B":"#0B1D2E","#1E1B4B":"#15304A","#312E81":"#15304A","#0B0A1C":"#071521","#16152D":"#0F2132","#26254A":"#1B3349","#1F1E3C":"#15304A","#2A2952":"#1B3349","#1B2547":"#15304A","#05040F":"#050E17","#3730A3":"#324C9D","#4F46E5":"#3F5FC4","#6366F1":"#5672CB","#818CF8":"#7F98E1","#A5B4FC":"#A9BEF5","#B9C0F5":"#A9BEF5","#C7D2FE":"#C9D2EE","#C7CCF9":"#CDD5F0","#E0E7FF":"#E6EAF7","#EEF2FF":"#F2F4FB","#EEF1FF":"#F0F2FA","#F6F7FB":"#F3F4F7","#E7E9F3":"#E9ECF1","#E4E7F2":"#E6EAF0","#6B6F8C":"#5B6878","#5A5E7D":"#4A5868","#ECEEFF":"#F2F6FA","#A3A7CC":"#9AA8B8","#1E3A8A":"#3F4B5A","#1D4ED8":"#5B6878","#2563EB":"#8B97A6","#3B82F6":"#8B97A6","#60A5FA":"#A9B4C1","#93C5FD":"#C3CBD6","#BFDBFE":"#D9DFE7","#DBEAFE":"#E6EAF0","14,12,43":"11,29,46","91,91,247":"63,95,196","79,70,229":"63,95,196","96,165,250":"139,151,166","165,180,252":"169,190,245","56,189,248":"169,190,245","49,46,129":"21,48,74","22,21,45":"15,33,50"},"Chengalpattu":{"#0E0C2B":"#0B1D2E","#1E1B4B":"#15304A","#312E81":"#15304A","#0B0A1C":"#071521","#16152D":"#0F2132","#26254A":"#1B3349","#1F1E3C":"#15304A","#2A2952":"#1B3349","#1B2547":"#15304A","#05040F":"#050E17","#3730A3":"#9F5E17","#4F46E5":"#C7751D","#6366F1":"#CE8638","#818CF8":"#DDA25E","#A5B4FC":"#EBC08A","#B9C0F5":"#EBC08A","#C7D2FE":"#EFD8C0","#C7CCF9":"#F0DBC4","#E0E7FF":"#F8EDE2","#EEF2FF":"#FBF5EF","#EEF1FF":"#FBF4ED","#F6F7FB":"#F3F4F7","#E7E9F3":"#E9ECF1","#E4E7F2":"#E6EAF0","#6B6F8C":"#5B6878","#5A5E7D":"#4A5868","#ECEEFF":"#F2F6FA","#A3A7CC":"#9AA8B8","#1E3A8A":"#3F4B5A","#1D4ED8":"#5B6878","#2563EB":"#8B97A6","#3B82F6":"#8B97A6","#60A5FA":"#A9B4C1","#93C5FD":"#C3CBD6","#BFDBFE":"#D9DFE7","#DBEAFE":"#E6EAF0","14,12,43":"11,29,46","91,91,247":"199,117,29","79,70,229":"199,117,29","96,165,250":"139,151,166","165,180,252":"235,192,138","56,189,248":"235,192,138","49,46,129":"21,48,74","22,21,45":"15,33,50"},"Urapakkam":{"#0E0C2B":"#0B1D2E","#1E1B4B":"#15304A","#312E81":"#15304A","#0B0A1C":"#071521","#16152D":"#0F2132","#26254A":"#1B3349","#1F1E3C":"#15304A","#2A2952":"#1B3349","#1B2547":"#15304A","#05040F":"#050E17","#3730A3":"#863266","#4F46E5":"#A73E80","#6366F1":"#B2558F","#818CF8":"#CB7DAC","#A5B4FC":"#E3A7C9","#B9C0F5":"#E3A7C9","#C7D2FE":"#E6C9DB","#C7CCF9":"#E8CDDE","#E0E7FF":"#F4E6EE","#EEF2FF":"#F9F1F6","#EEF1FF":"#F8F0F5","#F6F7FB":"#F3F4F7","#E7E9F3":"#E9ECF1","#E4E7F2":"#E6EAF0","#6B6F8C":"#5B6878","#5A5E7D":"#4A5868","#ECEEFF":"#F2F6FA","#A3A7CC":"#9AA8B8","#1E3A8A":"#3F4B5A","#1D4ED8":"#5B6878","#2563EB":"#8B97A6","#3B82F6":"#8B97A6","#60A5FA":"#A9B4C1","#93C5FD":"#C3CBD6","#BFDBFE":"#D9DFE7","#DBEAFE":"#E6EAF0","14,12,43":"11,29,46","91,91,247":"167,62,128","79,70,229":"167,62,128","96,165,250":"139,151,166","165,180,252":"227,167,201","56,189,248":"227,167,201","49,46,129":"21,48,74","22,21,45":"15,33,50"}};
 
 const BRC = { Potheri: ["#14805E", "#ECF5F2"], Guduvanchery: ["#3F5FC4", "#F0F2FA"], Chengalpattu: ["#C7751D", "#FBF4ED"], Urapakkam: ["#A73E80", "#F8F0F5"] };
@@ -1230,7 +1230,7 @@ function navHTML() {
     + it("pday", NI.pday, "", "Profit by day", "d") + it("exp", NI.exp, "", "Expenses", "d") + it("stock", NI.stock, "", "Stock", "d")
     + g("People") + it("staff", IC.tstaff, "Staff", "Staff", "m d nq4") + it("att", NI.att, "", "Attendance", "d") + it("salary", NI.salary, "", "Salary", "d")
     + it("inc", NI.inc, "", "Incentives", "d") + it("checks", NI.checks, "", "Checks", "d")
-    + (own ? g("Controller") + it("review", NI.review, "", "Review &amp; approve", "d") + it("notes", IC.bell, "", "Notifications", "d", D && D.unread ? `<span class="nvc">${D.unread > 9 ? "9+" : D.unread}</span>` : "")
+    + (own ? g("Admin") + it("review", NI.review, "", "Review &amp; approve", "d") + it("notes", IC.bell, "", "Notifications", "d", D && D.unread ? `<span class="nvc">${D.unread > 9 ? "9+" : D.unread}</span>` : "")
       + it("people", NI.people, "", "People &amp; PINs", "d") + it("settings", NI.settings, "", "Book settings", "d") : "")
     + it("more", IC.tmore, "More", "More", "m nq5")
     + `<div class="nvf">${multi ? `<button data-nv="all">${NI.grid}<span class="ld">All branches</span></button>` : ""}
@@ -1362,11 +1362,11 @@ async function enter() {
 function setupPage(err = "") {
   const keepV = id => { const e = $("#" + id); return e ? e.value : ""; };
   const old = { sn: keepV("sn"), sp: keepV("sp"), se: keepV("se"), sk: keepV("sk") };
-  authPage(loginTop("First time", `Set up the<br><em style="color:var(--lav)">controller login.</em>`, ""),
+  authPage(loginTop("First time", `Set up the<br><em style="color:var(--lav)">admin login.</em>`, ""),
     `<span class="grab"></span>${fld("sn", "Your name")}${fld("sp", "Mobile number", "tel", 'inputmode="tel" autocomplete="tel"')}${fld("se", "Email (the Gmail that runs this app)", "email", 'autocomplete="email"')}
      ${fld("sk", "Your 4-digit PIN", "password", 'inputmode="numeric" maxlength="4" pattern="[0-9]*" class="pin"')}
-     ${fld("sw", "Controller password (8 or more characters)", "password", 'autocomplete="new-password"')}${fld("sw2", "Password again", "password", 'autocomplete="new-password"')}
-     <div class="err">${esc(err)}</div><button class="cta" id="go">Create controller login</button>`);
+     ${fld("sw", "Admin password (8 or more characters)", "password", 'autocomplete="new-password"')}${fld("sw2", "Password again", "password", 'autocomplete="new-password"')}
+     <div class="err">${esc(err)}</div><button class="cta" id="go">Create admin login</button>`);
   Object.entries(old).forEach(([k, v]) => { if (v) $("#" + k).value = v; });
   $("#go").onclick = async e => {
     if ($("#sw").value !== $("#sw2").value) return setupPage("The two passwords are not the same.");
@@ -1398,7 +1398,7 @@ function login(err = "", info = "", phone = "") {
 /* owners: one more step */
 function pwPage(ticket, name, err = "") {
   authPage(loginTop("Owner", `Hello,<br><em style="color:var(--lav)">${esc(name)}.</em>`, ""),
-    `<span class="grab"></span>${fld("pw", "Controller password", "password", 'autocomplete="current-password"')}<div class="err">${esc(err)}</div>
+    `<span class="grab"></span>${fld("pw", "Admin password", "password", 'autocomplete="current-password"')}<div class="err">${esc(err)}</div>
      <button class="cta" id="go">Enter</button><button class="lnk" id="bk">Back</button>`);
   $("#bk").onclick = () => login();
   const go = async () => { const b = $("#go"); busy(b, true, 1);
@@ -1460,7 +1460,7 @@ async function write(ops, summary) {
   closeSheet(); draw(); toast("Saved");
 }
 
-/* ================= all branches side by side (owner & controller) ================= */
+/* ================= all branches side by side (owner & admin) ================= */
 let ALLB = null;
 function summarize(d) {                      // the same figures each branch's own pages use
   const sD = D, sM = M;
@@ -1499,7 +1499,7 @@ VIEWS.all = s => {
       <span class="abr"><span><span class="ebd">Sales</span><br><span class="v">${cpt(x.k.sales)}</span></span><span><span class="ebd">A day</span><br><span class="v">${cpt(x.k.avg)}</span></span>
       <span><span class="ebd">${full ? "Profit" : "Profit*"}</span><br><span class="v">${cpt(x.k.net)}</span></span><span><span class="ebd">Cash</span><br><span class="v" style="color:${x.k.cash < 0 ? "var(--bad)" : "var(--ink)"}">${x.k.cash ? sg(x.k.cash) : "OK"}</span></span>
       <span><span class="ebd">Avg bill</span><br><span class="v">${x.k.avgBill ? "₹" + ind(Math.round(x.k.avgBill)) : "–"}</span></span><span><span class="ebd">Top staff</span><br><span class="v" style="font-family:var(--sans);font-size:15px">${esc(x.k.best || "–")}</span></span></span>`}</button>`).join("")}
-    ${full ? "" : `<div class="meta" style="padding:0 6px">* before salary &amp; fixed costs — the controller turns them on in Profit &amp; Loss.</div>`}
+    ${full ? "" : `<div class="meta" style="padding:0 6px">* before salary &amp; fixed costs — the admin turns them on in Profit &amp; Loss.</div>`}
   </main>`;
 };
 VIEWS.all_bind = s => {
@@ -1507,7 +1507,7 @@ VIEWS.all_bind = s => {
   root().querySelectorAll("[data-ob]").forEach(b => b.onclick = async () => { cur = BOOKS.findIndex(k => k.i === +b.dataset.ob); stack = [{ v: "home" }]; root().innerHTML = SKEL(); await refresh(); });
 };
 
-/* ================= review & approve (controller): days the managers submitted from their Entry Sheets ================= */
+/* ================= review & approve (admin): days the managers submitted from their Entry Sheets ================= */
 let REV = null, REVT = 0;
 const REVST = { submitted: ["Waiting", "blue"], edited: ["Changed — not resubmitted", "bad"], back: ["Sent back", "bad"], approved: ["Approved", "good"] };
 const revPending = () => REV ? REV.items.filter(x => x.st === "submitted").length : 0;
@@ -1625,10 +1625,10 @@ VIEWS.people = s => {
   + `<main class="main flat">
     ${Q.length ? `${sh(1, "Trying to log in")}<div class="card pad">${Q.map(p => `<div class="li" style="align-items:flex-start">${av(p.name || "?", 44)}<span style="flex:1;min-width:0"><span style="font-size:15.5px">${p.name ? esc(p.name) : "Unknown number"}</span><div class="meta">${ph(p)} · PIN typed ${esc(p.pin || "–")}</div>
       <div style="display:flex;gap:8px;margin-top:10px"><button class="pillbtn" data-acc="${p.id}">Let in as owner (view only)</button><button class="pillbtn ghost" data-rej="${p.id}">Refuse</button></div></span></div>`).join("")}</div>` : ""}
-    ${sh(Q.length ? 2 : 1, "Controller", `${O.length} of 2 · can change &amp; approve`)}
+    ${sh(Q.length ? 2 : 1, "Admin", `${O.length} of 2 · can change &amp; approve`)}
     <div class="card pad">${O.map(p => `<div class="li">${av(p.name, 44)}<span style="flex:1;min-width:0"><span style="font-size:15.5px">${esc(p.name)}</span> ${p.core ? '<span class="tag dark">Main</span>' : ""}${p.id === ME.id ? ' <span class="tag own">You</span>' : ""}
       <div class="meta">${ph(p)} · ${esc(p.email)}</div><div class="meta">Last in ${when(p.lastLogin)}</div></span>${!p.core && p.id !== ME.id ? `<button class="pillbtn ghost" data-rm="${p.id}" data-n="${esc(p.name)}">Remove</button>` : ""}</div>`).join("")}
-      ${O.length < 2 ? `<button class="rowx" id="addO" style="color:var(--accent);font-weight:600">+ Add a second controller</button>` : ""}</div>
+      ${O.length < 2 ? `<button class="rowx" id="addO" style="color:var(--accent);font-weight:600">+ Add a second admin</button>` : ""}</div>
     ${sh(Q.length ? 3 : 2, "Owners", "see every branch · view only")}
     <div class="card pad">${V.map(p => `<div class="li" style="align-items:flex-start">${av(p.name, 44)}<span style="flex:1;min-width:0"><span style="font-size:15.5px">${esc(p.name)}</span>
       <div class="meta">${ph(p)}${p.email ? " · " + esc(p.email) : ""}</div><div class="meta">${p.addedBy ? "Added by " + esc(p.addedBy) + " · " : ""}last in ${when(p.lastLogin)}</div>
@@ -1649,9 +1649,9 @@ VIEWS.people_bind = s => {
   const aV = $("#addV"); if (aV) aV.onclick = () => sheet("Add an owner (view only)", [{ k: "name", label: "Name" }, { k: "phone", label: "Mobile number", type: "tel" }, { k: "email", label: "Email (optional)", type: "email" },
     { k: "pin", label: "4-digit PIN (optional)", type: "pin" }],
     async v => { s.list = await api("addPerson", TOKEN, Object.assign(v, { role: "viewer" })); closeSheet(); draw(); toast(v.name + " added"); }, { saveText: "Add owner" });
-  const aO = $("#addO"); if (aO) aO.onclick = () => sheet("Add a second controller", [{ k: "name", label: "Name" }, { k: "phone", label: "Mobile number", type: "tel" }, { k: "email", label: "Email", type: "email" },
+  const aO = $("#addO"); if (aO) aO.onclick = () => sheet("Add a second admin", [{ k: "name", label: "Name" }, { k: "phone", label: "Mobile number", type: "tel" }, { k: "email", label: "Email", type: "email" },
     { k: "pin", label: "4-digit PIN", type: "pin", half: 1 }, { k: "password", label: "Password (8+)", type: "password", half: 1 }],
-    async v => { s.list = await api("addPerson", TOKEN, Object.assign(v, { role: "owner" })); closeSheet(); draw(); toast(v.name + " added as controller"); }, { saveText: "Add controller" });
+    async v => { s.list = await api("addPerson", TOKEN, Object.assign(v, { role: "owner" })); closeSheet(); draw(); toast(v.name + " added as admin"); }, { saveText: "Add admin" });
 };
 function changePw() {
   sheet("Change my password or PIN", [{ k: "o", label: "Current password", type: "password" }, { k: "pin", label: "New 4-digit PIN (optional)", type: "pin", half: 1 },
@@ -2046,7 +2046,7 @@ function dayPLLines(P, d) {
       ${prowG("Shop expenses", P.shop, [P.cashexp ? `paid by the shop ${inr(P.cashexp)}` : "", P.card ? `card charges ${inr(P.card)}` : "", P.cashdiff ? (P.cashdiff < 0 ? `cash short ${inr(-P.cashdiff)}` : `cash excess ${inr(P.cashdiff)}`) : ""].filter(Boolean).join(" · "))}
       ${prowG("Owner bills", P.own, owners.filter(o => o.sec !== "C").map(o => esc(o.cat) + " " + inr(o.month)).join(" · "))}
       ${prowG("Depreciation", P.dep)}
-      ${P.held ? `<div class="heldn">${IC.info}<span>Salary, owner bills and depreciation (${seeSal() ? inr(P.held) : "not shown"}) are not counted yet — the controller turns them on in Profit &amp; Loss.</span></div>` : ""}
+      ${P.held ? `<div class="heldn">${IC.info}<span>Salary, owner bills and depreciation (${seeSal() ? inr(P.held) : "not shown"}) are not counted yet — the admin turns them on in Profit &amp; Loss.</span></div>` : ""}
       <div class="rowx tot"><span class="l">Profit for the day</span><span class="a tn ${P.profit < 0 ? "neg" : ""}" style="color:${P.profit < 0 ? "var(--bad)" : "var(--accent)"}">${sgn(P.profit)}</span></div>
 `;
 }
@@ -2517,7 +2517,7 @@ VIEWS.patt = s => {
 
 /* ================= 7 · salary & advances ================= */
 const lockedPage = (title, what) => header(backBtn("Home"), monthPick(), `<div style="position:relative;display:flex;flex-direction:column;gap:10px"><span class="eb">${title}</span><h1 class="ttl">Owner<br><em>only.</em></h1></div>`, "flat")
-  + `<main class="main flat"><div class="card lockc">${IC.lock}<b>${what} are visible to the controller only.</b><span class="meta" style="margin:0">The controller can turn this on in Expenses.</span></div></main>`;
+  + `<main class="main flat"><div class="card lockc">${IC.lock}<b>${what} are visible to the admin only.</b><span class="meta" style="margin:0">The admin can turn this on in Expenses.</span></div></main>`;
 VIEWS.salary = () => {
   if (!seeSal()) return lockedPage("Salary", "Salaries");
   const S = D.salary, T = k => sum(S, s => s[k]);
@@ -2616,7 +2616,7 @@ VIEWS.day_bind = s => {
     { bind: el => el.querySelectorAll("[data-add]").forEach(b => b.onclick = () => EDIT[b.dataset.add]({ d })) });
 };
 
-/* controller: the "waiting for you" banner on Home */
+/* admin: the "waiting for you" banner on Home */
 { const H = VIEWS.home; VIEWS.home = s => { const h = H(s), b = isOwner() ? revBanner() : ""; return b ? h.replace('<main class="tiles">', `<div class="revwrap">${b}</div><main class="tiles" style="margin-top:12px">`) : h; }; }
 /* ===== v16 · motion: page transitions, counting figures, sliding tab highlight, springy sheets, new branch picker ===== */
 const RM = window.matchMedia("(prefers-reduced-motion:reduce)");
@@ -2955,8 +2955,8 @@ on("m-d", () => { document.body.classList.toggle("dark"); try { document.body.cl
 }
 const ndSoon = (title, sub, what) => `<div class="ND">${ndHeader({ back: "Home", body: `<div style="position:relative"><div class="ndl">${esc(sub)}</div><div class="ngr">${title}</div></div>` })}
 <main class="ndm">${ndCard("", `<div style="display:flex;gap:14px;align-items:center"><span class="nic46" style="background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac)">${ndi("clock", 22)}</span><div><b style="font-size:15px">Being built</b><div class="nmu" style="font-size:13px;margin-top:2px">${what}</div></div></div>`)}</main></div>`;
-VIEWS.analysis = () => ndSoon("Data analysis", "Controller only · read-only", "Every number of all four branches, with charts and a free explorer. Coming in stage 5.");
-VIEWS.upload = () => ndSoon("Upload reports", "Controller only · all branches", "Drop the closing-report photos of any branch and day; the app reads them and fills the books. Coming in stage 4.");
+VIEWS.analysis = () => ndSoon("Data analysis", "Admin only · read-only", "Every number of all four branches, with charts and a free explorer. Coming in stage 5.");
+VIEWS.upload = () => ndSoon("Upload reports", "Admin only · all branches", "Drop the closing-report photos of any branch and day; the app reads them and fills the books. Coming in stage 4.");
 function ndSub(title, body, o = {}) {
 const br = BOOKS[cur].branch, list = BOOKS.map((b, k) => [b, k]).filter(([b]) => b.branch === br);
 const mon = o.noMonth ? "" : list.length > 1 ? `<span class="nmon"><select id="mpick" aria-label="Change month">${list.map(([b, k]) => `<option value="${k}" ${k === cur ? "selected" : ""}>${esc(b.month)}</option>`).join("")}</select>${ndi("down", 16)}</span>`
@@ -3110,11 +3110,11 @@ return out;
 }
 const naSpark = vals => vals.length > 1 ? ndArea(vals.map((v, i) => ({ v, l: "" })), { h: 34 }) : "";
 VIEWS.analysis = s => {
-if (!isOwner()) return ndSoon("Data analysis", "Controller only", "This page is for the controller. Ask the owner to open it.");
+if (!isOwner()) return ndSoon("Data analysis", "Admin only", "This page is for the admin. Ask the owner to open it.");
 const sec = s.sec || "ov", E = M.entered, sales = sum(E, x => x.total), ret = sum(M.days, x => x.retail || 0), bills = sum(M.staff, x => x.billsT), net = M.P.net;
 const income = sum(M.income, k => M.PL[k] || 0) || (M.netSales + ret), margin = income ? net / income * 100 : 0, outT = sum(naOut(), c => c.out);
 const titles = { ov: "Study every number.", x: "Explorer" };
-const head = ndSub("Data analysis", `<div style="position:relative"><div class="ndl">Data analysis · controller only · read-only</div><div class="ngr">${titles[sec] || NA_SEC.find(x => x[0] === sec)[1]}</div>
+const head = ndSub("Data analysis", `<div style="position:relative"><div class="ndl">Data analysis · admin only · read-only</div><div class="ngr">${titles[sec] || NA_SEC.find(x => x[0] === sec)[1]}</div>
 <div class="nhcs"><span class="nhc"><b>${esc(D.branch)}</b></span><span class="nhc">${range()}</span><span class="nhc">${E.length} of ${M.dim} days</span></div></div>`);
 const nav = `<nav class="nsec" aria-label="Analysis sections">${NA_SEC.map(([k, l]) => `<button type="button" data-na="${k}" ${k === sec ? 'aria-current="page"' : ""}>${l}</button>`).join("")}</nav>`;
 const kt = (l, v, s2, d, raw) => `<div class="nkt" style="animation-delay:${d}ms"><div style="flex:1;min-width:0"><div class="nl nell">${l}</div><div class="nn">${raw ? raw : ndRoll(v, d + 170)}</div><div class="ns nell">${s2}</div></div></div>`;
