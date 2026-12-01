@@ -379,8 +379,137 @@ button.zcd:disabled{cursor:default}
 /* tablets and computers */
 @media (min-width:760px){.zh{padding-left:24px;padding-right:24px}.zs{padding-left:24px;padding-right:24px}.zgrid{grid-template-columns:repeat(6,minmax(0,1fr))}.zbig{font-size:42px}.zrw{width:80px;height:80px}.zbav{width:60px;height:60px;font-size:17px}.zbrs b{font-size:14px}}
 @media (hover:hover){button.zr:hover,button.zmr:hover{background:#ECEFF3}.zbrs button:hover{background:var(--fill)}.zchip:hover{filter:brightness(.97)}}
-html.dark body:has(.ow){background:#fff}
-body:has(.ow){background:#FFFFFF}
+/* ===== dark theme: midnight surfaces, champagne accent, one jewel tone per branch ===== */
+.ow{--ink:#EEF1F6;--mu:#8D96A6;--ln:rgba(255,255,255,.065);--fill:#12161D;--card:#12161D;--card2:#181D26;--gold:#D6B36A;--pos:#3FD39A;--neg:#FF6B70;--warn:#F5B451;background:radial-gradient(900px 520px at 50% -180px,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%),#07090C;background-color:#07090C;color-scheme:dark;font-family:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;letter-spacing:-.011em}
+.ow ::selection{background:color-mix(in srgb,var(--c) 40%,transparent)}
+/* header: dark, a soft glow of the branch colour, fine hairline at the bottom */
+.zh{background:transparent;color:var(--ink);padding-bottom:30px}
+.zh::before{width:520px;height:520px;right:-200px;top:-300px;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 38%,transparent),transparent)}
+.zh::after{width:380px;height:380px;left:-200px;bottom:-260px;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 14%,transparent),transparent)}
+.zh.lift{padding-bottom:70px}
+.zib{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:var(--ink)}
+.zib:active{background:rgba(255,255,255,.12)}
+.zdt{background:var(--neg);box-shadow:0 0 0 2px #07090C}
+.zbt>small{color:var(--mu);opacity:1}
+.zbsw{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);color:var(--ink)}
+.zbsw i{background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent),0 0 12px var(--c)}
+.zme{background:linear-gradient(150deg,#2A303B,#161A21);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(214,179,106,.35),0 6px 18px -8px rgba(0,0,0,.8)}
+.zme.big{background:linear-gradient(150deg,#2A303B,#161A21)}
+.zgreet small{color:var(--mu);opacity:1;letter-spacing:.02em}
+.zgreet b{font-size:30px;letter-spacing:-.03em;background:linear-gradient(90deg,#FFFFFF,#C9CFDA);-webkit-background-clip:text;background-clip:text;color:transparent}
+.zsrch{background:rgba(255,255,255,.05);color:var(--mu);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.zsrch svg{color:var(--gold)}
+.zsrch input{color:var(--ink)}
+.zsrch input::placeholder{color:#6E7787}
+.zhero>small{color:var(--mu);opacity:1;font-weight:500;letter-spacing:.02em}
+.zbig{font-size:40px;font-weight:700;letter-spacing:-.045em;color:#fff;text-shadow:0 0 40px color-mix(in srgb,var(--c) 35%,transparent)}
+.zof{color:var(--mu);opacity:1}
+.zneg2{color:var(--neg)}
+.zhk span{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#C9D0DB;font-weight:500}
+.zmini{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.025));box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);color:var(--mu)}
+.zmini button{color:#AEB6C3}
+.zmini .zd.s-wait{border-color:rgba(255,255,255,.18)}
+.zmini .zd.s-skip{background:rgba(255,255,255,.08);color:#8D96A6}
+.zprof .zx small{color:var(--mu)}
+.zh .zseg{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.zh .zseg button{color:#9AA3B2}
+.zh .zseg button.on{background:#F3F4F6;color:#0B0E13}
+.zh .zmon{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:var(--ink)}
+.zh .zmon.on{background:#F3F4F6;color:#0B0E13}
+.zh .zchip{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#C9D0DB}
+.zh .zchip.on{background:#F3F4F6;color:#0B0E13}
+/* body: no white sheet; content sits on the dark ground */
+.zs{background:transparent;margin-top:-18px;border-radius:0}
+.zlift{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 24px 50px -24px rgba(0,0,0,.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:var(--ink)}
+.zlift .zbig2{color:#fff}
+.zcta{color:var(--gold)}
+.zcta svg{background:rgba(214,179,106,.12);box-shadow:inset 0 0 0 1px rgba(214,179,106,.3)}
+.zsh h2{font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#C9D0DB}
+.zmore{color:var(--gold)}
+.zcnt,.zlg{color:var(--mu)}
+.zbox,.zl,.zempty{background:linear-gradient(180deg,#141922,#10141A);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.zl.zflat{background:none;box-shadow:none}
+.zempty{color:var(--mu)}
+.zbrs button:active{background:rgba(255,255,255,.04)}
+.zbav{background:radial-gradient(120% 120% at 30% 20%,color-mix(in srgb,var(--c) 85%,#fff 15%),var(--d));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 8px 24px -10px var(--c)}
+.zbrs b{color:var(--ink);font-weight:600}
+.zd.s-ok{background:var(--pos);color:#062016;box-shadow:0 0 14px -2px rgba(63,211,154,.6)}
+.zd.s-miss{background:rgba(245,180,81,.14);color:var(--warn);box-shadow:inset 0 0 0 1px rgba(245,180,81,.4)}
+.zd.s-skip{background:rgba(255,255,255,.07);color:#8D96A6}
+.zd.s-wait{border:1.5px dashed rgba(255,255,255,.18)}
+button.zmr:active{background:rgba(255,255,255,.04)}
+.zmh span{color:#6E7787}
+.zgrid button{color:#C3CAD6;font-weight:500}
+.zi{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.zgrid .zi{width:56px;height:56px;border-radius:19px}
+.zr+.zr::before{background:var(--ln)}
+button.zr:active{background:rgba(255,255,255,.04)}
+.zr .zx>b{color:var(--ink);font-weight:550}
+.zr .zx>b em{color:#86A8FF;background:rgba(91,140,255,.14)}
+.zr.zsum{background:rgba(255,255,255,.03)}
+.zv{color:#fff}
+.zchv{color:#4E5665}
+.zr.zred .zx>b{color:var(--neg)}
+.zrk.r0{color:var(--gold)}.zrk.r1{color:#B9C1CD}.zrk.r2{color:#C98B5E}
+.zdate{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.zkc,.zlift .zkc{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.zkc b{color:#fff}
+.zk3 b{color:#fff}
+.zpos{color:var(--pos)}.zneg{color:var(--neg)}.zwarn{color:var(--warn)}
+.zseg{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.zseg button{color:#8D96A6}
+.zseg button.on{background:#F3F4F6;color:#0B0E13;box-shadow:none}
+.zchip{background:rgba(255,255,255,.05);color:#C3CAD6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.zchip.on{background:#F3F4F6;color:#0B0E13}
+.zmon{background:rgba(255,255,255,.05);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.zpill.t-g{background:rgba(63,211,154,.12);color:#5BE0AC}.zpill.t-b{background:rgba(91,140,255,.14);color:#93B1FF}.zpill.t-r{background:rgba(255,107,112,.13);color:#FF8F93}.zpill.t-y{background:rgba(245,180,81,.13);color:#F7C574}.zpill.t-n{background:rgba(255,255,255,.07);color:#AEB6C3}
+.zbtn{background:linear-gradient(180deg,#F4F5F7,#D9DDE3);color:#0B0E13;box-shadow:0 10px 26px -14px rgba(255,255,255,.35)}
+.zbtn.gh{background:rgba(255,255,255,.05);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.zok{color:var(--gold)}
+.zstep::before{background:rgba(255,255,255,.08)}
+.zsn .zd.s-wait{background:#0D1016}
+.zsn .zd.s-ok{box-shadow:0 0 0 4px #10141A}
+.zsn.on .zd.s-ok{background:var(--c);color:#fff;box-shadow:0 0 0 4px #10141A,0 0 0 6px var(--c),0 0 22px var(--c)}
+.zsn b{color:#C9D0DB}
+.zsn.on b{color:#fff}
+.zsn small{color:#6E7787}
+.zsn.s-miss small{color:var(--warn)}
+.zdelta{color:var(--pos)}
+.ztg>div{color:var(--mu)}.ztg>div b{color:#fff}
+.zpb{background:rgba(255,255,255,.07)}
+.zpb i{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,#000),var(--c));box-shadow:0 0 12px -2px var(--c)}
+.zbars small{color:#6E7787}
+.zhbt span{color:#C9D0DB}.zhbt b{color:#fff}
+.zdn .c b{color:#fff}.zdn .c small{color:var(--mu)}
+.zlgd span{color:var(--mu)}.zlgd b{color:#fff}
+.zch2{color:#6E7787}
+.zcd{background:rgba(255,255,255,.035);color:#AEB6C3}
+.zcd.c-in,.zcd.c-ok{background:rgba(63,211,154,.12);color:#5BE0AC}
+.zcd.c-off{background:rgba(91,140,255,.13);color:#93B1FF}
+.zcd.c-lv,.zcd.c-sh{background:rgba(255,107,112,.12);color:#FF8F93}
+.zcd.c-ob,.zcd.c-ex{background:rgba(245,180,81,.12);color:#F7C574}
+.zcd.c-f{background:transparent;color:#3D4450}
+.zden>div{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.zden b{color:#fff}
+.zph button,.zphl{background:rgba(255,255,255,.04)}
+/* sheets and the full-screen view in the same dark style */
+.sh:has(.zbsheet){background:#10141A;color:#EEF1F6;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 -20px 60px -20px rgba(0,0,0,.9)}
+.zbsheet{color:#EEF1F6}
+.zbsheet .zl{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.zbsheet .zr.on{background:rgba(214,179,106,.08)}
+.zbsheet .zx small{color:#8D96A6}
+.zbsheet .zr .zx>b{color:#EEF1F6}
+.zbsheet .zr+.zr::before{background:rgba(255,255,255,.06)}
+.zbsheet .zok{color:#D6B36A}
+.zfv{background:#07090C;color:#EEF1F6}
+.zfvb{background:rgba(10,12,16,.9);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.zfvb .zib{background:rgba(255,255,255,.06);color:#EEF1F6}
+.zfz{background:rgba(255,255,255,.06);color:#EEF1F6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.zfvs{background:#07090C}
+.zfvi{box-shadow:0 30px 60px -30px rgba(0,0,0,.9);border-radius:6px;overflow:hidden}
+@media (hover:hover){button.zr:hover,button.zmr:hover{background:rgba(255,255,255,.035)}.zbrs button:hover{background:rgba(255,255,255,.03)}.zgrid button:hover .zi{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}}
+html:has(.ow){background:#07090C;color-scheme:dark}
+body:has(.ow){background:#07090C}
 .dvst{display:inline-flex;align-items:center;gap:6px;font-weight:700}.dvst i{width:8px;height:8px;border-radius:50%;background:#A7B2C0;display:inline-block}.dvst.on{color:#1E9E63}.dvst.on i{background:#1E9E63;box-shadow:0 0 0 3px rgba(30,158,99,.18)}.dvvis{max-height:60vh;overflow:auto}.dvb{display:flex;gap:8px;flex-shrink:0;justify-content:flex-end}@media (max-width:700px){.dvr{flex-wrap:wrap}.dvb{width:100%;justify-content:flex-start;padding-left:46px}}.dvr .nm small{white-space:normal}#devwait{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;padding:24px;background:radial-gradient(900px 500px at 85% 0%,rgba(37,184,119,.28),transparent 60%),#0A1A2B;color:#fff;overflow:auto}#devwait .dwc{width:min(420px,100%);display:grid;gap:12px;text-align:left}#devwait h1{font-size:26px;font-weight:800;margin:6px 0 0}#devwait p{color:#A9B9CA;font-size:15px;line-height:1.5;margin:0 0 8px}
 
 /* shell */
@@ -832,7 +961,7 @@ svg.chs{width:100%;height:auto;display:block}
 textarea.mtx{width:100%;min-height:96px;border:1px solid var(--line,#E7EAF0);border-radius:12px;padding:12px;font:inherit;resize:vertical}
 .att3{width:100%;border-collapse:collapse}.att3 th{font-size:11px;color:var(--muted);text-align:left;padding:8px 10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
 .att3 td{border-top:1px solid var(--line);padding:8px 10px;vertical-align:middle;white-space:nowrap}.att3 td:first-child,.att3 th:first-child{position:sticky;left:0;background:#fff;z-index:1}
-.att3 .tg{display:inline-flex}.att3 .nm{display:flex;align-items:center;gap:10px}.att3 .nm b{font-weight:800}.att3 .tin.tt{width:118px}.att3 tr.unm td:first-child b{color:var(--ink)}.att3 tr.unm td:first-child{box-shadow:inset 3px 0 0 var(--warn)}
+.att3 tr.later .obw{color:var(--warn)}.att3 .tg{display:inline-flex}.att3 .nm{display:flex;align-items:center;gap:10px}.att3 .nm b{font-weight:800}.att3 .tin.tt{width:118px}.att3 tr.unm td:first-child b{color:var(--ink)}.att3 tr.unm td:first-child{box-shadow:inset 3px 0 0 var(--warn)}
 .att3 tr.gh5 td{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:16px 10px 4px;border-top:0;background:transparent}
 .att3 .tin.need{background:#FFF6E5;border-color:#F3C77A}.ydq{margin-left:6px;font-size:12px;font-weight:700;color:var(--muted);text-decoration:underline;background:none}
 .pzone{border-radius:14px;outline:none;position:relative;padding:8px;margin:-8px}.pzone:focus{box-shadow:0 0 0 3px rgba(37,99,235,.35);background:rgba(37,99,235,.04)}
@@ -1962,8 +2091,8 @@ function attCard() {
   let sn = 0;
   const who = (n, g, sub, isNew) => `<span class="nm">${av(n, g)}<span class="anm2"><b>${esc(n)}${isNew ? ' <span class="pill p-info">New</span>' : ''}</b><small>${esc(sub)}</small></span></span>`;
   const row = p => { const x = a.att[p.n] || {}, away = (S.away || {})[p.n];
-    return `<tr class="${x.st ? '' : 'unm'}"><td class="atw">${who(p.n, p.g, desOf(p.n) || SN[p.g], p.isNew)}</td>
-      <td>${t3(x, p.n)}${x.st === 'ob' ? `<div class="obw">${ic('send', 12)} Working at ${esc(x.at || 'another branch')} today</div>` : !x.st && away ? `<div class="obw">${esc(away)} marked ${esc(p.n)} as working there</div>` : ''}</td>
+    return `<tr class="${x.st ? '' : x.later ? 'later' : 'unm'}"><td class="atw">${who(p.n, p.g, desOf(p.n) || SN[p.g], p.isNew)}</td>
+      <td>${t3(x, p.n)}${x.st === 'ob' ? `<div class="obw">${ic('send', 12)} Working at ${esc(x.at || 'another branch')} today</div>` : !x.st && away ? `<div class="obw">${esc(away)} marked ${esc(p.n)} as working there</div>` : !x.st && x.later ? `<div class="obw">${ic('clock', 12)} Comes later · tap In when ${esc(p.n.split(' ')[0])} arrives</div>` : ''}</td>
       <td class="ati">${x.st === 'in' ? tin('in_' + p.n, 'data-in', p.n, x.in, 1, p.n + ' in time') : ''}</td><td class="ato">${x.st === 'in' ? tin('out_' + p.n, 'data-out', p.n, x.out, 0, p.n + ' out time') : ''}</td>${ed ? `<td><button class="xb" data-a="rmstaff" data-v="${esc(p.id)}" aria-label="Remove ${esc(p.n)}" title="Remove staff">✕</button></td>` : ''}</tr>`; };
   const xrow = (x, i) => `<tr><td class="atw">${who(x.n, x.g, (desOf(x.n, x.from) || SN[x.g] || '') + ' · from ' + x.from)}</td><td><span class="pill p-info">Working here today</span></td>
     <td class="ati">${tin('xin_' + i, 'data-xin', i, x.in, 1, x.n + ' in time')}</td><td class="ato">${tin('xout_' + i, 'data-xout', i, x.out, 0, x.n + ' out time')}</td>${ed ? `<td><button class="xb" data-a="rmextra" data-v="${i}" aria-label="Remove ${esc(x.n)} for today">✕</button></td>` : ''}</tr>`;
@@ -2652,7 +2781,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 26;
+const APP_VER = 27;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -3143,7 +3272,8 @@ function dayChecks(d) {
   const dy = S.days[d] || {}, a = dy.att || attDef(), c = dy.clo || {};
   const ins = Object.entries(a.att || {}).filter(([, x]) => x && x.st === 'in').map(([n, x]) => ({ n, x, ex: -1 })).concat((a.extra || []).map((x, i) => ({ n: x.n, x, ex: i })));
   const noOut = ins.filter(y => !y.x.out);
-  return [{ k: 'att', ok: !!a.attDone, t: 'Attendance saved' },
+  const later = Object.entries(a.att || {}).filter(([, x]) => x && x.later && !x.st).map(([n]) => n);
+  return [{ k: 'att', ok: !!a.attDone && !later.length, t: later.length ? 'Attendance for ' + later.join(', ') + ' (came later)' : 'Attendance saved' },
     { k: 'out', ok: !!a.attDone && !noOut.length, t: noOut.length ? 'Out time for ' + noOut.map(y => y.n).join(', ') : 'Out time for everyone present', miss: noOut },
     { k: 'eb', ok: !blank(a.ebEnd), t: 'EB closing reading' },
     { k: 'clo', ok: ['sent', 'approved'].includes(c.status), t: 'Closing report sent (with the staff report)' }].concat(d === S.today && S.stk && S.stk.opening && (S.stk.picks || []).length ? [{ k: 'stk', ok: !!S.stk.daily, t: "Today's stock check" }] : []);
@@ -3472,12 +3602,14 @@ document.addEventListener('click', async e => {
     case 'me': openSheet(SHEETS.me()); break;
     case 'uitheme': uiSet('theme', v); render(); break;
     case 'appcheck': el.disabled = true; el.textContent = 'Checking…'; await inboxLoad(); if (outdated()) render(); else { toast('You have the latest version'); render(); } break;
-    case 'att': { const n = el.dataset.n, cur = A().att[n] || {};
+    case 'att': { const n = el.dataset.n, cur = A().att[n] || {}; if (cur.later) delete cur.later;
       if (v === 'ob' && cur.st !== 'ob') { const host = (S.away || {})[n]; if (host) { A().att[n] = { st: 'ob', at: host, in: '', out: '' }; touch(S.today, 'att'); render(); break; }
         openSheet(`<h3>${esc(n)} is working at</h3><div class="sub">Their sales go to their own name there</div><div class="chips">${BR.filter(b => b !== ME()).map(b => `<button class="btn gh" data-a="attob" data-n="${esc(n)}" data-v="${b}">${b}</button>`).join('')}</div><div class="sha"><button class="btn gh" data-a="close">Cancel</button></div>`); break; }
       if (cur.st === v) { A().att[n] = { st: '', in: cur.in || '', out: cur.out || '' }; touch(S.today, 'att'); render(); break; } /* tapping the chosen option again clears it */
       A().att[n] = { st: v, in: v === 'in' ? (cur.in || '') : '', out: v === 'in' ? (cur.out || '') : '' }; touch(S.today, 'att'); render(); const t = document.getElementById('in_' + n); if (t && v === 'in' && !t.value) t.focus(); break; }
-    case 'attdone': { const left = people().filter(p => !(A().att[p.n] || {}).st); if (left.length) { toast('Mark ' + left.map(p => p.n).join(', ')); break; } const noT = people().filter(p => (A().att[p.n] || {}).st === 'in' && !(A().att[p.n] || {}).in); if (noT.length) { toast('Type the In time for ' + noT.map(p => p.n).join(', ')); const f = document.getElementById('in_' + noT[0].n); if (f) f.focus(); break; }
+    case 'attdone': case 'attlater': { const L = people().filter(p => { const x = A().att[p.n] || {}; return (!x.st && !x.later) || (x.st === 'in' && !x.in); });
+      if (L.length && a !== 'attlater') { openSheet(`<h3>Not here yet?</h3><div class="sub">${L.map(p => esc(p.n)).join(', ')} ${L.length > 1 ? 'have' : 'has'} no In time. Save now and type it when they come.</div><div class="sha"><button class="btn gh" data-a="close">Go back</button><button class="btn" data-a="attlater">Save · ${L.length > 1 ? 'they come' : 'comes'} later</button></div>`); break; }
+      if (a === 'attlater') { L.forEach(p => { A().att[p.n] = { later: true }; }); closeSheet(); }
       const noX = A().extra.filter(x => !x.in); if (noX.length) { toast('Type the In time for ' + noX.map(x => x.n).join(', ')); break; }
       A().attDone = true; touch(S.today, 'att'); render(); toast('Attendance saved'); break; }
     case 'ydst': { const a = A(); a.ydst = a.ydst || {}; if (v) a.ydst[el.dataset.n] = v; else delete a.ydst[el.dataset.n]; touch(S.today, 'att'); closeSheet(); render(); break; }
@@ -4142,8 +4274,8 @@ I.full = '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'; I.moon = '<path d
 I.xx = '<path d="M6 6l12 12M18 6 6 18"/>'; I.grid = '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';
 const BSH = { Potheri: 'PO', Guduvanchery: 'GU', Chengalpattu: 'CH', Urapakkam: 'UR' };
 /* each branch: main colour, deep colour, soft tint */
-const BTH = { Potheri: ['#C8105F', '#6E0736', '#FCE6F0'], Guduvanchery: ['#4466C0', '#1F357A', '#E7EDFB'], Chengalpattu: ['#2F8F45', '#145028', '#E3F3E5'], Urapakkam: ['#DB6A2C', '#8A3A0E', '#FDEBDD'] };
-const ZHOME = ['#127A5A', '#08392B', '#E2F3EC'];
+const BTH = { Potheri: ['#E5484D', '#3A1012', 'rgba(229,72,77,.15)'], Guduvanchery: ['#5B8CFF', '#111C3A', 'rgba(91,140,255,.15)'], Chengalpattu: ['#34C28A', '#0C2A1F', 'rgba(52,194,138,.15)'], Urapakkam: ['#E8834E', '#33190D', 'rgba(232,131,78,.15)'] };
+const ZHOME = ['#D6B36A', '#2B2314', 'rgba(214,179,106,.14)'];
 const zth = b => BTH[b] || ZHOME;
 const zthv = b => { const t = zth(b); return `--c:${t[0]};--d:${t[1]};--s:${t[2]}`; };
 const W = { wb: '', rd: '', rs: null, cd: '', day: {}, ph: {}, mv: null, mvk: 'all', mo: null, sk: 'svc', p: null, q: '', stk: [], sy: {}, hp: '', fit: 1, ax: 'today' };
@@ -4175,7 +4307,7 @@ const zk = n => '₹' + k(Math.max(0, n || 0));
 const zm = v => v ? '−' + inr(v).slice(1) : '0';
 const zsgn = v => v === null || v === undefined ? '–' : v === 0 ? '0' : (v > 0 ? '+' : '−') + inr(Math.abs(v)).slice(1);
 /* ---------- small parts ---------- */
-const TINT = { g: ['#E2F3EC', '#127A5A'], b: ['#E7EDFB', '#3557B7'], p: ['#FCE6F0', '#B8155F'], y: ['#FDF1DA', '#9A6200'], v: ['#EEE9FB', '#6243B8'], t: ['#DDF2F1', '#0D7470'], r: ['#FBE7E4', '#B4362B'], n: ['#ECEFF4', '#33445A'] };
+const TINT = { g: ['rgba(63,211,154,.12)', '#5BE0AC'], b: ['rgba(91,140,255,.14)', '#8FAEFF'], p: ['rgba(214,179,106,.13)', '#E2C27E'], y: ['rgba(245,180,81,.13)', '#F7C574'], v: ['rgba(155,123,255,.14)', '#B8A3FF'], t: ['rgba(44,196,212,.13)', '#62D9E6'], r: ['rgba(255,107,112,.13)', '#FF8F93'], n: ['rgba(255,255,255,.07)', '#C9D0DB'] };
 const zi = (i, t, cls) => { const c = TINT[t] || TINT.n; return `<span class="zi ${cls || ''}" style="background:${c[0]};color:${c[1]}">${ic(i)}</span>`; };
 const zbav = (b, cls) => `<span class="zbav ${cls || ''}" style="${zthv(b)}">${BSH[b] || 'All'}</span>`;
 const zini = (n, b) => { const t = zth(b); return `<span class="zini" style="background:${t[2]};color:${t[0]}">${esc(ini(n))}</span>`; };
@@ -4189,7 +4321,7 @@ const zseg = (L, cur, act) => `<div class="zseg">${L.map(([v, t]) => `<button cl
 const zchips = (L, cur, act) => `<div class="zchips">${L.map(([v, t]) => `<button class="zchip ${cur === v ? 'on' : ''}" data-a="${act}" data-v="${v}">${t}</button>`).join('')}</div>`;
 const zbar = (p, col) => `<span class="zpb"><i style="width:${Math.max(0, Math.min(100, p))}%;${col ? 'background:' + col : ''}"></i></span>`;
 /* the five report times of a branch as a ring around its circle */
-function zring(b, d) { const L = SLOTS.map(([id], i) => wSlot(b, d, id, i)), C = { ok: '#1FA36A', miss: '#F0A030', skip: '#B7C0CC', wait: 'rgba(15,27,45,.10)' };
+function zring(b, d) { const L = SLOTS.map(([id], i) => wSlot(b, d, id, i)), C = { ok: '#3FD39A', miss: '#F5B451', skip: '#4E5665', wait: 'rgba(255,255,255,.09)' };
   const r = 30, c = 2 * Math.PI * r, seg = c / 5, gap = 4;
   return `<svg class="zrg" viewBox="0 0 68 68" aria-hidden="true">${L.map((x, i) => `<circle cx="34" cy="34" r="${r}" fill="none" stroke="${C[x.st]}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${seg - gap} ${c - seg + gap}" stroke-dashoffset="${-(i * seg) + c / 4}"/>`).join('')}</svg>`; }
 const zdot = st => `<span class="zd s-${st}">${st === 'ok' ? ic('check') : st === 'miss' ? '!' : st === 'skip' ? '–' : ''}</span>`;
@@ -4201,12 +4333,12 @@ function wSmooth(pts) { if (pts.length < 2) return pts.length ? `M${pts[0][0]} $
     d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`; } return d; }
 function wArea(vals, labels, col, h) { col = col || zth(W.wb)[0]; h = h || 170; if (!vals.length) return zempty('Shows here once days are closed.');
   const Wd = 640, mx = Math.max(...vals) * 1.12 || 1, sx = i => 8 + i * (Wd - 16) / Math.max(1, vals.length - 1), sy = v => h - 30 - v / mx * (h - 46), pts = vals.map((v, i) => [sx(i), sy(v)]), line = wSmooth(pts), id = 'g' + Math.random().toString(36).slice(2, 7);
-  return `<svg class="zch" viewBox="0 0 ${Wd} ${h}" role="img" aria-label="Chart"><defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
-    <path d="${line} L${pts[pts.length - 1][0]} ${h - 30} L${pts[0][0]} ${h - 30} Z" fill="url(#${id})"/><path d="${line}" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round"/><circle cx="${pts[pts.length - 1][0]}" cy="${pts[pts.length - 1][1]}" r="6" fill="#fff" stroke="${col}" stroke-width="3"/>
-    <text x="8" y="${h - 6}" font-size="17" font-weight="600" fill="#8A94A3">${labels[0] || ''}</text><text x="${Wd - 8}" y="${h - 6}" font-size="17" font-weight="600" fill="#8A94A3" text-anchor="end">${labels[labels.length - 1] || ''}</text></svg>`; }
+  return `<svg class="zch" viewBox="0 0 ${Wd} ${h}" role="img" aria-label="Chart"><defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".32"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+    <path d="${line} L${pts[pts.length - 1][0]} ${h - 30} L${pts[0][0]} ${h - 30} Z" fill="url(#${id})"/><path d="${line}" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round"/><circle cx="${pts[pts.length - 1][0]}" cy="${pts[pts.length - 1][1]}" r="6" fill="#07090C" stroke="${col}" stroke-width="3"/>
+    <text x="8" y="${h - 6}" font-size="17" font-weight="600" fill="#6E7787">${labels[0] || ''}</text><text x="${Wd - 8}" y="${h - 6}" font-size="17" font-weight="600" fill="#6E7787" text-anchor="end">${labels[labels.length - 1] || ''}</text></svg>`; }
 const wBars = (items, cls) => { const mx = Math.max(1, ...items.map(x => x.v)); return `<div class="zbars ${cls || ''}">${items.map(x => `<div class="bw" title="${esc(x.t || '')}"><div class="b" style="height:${Math.max(3, x.v / mx * 100)}%;background:${x.c || '#9FB3E6'}"></div>${x.l !== undefined ? `<small>${x.l}</small>` : ''}</div>`).join('')}</div>`; };
 function wDonut(parts, center, sub) { const tot = sum(parts.map(p => p.v)) || 1, R = 15.9155; let off = 0;
-  return `<div class="zdn"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="${R}" fill="none" stroke="#EDF0F4" stroke-width="3.6"/>${parts.map(p => { const L = p.v / tot * 100, s = `<circle cx="18" cy="18" r="${R}" fill="none" stroke="${p.c}" stroke-width="3.6" stroke-dasharray="${L} ${100 - L}" stroke-dashoffset="${25 - off}"/>`; off += L; return s; }).join('')}</svg><div class="c"><b>${center}</b><small>${sub || ''}</small></div></div>`; }
+  return `<div class="zdn"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="${R}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="3.6"/>${parts.map(p => { const L = p.v / tot * 100, s = `<circle cx="18" cy="18" r="${R}" fill="none" stroke="${p.c}" stroke-width="3.6" stroke-dasharray="${L} ${100 - L}" stroke-dashoffset="${25 - off}"/>`; off += L; return s; }).join('')}</svg><div class="c"><b>${center}</b><small>${sub || ''}</small></div></div>`; }
 const zhbars = L => { const mx = Math.max(1, ...L.map(x => Math.abs(x.v))); return `<div class="zhb">${L.map(x => `<div class="zhbr"><div class="zhbt"><span><i style="background:${x.c}"></i>${x.t}</span><b>${x.s || inr(x.v)}</b></div>${zbar(Math.abs(x.v) / mx * 100, x.c)}</div>`).join('')}</div>`; };
 /* ---------- the header: back, title (tap to change branch), alerts and profile ---------- */
 function zHead(o) { const al = (O.all.alerts || []).length, back = !o.home;
@@ -4225,6 +4357,7 @@ function renderOwner() {
   const same = W.lastP === S.page, y = same ? window.scrollY : (W.pop ? W.sy[S.page] || 0 : 0); if (W.lastP && !same) W.sy[W.lastP] = window.scrollY;
   if (S.me.role === 'owner' && !O.mirror && W.hp !== S.page) { try { if (W.hp && !W.pop) { history.pushState({ w: S.page }, ''); W.stk.push(W.hp); } else history.replaceState({ w: S.page }, ''); } catch (x) {} W.hp = S.page; } W.pop = 0;
   const html = WV[S.page](); W.lastP = S.page; ls('gt_page', S.page);
+  { const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.setAttribute('content', '#07090C'); }
   const home = ['whome', 'wcompare', 'walerts', 'wme', 'wsearch'].includes(S.page), pb = S.page === 'wprofile' ? (S.staff.find(x => x.id === W.p) || {}).branch : W.wb;
   app.innerHTML = `<div class="ow" style="${zthv(home || !pb || pb === 'All' ? '' : pb)}">${O.mirror ? `<div class="asbar"><span>${ic('eye', 15)} The owner's screen</span><button class="btn sm" data-a="mirroroff">Back</button></div>` : ''}${html}</div>`;
   window.scrollTo({ top: y, left: 0, behavior: 'instant' });
@@ -4276,9 +4409,9 @@ WV.wrep = () => { const b = W.wb, d = W.rd || O.all.today; wLoadDay(b, d); const
     st.sort((p, q) => q.svc - p.svc); const pr = []; c.groups.forEach(g => g.rows.forEach(r => (Array.isArray(r.v.prod) ? r.v.prod : []).forEach(q => pr.push({ n: q.n, q: num(q.q), a: num(q.q) * num(q.p), s: g.g === 'O' ? 'OM' : r.p.n }))));
     const pt = c.G.tgt ? wpct(c.G.svc, c.G.tgt) : 0;
     body = `<div class="zbox"><div class="zrh"><div class="zx"><small>${zSl(i0)} report · sent ${esc(x.at)}${x.edited ? ' · edited ' + esc(x.edited) : ''}</small><b class="zbig2">${inr(c.net)}</b></div>${pc ? `<span class="zdelta">+${inr(Math.max(0, c.net - pc.net)).slice(1)}<small>since ${zSl(SLOTS.findIndex(s => s[0] === pk))}</small></span>` : ''}</div>
-      ${c.G.tgt ? `<div class="ztg">${zbar(pt, pt >= 100 ? '#1FA36A' : undefined)}<div><span>Target ${inr(c.G.tgt)}</span><b>${pt}%</b></div></div>` : ''}
+      ${c.G.tgt ? `<div class="ztg">${zbar(pt, pt >= 100 ? '#3FD39A' : undefined)}<div><span>Target ${inr(c.G.tgt)}</span><b>${pt}%</b></div></div>` : ''}
       ${zk4([['Bills', fmt(c.G.bills)], ['ABV', c.G.bills ? inr(c.G.svc / c.G.bills) : '–'], ['Product', c.G.prod ? inr(c.G.prod) : '–'], ['Mem cards', c.G.mc || '–']])}</div>
-      ${zsec('Staff', `<span class="zcnt">${st.length}</span>`, `<div class="zl">${st.map(s => { const p2 = s.tgt ? wpct(s.svc, s.tgt) : 0; return `<div class="zr zst">${s.om ? zi('user', 'n', 'sm') : zini(s.n, b)}<span class="zx"><b>${esc(s.n)}${s.from ? ` <em>${esc(s.from)}</em>` : ''}</b><small>${s.bills} bill${s.bills === 1 ? '' : 's'}${s.tgt ? ' · target ' + inr(s.tgt) : ''}</small>${s.tgt ? zbar(p2, p2 >= 100 ? '#1FA36A' : undefined) : ''}</span><span class="zv">${inr(s.svc)}${s.tgt ? `<small>${p2}%</small>` : ''}</span></div>`; }).join('')}</div>`)}
+      ${zsec('Staff', `<span class="zcnt">${st.length}</span>`, `<div class="zl">${st.map(s => { const p2 = s.tgt ? wpct(s.svc, s.tgt) : 0; return `<div class="zr zst">${s.om ? zi('user', 'n', 'sm') : zini(s.n, b)}<span class="zx"><b>${esc(s.n)}${s.from ? ` <em>${esc(s.from)}</em>` : ''}</b><small>${s.bills} bill${s.bills === 1 ? '' : 's'}${s.tgt ? ' · target ' + inr(s.tgt) : ''}</small>${s.tgt ? zbar(p2, p2 >= 100 ? '#3FD39A' : undefined) : ''}</span><span class="zv">${inr(s.svc)}${s.tgt ? `<small>${p2}%</small>` : ''}</span></div>`; }).join('')}</div>`)}
       ${pr.length ? zsec('Products sold', `<span class="zcnt">${inr(sum(pr.map(p => p.a)))}</span>`, `<div class="zl">${pr.map(p => zrow('', zi('box', 'y', 'sm'), esc(p.n || 'Product'), esc(p.s) + ' · ' + p.q + ' pc' + (p.q === 1 ? '' : 's'), inr(p.a))).join('')}</div>`) : ''}
       <div class="zbtns"><button class="zbtn zw" data-a="wfull" data-k="rep">${ic('full')}Full sheet</button><button class="zbtn gh" data-a="wsheetimg">${ic('share')}Share image</button><button class="zbtn gh" data-a="wclo" data-b="${b}" data-d="${d}">${ic('wallet')}Closing</button></div>`; }
   return zHead({ title: 'Reports', sw: 1, hero: zDayPick(b, d, 'wrd') }) + `<main class="zs"><div class="zin"><div class="zbox zlift2">${step}</div>${body}</div></main>`; };
@@ -4327,11 +4460,11 @@ WV.wpl = () => { const P = wPL(), big = n => /total|profit|loss/i.test(n), prof 
   const pf = (b, re) => { const L = (O.pl[b] && O.pl[b].pl) || []; const r = L.find(([n]) => re.test(n)); return r ? r[1] : null; };
   return zHead({ title: 'P&L', sw: 'all', hero: zHero('Profit · ' + wMon(), P.profit === null ? (P.ready ? '–' : '…') : `<span class="${P.profit < 0 ? 'zneg2' : ''}">${P.profit < 0 ? '−' : ''}${lk(Math.abs(P.profit))}</span>`, [`Sales ${P.sales === null ? '–' : lk(P.sales)}`, `Costs ${P.costs === null ? '–' : lk(P.costs)}`, `Margin ${P.sales && P.profit !== null ? wpct(P.profit, P.sales) + '%' : '–'}`]) })
     + `<main class="zs"><div class="zin">${!P.ready ? zspin() : `${P.errs.length ? `<div class="note n-warn">${P.errs.map(b => b + ': ' + esc(O.pl[b].err)).join('<br>')}</div>` : ''}
-    ${P.sales ? `<div class="zbox zdnw zlift2">${wDonut([{ v: Math.max(0, P.profit || 0), c: col }, { v: Math.max(0, P.sales - (P.profit || 0)), c: '#E4E8EE' }], wpct(P.profit, P.sales) + '%', 'margin')}<div class="zlgd"><div><span><i style="background:${col}"></i>Profit</span><b class="${P.profit < 0 ? 'zneg' : ''}">${inr(P.profit)}</b></div><div><span><i style="background:#C9D0DA"></i>Costs</span><b>${inr(P.costs)}</b></div></div></div>` : ''}
+    ${P.sales ? `<div class="zbox zdnw zlift2">${wDonut([{ v: Math.max(0, P.profit || 0), c: col }, { v: Math.max(0, P.sales - (P.profit || 0)), c: 'rgba(255,255,255,.12)' }], wpct(P.profit, P.sales) + '%', 'margin')}<div class="zlgd"><div><span><i style="background:${col}"></i>Profit</span><b class="${P.profit < 0 ? 'zneg' : ''}">${inr(P.profit)}</b></div><div><span><i style="background:rgba(255,255,255,.3)"></i>Costs</span><b>${inr(P.costs)}</b></div></div></div>` : ''}
     ${W.wb === 'All' ? zsec('Profit by branch', '', `<div class="zbox">${zhbars(BR.map(b => { const v = pf(b, /net profit|^profit/i); return { t: b, v: v || 0, c: (v || 0) < 0 ? '#D64545' : zth(b)[0], s: v === null ? '–' : (v < 0 ? '−' : '') + lk(Math.abs(v)) }; }))}</div>`) : ''}
     ${zsec('Statement', '', P.order.length ? `<div class="zl">${P.order.map(n => `<div class="zr zrs ${big(n) ? 'zsum' : ''}"><span class="zx"><b>${esc(n)}</b></span><span class="zv ${prof(n) && P.lines[n] !== null ? (P.lines[n] < 0 ? 'zneg' : 'zpos') : ''}">${P.lines[n] === null ? '' : inr(P.lines[n])}</span></div>`).join('')}</div>` : zempty('The P&L books have no figures yet.'))}`}</div></main>`; };
 /* ---------- expenses ---------- */
-const WCOL = ['#127A5A', '#3557B7', '#C8105F', '#D08A00', '#6243B8', '#0D7470', '#DB6A2C', '#8FA23A', '#5B6B80', '#B8A1E3'];
+const WCOL = ['#D6B36A', '#5B8CFF', '#34C28A', '#E8834E', '#9B7BFF', '#2CC4D4', '#E0566A', '#A3B86C', '#7F8A9C', '#F2A93B'];
 function wCat(t) { const r = S.settings.catRules || {}, s = String(t || '').toLowerCase().trim(); if (r[s]) return r[s]; const k2 = Object.keys(r).find(x => x && s.includes(String(x).toLowerCase())); return k2 ? r[k2] : (s ? s.replace(/^\w/, c => c.toUpperCase()) : 'Other'); }
 WV.wexp = () => { const L = []; wbr().forEach(b => mon(b).forEach(x => (x.expL || []).forEach(e => L.push({ b, d: x.date, t: e.t, a: e.a, c: wCat(e.t) })))); const tot = sum(L.map(x => x.a)), by = {};
   L.forEach(x => { by[x.c] = (by[x.c] || 0) + x.a; }); const cats = Object.entries(by).sort((a, b) => b[1] - a[1]), top = cats.slice(0, 8), rest = sum(cats.slice(8).map(x => x[1])); if (rest) top.push(['Other', rest]);
@@ -4378,7 +4511,7 @@ WV.watt = () => { const md = monthDays().filter(d => d <= O.all.today || !wLive(
       return `<div class="zr zst">${zini(p.name, b)}<span class="zx"><b>${esc(p.name)}</b><small>${m.w} present · ${m.o} off${m.l ? ' · ' + m.l + ' leave' : ''}</small></span><span class="zv">${wLive() ? s ? `<span class="zpill t-${AST2[s][1]}">${s === 'in' ? (a.in ? t12(a.in) : 'In') + (a.out ? ' – ' + t12(a.out) : '') : AST2[s][0]}</span>` : '<span class="zpill t-n">Not marked</span>' : ''}</span></div>`; }).join('');
     return zsec(W.wb === 'All' ? b : 'Staff', `<button class="zmore" data-a="wattgrid" data-b="${b}">Month grid${ic('chr')}</button>`, L.length ? `<div class="zl">${rows}</div>` : zempty('No staff.')); }).join('');
   return zHead({ title: 'Attendance', sw: 'all', month: 1, hero: zHero(wLive() ? 'In today · ' + dLabel(td) : wMon(), wLive() ? inT + ' <span class="zof">of ' + ppl + '</span>' : ppl + ' staff') }) + `<main class="zs"><div class="zin">${secs}</div></main>`; };
-function zAttGrid(b) { const md = monthDays(), td = O.all.today, L = S.staff.filter(x => x.branch === b), C = { in: '#1FA36A', off: '#DCE6F7', lv: '#F9D6D1', ob: '#FCE3C8' };
+function zAttGrid(b) { const md = monthDays(), td = O.all.today, L = S.staff.filter(x => x.branch === b), C = { in: '#3FD39A', off: '#DCE6F7', lv: '#F9D6D1', ob: '#FCE3C8' };
   const cell = (n, d) => { const a = zAttCell(b, n, d), s = a.st; return `<td><span style="display:block;width:22px;height:22px;margin:auto;border-radius:6px;line-height:22px;font-size:10px;font-weight:800;text-align:center;background:${s ? C[s] : d > td ? '#fff' : '#F1F3F6'};color:${s === 'in' ? '#fff' : s === 'off' ? '#3557B7' : s === 'lv' ? '#B4362B' : '#9A5A00'};${d > td ? 'box-shadow:inset 0 0 0 1px #EEF1F5' : ''}">${s === 'off' ? 'W' : s === 'lv' ? 'L' : s === 'ob' ? 'B' : ''}</span></td>`; };
   return `<table style="border-collapse:collapse;font-family:-apple-system,Inter,'Segoe UI',sans-serif;color:#0F1B2D;background:#fff"><tr><td style="padding:10px 12px;font-weight:800;font-size:15px;white-space:nowrap">${b} · ${wMon()}</td>${md.map(d => `<td style="text-align:center;font-size:10px;font-weight:700;color:${d === td ? zth(b)[0] : '#8A94A3'};padding:6px 2px">${DOW[dowOf(d)][0]}<br><b style="font-size:12px;color:${d === td ? zth(b)[0] : '#0F1B2D'}">${dnum(d)}</b></td>`).join('')}</tr>
     ${['G', 'L', 'O', 'H'].map(g => { const P = L.filter(x => x.g === g); return P.length ? `<tr><td colspan="${md.length + 1}" style="padding:10px 12px 4px;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#8A94A3;text-transform:uppercase">${GN[g]}</td></tr>` + P.map(p => `<tr><td style="padding:3px 12px;font-weight:700;font-size:13px;white-space:nowrap">${esc(p.name)}</td>${md.map(d => cell(p.name, d)).join('')}</tr>`).join('') : ''; }).join('')}</table>`; }
