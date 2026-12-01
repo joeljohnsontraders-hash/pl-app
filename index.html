@@ -2027,6 +2027,7 @@ const sheetVals = (x, ed) => [fmt(x.tgt), fmt(ed ? x.svc - x.man : x.svc)].conca
 VIEWS.report = () => {
   const a = A(), r = R(), d = due();
   if (S.view !== 'live' && !r.snaps[S.view]) S.view = 'live';
+  if (S.sed && (S.sed.id !== S.view || !slotEditable(S.sed.id))) S.sed = null;
   const live = S.view === 'live', snap = live ? null : r.snaps[S.view], Cc = liveCalc();
   const last = SLOTS.map(s => s[0]).filter(key => r.snaps[key]).pop();
   const chips = `<div class="slots"><button class="sl ${live ? 'on' : ''} ${d ? 'due' : ''}" data-a="view" data-v="live"><b>Live sheet</b><small>${d ? (d === 'cl' ? 'Closing next' : slotName(d) + ' next') : 'All sent'}</small></button>${SLOTS.map(([id]) => { const s = r.snaps[id], t = slotName(id);
@@ -2034,9 +2035,9 @@ VIEWS.report = () => {
   const hx = `<div class="glass" style="margin-top:18px"><div class="gl"><small>Target</small><b>${inr(Cc.G.tgt)}</b></div><div class="gl"><small>Service sale</small><b>${inr(Cc.G.svc)}</b></div><div class="gl"><small>Net sale</small><b>${inr(Cc.net)}</b></div></div>`;
   if (!a.attDone && strictAtt()) return { eb: 'Day target sheet', title: 'Report', sub: dLabel(S.today) + ' · ' + esc(ME()), hx, body: `<section class="card"><div class="ct">Mark attendance first</div><div class="empty" style="margin:6px 0 12px">Staff who are In become the rows of the sheet.</div><button class="btn" data-a="go" data-v="att">Go to attendance</button></section>` };
   const body = `<section class="card">${chips}</section>
-    ${live && phoneRep() ? repPhoneHTML() : live ? `<div class="rsplit ${S.bref ? 'on' : ''}"><div class="rmain">${sheetHTML(ME(), present(), r.rows, r.mcAmt, { edit: true, prev: last ? r.snaps[last].data : null })}</div>${S.bref ? brefHTML() : ''}</div>` : sheetHTML(ME(), snap.list || [], snap.data || {}, snap.mcAmt, { edit: false, at: 'sent ' + snap.at + (snap.edited ? ' · edited ' + snap.edited : '') })}
-    <section class="card"><div class="xbar" style="margin:0">${live ? `<span class="saved" id="savedmark">Saved as you type</span>` : `<span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="cs">The ${slotName(S.view)} report as it was sent${snap.edited ? ' · edited ' + esc(snap.edited) : ''}.</span>${slotEditable(S.view) ? `<button class="btn sm" data-a="sedopen" data-v="${S.view}">${ic('sheet')}Edit this report</button>` : ''}</span>`}
-      <div style="display:flex;gap:8px;flex-wrap:wrap">${live ? `<button class="btn sm gh" data-a="addother">${ic('plus')}Staff from another branch</button>` : ''}${live && mgrOnly() ? repImgBtn() : `<button class="btn sm gh" data-a="img">${ic('img')}Image for WhatsApp</button>`}${live && d && d !== 'cl' ? (slotWait(d) ? `<button class="btn sm off" disabled>${ic('clock')}${slotName(d)} report opens at ${slotWait(d)}</button>` : `<button class="btn sm" data-a="sendslot">${ic('send')}Send ${slotName(d)} report</button>`) : ''}${live && d === 'cl' ? `<button class="btn sm" data-a="go" data-v="closing">Closing report</button>` : ''}</div></div><div id="gwarn"></div></section>`;
+    ${live && phoneRep() ? repPhoneHTML() : live ? `<div class="rsplit ${S.bref ? 'on' : ''}"><div class="rmain">${sheetHTML(ME(), present(), r.rows, r.mcAmt, { edit: true, prev: last ? r.snaps[last].data : null })}</div>${S.bref ? brefHTML() : ''}</div>` : S.sed && S.sed.id === S.view ? sheetHTML(ME(), snap.list || [], S.sed.rows, sedMc(), { edit: true, at: 'editing · sent ' + snap.at }) : sheetHTML(ME(), snap.list || [], snap.data || {}, snap.mcAmt, { edit: false, at: 'sent ' + snap.at + (snap.edited ? ' · edited ' + snap.edited : '') })}
+    <section class="card"><div class="xbar" style="margin:0">${live ? `<span class="saved" id="savedmark">Saved as you type</span>` : S.sed && S.sed.id === S.view ? `<span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="cs" style="color:var(--warn)">Editing the ${slotName(S.view)} report</span><button class="btn sm gh" data-a="sedcancel">Cancel</button><button class="btn sm" data-a="sedsave">${ic('send')}Send updated report</button></span><span id="sederr" class="err"></span>` : `<span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="cs">The ${slotName(S.view)} report as it was sent${snap.edited ? ' · edited ' + esc(snap.edited) : ''}.</span>${slotEditable(S.view) ? `<button class="btn sm" data-a="sedopen" data-v="${S.view}">${ic('sheet')}Edit this report</button>` : ''}</span>`}
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${live ? `<button class="btn sm gh" data-a="addother">${ic('plus')}Staff from another branch</button>` : ''}${live && mgrOnly() ? repImgBtn() : S.sed && S.sed.id === S.view ? '' : `<button class="btn sm gh" data-a="img">${ic('img')}Image for WhatsApp</button>`}${live && d && d !== 'cl' ? (slotWait(d) ? `<button class="btn sm off" disabled>${ic('clock')}${slotName(d)} report opens at ${slotWait(d)}</button>` : `<button class="btn sm" data-a="sendslot">${ic('send')}Send ${slotName(d)} report</button>`) : ''}${live && d === 'cl' ? `<button class="btn sm" data-a="go" data-v="closing">Closing report</button>` : ''}</div></div><div id="gwarn"></div></section>`;
   return { eb: 'Day target sheet', title: 'Report', sub: dLabel(S.today) + ' · ' + esc(ME()), hx, body };
 };
 
@@ -2651,7 +2652,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 25;
+const APP_VER = 26;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -3286,7 +3287,8 @@ document.addEventListener('input', e => {
   const t = e.target, d = t.dataset || {};
   if (t.id === 'sfind') { const q = t.value.trim().toLowerCase(); document.querySelectorAll('#slist .row').forEach(r => r.style.display = !q || r.dataset.sn.includes(q) ? '' : 'none'); return; }
   if (!S.me || S.me.role !== 'manager') return;
-  if (d.x) { const r = R(); r.rows[d.x] = r.rows[d.x] || blankRow(); r.rows[d.x][d.f] = t.value.replace(/[^\d.]/g, ''); noAttTell(); refreshSheetTotals(); brefDots(); if (phone()) phoneRepRefresh(d.x); touch(S.today, 'rep'); }
+  if (d.x && S.sed && S.view === S.sed.id) { const E = S.sed.rows; E[d.x] = Object.assign(blankRow(), E[d.x] || {}); E[d.x][d.f] = t.value.replace(/[^\d.]/g, ''); sedTotals(); }
+  else if (d.x) { const r = R(); r.rows[d.x] = r.rows[d.x] || blankRow(); r.rows[d.x][d.f] = t.value.replace(/[^\d.]/g, ''); noAttTell(); refreshSheetTotals(); brefDots(); if (phone()) phoneRepRefresh(d.x); touch(S.today, 'rep'); }
   else if (d.mc) { R().mcAmt = t.value.replace(/[^\d.]/g, ''); refreshSheetTotals(); touch(S.today, 'rep'); }
   else if (d.l) { const L = C()[d.l]; L[+d.i][d.k] = t.value; if (L[+d.i].y) { delete L[+d.i].y; const tr = t.closest('tr'); if (tr) tr.classList.remove('yrow'); } markChanged(); if (+d.i >= L.length - 2 && t.value.trim()) { const st = L.length; for (let i = 0; i < 5; i++) L.push(blankL(d.l)); const tb = document.querySelector(`[data-lb="${d.l}"]`); if (tb) tb.insertAdjacentHTML('beforeend', L.slice(st).map((r, i) => lrow(d.l, st + i, r, +(tb.dataset.off || 0))).join('')); } refreshAccounts(); touch(CD(), 'clo'); }
   else if (d.den) { C().den[d.den] = t.value.replace(/[^\d]/g, ''); if (C().denY) { C().denY = false; document.querySelectorAll('[data-den]').forEach(x => x.classList.remove('yv')); } markChanged(); refreshAccounts(); touch(CD(), 'clo'); }
@@ -3369,19 +3371,24 @@ document.addEventListener('paste', e => {
 /* fixing a sent report: only the manager, only the last one sent, only until the next one goes out (the admin is told what changed) */
 const SLOT4 = ['s12', 's2', 's5', 's7'];
 const slotEditable = id => { const r = R(), i = SLOT4.indexOf(id); return mgrOnly() && i >= 0 && !!r.snaps[id] && !SLOT4.slice(i + 1).some(k => r.snaps[k]) && !r.snaps.cl; };
-const SEF = [['svc', 'Service'], ['man', 'Manual'], ['bills', 'Bills'], ['kids', 'Kids cut'], ['mc', 'Mem cards'], ['rev', 'Reviews']];
-function sedHTML() { const E = S.sed, sn = R().snaps[E.id] || {}, L = (sn.list || []).filter(p => p.g !== 'H');
-  return `<h3>Edit the ${slotName(E.id)} report</h3><div class="sub">Sent ${esc(sn.at || '')}. You can fix it until the ${(() => { const i = SLOT4.indexOf(E.id); return i < 3 ? slotName(SLOT4[i + 1]) + ' report' : 'closing'; })()} is sent. Products are changed in the live sheet.</div>
-    <div class="sedl">${L.map(p => { const v = E.rows[p.n] || {}; return `<div class="sedr"><b>${p.g === 'O' && !p.from ? 'OM · ' : ''}${esc(p.n)}</b><div class="sedg">${SEF.map(([f, t]) => `<label><small>${t}</small><input class="tin" data-se="${esc(p.n)}|${f}" inputmode="numeric" value="${esc(v[f] || '')}" aria-label="${esc(p.n)} ${t}"></label>`).join('')}</div></div>`; }).join('')}</div>
-    <div class="err" id="serr"></div><div class="sha"><button class="btn gh" data-a="close">Cancel</button><button class="btn" data-a="sedsave">Save changes</button></div>`; }
-async function sedSave() { const E = S.sed, r = R(), sn = r.snaps[E.id]; if (!E || !sn) return; const er = document.getElementById('serr');
+const SEF = [['tgt', 'Target'], ['svc', 'Service'], ['man', 'Manual'], ['bills', 'Bills'], ['kids', 'Kids cut'], ['mc', 'Mem cards'], ['rev', 'Reviews']];
+const sedSnap = () => S.sed ? R().snaps[S.sed.id] : null;
+const sedMc = () => { const sn = sedSnap(); return String(sum(((sn && sn.list) || []).map(p => num((S.sed.rows[p.n] || {}).mc))) * mcRate()); };
+/* totals of the sheet being edited (same as the live sheet's, from the edited rows) */
+function sedTotals() { const sn = sedSnap(), t = document.querySelector('.xt'); if (!sn || !t) return; const Cc = sheetCalc(sn.list || [], S.sed.rows, sedMc()), vals = x => sheetVals(x, true);
+  const subs = [...t.querySelectorAll('tr.sub')], gt = t.querySelector('tr.gt');
+  Cc.groups.filter(g => g.g !== 'O').forEach((g, i) => { if (subs[i]) vals(g.t).forEach((v, j) => { if (subs[i].children[j + 2]) subs[i].children[j + 2].textContent = v; }); });
+  if (gt) vals(Cc.G).forEach((v, j) => { if (gt.children[j + 2]) gt.children[j + 2].textContent = v; });
+  [['mcamt', num(sedMc())], ['prod', Cc.G.prod], ['net', Cc.net], ['gross', Cc.gross]].forEach(([f, v]) => { const el = t.querySelector(`[data-ft="${f}"]`); if (el) el.textContent = fmt(v); });
+  (sn.list || []).forEach(p => { const el = t.querySelector(`[data-abv="${CSS.escape(p.n)}"]`), r = S.sed.rows[p.n]; if (el && r) { const a = abv(sv(r), r.bills); el.textContent = a === '–' ? '' : fmt(a); } }); }
+async function sedSave() { const E = S.sed, r = R(), sn = r.snaps[E && E.id]; if (!E || !sn) return; const er = document.getElementById('sederr'), btn = document.querySelector('[data-a=sedsave]');
   if (!(await flushNow())) { if (er) er.textContent = 'No internet. Try again when online.'; return; }
-  busy(true); try { const x = await call('appEditSlot', S.tok, ME(), S.today, E.id, E.rows); busy(false);
-    if (x.same) { closeSheet(); toast('Nothing changed'); return; }
+  if (btn) btn.disabled = true;
+  try { const x = await call('appEditSlot', S.tok, ME(), S.today, E.id, E.rows);
+    if (x.same) { S.sed = null; render(); toast('Nothing changed'); return; }
     const old = sn.data || {}; Object.keys(x.data || {}).forEach(n => { const o = old[n] || {}, nw = x.data[n], live = r.rows[n]; if (!live) return; SEF.forEach(([f]) => { if (String(live[f] || '') === String(o[f] || '') && String(nw[f] || '') !== String(o[f] || '')) live[f] = nw[f]; }); });
-    sn.data = x.data; sn.mcAmt = x.mcAmt; sn.edited = x.edited; r._v = x._v; persist(); closeSheet(); render(); toast(slotName(E.id) + ' report updated'); S.sed = null; }
-  catch (e) { busy(false); if (er) er.textContent = e instanceof NetErr ? 'No internet. Try again when online.' : e.message; } }
-document.addEventListener('input', e => { const t = e.target; if (!t || !t.dataset || t.dataset.se === undefined || !S.sed) return; const [n, f] = t.dataset.se.split('|'), v = t.value.replace(/[^\d.]/g, ''); if (v !== t.value) t.value = v; (S.sed.rows[n] = S.sed.rows[n] || {})[f] = v; });
+    sn.data = x.data; sn.mcAmt = x.mcAmt; sn.edited = x.edited; r._v = x._v; S.sed = null; persist(); render(); doneShow(slotName(E.id) + ' report updated', 'Sent again at ' + x.edited); }
+  catch (e) { if (btn) btn.disabled = false; if (er) er.textContent = e instanceof NetErr ? 'No internet. Try again when online.' : e.message; } }
 async function sendSlot() {
   const r = R(), d = due(), w = document.getElementById('gwarn'); if (!d || d === 'cl') return; if (slotWait(d)) { toast('The ' + slotName(d) + ' report opens at ' + slotWait(d)); return; }
   const Cc = liveCalc(); if (!Cc.G.svc && !Cc.G.bills) { w.innerHTML = `<div class="note n-bad" style="margin-top:12px">Type at least one staff member's sale first.</div>`; return; }
@@ -3484,13 +3491,14 @@ document.addEventListener('click', async e => {
     case 'addnew': openSheet(SHEETS.newstaff()); break;
     case 'rmstaff': openSheet(SHEETS.rmstaff(v)); break;
     case 'openslot': S.view = R().snaps[v] ? v : 'live'; S.page = 'report'; render(); break;
-    case 'view': S.view = v; render(); break;
-    case 'prod': openSheet(SHEETS.prod(v)); break;
+    case 'view': if (S.sed && S.sed.id !== v) S.sed = null; S.view = v; render(); break;
+    case 'prod': if (S.sed && S.view === S.sed.id) { toast('Products are changed in the live sheet'); break; } openSheet(SHEETS.prod(v)); break;
     case 'delprod': { const n = el.dataset.n, r = R().rows[n], x = r.prod[+v]; el.disabled = true;
       try { S.stock = mergeStock(await call('appStockOp', S.tok, ME(), 'unsale', { n: x.n, q: x.q })); r.prod.splice(+v, 1); touch(S.today, 'rep'); S.moves = null; openSheet(SHEETS.prod(n)); render(); } catch (er) { toast(er instanceof NetErr ? 'No internet.' : er.message); el.disabled = false; } break; }
     case 'skipask': openSheet(`<h3>Skip the ${slotName(v)} report?</h3><div class="sha"><button class="btn gh" data-a="close">Cancel</button><button class="btn" data-a="skipok" data-v="${v}">Skip it</button></div>`); break;
     case 'skipok': { el.disabled = true; try { const x = await call('appSkipSlot', S.tok, ME(), S.today, v); const r = R(); r.skip = x.skip; r._v = x._v; persist(); closeSheet(); toast(slotName(v) + ' report skipped'); render(); } catch (e) { el.disabled = false; toast(e instanceof NetErr ? 'No internet. Try again.' : e.message); } break; }
-    case 'sedopen': { const sn = R().snaps[v]; if (!sn || !slotEditable(v)) { toast('This report can no longer be edited.'); break; } S.sed = { id: v, rows: clone(sn.data || {}) }; openSheet(sedHTML()); break; }
+    case 'sedopen': { const sn = R().snaps[v]; if (!sn || !slotEditable(v)) { toast('This report can no longer be edited.'); break; } S.sed = { id: v, rows: clone(sn.data || {}) }; render(); const f = document.querySelector('.xt input[data-f=svc]'); if (f && !phone()) f.focus(); break; }
+    case 'sedcancel': S.sed = null; render(); break;
     case 'sedsave': await sedSave(); break;
     case 'sendslot': el.disabled = true; await sendSlot(); el.disabled = false; break;
     case 'imgwait': toast((v ? 'Send the ' + slotName(v) + ' report first.' : 'Send the report first.') + ' The image is ready once it is sent.' + (mySnap() ? ' Sent reports open from the slots above.' : '')); break;
