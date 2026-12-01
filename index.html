@@ -375,7 +375,7 @@ button.zcd:disabled{cursor:default}
 .zfvi{position:absolute;left:0;top:0;transform-origin:0 0;width:max-content;background:#fff}
 /* narrow phones */
 @media (max-width:374px){.zgrid{gap:16px 2px}.zi{width:48px;height:48px}.zgrid button{font-size:11.5px}.zk4{grid-template-columns:repeat(2,minmax(0,1fr))}.zbig{font-size:31px}.zbig2{font-size:26px}.zrw{width:60px;height:60px}.zbav{width:44px;height:44px;font-size:13.5px}.zmr{grid-template-columns:minmax(0,1fr) repeat(5,30px)}.zmr .zd{width:24px;height:24px}.zmb{font-size:12.5px}.zden{grid-template-columns:repeat(2,minmax(0,1fr))}.zdnw{gap:12px}.zdn{width:108px;height:108px}}
-@media (max-width:374px){.zdp .zmon span{display:none}.zdp .zmon{padding:0 10px}}
+@media (max-width:374px){.zdp .zmon span{display:none}.zdp .zmon{padding:0 10px}.zseg button{font-size:12.5px;padding:0 4px}}
 /* tablets and computers */
 @media (min-width:760px){.zh{padding-left:24px;padding-right:24px}.zs{padding-left:24px;padding-right:24px}.zgrid{grid-template-columns:repeat(6,minmax(0,1fr))}.zbig{font-size:42px}.zrw{width:80px;height:80px}.zbav{width:60px;height:60px;font-size:17px}.zbrs b{font-size:14px}}
 @media (hover:hover){button.zr:hover,button.zmr:hover{background:#ECEFF3}.zbrs button:hover{background:var(--fill)}.zchip:hover{filter:brightness(.97)}}
@@ -1285,7 +1285,7 @@ body.cw-drag,body.cw-drag *{cursor:col-resize!important;user-select:none!importa
 
 /* stock (v16) */
 .stb{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.stb .ct{flex:1 1 260px}
-.stact{display:flex;gap:10px;flex-wrap:wrap}.stpend{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.stact{display:flex;gap:10px;flex-wrap:wrap}.ctabs{display:flex;gap:6px;padding:5px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:14px}.ctabs button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;height:42px;border-radius:12px;font-weight:700;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ctabs button.on{background:var(--ink);color:var(--card)}.stc.nc{font-size:12px;font-weight:700;color:var(--muted)}.stc.z{color:var(--bad)}.cql{max-height:52vh;overflow:auto;margin:0 -4px;padding:0 4px}.cqr{cursor:text;gap:12px}.cqr .l{min-width:0}.cqr .tin{text-align:center;flex:none}.stpend{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .stg{padding-top:4px}.stgh{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:14px 2px 4px}
 .str .l small{font-variant-numeric:tabular-nums}.stc{min-width:44px;text-align:center;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;padding:6px 10px;border-radius:12px;background:var(--soft)}
 .stc.lo{color:var(--warn);background:var(--warns)}.stc.z{color:var(--muted)}
@@ -1462,7 +1462,7 @@ const EXEC = 'https://script.google.com/macros/s/AKfycbxm8jk6F32nN2UcBahKh_6RQl8
 class NetErr extends Error {}
 /* fast server (Supabase) for the daily work; Google keeps logins, people and the P&L books */
 const SBAPI = 'https://wfklonhvjjmugzyquchf.supabase.co/functions/v1/api';
-const FAST = new Set(['appMovesAll', 'appMonths', 'appDevices', 'appDevOp', 'appStock', 'appStockReport', 'appSkipSlot', 'appInbox', 'appMonthTarget', 'appMonthEdit', 'appLayout', 'appBoot', 'appDay', 'appSave', 'appSendSlot', 'appSendClosing', 'appStaffOp', 'appStockOp', 'appMoves', 'appMonthApi', 'appAlerts', 'appPhoto', 'appTell', 'appAll', 'appReview', 'appAlertDone', 'appSetting', 'appBeat', 'appWatch', 'appSend', 'appStaffPics', 'appReq', 'appAssets', 'appCloseDay', 'appColW']);
+const FAST = new Set(['appCons', 'appMovesAll', 'appMonths', 'appDevices', 'appDevOp', 'appStock', 'appStockReport', 'appSkipSlot', 'appInbox', 'appMonthTarget', 'appMonthEdit', 'appLayout', 'appBoot', 'appDay', 'appSave', 'appSendSlot', 'appSendClosing', 'appStaffOp', 'appStockOp', 'appMoves', 'appMonthApi', 'appAlerts', 'appPhoto', 'appTell', 'appAll', 'appReview', 'appAlertDone', 'appSetting', 'appBeat', 'appWatch', 'appSend', 'appStaffPics', 'appReq', 'appAssets', 'appCloseDay', 'appColW']);
 const MOVED = 'The app was updated. Close it and open it again.';
 async function post(url, fn, args) {
   let r;
@@ -2145,7 +2145,41 @@ async function stkCall(op, f) { const r = await call('appStock', S.tok, ME(), op
 async function stkLoad() { if (S.stkBusy) return; S.stkBusy = 1; try { await stkCall('state'); } catch (e) { S.stkx = S.stkx || { writeoffs: [], sent: [], purchases: [] }; } S.stkBusy = 0; if (S.page === 'stock' && !typing()) render(); }
 const pOpts = (sel, list, cnt) => `<option value="">Pick the product</option>${['Others'].concat(Object.values(BRN)).reverse().map(g => { const L = list.filter(x => brOf(x) === g); return L.length ? `<optgroup label="${esc(g)}">${L.map(x => `<option value="${esc(x.pid)}" ${x.pid === sel ? 'selected' : ''}>${esc(x.n)}${cnt ? ' · ' + x.c + ' in stock' : ''}</option>`).join('')}</optgroup>` : ''; }).reverse().join('')}`;
 
+/* ---------------- CONSUMABLES: what the salon uses up (wax, colour, kits, towels…) ---------------- */
+const stkTabs = () => `<div class="ctabs"><button class="${S.stkTab !== 'cons' ? 'on' : ''}" data-a="stktab" data-v="retail">${ic('box', 16)}Retail products</button><button class="${S.stkTab === 'cons' ? 'on' : ''}" data-a="stktab" data-v="cons">${ic('spark', 16)}Consumables</button></div>`;
+const CGN = { ck: 'CK order list', salon: 'Salon supplies' };
+async function consLoad() { if (S.consBusy) return; S.consBusy = 1; try { S.cons = await call('appCons', S.tok, ME(), 'state'); } catch (e) { if (!S.cons) S.cons = { err: e instanceof NetErr ? 'No internet.' : e.message }; } S.consBusy = 0; if (S.page === 'stock' && S.stkTab === 'cons' && !typing() && !document.querySelector('#layer .sh')) render(); }
+const cNum = c => c === null || c === undefined ? null : Number(c);
+function consView() {
+  const C = S.cons; if ((!C || Date.now() - (S.consAt || 0) > 8000) && !S.consBusy) { S.consAt = Date.now(); setTimeout(consLoad, 0); }
+  const head = { eb: 'Consumables', title: 'Stock', sub: esc(ME()), right: '' };
+  if (!C || !C.items) return Object.assign(head, { hx: '', body: stkTabs() + `<section class="card"><div class="empty">${C && C.err ? esc(C.err) : 'Loading…'}</div></section>` });
+  const it = C.items, st = C.stock || {}, mo = C.month || {}, counted = it.filter(x => cNum(st[x.cid]) !== null), used = sum(Object.values(mo).map(o => -(o.used || 0))), rcv = sum(Object.values(mo).map(o => o.received || 0));
+  const list = ['ck', 'salon'].map(g => { const L = it.filter(x => x.g === g); return L.length ? `<div class="stg" data-sg="1"><div class="stgh">${CGN[g]}</div>${L.map(x => { const c = cNum(st[x.cid]), u = -((mo[x.cid] || {}).used || 0);
+    return `<div class="row str" data-sn="${esc(x.n.toLowerCase())}"><div class="l"><b>${esc(x.n)}</b><small>${esc(x.cid)}${u ? ' · ' + u + ' used this month' : ''}</small></div><span class="stc ${c === null ? 'nc' : c === 0 ? 'z' : ''}">${c === null ? 'Not counted' : c}</span></div>`; }).join('')}</div>` : ''; }).join('');
+  const MV = { used: ['Used', 'p-bad'], received: ['Received', 'p-ok'], count: ['Count', 'p-info'], opening: ['Opening', 'p-mu'] };
+  return Object.assign(head, { hx: `<div class="glass" style="margin-top:18px"><div class="gl"><small>Counted</small><b>${counted.length} of ${it.length}</b></div><div class="gl"><small>Used</small><b>${fmt(used)}</b></div><div class="gl"><small>Received</small><b>${fmt(rcv)}</b></div></div>`,
+    body: stkTabs() + `<section class="card"><div class="stact"><button class="btn" data-a="consop" data-v="use">${ic('spark')}Used today</button><button class="btn gh" data-a="consop" data-v="receive">${ic('plus')}Received</button><button class="btn gh" data-a="consop" data-v="count">${ic('box')}Count</button></div></section>
+      <section class="card"><div class="ch"><div class="ct"><span class="ib g">${ic('spark')}</span>Consumables</div></div><div class="fl" style="margin:0 0 6px"><input id="sfind" placeholder="Find an item" autocomplete="off" aria-label="Find an item"></div><div id="slist">${list}</div></section>
+      <section class="card"><div class="ch"><div class="ct"><span class="ib n">${ic('clock')}</span>Recent changes</div></div>${(C.moves || []).length ? C.moves.slice(0, 15).map(m => `<div class="row"><div class="l"><b>${esc(m.n)}</b><small>${esc(m.r)} · ${esc(m.ts)}${m.by ? ' · ' + esc(m.by) : ''}</small></div><span class="pill ${(MV[m.k] || ['', 'p-mu'])[1]}">${m.k === 'count' || m.k === 'opening' ? (MV[m.k] || [m.k])[0] + (m.q ? ' ' + (m.q > 0 ? '+' : '') + m.q : '') : (m.q > 0 ? '+' : '') + m.q}</span></div>`).join('') : '<div class="empty">What is used, received and counted shows here.</div>'}</section>` });
+}
+const CTT = { use: ['Used today', 'Type how many of each were used. Only the items you type change.', 'Save'], receive: ['Received', 'Type how many came in.', 'Add to stock'], count: ['Count', 'Count the shelf and type what you have now. Only the items you type are saved.', 'Save the count'] };
+function consHTML(op) { const C = S.cons || { items: [], stock: {} }, Q = S.cq = S.cq || {}, st = C.stock || {};
+  const L = C.items.filter(x => op !== 'use' || (cNum(st[x.cid]) || 0) > 0), n = Object.values(Q).filter(v => !blank(v)).length;
+  return `<h3>${CTT[op][0]}</h3><div class="sub">${CTT[op][1]}</div>
+    ${op === 'receive' ? `<div class="f2">${fl('cq_src', 'From', S.cqSrc || 'CK', '', [['CK', 'CK'], ['Paris Corner', 'Paris Corner'], ['Other', 'Other']])}${fl('cq_bill', 'Bill no. (if any)', S.cqBill || '')}</div>` : ''}
+    <div class="fl" style="margin:0 0 6px"><input id="cqfind" placeholder="Find an item" autocomplete="off" aria-label="Find an item"></div>
+    <div class="cql">${['ck', 'salon'].map(g => { const G = L.filter(x => x.g === g); return G.length ? `<div class="stgh">${CGN[g]}</div>` + G.map(x => `<label class="row cqr" data-sn="${esc(x.n.toLowerCase())}"><div class="l"><b>${esc(x.n)}</b>${op === 'use' ? `<small>${cNum(st[x.cid])} left</small>` : ''}</div><input class="tin" data-cq="${esc(x.cid)}" inputmode="numeric" value="${esc(Q[x.cid] || '')}" aria-label="${esc(x.n)}" style="width:84px"></label>`).join('') : ''; }).join('') || '<div class="empty">Nothing to use yet.</div>'}</div>
+    <div class="err" id="serr"></div><div class="sha"><button class="btn gh" data-a="close">Cancel</button><button class="btn" data-a="conssave" data-v="${op}" id="cqsave">${CTT[op][2]}${n ? ' · ' + n : ''}</button></div>`; }
+async function consSave(op) { const Q = S.cq || {}, items = Object.keys(Q).filter(k => !blank(Q[k])).map(cid => ({ cid, q: num(Q[cid]) }));
+  if (!items.length) { stkErr(op === 'count' ? 'Type at least one count.' : 'Type how many.'); return; }
+  const f = { items }; if (op === 'receive') { f.source = val('cq_src') || 'CK'; f.bill = val('cq_bill'); }
+  busy(true); try { S.cons = await call('appCons', S.tok, ME(), op, f); S.cq = {}; busy(false); closeSheet(); render(); toast(op === 'use' ? 'Saved' : op === 'receive' ? 'Added to stock' : 'Count saved'); } catch (x) { stkErr(x); } }
+document.addEventListener('input', e => { const t = e.target; if (!t) return; if (t.dataset && t.dataset.cq !== undefined) { (S.cq = S.cq || {})[t.dataset.cq] = t.value.replace(/[^\d]/g, ''); if (t.value !== S.cq[t.dataset.cq]) t.value = S.cq[t.dataset.cq]; const b = document.getElementById('cqsave'); if (b) { const n = Object.values(S.cq).filter(v => !blank(v)).length; b.textContent = CTT[b.dataset.v][2] + (n ? ' · ' + n : ''); } }
+  else if (t.id === 'cqfind') { const q = t.value.trim().toLowerCase(); document.querySelectorAll('.cql .cqr').forEach(r => r.style.display = !q || r.dataset.sn.includes(q) ? '' : 'none'); }
+  else if (t.id === 'cq_src') S.cqSrc = t.value; else if (t.id === 'cq_bill') S.cqBill = t.value; });
 VIEWS.stock = () => {
+  if (S.stkTab === 'cons') return consView();
   const items = myStock(), k = STK(), x2 = S.stkx;
   if (S.moves === null) loadMoves(); if ((!x2 || Date.now() - (S.stkAt || 0) > 8000) && !S.stkBusy) { S.stkAt = Date.now(); setTimeout(stkLoad, 0); }
   const val = sum(items.map(x => x.c * x.mrp)), inS = items.filter(x => x.c > 0).length, G = {};
@@ -2161,7 +2195,7 @@ VIEWS.stock = () => {
   const SP = { pending: ['Waiting for the admin', 'p-warn'], approved: ['Approved', 'p-ok'], rejected: ['Not approved', 'p-bad'], accepted: ['Accepted', 'p-ok'], transit: ['On the way', 'p-info'], received: ['Received', 'p-ok'], mismatch: ['Did not match', 'p-bad'] };
   return { eb: 'Retail products', title: 'Stock', sub: esc(ME()), right: '',
     hx: `<div class="glass" style="margin-top:18px"><div class="gl"><small>Pieces</small><b>${sum(items.map(x => x.c))}</b></div><div class="gl"><small>Value at MRP</small><b>${inr(val)}</b></div><div class="gl"><small>Products in stock</small><b>${inS}</b></div></div>`,
-    body: top.join('') + `<section class="card"><div class="stact"><button class="btn" data-a="stkrcv" ${k && k.opening ? '' : 'disabled'}>${ic('plus')}Receive stock</button><button class="btn gh" data-a="stksend" ${k && k.opening ? '' : 'disabled'}>${ic('send')}Send to a branch</button><button class="btn gh" data-a="stkwo" ${k && k.opening ? '' : 'disabled'}>Write off</button></div>
+    body: stkTabs() + top.join('') + `<section class="card"><div class="stact"><button class="btn" data-a="stkrcv" ${k && k.opening ? '' : 'disabled'}>${ic('plus')}Receive stock</button><button class="btn gh" data-a="stksend" ${k && k.opening ? '' : 'disabled'}>${ic('send')}Send to a branch</button><button class="btn gh" data-a="stkwo" ${k && k.opening ? '' : 'disabled'}>Write off</button></div>
       ${pend.length ? `<div class="stpend">${pend.map(p => `<span class="pill p-warn">Waiting for the admin · stock from ${esc(p.source)} · ${(p.items || []).length} product${(p.items || []).length === 1 ? '' : 's'}</span>`).join('')}</div>` : ''}</section>`
       + assetCard() + `<section class="card"><div class="ch"><div class="ct"><span class="ib g">${ic('box')}</span>Products</div><button class="btn sm gh" data-a="sheet" data-v="newprod">Ask for a new product</button></div>
       ${items.length ? `<div class="fl" style="margin:0 0 6px"><input id="sfind" placeholder="Find a product" autocomplete="off" aria-label="Find a product"></div>` : ''}
@@ -2245,6 +2279,9 @@ document.addEventListener('change', async e => { const t = e.target, d = t.datas
 const stkErr = (x) => { const er = document.getElementById('serr'); if (er) er.textContent = typeof x === 'string' ? x : x instanceof NetErr ? 'No internet. Try again when online.' : (x.message || 'Something went wrong.'); busy(false); };
 async function stkAct(a, v, el) {
   switch (a) {
+    case 'stktab': S.stkTab = v; render(); return true;
+    case 'consop': S.cq = {}; S.cqSrc = 'CK'; S.cqBill = ''; openSheet(consHTML(v)); return true;
+    case 'conssave': await consSave(v); return true;
     case 'stkcount': S.scnt = {}; openSheet(countHTML(v)); return true;
     case 'sczero': { const pids = tracked().map(x => x.pid); S.scnt = S.scnt || {}; pids.forEach(p => { if (blank(S.scnt[p])) S.scnt[p] = '0'; }); sheetUpdate(countHTML(document.getElementById('scsave').dataset.v)); return true; }
     case 'stkcountsave': await countSave(v); return true;
@@ -2614,7 +2651,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 23;
+const APP_VER = 24;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -3760,6 +3797,7 @@ OVIEWS.settings = () => { const s = S.settings, rules = s.catRules || {};
 /* ---------- office actions ---------- */
 const OACT = {
   eclose() { parent.postMessage('gt-close', location.origin); },
+  oconsall() { O.consAll = !O.consAll; render(); },
   async ogo(el) { const v = el.dataset.v; if (v === 'omsg' && O.msgs) loadMsgs(); if (v === 'live') { O.watch = null; } S.page = v; closeSheet(); render(); if (v === 'live') pollWatch(); },
   omore() { const rest = ONAV[oRole()].slice(4); openSheet(`<h3>More</h3>${rest.map(([id, t, i]) => `<button class="row tap" data-a="ogo" data-v="${id}" style="width:100%"><div class="nm"><span class="ib n">${ic(i)}</span><b>${t}</b></div></button>`).join('')}<div class="sha"><button class="btn gh" data-a="close">Close</button></div>`); },
   oseg(el) { O[el.dataset.k] = el.dataset.v; render(); beatNow(); },
@@ -3869,6 +3907,14 @@ function stkTable(R) {
     ['c', 'sold', 'bought', 'tin', 'tout', 'wo', 'cnt', 'out', 'back'].forEach(k => { o[k] += Number(r[k]) || 0; }); if (r.c) o.bs.push(r.b + ' ' + r.c); });
   return Object.values(by).sort((p, q) => (p.cnt - q.cnt) || (q.sold - p.sold) || (p.pid < q.pid ? -1 : 1));
 }
+/* consumables of every branch: count now and used this month (managers enter them in their Stock page) */
+function oConsCard() { if ((!O.cons || Date.now() - (O.consAt || 0) > 30000) && !O.consBusy) { O.consBusy = 1; O.consAt = Date.now(); call('appCons', S.tok, '', 'all').then(r => { O.cons = r; O.consBusy = 0; if (S.page === 'ostock') render(); }).catch(e => { O.cons = { err: e.message }; O.consBusy = 0; }); }
+  const C = O.cons, brs = obr(); if (!C || !C.items) return `<section class="card"><div class="ch"><div class="ct"><span class="ib g">${ic('spark')}</span>Consumables</div></div><div class="empty">${C && C.err ? esc(C.err) : 'Loading…'}</div></section>`;
+  const cnt = (b, cid) => { const v = ((C.stock || {})[b] || {})[cid]; return v === null || v === undefined ? null : v; }, used = (b, cid) => Math.abs((((C.month || {})[b] || {})[cid] || {}).used || 0);
+  const L = C.items.filter(x => brs.some(b => cnt(b, x.cid) !== null)), show = O.consAll ? L : L.slice(0, 10);
+  return `<section class="card"><div class="ch"><div class="ct"><span class="ib g">${ic('spark')}</span>Consumables</div><span class="cs">${L.length} items counted</span></div>
+    ${show.map(x => `<div class="row"><div class="l"><b>${esc(x.n)}</b><small>${brs.length > 1 ? BR.filter(b => brs.includes(b) && cnt(b, x.cid) !== null).map(b => b.slice(0, 3) + ' ' + cnt(b, x.cid)).join(' · ') : esc(x.cid)}${sum(brs.map(b => used(b, x.cid))) ? ' · ' + sum(brs.map(b => used(b, x.cid))) + ' used this month' : ''}</small></div><b class="num">${sum(brs.map(b => cnt(b, x.cid) || 0))}</b></div>`).join('') || '<div class="empty">Nothing counted yet.</div>'}
+    ${L.length > 10 ? `<button class="btn sm gh" style="margin-top:10px" data-a="oconsall">${O.consAll ? 'Show less' : 'Show all ' + L.length}</button>` : ''}</section>`; }
 OVIEWS.ostock = () => {
   const R = O.srep; if (!R || Date.now() - (O.sat || 0) > 30000) setTimeout(() => stkRep(), 0);
   const ctl = oRole() === 'controller', stockAll = S.stock.filter(x => obr().includes(x.branch)), val = sum(stockAll.map(x => x.c * x.mrp));
@@ -3888,7 +3934,7 @@ OVIEWS.ostock = () => {
     hx: segBar('ob', true) + `<div class="glass" style="margin-top:14px"><div class="gl"><small>Value at MRP</small><b>${lk(val)}</b></div><div class="gl"><small>Pieces</small><b>${sum(stockAll.map(x => x.c))}</b></div><div class="gl"><small>Missing this month</small><b style="color:#FF9A9A">${R && !R.err ? lk(missV) : '–'}</b></div></div>`,
     body: !R ? '<section class="card"><div class="empty">Loading…</div></section>' : R.err ? `<section class="card"><div class="empty">${esc(R.err)}</div></section>` :
       `<div class="seg" style="margin-bottom:12px">${yms.map(m => `<button class="${(R.ym === m) ? 'on' : ''}" data-a="sym" data-v="${m}">${monthName(m + '-01')}</button>`).join('')}</div>`
-      + stkWaitCard(true)
+      + stkWaitCard(true) + oConsCard()
       + `<section class="card"><div class="ch"><div class="ct"><span class="ib p">${ic('box')}</span>Missing</div><span class="cs">${miss.filter(x => x.status === 'open').length} open</span></div>${miss.map(mrow).join('') || '<div class="empty">Nothing missing.</div>'}</section>`
       + (flags.length ? `<section class="card"><div class="ch"><div class="ct"><span class="ib y">${ic('bell')}</span>Check these</div></div>${flags.map(f => `<div class="row"><div class="l"><small style="font-size:13px;color:var(--ink);font-weight:600">${f}</small></div></div>`).join('')}</section>` : '')
       + (extra.length ? `<section class="card"><div class="ch"><div class="ct"><span class="ib b">${ic('box')}</span>More than expected</div></div>${extra.map(x => `<div class="row"><div class="l"><b>${bdot(x.branch)} ${esc(x.product)} +${x.diff}</b><small>${esc(x.branch)} · ${dLabel(x.date)} · ${SKN[x.kind] || ''} · stock that came in without being entered, or a sale entered twice</small></div>${ctl ? `<button class="btn sm gh" data-a="scntok" data-v="${x.id}">OK</button>` : ''}</div>`).join('')}</section>` : '')
@@ -4315,11 +4361,25 @@ const WMK = [['all', 'All'], ['purchase', 'Received'], ['sale', 'Sold'], ['write
 WV.wstock = () => { if (!W.mv && !W.mvBusy) { W.mvBusy = 1; call('appMovesAll', S.tok, O.all.ym).then(r => { W.mv = r; W.mvBusy = 0; if (S.page === 'wstock') render(); }).catch(() => { W.mv = []; W.mvBusy = 0; }); }
   const P = {}; S.stock.filter(x => x.pid).forEach(x => { const o = P[x.pid] = P[x.pid] || { pid: x.pid, n: x.n, mrp: x.mrp, by: {}, c: 0 }; o.by[x.branch] = x.c; if (wbr().includes(x.branch)) o.c += x.c; });
   const L = Object.values(P).filter(x => x.c > 0).sort((a, b) => b.c * b.mrp - a.c * a.mrp), val = sum(L.map(x => x.c * x.mrp)), low = Object.values(P).filter(x => wbr().some(b => (x.by[b] || 0) > 0 && x.by[b] <= 1));
-  const mv = (W.mv || []).filter(m => wbr().includes(m.b) && (W.mvk === 'all' || m.k === W.mvk)), tab = W.ax === 'mv' ? 'mv' : W.ax === 'low' ? 'low' : 'all', show = tab === 'low' ? low : L;
+  const mv = (W.mv || []).filter(m => wbr().includes(m.b) && (W.mvk === 'all' || m.k === W.mvk)), tab = W.ax === 'mv' ? 'mv' : W.ax === 'cons' ? 'cons' : 'all', lowS = new Set(low.map(x => x.pid)), show = L.slice().sort((a, b) => (lowS.has(b.pid) ? 1 : 0) - (lowS.has(a.pid) ? 1 : 0));
+  if (tab === 'cons') return zCons();
   return zHead({ title: 'Stock', sw: 'all', hero: zHero('Retail stock at MRP', inr(val), [L.length + ' products', low.length + ' running low']) })
-    + `<main class="zs"><div class="zin">${zseg([['all', 'In stock'], ['low', 'Running low'], ['mv', 'Movements']], tab, 'wax')}
+    + `<main class="zs"><div class="zin">${zseg([['all', 'Retail'], ['cons', 'Consumables'], ['mv', 'Movements']], tab, 'wax')}
     ${tab === 'mv' ? `${zchips(WMK, W.mvk, 'wmvk')}${!W.mv ? zspin() : mv.length ? `<div class="zl" style="margin-top:12px">${mv.slice(0, 120).map(m => `<div class="zr zst"><span class="zdate"><b>${dnum(m.d)}</b><small>${monthName(m.d).slice(0, 3)}</small></span><span class="zx"><b>${esc(m.n)}</b><small>${esc(m.r || m.k)}${m.by ? ' · ' + esc(m.by) : ''}${W.wb === 'All' ? ' · ' + m.b : ''}</small></span><span class="zpill ${m.q > 0 ? 't-g' : 't-r'}">${m.q > 0 ? '+' : ''}${m.q}</span></div>`).join('')}</div>` : zempty('Nothing moved yet.')}`
-    : show.length ? `<div class="zl" style="margin-top:14px">${show.map(x => `<div class="zr zst">${zi('box', 'y', 'sm')}<span class="zx"><b>${esc(x.n)}</b><small>${esc(x.pid)} · MRP ${inr(x.mrp)}${W.wb === 'All' ? ' · ' + BR.filter(b => x.by[b]).map(b => BSH[b] + ' ' + x.by[b]).join(' · ') : ''}</small></span><span class="zv">${x.c}<small>${inr(x.c * x.mrp)}</small></span></div>`).join('')}</div>` : zempty(tab === 'low' ? 'Nothing running low.' : 'No stock counted yet.')}</div></main>`; };
+    : show.length ? `<div class="zl" style="margin-top:14px">${show.map(x => `<div class="zr zst">${zi('box', 'y', 'sm')}<span class="zx"><b>${esc(x.n)}</b><small>${esc(x.pid)} · MRP ${inr(x.mrp)}${W.wb === 'All' ? ' · ' + BR.filter(b => x.by[b]).map(b => BSH[b] + ' ' + x.by[b]).join(' · ') : ''}</small></span><span class="zv">${lowS.has(x.pid) ? '<span class="zpill t-y">Low</span> ' : ''}${x.c}<small>${inr(x.c * x.mrp)}</small></span></div>`).join('')}</div>` : zempty('No stock counted yet.')}</div></main>`; };
+/* consumables: what each branch has and used this month */
+const ZCG = { ck: 'CK order list', salon: 'Salon supplies' };
+function zCons() { if (!W.cons && !W.consBusy) { W.consBusy = 1; call('appCons', S.tok, '', 'all').then(r => { W.cons = r; W.consBusy = 0; if (S.page === 'wstock') render(); }).catch(e => { W.cons = { err: e.message }; W.consBusy = 0; if (S.page === 'wstock') render(); }); }
+  const C = W.cons, brs = wbr(), one = brs.length === 1;
+  const seg = zseg([['all', 'Retail'], ['cons', 'Consumables'], ['mv', 'Movements']], 'cons', 'wax');
+  if (!C || !C.items) return zHead({ title: 'Stock', sw: 'all', hero: zHero('Consumables', '…') }) + `<main class="zs"><div class="zin">${seg}${C && C.err ? zempty(esc(C.err)) : zspin()}</div></main>`;
+  const cnt = (b, cid) => { const v = ((C.stock || {})[b] || {})[cid]; return v === null || v === undefined ? null : v; }, mon2 = (b, cid, k2) => Math.abs((((C.month || {})[b] || {})[cid] || {})[k2] || 0);
+  const counted = brs.reduce((t, b) => t + C.items.filter(x => cnt(b, x.cid) !== null).length, 0), used = brs.reduce((t, b) => t + sum(C.items.map(x => mon2(b, x.cid, 'used'))), 0), rcv = brs.reduce((t, b) => t + sum(C.items.map(x => mon2(b, x.cid, 'received'))), 0);
+  const body = ['ck', 'salon'].map(g => { const L = C.items.filter(x => x.g === g && brs.some(b => cnt(b, x.cid) !== null || mon2(b, x.cid, 'used'))); if (!L.length) return '';
+    return zsec(ZCG[g], `<span class="zcnt">${L.length}</span>`, `<div class="zl">${L.map(x => { const u = sum(brs.map(b => mon2(b, x.cid, 'used'))), tot = sum(brs.map(b => cnt(b, x.cid) || 0)), c1 = one ? cnt(brs[0], x.cid) : null;
+      return `<div class="zr zst">${zi('spark', g === 'ck' ? 't' : 'v', 'sm')}<span class="zx"><b>${esc(x.n)}</b><small>${one ? (u ? u + ' used this month' : esc(x.cid)) : BR.filter(b => cnt(b, x.cid) !== null).map(b => BSH[b] + ' ' + cnt(b, x.cid)).join(' · ') + (u ? ' · ' + u + ' used' : '')}</small></span><span class="zv">${one ? (c1 === null ? '<span class="zpill t-n">Not counted</span>' : c1 === 0 ? '<span class="zpill t-r">0</span>' : c1) : tot}</span></div>`; }).join('')}</div>`); }).join('');
+  return zHead({ title: 'Stock', sw: 'all', hero: zHero('Consumables · ' + wMon(), fmt(used) + ' <span class="zof">used</span>', [rcv + ' received', counted + ' items counted']) })
+    + `<main class="zs"><div class="zin">${seg}${body || zempty('No consumables counted yet' + (one ? ' at ' + brs[0] : '') + '.')}</div></main>`; }
 /* ---------- cash ---------- */
 WV.wcash = () => { const T = wbr().map(exStats), ex = sum(T.map(x => x.ex)), sh = sum(T.map(x => x.sh));
   return zHead({ title: 'Cash', sw: 'all', month: 1, hero: zHero('Excess and short · ' + wMon(), zsgn(ex - sh), ['Excess +' + inr(ex).slice(1), 'Short −' + inr(sh).slice(1)]) })
@@ -4370,7 +4430,7 @@ const zSW = '<div style="width:900px">';
 const zSheetOf = () => { const b = W.wb, d = W.rd || O.all.today, x = zSnaps(b, d)[W.rs]; return x ? { b, d, x, t: zSl(SLOTS.findIndex(s => s[0] === W.rs)) + ' report · ' + b } : null; };
 /* ---------- actions ---------- */
 Object.assign(OACT, {
-  wgo(el) { S.page = el.dataset.v; closeSheet(); render(); },
+  wgo(el) { S.page = el.dataset.v; if (S.page === 'wstock') W.cons = null; closeSheet(); render(); },
   wpickgo(el) { W.wb = el.dataset.v; W.rs = null; W.cd = ''; S.page = el.dataset.p || 'wbranch'; closeSheet(); render(); },
   wbsw(el) { const all = !!el.dataset.all, L = (all ? ['All'] : []).concat(BR);
     openSheet(`<div class="zbsheet"><h3>Choose a branch</h3><div class="zl">${L.map(b => `<button class="zr ${W.wb === b ? 'on' : ''}" data-a="wbset" data-v="${b}">${b === 'All' ? zi('grid', 'n', 'sm') : zbav(b, 'sm')}<span class="zx"><b>${b === 'All' ? 'All branches' : b}</b><small>Today ${inr(b === 'All' ? sum(BR.map(wTodayNet)) : wTodayNet(b))}</small></span>${W.wb === b ? `<span class="zok">${ic('check')}</span>` : ''}</button>`).join('')}</div></div>`); },
