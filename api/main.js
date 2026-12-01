@@ -368,6 +368,27 @@ const API = {
       return { ok: true, at: rep.snaps[slot].at, _v: rep._v };
     });
   },
+  /* a manager fixes the last report she sent, until the next one goes out; only the admin is told what changed */
+  async appEditSlot(tok, b, d, slot, rows) {
+    const u = await who(tok); if (role(u) !== "manager") err("Only the branch manager can edit a sent report."); can(u, b, true);
+    const order = ["s12", "s2", "s5", "s7"], i = order.indexOf(slot); if (i < 0) err("Unknown report time."); if (d !== istDay()) err("Only today's reports can be edited.");
+    rows = rows && typeof rows === "object" ? rows : {};
+    return lock(b + "|" + d, async (tx) => {
+      const rep = (await getDay(b, d, tx)).rep || {}, sn = (rep.snaps || {})[slot]; if (!sn) err("This report is not sent yet.");
+      if (order.slice(i + 1).some((k) => (rep.snaps || {})[k]) || (rep.snaps || {}).cl) err("The next report is already sent. This one can no longer be edited.");
+      const F = { svc: "service", man: "manual", bills: "bills", kids: "kids cut", mc: "mem cards", rev: "reviews" }, old = sn.data || {}, out = {}, ch = [], clean = (v) => { const x = String(v === undefined || v === null ? "" : v).replace(/[^\d.]/g, ""); return x; };
+      [...new Set(Object.keys(old).concat((sn.list || []).map((p) => p.n)))].forEach((n) => { const o = old[n] || {}, nw = rows[n] || {}, r = Object.assign({}, o);
+        Object.keys(F).forEach((f) => { if (!(f in nw)) return; const v = clean(nw[f]); if (String(o[f] || "") !== v && !(Number(o[f] || 0) === Number(v || 0))) ch.push(n + " " + F[f] + " " + (o[f] || 0) + " → " + (v || 0)); r[f] = v; });
+        out[n] = r; });
+      if (!ch.length) return { ok: true, same: true, _v: rep._v || 0 };
+      const rate = Number((await settings(tx)).mcRate) || 95, list = sn.list || [];
+      sn.data = out; sn.mcAmt = String(list.reduce((t, p) => t + (Number((out[p.n] || {}).mc) || 0), 0) * rate); sn.edited = istTime(); sn.editedBy = u.name || u.id;
+      rep.snaps[slot] = sn; rep._v = (rep._v || 0) + 1; await putPart(tx, b, d, "rep", rep, u.name || u.id);
+      const t = { s12: "12 pm", s2: "2 pm", s5: "5 pm", s7: "7 pm" }[slot];
+      await alert(tx, b, "repedit", b + " edited the " + t + " report after sending it · " + ch.slice(0, 12).join(" · ") + (ch.length > 12 ? " · +" + (ch.length - 12) + " more" : ""));
+      return { ok: true, _v: rep._v, edited: sn.edited, mcAmt: sn.mcAmt, data: out };
+    });
+  },
   /* a manager skips a report time; the admin and the owner are told */
   async appSkipSlot(tok, b, d, slot) {
     const u = await who(tok); can(u, b, true); if (["s12", "s2", "s5", "s7"].indexOf(slot) < 0) err("Unknown report time.");
