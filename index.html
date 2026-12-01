@@ -1285,7 +1285,7 @@ body.cw-drag,body.cw-drag *{cursor:col-resize!important;user-select:none!importa
 
 /* stock (v16) */
 .stb{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.stb .ct{flex:1 1 260px}
-.stact{display:flex;gap:10px;flex-wrap:wrap}.ctabs{display:flex;gap:6px;padding:5px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:14px}.ctabs button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;height:42px;border-radius:12px;font-weight:700;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ctabs button.on{background:var(--ink);color:var(--card)}.stc.nc{font-size:12px;font-weight:700;color:var(--muted)}.stc.z{color:var(--bad)}.cql{max-height:52vh;overflow:auto;margin:0 -4px;padding:0 4px}.cqr{cursor:text;gap:12px}.cqr .l{min-width:0}.cqr .tin{text-align:center;flex:none}.stpend{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.stact{display:flex;gap:10px;flex-wrap:wrap}.sedl{display:grid;gap:10px;max-height:56vh;overflow:auto;margin:4px -4px 0;padding:2px 4px}.sedr{padding:12px;border-radius:16px;background:var(--soft)}.sedr>b{display:block;font-size:14.5px;margin-bottom:8px}.sedg{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}.sedg label{display:flex;flex-direction:column;gap:4px;min-width:0}.sedg small{font-size:11.5px;font-weight:700;color:var(--muted)}.sedg .tin{width:100%;text-align:center}.ctabs{display:flex;gap:6px;padding:5px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:14px}.ctabs button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;height:42px;border-radius:12px;font-weight:700;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ctabs button.on{background:var(--ink);color:var(--card)}.stc.nc{font-size:12px;font-weight:700;color:var(--muted)}.stc.z{color:var(--bad)}.cql{max-height:52vh;overflow:auto;margin:0 -4px;padding:0 4px}.cqr{cursor:text;gap:12px}.cqr .l{min-width:0}.cqr .tin{text-align:center;flex:none}.stpend{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .stg{padding-top:4px}.stgh{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:14px 2px 4px}
 .str .l small{font-variant-numeric:tabular-nums}.stc{min-width:44px;text-align:center;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;padding:6px 10px;border-radius:12px;background:var(--soft)}
 .stc.lo{color:var(--warn);background:var(--warns)}.stc.z{color:var(--muted)}
@@ -1462,7 +1462,7 @@ const EXEC = 'https://script.google.com/macros/s/AKfycbxm8jk6F32nN2UcBahKh_6RQl8
 class NetErr extends Error {}
 /* fast server (Supabase) for the daily work; Google keeps logins, people and the P&L books */
 const SBAPI = 'https://wfklonhvjjmugzyquchf.supabase.co/functions/v1/api';
-const FAST = new Set(['appCons', 'appMovesAll', 'appMonths', 'appDevices', 'appDevOp', 'appStock', 'appStockReport', 'appSkipSlot', 'appInbox', 'appMonthTarget', 'appMonthEdit', 'appLayout', 'appBoot', 'appDay', 'appSave', 'appSendSlot', 'appSendClosing', 'appStaffOp', 'appStockOp', 'appMoves', 'appMonthApi', 'appAlerts', 'appPhoto', 'appTell', 'appAll', 'appReview', 'appAlertDone', 'appSetting', 'appBeat', 'appWatch', 'appSend', 'appStaffPics', 'appReq', 'appAssets', 'appCloseDay', 'appColW']);
+const FAST = new Set(['appEditSlot', 'appCons', 'appMovesAll', 'appMonths', 'appDevices', 'appDevOp', 'appStock', 'appStockReport', 'appSkipSlot', 'appInbox', 'appMonthTarget', 'appMonthEdit', 'appLayout', 'appBoot', 'appDay', 'appSave', 'appSendSlot', 'appSendClosing', 'appStaffOp', 'appStockOp', 'appMoves', 'appMonthApi', 'appAlerts', 'appPhoto', 'appTell', 'appAll', 'appReview', 'appAlertDone', 'appSetting', 'appBeat', 'appWatch', 'appSend', 'appStaffPics', 'appReq', 'appAssets', 'appCloseDay', 'appColW']);
 const MOVED = 'The app was updated. Close it and open it again.';
 async function post(url, fn, args) {
   let r;
@@ -2034,8 +2034,8 @@ VIEWS.report = () => {
   const hx = `<div class="glass" style="margin-top:18px"><div class="gl"><small>Target</small><b>${inr(Cc.G.tgt)}</b></div><div class="gl"><small>Service sale</small><b>${inr(Cc.G.svc)}</b></div><div class="gl"><small>Net sale</small><b>${inr(Cc.net)}</b></div></div>`;
   if (!a.attDone && strictAtt()) return { eb: 'Day target sheet', title: 'Report', sub: dLabel(S.today) + ' · ' + esc(ME()), hx, body: `<section class="card"><div class="ct">Mark attendance first</div><div class="empty" style="margin:6px 0 12px">Staff who are In become the rows of the sheet.</div><button class="btn" data-a="go" data-v="att">Go to attendance</button></section>` };
   const body = `<section class="card">${chips}</section>
-    ${live && phoneRep() ? repPhoneHTML() : live ? `<div class="rsplit ${S.bref ? 'on' : ''}"><div class="rmain">${sheetHTML(ME(), present(), r.rows, r.mcAmt, { edit: true, prev: last ? r.snaps[last].data : null })}</div>${S.bref ? brefHTML() : ''}</div>` : sheetHTML(ME(), snap.list || [], snap.data || {}, snap.mcAmt, { edit: false, at: 'sent ' + snap.at })}
-    <section class="card"><div class="xbar" style="margin:0">${live ? `<span class="saved" id="savedmark">Saved as you type</span>` : `<span class="cs">The ${slotName(S.view)} report as it was sent.</span>`}
+    ${live && phoneRep() ? repPhoneHTML() : live ? `<div class="rsplit ${S.bref ? 'on' : ''}"><div class="rmain">${sheetHTML(ME(), present(), r.rows, r.mcAmt, { edit: true, prev: last ? r.snaps[last].data : null })}</div>${S.bref ? brefHTML() : ''}</div>` : sheetHTML(ME(), snap.list || [], snap.data || {}, snap.mcAmt, { edit: false, at: 'sent ' + snap.at + (snap.edited ? ' · edited ' + snap.edited : '') })}
+    <section class="card"><div class="xbar" style="margin:0">${live ? `<span class="saved" id="savedmark">Saved as you type</span>` : `<span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="cs">The ${slotName(S.view)} report as it was sent${snap.edited ? ' · edited ' + esc(snap.edited) : ''}.</span>${slotEditable(S.view) ? `<button class="btn sm" data-a="sedopen" data-v="${S.view}">${ic('sheet')}Edit this report</button>` : ''}</span>`}
       <div style="display:flex;gap:8px;flex-wrap:wrap">${live ? `<button class="btn sm gh" data-a="addother">${ic('plus')}Staff from another branch</button>` : ''}${live && mgrOnly() ? repImgBtn() : `<button class="btn sm gh" data-a="img">${ic('img')}Image for WhatsApp</button>`}${live && d && d !== 'cl' ? (slotWait(d) ? `<button class="btn sm off" disabled>${ic('clock')}${slotName(d)} report opens at ${slotWait(d)}</button>` : `<button class="btn sm" data-a="sendslot">${ic('send')}Send ${slotName(d)} report</button>`) : ''}${live && d === 'cl' ? `<button class="btn sm" data-a="go" data-v="closing">Closing report</button>` : ''}</div></div><div id="gwarn"></div></section>`;
   return { eb: 'Day target sheet', title: 'Report', sub: dLabel(S.today) + ' · ' + esc(ME()), hx, body };
 };
@@ -2651,7 +2651,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 24;
+const APP_VER = 25;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -3366,6 +3366,22 @@ document.addEventListener('paste', e => {
 });
 
 /* ---------------- actions ---------------- */
+/* fixing a sent report: only the manager, only the last one sent, only until the next one goes out (the admin is told what changed) */
+const SLOT4 = ['s12', 's2', 's5', 's7'];
+const slotEditable = id => { const r = R(), i = SLOT4.indexOf(id); return mgrOnly() && i >= 0 && !!r.snaps[id] && !SLOT4.slice(i + 1).some(k => r.snaps[k]) && !r.snaps.cl; };
+const SEF = [['svc', 'Service'], ['man', 'Manual'], ['bills', 'Bills'], ['kids', 'Kids cut'], ['mc', 'Mem cards'], ['rev', 'Reviews']];
+function sedHTML() { const E = S.sed, sn = R().snaps[E.id] || {}, L = (sn.list || []).filter(p => p.g !== 'H');
+  return `<h3>Edit the ${slotName(E.id)} report</h3><div class="sub">Sent ${esc(sn.at || '')}. You can fix it until the ${(() => { const i = SLOT4.indexOf(E.id); return i < 3 ? slotName(SLOT4[i + 1]) + ' report' : 'closing'; })()} is sent. Products are changed in the live sheet.</div>
+    <div class="sedl">${L.map(p => { const v = E.rows[p.n] || {}; return `<div class="sedr"><b>${p.g === 'O' && !p.from ? 'OM · ' : ''}${esc(p.n)}</b><div class="sedg">${SEF.map(([f, t]) => `<label><small>${t}</small><input class="tin" data-se="${esc(p.n)}|${f}" inputmode="numeric" value="${esc(v[f] || '')}" aria-label="${esc(p.n)} ${t}"></label>`).join('')}</div></div>`; }).join('')}</div>
+    <div class="err" id="serr"></div><div class="sha"><button class="btn gh" data-a="close">Cancel</button><button class="btn" data-a="sedsave">Save changes</button></div>`; }
+async function sedSave() { const E = S.sed, r = R(), sn = r.snaps[E.id]; if (!E || !sn) return; const er = document.getElementById('serr');
+  if (!(await flushNow())) { if (er) er.textContent = 'No internet. Try again when online.'; return; }
+  busy(true); try { const x = await call('appEditSlot', S.tok, ME(), S.today, E.id, E.rows); busy(false);
+    if (x.same) { closeSheet(); toast('Nothing changed'); return; }
+    const old = sn.data || {}; Object.keys(x.data || {}).forEach(n => { const o = old[n] || {}, nw = x.data[n], live = r.rows[n]; if (!live) return; SEF.forEach(([f]) => { if (String(live[f] || '') === String(o[f] || '') && String(nw[f] || '') !== String(o[f] || '')) live[f] = nw[f]; }); });
+    sn.data = x.data; sn.mcAmt = x.mcAmt; sn.edited = x.edited; r._v = x._v; persist(); closeSheet(); render(); toast(slotName(E.id) + ' report updated'); S.sed = null; }
+  catch (e) { busy(false); if (er) er.textContent = e instanceof NetErr ? 'No internet. Try again when online.' : e.message; } }
+document.addEventListener('input', e => { const t = e.target; if (!t || !t.dataset || t.dataset.se === undefined || !S.sed) return; const [n, f] = t.dataset.se.split('|'), v = t.value.replace(/[^\d.]/g, ''); if (v !== t.value) t.value = v; (S.sed.rows[n] = S.sed.rows[n] || {})[f] = v; });
 async function sendSlot() {
   const r = R(), d = due(), w = document.getElementById('gwarn'); if (!d || d === 'cl') return; if (slotWait(d)) { toast('The ' + slotName(d) + ' report opens at ' + slotWait(d)); return; }
   const Cc = liveCalc(); if (!Cc.G.svc && !Cc.G.bills) { w.innerHTML = `<div class="note n-bad" style="margin-top:12px">Type at least one staff member's sale first.</div>`; return; }
@@ -3474,6 +3490,8 @@ document.addEventListener('click', async e => {
       try { S.stock = mergeStock(await call('appStockOp', S.tok, ME(), 'unsale', { n: x.n, q: x.q })); r.prod.splice(+v, 1); touch(S.today, 'rep'); S.moves = null; openSheet(SHEETS.prod(n)); render(); } catch (er) { toast(er instanceof NetErr ? 'No internet.' : er.message); el.disabled = false; } break; }
     case 'skipask': openSheet(`<h3>Skip the ${slotName(v)} report?</h3><div class="sha"><button class="btn gh" data-a="close">Cancel</button><button class="btn" data-a="skipok" data-v="${v}">Skip it</button></div>`); break;
     case 'skipok': { el.disabled = true; try { const x = await call('appSkipSlot', S.tok, ME(), S.today, v); const r = R(); r.skip = x.skip; r._v = x._v; persist(); closeSheet(); toast(slotName(v) + ' report skipped'); render(); } catch (e) { el.disabled = false; toast(e instanceof NetErr ? 'No internet. Try again.' : e.message); } break; }
+    case 'sedopen': { const sn = R().snaps[v]; if (!sn || !slotEditable(v)) { toast('This report can no longer be edited.'); break; } S.sed = { id: v, rows: clone(sn.data || {}) }; openSheet(sedHTML()); break; }
+    case 'sedsave': await sedSave(); break;
     case 'sendslot': el.disabled = true; await sendSlot(); el.disabled = false; break;
     case 'imgwait': toast((v ? 'Send the ' + slotName(v) + ' report first.' : 'Send the report first.') + ' The image is ready once it is sent.' + (mySnap() ? ' Sent reports open from the slots above.' : '')); break;
     case 'img': { const r = R(), vw = v && r.snaps[v] ? v : S.view, snap = vw !== 'live' ? r.snaps[vw] : null; if (mgrOnly() && (!snap || (S.view === 'live' && !liveSent()))) { toast('Send the report first. The image is ready once it is sent.'); break; } reportImage(snap ? snap.list : present(), snap ? snap.data : r.rows, snap ? snap.mcAmt : r.mcAmt, snap ? snap.at : now(), (snap ? slotName(vw) : 'Live') + ' report'); break; }
@@ -4249,7 +4267,7 @@ WV.wrep = () => { const b = W.wb, d = W.rd || O.all.today; wLoadDay(b, d); const
   else { const st = []; c.groups.forEach(g => { if (g.g === 'O') { const t = g.t; if (t.svc || t.bills || t.tgt) st.push({ n: 'OM', svc: t.svc, bills: t.bills, tgt: t.tgt, om: 1 }); } else g.rows.forEach(r => st.push({ n: r.p.n, from: r.p.from, svc: sv(r.v), bills: num(r.v.bills), tgt: tgtOf(r) })); });
     st.sort((p, q) => q.svc - p.svc); const pr = []; c.groups.forEach(g => g.rows.forEach(r => (Array.isArray(r.v.prod) ? r.v.prod : []).forEach(q => pr.push({ n: q.n, q: num(q.q), a: num(q.q) * num(q.p), s: g.g === 'O' ? 'OM' : r.p.n }))));
     const pt = c.G.tgt ? wpct(c.G.svc, c.G.tgt) : 0;
-    body = `<div class="zbox"><div class="zrh"><div class="zx"><small>${zSl(i0)} report · sent ${esc(x.at)}</small><b class="zbig2">${inr(c.net)}</b></div>${pc ? `<span class="zdelta">+${inr(Math.max(0, c.net - pc.net)).slice(1)}<small>since ${zSl(SLOTS.findIndex(s => s[0] === pk))}</small></span>` : ''}</div>
+    body = `<div class="zbox"><div class="zrh"><div class="zx"><small>${zSl(i0)} report · sent ${esc(x.at)}${x.edited ? ' · edited ' + esc(x.edited) : ''}</small><b class="zbig2">${inr(c.net)}</b></div>${pc ? `<span class="zdelta">+${inr(Math.max(0, c.net - pc.net)).slice(1)}<small>since ${zSl(SLOTS.findIndex(s => s[0] === pk))}</small></span>` : ''}</div>
       ${c.G.tgt ? `<div class="ztg">${zbar(pt, pt >= 100 ? '#1FA36A' : undefined)}<div><span>Target ${inr(c.G.tgt)}</span><b>${pt}%</b></div></div>` : ''}
       ${zk4([['Bills', fmt(c.G.bills)], ['ABV', c.G.bills ? inr(c.G.svc / c.G.bills) : '–'], ['Product', c.G.prod ? inr(c.G.prod) : '–'], ['Mem cards', c.G.mc || '–']])}</div>
       ${zsec('Staff', `<span class="zcnt">${st.length}</span>`, `<div class="zl">${st.map(s => { const p2 = s.tgt ? wpct(s.svc, s.tgt) : 0; return `<div class="zr zst">${s.om ? zi('user', 'n', 'sm') : zini(s.n, b)}<span class="zx"><b>${esc(s.n)}${s.from ? ` <em>${esc(s.from)}</em>` : ''}</b><small>${s.bills} bill${s.bills === 1 ? '' : 's'}${s.tgt ? ' · target ' + inr(s.tgt) : ''}</small>${s.tgt ? zbar(p2, p2 >= 100 ? '#1FA36A' : undefined) : ''}</span><span class="zv">${inr(s.svc)}${s.tgt ? `<small>${p2}%</small>` : ''}</span></div>`; }).join('')}</div>`)}
@@ -4440,7 +4458,7 @@ Object.assign(OACT, {
   wrd(el) { W.rd = el.dataset.v === O.all.today ? '' : el.dataset.v; W.rs = null; render(); },
   wss(el) { W.rs = el.dataset.v; render(); },
   wfull(el) { if (el.dataset.k === 'cl') { const b = W.wb, d = W.cd || '', day = zDay(b, d || ((mon(b).filter(x => x.status && x.status !== 'open' || x.den).map(x => x.date).reverse())[0] || O.all.yday)), x = ((day.rep || {}).snaps || {}).cl; if (x) zFull('Closing sheet · ' + b, zSW + sheetHTML(b, x.list || [], x.data || {}, x.mcAmt, { edit: false, at: 'closing' }) + '</div>'); return; }
-    const s = zSheetOf(); if (s) zFull(s.t, zSW + sheetHTML(s.b, s.x.list || [], s.x.data || {}, s.x.mcAmt, { edit: false, at: 'sent ' + s.x.at, date: s.d }) + '</div>', 'wsheetimg'); },
+    const s = zSheetOf(); if (s) zFull(s.t, zSW + sheetHTML(s.b, s.x.list || [], s.x.data || {}, s.x.mcAmt, { edit: false, at: 'sent ' + s.x.at + (s.x.edited ? ' · edited ' + s.x.edited : ''), date: s.d }) + '</div>', 'wsheetimg'); },
   wfz() { W.fit = W.fit ? 0 : 1; zFit(); },
   wsheetimg() { const s = zSheetOf(); if (s) snapImage(`<div style="width:900px">${sheetHTML(s.b, s.x.list || [], s.x.data || {}, s.x.mcAmt, { edit: false, at: s.x.at, date: s.d })}</div>`, s.t); },
   wclo(el) { W.wb = el.dataset.b; W.cd = el.dataset.d || ''; S.page = 'wclosing'; render(); },
