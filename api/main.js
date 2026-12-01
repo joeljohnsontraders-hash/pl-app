@@ -27,9 +27,20 @@ async function gas(fn, args) {
   const j = await r.json(); if (j.error) throw new Error(j.error); return j.result;
 }
 /* who is calling: the login is checked with Google once, then kept here and re-checked in the background every 10 minutes */
-async function who(tok) {
+/* devices: every manager and owner login is tied to the phone or computer it is used on. A new device waits until the controller allows it.
+   Logins made before the device check keep working on apps that are not updated yet, until GRACE_END. */
+const GATED = (u) => u && (u.role === "manager" || u.role === "viewer");
+const GRACE_END = Date.parse("2026-12-02T18:30:00Z");
+async function who(tok, raw) {
   tok = String(tok || ""); if (tok.length < 20) err("SESSION");
-  const r = await sql`select u, checked from app_sessions where token = ${tok}`;
+  const r = await sql`select s.u, s.checked, s.dev, s.trusted, d.status from app_sessions s left join app_devices d on d.uid = s.u->>'id' and d.dev = s.dev where s.token = ${tok}`;
+  const u = await whoU(tok, r);
+  if (!raw && GATED(u)) { const x = r[0] || {};
+    if (!x.dev) { if (!(x.trusted && Date.now() < GRACE_END)) err("DEVICE"); }
+    else if (x.status !== "allowed") err(x.status === "blocked" ? "DEVICE_BLOCKED" : "DEVICE"); }
+  return u;
+}
+async function whoU(tok, r) {
   const fresh = async () => { try { const u = await gas("appWho", [tok]); await sql`insert into app_sessions (token, u, checked) values (${tok}, ${J(u)}, now()) on conflict (token) do update set u = excluded.u, checked = now()`; return u; }
     catch (e) { if (e.message === "SESSION") await sql`delete from app_sessions where token = ${tok}`; throw e; } };
   if (r.length) { if (Date.now() - new Date(r[0].checked).getTime() > 6e5) { const p = fresh().catch(() => {}); try { EdgeRuntime.waitUntil(p); } catch (e) {} } return r[0].u; }
@@ -186,7 +197,79 @@ async function stkCtrl(op, f, by) {
   });
   err("Unknown change.");
 }
+/* ---------- devices ---------- */
+function devLabel(i) { i = i || {}; const ua = String(i.ua || "");
+  const os = /iPhone/.test(ua) ? "iPhone" : /iPad/.test(ua) ? "iPad" : /Android/.test(ua) ? (/Mobile/.test(ua) ? "Android phone" : "Android tablet") : /Windows/.test(ua) ? "Windows computer"
+    : /Macintosh|Mac OS X/.test(ua) ? (i.touch ? "iPad" : "Mac") : /CrOS/.test(ua) ? "Chromebook" : /Linux/.test(ua) ? "Linux computer" : "Device";
+  const br = /Edg\//.test(ua) ? "Edge" : /OPR\//.test(ua) ? "Opera" : /SamsungBrowser/.test(ua) ? "Samsung Internet" : /CriOS|Chrome\//.test(ua) ? "Chrome" : /FxiOS|Firefox\//.test(ua) ? "Firefox" : /Safari\//.test(ua) ? "Safari" : "Browser";
+  let model = String(i.model || "").trim(); if (!model) model = ((ua.match(/Android [\d.]+; ([^;)]+)/) || [])[1] || "").replace(/ Build.*/, "").trim(); if (model === "K") model = "";
+  return [os, model, br].filter(Boolean).join(" · "); }
+async function ipPlace(ip) { if (!ip || /^(10\.|127\.|192\.168\.|::1)/.test(ip)) return "";
+  try { const j = await (await fetch("https://ipwho.is/" + encodeURIComponent(ip), { signal: AbortSignal.timeout(2500) })).json(); if (!j || j.success === false) return "";
+    return [[j.city, j.region].filter(Boolean).join(", "), j.connection && (j.connection.isp || j.connection.org)].filter(Boolean).join(" · ").slice(0, 120); } catch (e) { return ""; } }
+const roleName = (u) => { const r = role(u); return r === "manager" ? (u.branch || "") + " manager" : r === "owner" ? "owner" : "controller"; };
+const devRow = (d) => ({ uid: d.uid, dev: d.dev, name: d.name, role: d.role, branch: d.branch, phone: d.phone, label: d.label, status: d.status, first: d.first_at ? new Date(d.first_at).getTime() : 0,
+  last: d.last_at ? new Date(d.last_at).getTime() : 0, closed: !!d.closed, ip: d.ip, place: d.place, by: d.decided_by, at: d.decided_at ? new Date(d.decided_at).getTime() : 0 });
+
 const API = {
+  /* the app says which phone or computer it is on, once per login; a new one waits for the controller */
+  async appDevice(tok, dev, info, ip) {
+    const u = await who(tok, true); dev = String(dev || ""); if (!/^[a-z0-9]{16,64}$/i.test(dev)) err("This device could not be recognised.");
+    info = info && typeof info === "object" ? info : {};
+    const inf = { ua: String(info.ua || "").slice(0, 400), model: String(info.model || "").slice(0, 60), plat: String(info.plat || "").slice(0, 40), scr: String(info.scr || "").slice(0, 20), touch: !!info.touch, lang: String(info.lang || "").slice(0, 20) };
+    const s = (await sql`select dev, trusted from app_sessions where token = ${tok}`)[0] || {};
+    if (s.dev && s.dev !== dev) err("DEVICE");
+    if (!s.dev) await sql`update app_sessions set dev = ${dev} where token = ${tok}`;
+    const r = role(u), lab = devLabel(inf), ipS = String(ip || "").slice(0, 60);
+    let d = (await sql`select * from app_devices where uid = ${u.id} and dev = ${dev}`)[0];
+    if (!d) {
+      const auto = !GATED(u) ? "controller" : s.trusted ? "already signed in" : "", place = await ipPlace(ipS);
+      d = (await sql`insert into app_devices (uid, dev, name, role, branch, phone, info, label, status, ip, place, decided_by, decided_at, last_at, closed)
+        values (${u.id}, ${dev}, ${u.name || ""}, ${r}, ${u.branch || ""}, ${u.phone || ""}, ${J(inf)}, ${lab}, ${auto ? "allowed" : "pending"}, ${ipS}, ${place}, ${auto}, ${auto ? new Date() : null}, now(), false)
+        on conflict (uid, dev) do nothing returning *`)[0] || (await sql`select * from app_devices where uid = ${u.id} and dev = ${dev}`)[0];
+      const nm = (u.name || u.phone || "Someone") + " (" + roleName(u) + ")", where = lab + (place ? " · " + place : "");
+      const txt = auto === "already signed in" ? nm + " is using a device that was signed in before the device check: " + where + ". It was allowed. Block it in People if it is not theirs."
+        : auto ? nm + " signed in on a new device: " + where + "." : nm + " is trying to sign in on a new device: " + where + ". Allow or block it in People.";
+      await alert(sql, u.branch || "", "device", txt, "dev|" + u.id + "|" + dev);
+      const p = gas("appDevMail", [tok, txt]).catch(() => {}); try { EdgeRuntime.waitUntil(p); } catch (e) { await p; }
+    } else {
+      const place = ipS && ipS !== d.ip ? await ipPlace(ipS) : null;
+      await sql`update app_devices set name = ${u.name || ""}, role = ${r}, branch = ${u.branch || ""}, info = ${J(inf)}, label = ${lab}, ip = ${ipS || d.ip}, place = coalesce(${place}, place) where uid = ${u.id} and dev = ${dev}`;
+    }
+    return { status: d.status };
+  },
+  /* the app is open (on) or closed (off) on this device: a visit runs from the first "on" until "off" or 3 minutes of silence */
+  async appSeen(tok, dev, st, ip) {
+    const u = await who(tok); const s = (await sql`select dev from app_sessions where token = ${tok}`)[0]; dev = (s && s.dev) || ""; if (!dev) return { ok: false };
+    const d = (await sql`select ip from app_devices where uid = ${u.id} and dev = ${dev}`)[0]; if (!d) return { ok: false };
+    const ipS = String(ip || "").slice(0, 60), on = st !== "off";
+    const v = (await sql`select id, last_at, closed from app_visits where uid = ${u.id} and dev = ${dev} order by id desc limit 1`)[0];
+    const live = v && !v.closed && Date.now() - new Date(v.last_at).getTime() < 180000;
+    if (on) { if (live) await sql`update app_visits set last_at = now() where id = ${v.id}`;
+      else { if (v && !v.closed) await sql`update app_visits set closed = true where id = ${v.id}`; await sql`insert into app_visits (uid, dev, ip) values (${u.id}, ${dev}, ${ipS})`; } }
+    else if (live) await sql`update app_visits set last_at = now(), closed = true where id = ${v.id}`;
+    const place = ipS && ipS !== d.ip ? await ipPlace(ipS) : null;
+    await sql`update app_devices set last_at = now(), closed = ${!on}, ip = ${ipS || d.ip}, place = coalesce(${place}, place) where uid = ${u.id} and dev = ${dev}`;
+    if (Math.random() < 0.02) await sql`delete from app_visits where open_at < now() - interval '90 days'`;
+    return { ok: true };
+  },
+  /* controller: every device of every login, who is using the app now, and the visits of the last 14 days */
+  async appDevices(tok) {
+    ctrl(await who(tok));
+    const ds = await sql`select * from app_devices order by first_at desc`;
+    const vs = await sql`select uid, dev, open_at, last_at, closed from app_visits where open_at > now() - interval '14 days' order by id desc limit 3000`;
+    return { now: Date.now(), devices: ds.map(devRow), visits: vs.map((v) => ({ uid: v.uid, dev: v.dev, o: new Date(v.open_at).getTime(), l: new Date(v.last_at).getTime(), c: !!v.closed })) };
+  },
+  async appDevOp(tok, op, f) {
+    const me = ctrl(await who(tok)); f = f || {};
+    const d = (await sql`select * from app_devices where uid = ${String(f.uid || "")} and dev = ${String(f.dev || "")}`)[0]; if (!d) err("Not found.");
+    if (op === "allow" || op === "block") await sql`update app_devices set status = ${op === "allow" ? "allowed" : "blocked"}, decided_by = ${me.name || "Controller"}, decided_at = now() where uid = ${d.uid} and dev = ${d.dev}`;
+    else if (op === "forget") { await sql`delete from app_devices where uid = ${d.uid} and dev = ${d.dev}`; await sql`delete from app_visits where uid = ${d.uid} and dev = ${d.dev}`; }
+    else err("Unknown change.");
+    if (op === "block" || op === "forget") await sql`delete from app_sessions where dev = ${d.dev} and u->>'id' = ${d.uid}`;
+    await doneKey(sql, "dev|" + d.uid + "|" + d.dev);
+    return API.appDevices(tok);
+  },
   async appPing() { return { ok: true, at: istTime() }; },
   async appBoot(tok) {
     const u = await who(tok), me = meOf(u), today = istDay(), yday = ydayOf(), before = istDay(new Date(Date.now() - 2 * 864e5));
@@ -695,10 +778,11 @@ Deno.serve(async (req) => {
   let out;
   try {
     const q = JSON.parse(await req.text() || "{}");
+    if (q.fn === "appDevice" || q.fn === "appSeen") { const a = Array.isArray(q.args) ? q.args.slice(0, 3) : []; while (a.length < 3) a.push(""); a.push(String((req.headers && req.headers.get && (req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip"))) || "").split(",")[0].trim()); q.args = a; }
     if (!Object.prototype.hasOwnProperty.call(API, q.fn)) throw new Error("Unknown call");
     if (OPEN.indexOf(q.fn) < 0 && !(await ready())) throw new Error("NOT_READY");
     out = { result: await API[q.fn].apply(null, q.args || []) };
-  } catch (e) { out = { error: String(e && e.message || e) }; if (!/^(SESSION|NOT_READY|Unknown|Only|This|Pick|Write|No |You |Too|Product|Pieces|Already|Not found|Four|The |Before|Count|These)/.test(out.error)) console.error(e); }
+  } catch (e) { out = { error: String(e && e.message || e) }; if (!/^(SESSION|DEVICE|NOT_READY|Unknown|Only|This|Pick|Write|No |You |Too|Product|Pieces|Already|Not found|Four|The |Before|Count|These)/.test(out.error)) console.error(e); }
   out.t = Date.now(); /* the server clock: the app uses it instead of the phone clock */
   return new Response(JSON.stringify(out), { headers: CORS });
 });
