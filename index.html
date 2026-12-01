@@ -96,7 +96,7 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
 .lbtn{background:var(--gt);color:#fff;border-radius:16px;padding:15px;font-weight:800;font-size:15px;width:100%}
 .ldemo{margin-top:26px;display:grid;gap:10px}
 .ldemo button{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);color:#E3EBF3;border-radius:16px;padding:13px 14px;font-weight:700;text-align:left;display:flex;justify-content:space-between;align-items:center}
-.lerr{color:#FFB4A8;font-size:13px;min-height:18px}.lpick{display:grid;gap:10px;margin-top:2px}.lpt{font-size:13px;font-weight:700;color:#A9B9CA;text-align:center;letter-spacing:.02em}.lpb{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:16px;padding:14px;font-weight:800;font-size:15px;width:100%;cursor:pointer}.lpb:hover{background:rgba(37,184,119,.22);border-color:#25B877}
+.lerr{color:#FFB4A8;font-size:13px;min-height:18px}.lpick{display:grid;gap:10px;margin-top:2px}.lpt{font-size:13px;font-weight:700;color:#A9B9CA;text-align:center;letter-spacing:.02em}.lpb{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:16px;padding:14px;font-weight:800;font-size:15px;width:100%;cursor:pointer}.lpb:hover{background:rgba(37,184,119,.22);border-color:#25B877}.dvst{display:inline-flex;align-items:center;gap:6px;font-weight:700}.dvst i{width:8px;height:8px;border-radius:50%;background:#A7B2C0;display:inline-block}.dvst.on{color:#1E9E63}.dvst.on i{background:#1E9E63;box-shadow:0 0 0 3px rgba(30,158,99,.18)}.dvvis{max-height:60vh;overflow:auto}.dvb{display:flex;gap:8px;flex-shrink:0;justify-content:flex-end}@media (max-width:700px){.dvr{flex-wrap:wrap}.dvb{width:100%;justify-content:flex-start;padding-left:46px}}.dvr .nm small{white-space:normal}#devwait{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;padding:24px;background:radial-gradient(900px 500px at 85% 0%,rgba(37,184,119,.28),transparent 60%),#0A1A2B;color:#fff;overflow:auto}#devwait .dwc{width:min(420px,100%);display:grid;gap:12px;text-align:left}#devwait h1{font-size:26px;font-weight:800;margin:6px 0 0}#devwait p{color:#A9B9CA;font-size:15px;line-height:1.5;margin:0 0 8px}
 
 /* shell */
 .shell{display:flex;min-height:100%}
@@ -1155,7 +1155,7 @@ const I = {
   send:'<path d="M4 12l16-8-6 16-2-7z"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
   out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/>',
-  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',phone:'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',desk:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   camera:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>',
   chev:'<path d="M9 6l6 6-6 6"/>',
   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -1189,12 +1189,38 @@ async function post(url, fn, args) {
 }
 async function call(fn, ...args) {
   const fast = !window.__API && FAST.has(fn);
+  if (fast && fn !== 'appDevice' && fn !== 'appSeen' && S.tok && args[0] === S.tok && S.devTok !== S.tok) await devBind();
   let j = await post(window.__API || (fast ? SBAPI : EXEC), fn, args);
   if (fast && j.error === 'NOT_READY') j = await post(EXEC, fn, args);
   else if (!fast && FAST.has(fn) && j.error === MOVED) j = await post(SBAPI, fn, args);
-  if (j.error) { if (j.error === 'SESSION') { signOut(true); } throw new Error(j.error); }
+  if (j.error) { if (j.error === 'SESSION') { signOut(true); } else if (/^DEVICE/.test(j.error)) { S.devTok = ''; devWait(j.error === 'DEVICE_BLOCKED' ? 'blocked' : 'pending'); } throw new Error(j.error); }
   return j.result;
 }
+/* ---------------- devices: each phone or computer has its own id (kept on the device). A login on a new device waits until the controller allows it ---------------- */
+const devId = () => { let d = ls('gt_dev'); if (!d || !/^[a-f0-9]{32}$/.test(d)) { const a = new Uint8Array(16); crypto.getRandomValues(a); d = [...a].map(x => x.toString(16).padStart(2, '0')).join(''); ls('gt_dev', d); } return d; };
+async function devInfo() { const i = { ua: navigator.userAgent, plat: (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '', scr: screen.width + 'x' + screen.height, touch: navigator.maxTouchPoints > 1, lang: navigator.language || '' };
+  try { if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) { const h = await navigator.userAgentData.getHighEntropyValues(['model']); i.model = h.model || ''; } } catch (e) {} return i; }
+let devP = null;
+function devBind() {
+  if (!devP) devP = (async () => { const tok = S.tok, j = await post(SBAPI, 'appDevice', [tok, devId(), await devInfo()]);
+    if (j.error) { if (j.error === 'SESSION') signOut(true); else if (/^DEVICE/.test(j.error)) devWait('pending'); throw new Error(j.error); }
+    if (j.result && j.result.status === 'allowed') { S.devTok = tok; devWaitOff(); setTimeout(() => seen('on'), 50); return; }
+    devWait(j.result && j.result.status === 'blocked' ? 'blocked' : 'pending'); throw new Error('DEVICE'); })().finally(() => { devP = null; });
+  return devP;
+}
+function devWait(st) { if (!S.tok) return; let o = document.getElementById('devwait'); if (!o) { o = document.createElement('div'); o.id = 'devwait'; document.body.appendChild(o); }
+  if (st === 'blocked') { ls('gt_cache', null); ls('gt_office', null); }
+  o.innerHTML = `<div class="dwc"><img class="lgo big" src="${LOGO}" alt="Green Trends"><h1>${st === 'blocked' ? 'This device is blocked' : 'Waiting for the controller'}</h1><p>${st === 'blocked' ? 'This phone or computer cannot open your login. Ask the controller.' : 'This phone or computer is new for your login. It opens by itself once the controller allows it.'}</p>${st === 'blocked' ? '' : '<button class="lbtn" data-dw="check">Check again</button>'}<button class="lpb" data-dw="out">Sign out</button></div>`;
+  clearInterval(devWait.t); if (st !== 'blocked') devWait.t = setInterval(() => devCheck(true), 15000); }
+function devWaitOff() { const o = document.getElementById('devwait'); if (o) { o.remove(); clearInterval(devWait.t); location.reload(); } }
+async function devCheck(quiet) { try { await devBind(); } catch (e) { if (!quiet && !/^DEVICE/.test(e.message)) toast('No internet. Try again.'); else if (!quiet) toast('Not allowed yet'); } }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-dw]'); if (!b) return; if (b.dataset.dw === 'check') devCheck(false); else { clearInterval(devWait.t); const o = document.getElementById('devwait'); if (o) o.remove(); signOut(false); } });
+/* the app is open on this device (every minute while it is on screen) or closed */
+function seen(st) { if (window.__API || !S.tok || S.devTok !== S.tok) return; const body = JSON.stringify({ fn: 'appSeen', args: [S.tok, devId(), st] });
+  try { fetch(SBAPI, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body, keepalive: true }).catch(() => {}); } catch (e) {} }
+setInterval(() => { if (document.visibilityState === 'visible') seen('on'); }, 60000);
+document.addEventListener('visibilitychange', () => seen(document.visibilityState === 'visible' ? 'on' : 'off'));
+window.addEventListener('pagehide', () => seen('off'));
 /* time comes from the server, not the phone: a phone clock set wrong must not move reminders, due reports or the day.
    Each reply carries the server time; the gap to the phone clock is kept (and remembered for the next opening). */
 let clockOff = 0, clockRtt = 1e9;
@@ -1349,7 +1375,7 @@ function prepDays() {
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.me && S.me.role === 'manager' && S.today && istToday() !== S.today) { S.cdate = ''; boot(); } });
 
-function signOut(expired) { if (EMBED) { parent.postMessage('gt-close', location.origin); return; } ls('gt_role', null); ls('plbook_session', null); S.asBranch = null; O.all = null; O.mirror = false; ls('gt_office', null); const t = S.tok; S.tok = ''; ls('gt_tok', null); ls('gt_cache', null); ls('gt_q', null); dirty.clear(); S.me = null; S.days = {}; closeSheet(); if (t && !expired) call('logout', t).catch(() => {}); render(); if (expired) toast('Please sign in again'); }
+function signOut(expired) { if (EMBED) { parent.postMessage('gt-close', location.origin); return; } ls('gt_role', null); ls('plbook_session', null); seen('off'); S.devTok = ''; { const o = document.getElementById('devwait'); if (o) { clearInterval(devWait.t); o.remove(); } } S.asBranch = null; O.all = null; O.mirror = false; ls('gt_office', null); const t = S.tok; S.tok = ''; ls('gt_tok', null); ls('gt_cache', null); ls('gt_q', null); dirty.clear(); S.me = null; S.days = {}; closeSheet(); if (t && !expired) call('logout', t).catch(() => {}); render(); if (expired) toast('Please sign in again'); }
 
 /* ---------------- sheet maths (same for every branch) ---------------- */
 const blankRow = () => ({ tgt: '', svc: '', man: '', bills: '', kids: '', prod: [], mc: '', rev: '' });
@@ -2282,7 +2308,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the controller, app updates, and what is still to do ---------------- */
-const APP_VER = 18;
+const APP_VER = 19;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -3366,12 +3392,39 @@ OVIEWS.live = () => {
 
 /* ---------- people: managers, owner, people waiting to get in ---------- */
 OVIEWS.people = () => { const P2 = (O.all.people || []).filter(p => p.role !== 'controller'), req = P2.filter(p => p.role === 'request');
-  const row = p => `<div class="row"><div class="nm"><span class="ini">${esc(ini(p.name || p.phone || '?'))}</span><div><b>${esc(p.name || p.phone)}</b><small>${esc(p.phone)}${p.branch ? ' · ' + esc(p.branch) : ''}${p.pin ? ' · PIN ' + esc(p.pin) : ''}${p.lastLogin ? ' · last in ' + esc(p.lastLogin) : ''}</small></div></div><button class="btn sm gh" data-a="ouser" data-v="${esc(p.id)}">Change</button></div>`;
+  const row = p => `<div class="row"><div class="nm"><span class="ini">${esc(ini(p.name || p.phone || '?'))}</span><div><b>${esc(p.name || p.phone)}</b><small>${esc(p.phone)}${p.branch ? ' · ' + esc(p.branch) : ''}${p.pin ? ' · PIN ' + esc(p.pin) : ''}${p.lastLogin ? ' · last in ' + esc(p.lastLogin) : ''}${p.role === 'owner' && p.hasPw === false ? ' · <b style="color:var(--bad)">no password yet</b>' : ''}</small></div></div><button class="btn sm gh" data-a="ouser" data-v="${esc(p.id)}">Change</button></div>`;
   const grp = (t, list) => `<div class="gh4">${t}</div>${list.map(row).join('') || '<div class="empty">None yet.</div>'}`;
   return { eb: 'Controller', title: 'People & PINs', sub: 'Who can sign in', body: `${req.length ? `<section class="card"><div class="ch"><div class="ct"><span class="ib y">${ic('bell')}</span>Waiting to get in</div><span class="pill p-warn">${req.length}</span></div>${req.map(p => `<div class="row"><div class="nm"><span class="ini">${esc(ini(p.phone || '?'))}</span><div><b>${esc(p.phone)}</b><small>Tried to sign in${p.created ? ' · ' + esc(p.created) : ''}</small></div></div><div style="display:flex;gap:8px"><button class="btn sm gh" data-a="oreject" data-v="${esc(p.id)}">Reject</button><button class="btn sm" data-a="oletin" data-v="${esc(p.id)}">Let in</button></div></div>`).join('')}</section>` : ''}
-    <section class="card"><div class="ch"><div class="ct"><span class="ib g">${ic('user')}</span>Logins</div><button class="btn sm" data-a="oaddmgr">${ic('plus')}Add a person</button></div>${grp('Branch managers', P2.filter(p => p.role === 'manager'))}${grp('Owner', P2.filter(p => p.role === 'owner'))}</section>` }; };
+    <section class="card"><div class="ch"><div class="ct"><span class="ib g">${ic('user')}</span>Logins</div><button class="btn sm" data-a="oaddmgr">${ic('plus')}Add a person</button></div>${grp('Branch managers', P2.filter(p => p.role === 'manager'))}${grp('Owner', P2.filter(p => p.role === 'owner'))}</section>${devCard()}` }; };
+/* ---------- devices: the phone or computer each login is used on, who has the app open now, and their visits ---------- */
+async function loadDevs() { try { O.devs = await call('appDevices', S.tok); O.devAt = Date.now(); } catch (e) { O.devs = O.devs || { now: 0, devices: [], visits: [], err: e.message }; } if (S.page === 'people' && !typing()) render(); }
+setInterval(() => { if (S.page === 'people' && S.me && S.me.role === 'controller' && document.visibilityState === 'visible') loadDevs(); }, 30000);
+const dvNow = () => O.devs && O.devs.now ? O.devs.now + (Date.now() - (O.devAt || Date.now())) : Date.now();
+const dvUsing = d => d.status === 'allowed' && !d.closed && dvNow() - d.last < 150000;
+const dvDay = ms => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date(ms));
+const dvT = ms => { if (!ms) return '–'; const t = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(ms)).toLowerCase(); const d = dvDay(ms), td = dvDay(dvNow());
+  return (d === td ? 'today ' : d === dvDay(dvNow() - 864e5) ? 'yesterday ' : new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short' }).format(new Date(ms)) + ', ') + t; };
+const dvDur = ms => { const m = Math.max(1, Math.round(ms / 60000)); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60 ? (m % 60) + ' min' : ''); };
+const dvWho = d => d.role === 'manager' ? (d.branch || '') + ' manager' : d.role === 'owner' ? 'Owner' : 'Controller';
+const dvAttr = d => `data-u="${esc(d.uid)}" data-d="${esc(d.dev)}"`;
+function devCard() {
+  if (!O.devs && !O.devBusy) { O.devBusy = 1; loadDevs().finally(() => { O.devBusy = 0; }); }
+  const D = O.devs || { devices: [], visits: [] }, all = D.devices || [], wait = all.filter(d => d.status === 'pending');
+  const where = d => [d.place, d.ip].filter(Boolean).join(' · ');
+  const pend = wait.length ? `<section class="card dvwait"><div class="ch"><div class="ct"><span class="ib y">${ic('bell')}</span>New devices waiting for you</div><span class="pill p-warn">${wait.length}</span></div>
+    ${wait.map(d => `<div class="row"><div class="nm"><span class="ini">${esc(ini(d.name || '?'))}</span><div><b>${esc(d.name || d.phone)} · ${esc(dvWho(d))}</b><small>${esc(d.label || 'Unknown device')}${where(d) ? ' · ' + esc(where(d)) : ''} · tried ${esc(dvT(d.first))}</small></div></div><div style="display:flex;gap:8px"><button class="btn sm gh" data-a="odev" data-v="block" ${dvAttr(d)}>Block</button><button class="btn sm" data-a="odev" data-v="allow" ${dvAttr(d)}>Allow</button></div></div>`).join('')}</section>` : '';
+  const ord = d => (d.role === 'manager' ? 0 : d.role === 'owner' ? 1 : 2) + (BR.indexOf(d.branch) + 1) / 10, people = {};
+  all.filter(d => d.status !== 'pending').sort((a, b) => ord(a) - ord(b) || String(a.name).localeCompare(String(b.name)) || b.last - a.last).forEach(d => { (people[d.uid] = people[d.uid] || []).push(d); });
+  const dev = d => { const on = dvUsing(d);
+    const st = d.status === 'blocked' ? '<span class="pill p-bad">Blocked</span>' : on ? '<span class="dvst on"><i></i>Using now</span>' : `<span class="dvst"><i></i>Not using${d.last ? ' · closed ' + esc(dvT(d.last)) : ''}</span>`;
+    return `<div class="row dvr"><div class="nm"><span class="ib ${on ? 'g' : 'b'}">${ic(/phone|iPhone|Android|iPad|tablet/.test(d.label) ? 'phone' : 'desk', 16)}</span><div><b>${esc(d.label || 'Unknown device')}</b><small>${st}${where(d) ? ' · ' + esc(where(d)) : ''} · first ${esc(dvT(d.first))}${d.by === 'already signed in' ? ' · allowed by itself (was signed in before the device check)' : d.by === 'controller' ? '' : d.by ? ' · ' + (d.status === 'blocked' ? 'blocked' : 'allowed') + ' by ' + esc(d.by) : ''}</small></div></div>
+      <div class="dvb"><button class="btn sm gh" data-a="odevv" ${dvAttr(d)}>Visits</button>${d.status === 'blocked' ? `<button class="btn sm gh" data-a="odev" data-v="forget" ${dvAttr(d)}>Forget</button><button class="btn sm" data-a="odev" data-v="allow" ${dvAttr(d)}>Allow</button>` : d.role === 'controller' ? '' : `<button class="btn sm gh" style="color:var(--bad)" data-a="odev" data-v="block" ${dvAttr(d)}>Block</button>`}</div></div>`; };
+  const using = all.filter(dvUsing).length;
+  const list = Object.keys(people).map(u => { const L = people[u], f = L[0]; return `<div class="gh4">${esc(f.name || f.phone)} · ${esc(dvWho(f))}</div>${L.map(dev).join('')}`; }).join('');
+  return pend + `<section class="card"><div class="ch"><div class="ct"><span class="ib b">${ic('eye')}</span>Devices</div><span class="cs">${using ? using + ' using the app now' : 'Nobody is using the app now'}</span></div>${D.err && !all.length ? `<div class="empty">${esc(D.err)}</div>` : list || `<div class="empty">${O.devs ? 'No devices yet. Each login shows here after it opens the new app.' : 'Loading…'}</div>`}</section>`;
+}
 /* the owner is for all four branches: no branch box for them */
-document.addEventListener('change', e => { const t = e.target; if (!t || (t.id !== 'm_r' && t.id !== 'l_r')) return; const w = document.getElementById(t.id === 'm_r' ? 'm_bw' : 'l_bw'); if (w) w.style.display = t.value === 'owner' ? 'none' : ''; });
+document.addEventListener('change', e => { const t = e.target; if (!t || (t.id !== 'm_r' && t.id !== 'l_r')) return; const w = document.getElementById(t.id === 'm_r' ? 'm_bw' : 'l_bw'); if (w) w.style.display = t.value === 'owner' ? 'none' : ''; const pw = t.id === 'm_r' && document.getElementById('m_pww'); if (pw) pw.style.display = t.value === 'owner' ? '' : 'none'; });
 /* ---------- settings ---------- */
 /* messages to the managers' inbox */
 const KN = { update: 'App update', msg: 'Message', flag: 'Important', back: 'Sent back', ok: 'Approved', stock: 'Stock', info: 'Note' };
@@ -3431,14 +3484,21 @@ const OACT = {
   async osendgo(el) { try { await call('appSend', S.tok, el.dataset.u, el.dataset.v); closeSheet(); toast('Sent · it moves within 20 seconds'); } catch (e) { toast(e.message); } },
   mirroron() { O.mirror = true; S.page = 'home'; render(); pollWatch(); },
   mirroroff() { O.mirror = false; S.page = 'home'; render(); },
-  oaddmgr() { openSheet(`<h3>Add a person</h3><div class="sub">They sign in at pl.jjtraders.top with this mobile number and PIN</div>${fl('m_r', 'They are', 'manager', '', [['manager', 'Branch manager'], ['owner', 'Owner (view only)']])}${fl('m_n', 'Name', '')}${fl('m_p', 'Mobile number', '', 'n')}<div class="f2"><div id="m_bw">${fl('m_b', 'Branch', 'Potheri', '', BR.map(b => [b, b]))}</div>${fl('m_pin', '4-digit PIN', '', 'n')}</div><div class="err" id="serr"></div><div class="sha"><button class="btn gh" data-a="close">Cancel</button><button class="btn" data-a="osavemgr">Add</button></div>`); },
+  async odev(el) { const op = el.dataset.v; try { O.devs = await call('appDevOp', S.tok, op, { uid: el.dataset.u, dev: el.dataset.d }); O.devAt = Date.now(); toast(op === 'allow' ? 'Allowed. It opens on that device now.' : op === 'block' ? 'Blocked. That device is signed out.' : 'Forgotten'); render(); } catch (e) { toast(e.message); } },
+  odevv(el) { const D = O.devs || { devices: [], visits: [] }, d = D.devices.find(x => x.uid === el.dataset.u && x.dev === el.dataset.d); if (!d) return;
+    const vs = D.visits.filter(v => v.uid === d.uid && v.dev === d.dev).sort((a, b) => b.o - a.o), byDay = {};
+    vs.forEach(v => { (byDay[dvDay(v.o)] = byDay[dvDay(v.o)] || []).push(v); });
+    const t = ms => new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(ms)).toLowerCase();
+    const body = Object.keys(byDay).map(k => { const L = byDay[k], tot = L.reduce((s, v) => s + (v.l - v.o), 0); return `<div class="gh4">${esc(dvT(L[0].o).replace(/,? \d.*$/, '').replace(/ $/, '') || k)} · ${esc(dvDur(tot))} in all</div>${L.map(v => { const live = !v.c && dvNow() - v.l < 150000; return `<div class="row"><div class="nm"><div><b>${esc(t(v.o))} → ${live ? 'using now' : esc(t(v.l))}</b><small>${esc(dvDur((live ? dvNow() : v.l) - v.o))}</small></div></div></div>`; }).join('')}`; }).join('');
+    openSheet(`<h3>${esc(d.name || d.phone)} · ${esc(dvWho(d))}</h3><div class="sub">${esc(d.label || 'Unknown device')}${d.place ? ' · ' + esc(d.place) : ''}</div><div class="dvvis">${body || '<div class="empty">No visits in the last 14 days.</div>'}</div><div class="sha"><button class="btn" data-a="close">Close</button></div>`); },
+  oaddmgr() { openSheet(`<h3>Add a person</h3><div class="sub">They sign in at pl.jjtraders.top with this mobile number and PIN</div>${fl('m_r', 'They are', 'manager', '', [['manager', 'Branch manager'], ['owner', 'Owner (view only)']])}${fl('m_n', 'Name', '')}${fl('m_p', 'Mobile number', '', 'n')}<div class="f2"><div id="m_bw">${fl('m_b', 'Branch', 'Potheri', '', BR.map(b => [b, b]))}</div>${fl('m_pin', '4-digit PIN', '', 'n')}</div><div class="fl" id="m_pww" style="display:none"><label for="m_pw">Owner password</label><input id="m_pw" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div><div class="err" id="serr"></div><div class="sha"><button class="btn gh" data-a="close">Cancel</button><button class="btn" data-a="osavemgr">Add</button></div>`); },
   oletin(el) { const p = (O.all.people || []).find(x => x.id === el.dataset.v); if (!p) return; openSheet(`<h3>Let ${esc(p.phone)} in</h3><div class="sub">They keep the PIN they typed</div>${fl('l_r', 'They are', 'manager', '', [['manager', 'Branch manager'], ['owner', 'Owner (view only)']])}${fl('l_n', 'Name', '')}<div id="l_bw">${fl('l_b', 'Branch', 'Potheri', '', BR.map(b => [b, b]))}</div><input type="hidden" id="l_id" value="${esc(p.id)}"><div class="err" id="serr"></div><div class="sha"><button class="btn gh" data-a="close">Cancel</button><button class="btn" data-a="oletsave">Let in</button></div>`); },
   async oletsave() { busy(true); try { O.all.people = await call('appUserOp', S.tok, 'approve', { id: val('l_id'), role: val('l_r'), name: val('l_n').trim(), branch: val('l_r') === 'owner' ? '' : val('l_b') }); closeSheet(); toast('Let in'); render(); } catch (e) { document.getElementById('serr').textContent = e.message; busy(false); } },
   async oreject(el) { try { O.all.people = await call('appUserOp', S.tok, 'reject', { id: el.dataset.v }); toast('Rejected'); render(); } catch (e) { toast(e.message); } },
-  async osavemgr() { busy(true); try { O.all.people = await call('appAddManager', S.tok, { role: val('m_r'), name: val('m_n').trim(), phone: val('m_p'), branch: val('m_r') === 'owner' ? '' : val('m_b'), pin: val('m_pin') }); closeSheet(); toast('Added'); render(); } catch (e) { document.getElementById('serr').textContent = e.message; busy(false); } },
-  ouser(el) { const p = (O.all.people || []).find(x => x.id === el.dataset.v); if (!p) return; openSheet(`<h3>${esc(p.name || p.phone)}</h3><div class="sub">${p.role === 'manager' ? 'Branch manager' : 'Owner'} · ${esc(p.phone)}</div><div class="f2">${fl('u_pin', 'New PIN', '', 'n')}${p.role === 'manager' ? fl('u_b', 'Branch', p.branch, '', BR.map(b => [b, b])) : ''}</div><input type="hidden" id="u_id" value="${esc(p.id)}"><div class="err" id="serr"></div><div class="sha"><button class="btn gh" style="color:var(--bad)" data-a="ouserop" data-v="remove">Remove</button>${p.role === 'manager' ? `<button class="btn gh" data-a="ouserop" data-v="branch">Save branch</button>` : ''}<button class="btn" data-a="ouserop" data-v="pin">Save PIN</button></div>`); },
+  async osavemgr() { busy(true); try { O.all.people = await call('appAddManager', S.tok, { role: val('m_r'), name: val('m_n').trim(), phone: val('m_p'), branch: val('m_r') === 'owner' ? '' : val('m_b'), pin: val('m_pin'), pw: val('m_r') === 'owner' ? val('m_pw') : '' }); closeSheet(); toast('Added'); render(); } catch (e) { document.getElementById('serr').textContent = e.message; busy(false); } },
+  ouser(el) { const p = (O.all.people || []).find(x => x.id === el.dataset.v); if (!p) return; openSheet(`<h3>${esc(p.name || p.phone)}</h3><div class="sub">${p.role === 'manager' ? 'Branch manager' : 'Owner'} · ${esc(p.phone)}</div><div class="f2">${fl('u_pin', 'New PIN', '', 'n')}${p.role === 'manager' ? fl('u_b', 'Branch', p.branch, '', BR.map(b => [b, b])) : ''}</div>${p.role === 'owner' ? `<div class="fl"><label for="u_pw">${p.hasPw ? 'New password' : 'Password (not set yet)'}</label><input id="u_pw" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div>` : ''}<input type="hidden" id="u_id" value="${esc(p.id)}"><div class="err" id="serr"></div><div class="sha"><button class="btn gh" style="color:var(--bad)" data-a="ouserop" data-v="remove">Remove</button>${p.role === 'manager' ? `<button class="btn gh" data-a="ouserop" data-v="branch">Save branch</button>` : ''}${p.role === 'owner' ? `<button class="btn gh" data-a="ouserop" data-v="pw">Save password</button>` : ''}<button class="btn" data-a="ouserop" data-v="pin">Save PIN</button></div>`); },
   async ouserop(el) { const op = el.dataset.v, er = document.getElementById('serr'); if (op === 'remove' && er.dataset.ok !== '1') { er.dataset.ok = '1'; er.textContent = 'Press Remove again to remove this login.'; return; } busy(true);
-    try { O.all.people = await call('appUserOp', S.tok, op, { id: val('u_id'), pin: val('u_pin'), branch: val('u_b') }); closeSheet(); toast('Saved'); render(); } catch (e) { er.textContent = e.message; busy(false); } },
+    try { O.all.people = await call('appUserOp', S.tok, op, { id: val('u_id'), pin: val('u_pin'), branch: val('u_b'), pw: val('u_pw') }); closeSheet(); toast('Saved'); render(); } catch (e) { er.textContent = e.message; busy(false); } },
   async osave(el) { const v = el.dataset.v; try { if (v === 'times') { S.settings = await call('appSetting', S.tok, 'slots', [0, 1, 2, 3].map(i => val('st' + i))); S.settings = await call('appSetting', S.tok, 'lateMin', num(val('st_late')) || 30); S.settings = await call('appSetting', S.tok, 'closingAlert', val('st_cl') || '11:00'); }
     if (v === 'gst') { S.settings = await call('appSetting', S.tok, 'gst', num(val('st_gst')) || 0); S.settings = await call('appSetting', S.tok, 'mcRate', num(val('st_mc')) || 95); }
     if (v === 'wo') { S.settings = await call('appSetting', S.tok, 'woPer', num(val('st_wp')) || 6); S.settings = await call('appSetting', S.tok, 'woMax', num(val('st_wm')) || 4); }
