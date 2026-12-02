@@ -4694,9 +4694,11 @@ const MTAB = { rday: 'review', ostaff: 'more', ostock: 'more', omsg: 'more', peo
 const AV = {};
 let mLast = '';
 function renderAdm() {
+  if (!S.today && O.all && O.all.today) { S.today = O.all.today; S.yday = O.all.yday || S.yday; }
   const app = document.getElementById('app'); if (!AV[S.page] && !OVIEWS[S.page]) S.page = 'mhome'; if (S.page === 'home') S.page = 'mhome';
   const still = lastPage === 'm' + S.page; lastPage = 'm' + S.page; ls('gt_page', S.page);
-  const y = window.scrollY, V = AV[S.page] ? AV[S.page]() : OVIEWS[S.page](), al = (O.all.alerts || []).length, tab = MTAB[S.page] || S.page, nrev = (O.all.review || []).length;
+  let V; try { V = AV[S.page] ? AV[S.page]() : OVIEWS[S.page](); } catch (e) { console.error(e); if (S.page !== 'mhome') { S.page = 'mhome'; return renderAdm(); } V = { title: 'Loading', body: `<div class="m-card" style="text-align:center;padding:30px"><div class="spin"></div></div>` }; }
+  const y = window.scrollY, al = (O.all.alerts || []).length, tab = MTAB[S.page] || S.page, nrev = (O.all.review || []).length;
   const back = V.back || (MTAB[S.page] && S.page !== 'rday' ? MTAB[S.page] : '');
   const html = `<div class="shell adm m2 ${still ? 'still' : 'enter'}"><main class="main">
     <header class="m-hd" id="mhd"><div class="m-hrow">${back ? `<button class="m-ib" data-a="ogo" data-v="${back}" aria-label="Back">${ic('chev', 20)}</button>` : `<button class="m-av" data-a="ogo" data-v="more" aria-label="My account">${esc(ini(S.me.name || 'N'))}</button>`}
