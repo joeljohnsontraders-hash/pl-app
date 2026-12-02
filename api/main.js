@@ -279,22 +279,26 @@ const API = {
   async appDevice(tok, dev, info, ip) {
     const u = await who(tok, true); dev = String(dev || ""); if (!/^[a-z0-9]{16,64}$/i.test(dev)) err("This device could not be recognised.");
     info = info && typeof info === "object" ? info : {};
-    const inf = { ua: String(info.ua || "").slice(0, 400), model: String(info.model || "").slice(0, 60), plat: String(info.plat || "").slice(0, 40), scr: String(info.scr || "").slice(0, 20), touch: !!info.touch, lang: String(info.lang || "").slice(0, 20) };
+    const inf = { ua: String(info.ua || "").slice(0, 400), model: String(info.model || "").slice(0, 60), plat: String(info.plat || "").slice(0, 40), scr: String(info.scr || "").slice(0, 20), touch: !!info.touch, lang: String(info.lang || "").slice(0, 20), q: Math.max(0, Math.round(Number(info.q) || 0)) };
     const s = (await sql`select dev, trusted from app_sessions where token = ${tok}`)[0] || {};
     if (s.dev && s.dev !== dev) err("DEVICE");
     if (!s.dev) await sql`update app_sessions set dev = ${dev} where token = ${tok}`;
     const r = role(u), lab = devLabel(inf), ipS = String(ip || "").slice(0, 60);
     let d = (await sql`select * from app_devices where uid = ${u.id} and dev = ${dev}`)[0];
     if (!d) {
-      const auto = !GATED(u) ? "controller" : s.trusted ? "already signed in" : "", place = await ipPlace(ipS);
+      /* the same Android phone (same model, screen, language and browser) that was already allowed for this login: its browser forgot the app (private tab or cleared data) — let it in */
+      const uaK = (x) => String(x || "").replace(/Chrome\/[\d.]+/, "Chrome").replace(/Version\/[\d.]+/, "Version");
+      const same = GATED(u) && inf.model ? (await sql`select info from app_devices where uid = ${u.id} and status = 'allowed'`).some((x) => { const o = x.info || {}; return o.model === inf.model && o.scr === inf.scr && o.lang === inf.lang && uaK(o.ua) === uaK(inf.ua); }) : false;
+      const auto = !GATED(u) ? "controller" : s.trusted ? "already signed in" : same ? "same phone as before" : "", place = await ipPlace(ipS);
       d = (await sql`insert into app_devices (uid, dev, name, role, branch, phone, info, label, status, ip, place, decided_by, decided_at, last_at, closed)
         values (${u.id}, ${dev}, ${u.name || ""}, ${r}, ${u.branch || ""}, ${u.phone || ""}, ${J(inf)}, ${lab}, ${auto ? "allowed" : "pending"}, ${ipS}, ${place}, ${auto}, ${auto ? new Date() : null}, now(), false)
         on conflict (uid, dev) do nothing returning *`)[0] || (await sql`select * from app_devices where uid = ${u.id} and dev = ${dev}`)[0];
       const nm = (u.name || u.phone || "Someone") + " (" + roleName(u) + ")", where = lab + (place ? " · " + place : "");
-      const txt = auto === "already signed in" ? nm + " is using a device that was signed in before the device check: " + where + ". It was allowed. Block it in People if it is not theirs."
+      const txt = auto === "same phone as before" ? nm + " opened the app again on the same phone (" + where + "). It was allowed. This phone keeps forgetting the app (a private tab or cleared data)."
+        : auto === "already signed in" ? nm + " is using a device that was signed in before the device check: " + where + ". It was allowed. Block it in People if it is not theirs."
         : auto ? nm + " signed in on a new device: " + where + "." : nm + " is trying to sign in on a new device: " + where + ". Allow or block it in People.";
-      await alert(sql, u.branch || "", "device", txt, "dev|" + u.id + "|" + dev);
-      const p = gas("appDevMail", [tok, txt]).catch(() => {}); try { EdgeRuntime.waitUntil(p); } catch (e) { await p; }
+      await alert(sql, u.branch || "", "device", txt, same ? "devsame|" + u.id : "dev|" + u.id + "|" + dev);
+      if (!same) { const p = gas("appDevMail", [tok, txt]).catch(() => {}); try { EdgeRuntime.waitUntil(p); } catch (e) { await p; } }
     } else {
       const place = ipS && ipS !== d.ip ? await ipPlace(ipS) : null;
       await sql`update app_devices set name = ${u.name || ""}, role = ${r}, branch = ${u.branch || ""}, info = ${J(inf)}, label = ${lab}, ip = ${ipS || d.ip}, place = coalesce(${place}, place) where uid = ${u.id} and dev = ${dev}`;
