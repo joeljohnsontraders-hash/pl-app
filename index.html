@@ -1703,6 +1703,9 @@ html.adm .shell.adm .seg button.on i{box-shadow:0 0 0 2px rgba(18,25,34,.15)}
 .pfa label.btn{cursor:pointer}
 .ini.hp{overflow:hidden;padding:0}
 .ini.hp img{width:100%;height:100%;object-fit:cover;display:block}
+/* report images: same layout everywhere */
+#snaphost .xs,#snaphost .mrep,#snaphost .ai,#snaphost table{filter:none!important}
+.ai.a3 table{table-layout:fixed}.ai.a3 td{white-space:normal;word-break:break-word}
 /* ===== admin end */
 </style>
 </head><body>
@@ -2093,7 +2096,7 @@ function render() {
     <aside class="side"><div class="lg2"><img class="lgo" src="${LOGO}" alt="Green Trends"><small>${esc(ME())}</small></div>
       <div class="sl2">Daily work</div>${NAV.slice(0, 5).map(navBtn).join('')}<div class="sl2">Your branch</div>${NAV.slice(5).map(navBtn).join('')}
       <div class="who"><span class="wav">${esc(ini(S.me.name || 'M'))}</span><span><b>${esc(S.me.name)}</b>Manager · ${esc(ME())}</span></div>
-      <button class="it" data-a="lswitch">${ic('user')}Switch login</button><button class="it" data-a="logout">${ic('out')}Sign out</button></aside>
+      ${canSwitch() ? `<button class="it" data-a="lswitch">${ic('user')}Switch login</button>` : ''}<button class="it" data-a="logout">${ic('out')}Sign out</button></aside>
     <main class="main">${S.asBranch ? `<div class="asbar"><span>${ic('eye', 15)} ${esc(S.asBranch)} manager app · your changes save into their app</span><span style="display:flex;gap:10px;align-items:center"><label class="cs" style="color:#fff;display:flex;gap:6px;align-items:center"><input type="checkbox" data-follow="1" ${S.follow ? 'checked' : ''}>Follow their page</label><button class="btn sm" data-a="asexit">Back</button></span></div>` : ''}<header class="hd"><div class="hdin"><div class="hrow"><div style="min-width:0"><div class="eb">${V.eb || ''}</div><div class="br">${V.title}</div><div class="dt">${V.sub}</div></div><div class="rt">${V.right !== undefined ? V.right : `<span class="pill ${cst[1]}">${cst[0]}</span>`}<span id="conn" class="pill p-mu">● Saved</span>${S.asBranch ? '' : `<button class="av hbell" data-a="go" data-v="inbox" aria-label="Inbox">${ic('bell')}${inboxCount() ? `<span class="bdg">${inboxCount()}</span>` : ''}</button>`}<button class="av" data-a="go" data-v="settings" aria-label="Settings">${esc(ini(S.me.name || 'M'))}</button></div></div>${V.hx || ''}</div></header>
       <div class="wrap"><div class="page">${S.page === 'inbox' ? '' : upBar()}${V.body}</div></div></main></div>
     <nav class="nav"><div class="navin">${NAV.filter(n => n[0] !== 'inbox' && n[0] !== 'settings').map(([id, t, i]) => `<button class="${S.page === id ? 'on' : ''}" data-a="go" data-v="${id}">${ic(i)}${t}${id === 'closing' && S.days[S.today].clo.status === 'back' ? '<span class="bd"></span>' : ''}</button>`).join('')}</div></nav>`;
@@ -2979,7 +2982,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 30;
+const APP_VER = 31;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -3286,7 +3289,7 @@ VIEWS.settings = () => {
     ${notes ? `<div class="sl3">What\u2019s new</div><p class="setnote">${esc(notes)}</p>` : ''}</section>`;
   const acc = S.asBranch ? '' : `<section class="card"><div class="ch"><div class="ct"><span class="ib n">${ic('user')}</span>Account</div></div>
     ${sr(esc(S.me.name), 'Manager · ' + esc(B))}
-    <div class="sha" style="justify-content:flex-start"><button class="btn sm gh" data-a="me">Change PIN</button><button class="btn sm gh" data-a="lswitch">${ic('user')}Switch login</button><button class="btn sm gh" data-a="logout">${ic('out')}Sign out</button></div></section>`;
+    <div class="sha" style="justify-content:flex-start"><button class="btn sm gh" data-a="me">Change PIN</button>${canSwitch() ? `<button class="btn sm gh" data-a="lswitch">${ic('user')}Switch login</button>` : ''}<button class="btn sm gh" data-a="logout">${ic('out')}Sign out</button></div></section>`;
   return { eb: 'This phone', title: 'Settings', sub: esc(B), right: '', body: look + app + acc };
 };
 
@@ -3319,7 +3322,7 @@ function monthRepHTML(edit) {
   const txt = (k, auto, cls) => { const v = M.E[k] !== undefined && M.E[k] !== '' ? M.E[k] : auto; return cell(k, esc(v), cls); };
   const row = (x, label, cls) => `<tr class="${cls || ''}">${txt(x.key + '|name', label, 'mr-nm')}${cell(x.key + '|ts', R0(x.ts))}${cell(x.key + '|svc', R0(x.svc))}${cell(x.key + '|bills', R0(x.bills))}${cell(x.key + '|abv', R0(x.abv))}${cell(x.key + '|pend', (x.key !== '_O' && (x.ts || x.svc)) || M.isOv(x.key + '|pend') ? String(Math.round(x.pend)) : '')}${cell(x.key + '|tp', R0(x.tp))}${cell(x.key + '|prod', R0(x.prod))}${cell(x.key + '|ppend', (x.key !== '_O' && (x.tp || x.prod)) || M.isOv(x.key + '|ppend') ? String(Math.round(x.ppend)) : '')}${cell(x.key + '|rev', edit ? R0(x.rev) : (cls ? R0(x.rev) : stars(Math.round(x.rev))))}${cell(x.key + '|mc', R0(x.mc))}</tr>`;
   const ft = (k, lab, v) => `<tr class="mr-ft">${txt(k + '|name', lab, 'mr-nm')}${cell(k, v, '').replace('<td ', '<td colspan="10" ')}</tr>`;
-  return `<div class="mrep ${edit ? 'mr-edit' : ''}"><table>
+  return `<div class="mrep ${edit ? 'mr-edit' : ''}"><table${edit ? '' : ' style="table-layout:fixed;width:1126px"'}>${edit ? '' : `<colgroup><col style="width:146px">${'<col style="width:98px">'.repeat(10)}</colgroup>`}
     <tr>${txt('_H|h1', '🔥 GT-' + ME().toUpperCase() + ' 🔥', 'mr-h1').replace('<td ', '<td colspan="11" ')}</tr>
     <tr>${txt('_H|h2', monthName(M.from) + (mrWhole() ? ' Month Report ' : ' Report ') + dmy(M.from) + ' to ' + dmy(M.to), 'mr-h2').replace('<td ', '<td colspan="11" ')}</tr>
     <tr class="mr-hd"><td>Staff</td><td>Service target</td><td>Achieved</td><td>No of bills</td><td>Abv</td><td>Pending</td><td>Product target</td><td>Achieved</td><td>Pending</td><td>Review</td><td>Mem card</td></tr>
@@ -3370,7 +3373,7 @@ document.addEventListener('input', e => { if (e.target && (e.target.id === 'lph'
 /* ---------------- images for WhatsApp ---------------- */
 async function snapImage(html, label) {
   openSheet(`<h3>${label}</h3><div class="sub">Copy it and paste it in WhatsApp</div><div class="imgbox" id="imgbox"><div class="empty">Making the image…</div></div><div class="err" id="serr"></div><div class="sha"><button class="btn gh" data-a="close">Close</button><button class="btn gh" data-a="dlimg">Download</button><button class="btn" data-a="copyimg">Copy image</button></div>`);
-  const host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-9999px;top:0;background:#fff'; host.innerHTML = html; document.body.appendChild(host);
+  const host = document.createElement('div'); host.id = 'snaphost'; host.style.cssText = 'position:fixed;left:-9999px;top:0;background:#fff'; host.innerHTML = html; document.body.appendChild(host);
   cwApply(host, true); { const tb = host.querySelector('table[data-cw]'), w = tb ? parseFloat(tb.style.width) || 0 : 0, f = host.firstElementChild; if (w && f) { f.style.width = w + 'px'; f.style.width = Math.ceil(tb.getBoundingClientRect().width) + 'px'; } }
   host.querySelectorAll('.xs').forEach(x => x.style.borderRadius = '0'); host.querySelectorAll('.xt td.nmc').forEach(x => x.style.position = 'static');
   shotFit(host.firstElementChild);
@@ -3378,7 +3381,30 @@ async function snapImage(html, label) {
   catch (e) { const box = document.getElementById('imgbox'); if (box) box.innerHTML = '<div class="empty">The image could not be made. Check the internet and try again.</div>'; }
   host.remove();
 }
-const reportImage = (list, data, mcAmt, at, label) => snapImage(`<div style="width:900px">${sheetHTML(ME(), list, data, mcAmt, { edit: false, at })}</div>`, label);
+/* the report as an image: its own fixed layout (not the on-screen sheet), so every column lines up the same on every phone and computer */
+const XTH = { Potheri: ['#CF0165', '#fff', '#B9B5B4', '#0A1A2B', '#fff'], Guduvanchery: ['#B5C5E9', '#13294A', '#B5C5E9', '#13294A', '#fff'], Urapakkam: ['#C9C9C9', '#1D1D1D', '#C9C9C9', '#1D1D1D', '#F8CBAD'], Chengalpattu: ['#A9D08E', '#1F3A12', '#D5E8C8', '#1F3A12', '#fff'] };
+function imgSheetHTML(branch, list, data, mcAmt, opt) {
+  const Cc = sheetCalc(list, data, mcAmt), T = XTH[branch] || XTH.Potheri, [B, BT, SUB, SUBT, RW] = T, NAVY = '#0A1A2B', LN = 'rgba(10,26,43,.16)';
+  const names = Cc.groups.flatMap(gr => gr.rows.map(({ p }) => (p.g === 'O' && !p.from ? 'OM' : String(p.n).toUpperCase()))).concat(['GRAND TOTAL']);
+  const nameW = Math.max(150, Math.min(240, 26 + 9.2 * Math.max(...names.map(n => n.length))));
+  const C = [['S.No', 46], ['SSP name', nameW], ['Day target', 100], ['Service sale', 104], ['Bills', 64], ['ABV', 78], ['Kids cut', 82], ['Product', 90], ['Mem card', 90], ['Google reviews', 90]], W = C.reduce((t, c) => t + c[1], 0);
+  const F = "font-family:Inter,-apple-system,'Segoe UI',Roboto,sans-serif;font-variant-numeric:tabular-nums;";
+  const td = (v, x) => `<td style="border:1px solid ${LN};height:42px;padding:0 6px;text-align:center;vertical-align:middle;font-size:14px;font-weight:700;white-space:nowrap;${x || ''}">${v}</td>`;
+  let sn = 0;
+  const row = ({ p, v }) => { const t = tgtOf({ p, v }), a = abv(sv(v), v.bills);
+    return `<tr style="background:${RW}">${td(++sn, 'color:#6B7787;font-size:13px;font-weight:600')}${td(`${p.g === 'O' && !p.from ? 'OM' : esc(String(p.n).toUpperCase())}${p.from ? `<div style="font-size:10px;color:#2D4E9E;font-weight:700">${esc(p.from)}</div>` : ''}`, 'text-align:left;padding-left:12px;font-weight:800')}${td(t ? fmt(t) : '', 'color:#6B7787')}${td(sv(v) ? fmt(sv(v)) : '')}${td(esc(v.bills || ''))}${td(a === '–' ? '' : fmt(a))}${td(esc(v.kids || ''))}${td(prodSum(v) ? fmt(prodSum(v)) : '')}${td(esc(v.mc || ''))}${td(num(v.rev) ? fmt(v.rev) : '')}</tr>`; };
+  const tot = (lab, t, bg, fg) => `<tr style="background:${bg};color:${fg}">${td('', `border-color:${bg}`)}${td(lab, 'text-align:left;padding-left:12px;font-weight:800')}${sheetVals(t, false).map(x => td(x, 'font-weight:800')).join('')}</tr>`;
+  const ft = (lab, v) => `<tr style="background:${B};color:${BT}"><td colspan="3" style="border:1px solid ${LN};height:38px;padding:0 12px;text-align:left;font-size:14px;font-weight:800;white-space:nowrap">${lab}</td><td colspan="7" style="border:1px solid ${LN};padding:0 12px;text-align:center;font-size:15px;font-weight:800">${fmt(v)}</td></tr>`;
+  return `<div style="width:${W}px;background:#fff;color:#0A1A2B;${F}">
+    <div style="background:${B};color:${BT};text-align:center;padding:13px 10px 11px"><div style="font-size:20px;font-weight:800;letter-spacing:.04em">★ GT-${esc(branch.toUpperCase())} ★</div><div style="font-size:13px;font-weight:600;opacity:.9;margin-top:2px">${dLong(opt.date || S.today)}${opt.at ? ' · ' + esc(opt.at) : ''}</div></div>
+    <table style="width:${W}px;border-collapse:collapse;table-layout:fixed;${F}"><colgroup>${C.map(c => `<col style="width:${c[1]}px">`).join('')}</colgroup>
+    <thead><tr>${C.map((c, i) => `<th style="background:${B};color:${BT};font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;line-height:1.25;height:44px;padding:4px 6px;border:1px solid rgba(0,0,0,.14);text-align:${i === 1 ? 'left;padding-left:12px' : 'center'};vertical-align:middle">${c[0]}</th>`).join('')}</tr></thead><tbody>
+    ${Cc.groups.map(gr => gr.rows.map(row).join('') + (gr.g === 'O' ? '' : tot(GN[gr.g] + ' total', gr.t, SUB, SUBT))).join('')}
+    ${tot('Grand total', Cc.G, NAVY, '#fff')}
+    ${ft('Mem card ₹', num(mcAmt))}${ft('Product', Cc.G.prod)}${ft('Service net sale', Cc.net)}${ft('Service gross sale', Cc.gross)}
+    </tbody></table></div>`;
+}
+const reportImage = (list, data, mcAmt, at, label, date) => snapImage(imgSheetHTML(ME(), list, data, mcAmt, { at, date }), label);
 
 /* ---------------- pop-up forms ---------------- */
 function openSheet(html) { document.getElementById('layer').innerHTML = `<div class="ov" data-a="close"><div class="sh" role="dialog" aria-modal="true">${html}</div></div>`; const f = document.querySelector('.sh input:not([type=hidden]),.sh select'); if (f && matchMedia('(min-width:900px)').matches) f.focus(); }
@@ -3935,7 +3961,7 @@ function renderOffice() {
     <aside class="side"><div class="lg2"><img class="lgo" src="${LOGO}" alt="Green Trends"><small>${role === 'controller' ? 'JJ Traders · Admin' : 'JJ Traders · 4 branches'}</small></div>
       ${nav.map(([id, t, i]) => `<button class="it ${S.page === id || (S.page === 'rday' && id === 'review') ? 'on' : ''}" data-a="ogo" data-v="${id}">${ic(i)}${t}${id === 'review' && O.all.review && O.all.review.length ? `<span class="nb">${O.all.review.length}</span>` : ''}</button>`).join('')}
       <div class="who"><span class="wav">${esc(ini(S.me.name || 'C'))}</span><span><b>${esc(S.me.name)}</b>${S.me.role === 'controller' ? 'Admin' : 'Owner'}</span></div>
-      <button class="it" data-a="lswitch">${ic('user')}Switch login</button><button class="it" data-a="logout">${ic('out')}Sign out</button></aside>
+      ${canSwitch() ? `<button class="it" data-a="lswitch">${ic('user')}Switch login</button>` : ''}<button class="it" data-a="logout">${ic('out')}Sign out</button></aside>
     <main class="main">${O.mirror ? `<div class="asbar"><span>${ic('eye', 15)} The owner's screen · follows the page they are on</span><button class="btn sm" data-a="mirroroff">Back</button></div>` : ''}<header class="hd"><div class="hdin"><div class="hrow"><div style="min-width:0;display:flex;gap:10px;align-items:flex-start">${V.back ? `<button class="hbk" data-a="ogo" data-v="${V.back}" aria-label="Back">${ic('chev', 20)}</button>` : ''}<div style="min-width:0">${EMBED ? `<button class="eback" data-a="eclose">${ic('chev', 16)}P&amp;L book</button>` : ''}<div class="eb">${V.eb || ''}</div><div class="br">${V.title}</div><div class="dt">${V.sub || ''}</div></div></div><div class="rt">${V.right || ''}<span id="conn" class="pill p-mu">● Saved</span>${S.me.role === 'controller' && !O.mirror ? `<button class="av bellb" data-a="alerts" aria-label="Alerts">${ic('bell', 18)}${al ? `<span class="dot">${al}</span>` : ''}</button>` : ''}<button class="av" data-a="ome" aria-label="Account">${esc(ini(S.me.name || 'C'))}</button></div></div>${V.hx || ''}</div></header>
       <div class="wrap"><div class="page">${V.body}</div></div></main></div>
     <nav class="nav"><div class="navin">${mob.map(([id, t, i]) => `<button class="${S.page === id || (S.page === 'rday' && id === 'review') ? 'on' : ''}" data-a="ogo" data-v="${id}">${ic(i)}${t}${id === 'review' && (O.all.review || []).length ? `<span class="nbd">${O.all.review.length}</span>` : ''}</button>`).join('')}<button class="${rest.some(n => n[0] === S.page) ? 'on' : ''}" data-a="omore">${ic('more')}More</button></div></nav>`;
@@ -4203,8 +4229,8 @@ const OACT = {
   orep(el) { O.orb = el.dataset.b; O.ors = el.dataset.v; O.odate = O.all.today; S.page = 'oreports'; render(); },
   obk(el) { O.bk = el.dataset.v; render(); },
   osg(el) { O.sg = el.dataset.v; render(); },
-  night() { snapImage(nightHTML(O.all.yday), 'Night summary'); },
-  oimg() { const b = O.orb, d = O.odate === O.all.yday ? O.all.yday : O.all.today, x = snapsOf(b, d)[O.ors]; if (!x) return; snapImage(`<div style="width:900px">${sheetHTML(b, x.list || [], x.data || {}, x.mcAmt, { edit: false, at: x.at, date: d })}</div>`, slotName(O.ors) + ' report ' + b); },
+  night() { snapImage(wNightHTML(O.all.yday), 'Night summary'); },
+  oimg() { const b = O.orb, d = O.odate === O.all.yday ? O.all.yday : O.all.today, x = snapsOf(b, d)[O.ors]; if (!x) return; snapImage(imgSheetHTML(b, x.list || [], x.data || {}, x.mcAmt, { at: x.at, date: d }), slotName(O.ors) + ' report ' + b); },
   rday(el) { openReview(el.dataset.b, el.dataset.v); },
   oview(el) { openSheet(`<div class="imgbox"><img src="${O.photos[el.dataset.v]}" alt="Photo"></div><div class="sha"><button class="btn gh" data-a="close">Close</button></div>`); },
   async approve(el, replace) { const { b, date } = O.rd; el && (el.disabled = true, el.classList.add('ld'));
@@ -4221,7 +4247,7 @@ const OACT = {
   alerts() { const A2 = O.all.alerts || []; openSheet(`<h3>Alerts</h3><div class="sub">${A2.length} new</div>${A2.map(x => { const yc = /^ycl\|/.test(x.key || ''), cl = /^(clo|book)\|/.test(x.key || ''), p = String(x.key || '').split('|');
     return `<div class="row"><div class="l" style="white-space:normal"><b style="white-space:normal">${esc(x.text)}</b><small>${esc(x.ts)}</small></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${yc ? `<button class="btn sm gh" data-a="waive" data-b="${esc(p[1])}" data-d="${esc(p[2])}">Delete reminder</button>` : ''}${cl ? `<button class="btn sm gh" data-a="rday" data-b="${esc(p[1])}" data-v="${esc(p[2])}">Open</button>` : ''}${/^np\|/.test(x.key || '') ? `<button class="btn sm gh" data-a="npopen" data-b="${esc(p[1])}">Edit or delete</button>` : ''}<button class="xb" data-a="adone" data-v="${esc(x.id)}" aria-label="Done">✓</button></div></div>`; }).join('') || '<div class="empty">Nothing new.</div>'}<div class="sha"><button class="btn gh" data-a="close">Close</button></div>`); },
   async adone(el) { const id = el.dataset.v; O.all.alerts = (O.all.alerts || []).filter(x => x.id !== id); OACT.alerts(); render(); call('appAlertDone', S.tok, id).catch(() => {}); },
-  ome() { openSheet(`<h3>${esc(S.me.name)}</h3><div class="sub">${S.me.role === 'controller' ? 'Admin' : 'Owner'}</div><div class="sha"><button class="btn gh" data-a="lswitch">${ic('user')}Switch login</button><button class="btn gh" data-a="logout">${ic('out')}Sign out</button><button class="btn gh" data-a="close">Close</button></div>`); },
+  ome() { openSheet(`<h3>${esc(S.me.name)}</h3><div class="sub">${S.me.role === 'controller' ? 'Admin' : 'Owner'}</div><div class="sha">${canSwitch() ? `<button class="btn gh" data-a="lswitch">${ic('user')}Switch login</button>` : ''}<button class="btn gh" data-a="logout">${ic('out')}Sign out</button><button class="btn gh" data-a="close">Close</button></div>`); },
   async asopen(el) { await enterBranch(el.dataset.v); },
   osend(el) { const id = el.dataset.v; openSheet(`<h3>Send them to</h3><div class="sub">Their app moves there quietly</div>${NAV.map(([p, t]) => `<button class="row tap" data-a="osendgo" data-v="${p}" data-u="${esc(id)}" style="width:100%"><b>${t}</b></button>`).join('')}<div class="sha"><button class="btn gh" data-a="close">Close</button></div>`); },
   async osendgo(el) { try { await call('appSend', S.tok, el.dataset.u, el.dataset.v); closeSheet(); toast('Sent · it moves within 20 seconds'); } catch (e) { toast(e.message); } },
@@ -4517,12 +4543,14 @@ function xDragStart(e) { const a = document.activeElement; if (!xOk(a)) return; 
 /* ---------------- one person, several logins (admin, owner, a branch manager): switch without signing out ---------------- */
 function loginsList() { try { const L = JSON.parse(ls('gt_logins') || '[]'); return Array.isArray(L) ? L.filter(x => x && x.tok) : []; } catch (e) { return []; } }
 function loginsSave(L) { ls('gt_logins', JSON.stringify(L.slice(0, 8))); }
+/* switching between saved logins is only for the admin: it shows only on a device where the admin has signed in */
+function canSwitch() { return !!((S.me && S.me.role === 'controller') || loginsList().some(x => x.role === 'controller')); }
 const loginName = x => x.role === 'controller' ? 'Admin' : x.role === 'owner' ? 'Owner' : (x.branch || 'Branch') + ' manager';
-function loginsKeep() { if (!S.tok || !S.me || S.asBranch || (window.O && O.mirror)) return; const L = loginsList(), i = L.findIndex(x => x.tok === S.tok), me = { tok: S.tok, id: S.me.id || '', name: S.me.name || '', role: S.me.role, branch: S.me.branch || '' };
+function loginsKeep() { if (!S.tok || !S.me || S.asBranch || (window.O && O.mirror) || !canSwitch()) return; const L = loginsList(), i = L.findIndex(x => x.tok === S.tok), me = { tok: S.tok, id: S.me.id || '', name: S.me.name || '', role: S.me.role, branch: S.me.branch || '' };
   if (i >= 0 && L[i].role === me.role && L[i].name === me.name && L[i].branch === me.branch) return;
   const M = L.filter((x, j) => j !== i && !(me.id && x.id === me.id && x.role === me.role)); M.unshift(me); loginsSave(M); }
 function loginsDrop(tok) { if (tok) loginsSave(loginsList().filter(x => x.tok !== tok)); }
-function loginsHTML() { const L = loginsList(); if (!L.length) return '';
+function loginsHTML() { const L = loginsList(); if (!L.length || !L.some(x => x.role === 'controller')) return '';
   return `<div class="lsv"><small>Continue as</small>${L.map((x, i) => `<button class="lsb" data-a="lgo" data-v="${i}"><span class="wav">${esc(ini(x.name || 'U'))}</span><span><b>${esc(loginName(x))}</b><small>${esc(x.name || '')}</small></span></button>`).join('')}</div><p style="margin-top:14px">or sign in with another login</p>`; }
 /* a private (incognito) tab forgets everything when it is closed */
 let privQ = null; try { navigator.storage.estimate().then(q => { privQ = Math.round((q.quota || 0) / 1048576); if (!S.tok && privQ && privQ < 400) render(); }).catch(() => {}); } catch (e) {}
@@ -4531,6 +4559,7 @@ async function loginSwitchTo(tok) { closeSheet(); try { if (S.me && S.me.role ==
   seen('off'); ls('gt_cache', null); ls('gt_office', null); ls('gt_q', null); ls('gt_page', null); ls('gt_tok', tok || null); location.reload(); }
 document.addEventListener('click', async e => { const el = e.target.closest && e.target.closest('[data-a]'); if (!el) return; const a = el.dataset.a; if (a !== 'lswitch' && a !== 'lgo' && a !== 'ladd') return;
   e.preventDefault(); e.stopImmediatePropagation();
+  if (!canSwitch()) { toast('Only the admin can switch logins.'); return; }
   if (a === 'lswitch') { loginsKeep(); const L = loginsList();
     openSheet(`<h3>Switch login</h3><div class="sub">Each login stays signed in on this device</div><div class="lsv dk">${L.map((x, i) => `<button class="lsb ${x.tok === S.tok ? 'on' : ''}" data-a="lgo" data-v="${i}"><span class="wav">${esc(ini(x.name || 'U'))}</span><span><b>${esc(loginName(x))}</b><small>${x.tok === S.tok ? 'Open now' : esc(x.name || '')}</small></span></button>`).join('')}
       <button class="lsb add" data-a="ladd"><span class="wav">+</span><span><b>Add another login</b><small>Sign in once as admin, owner or a branch manager</small></span></button></div><div class="sha"><button class="btn gh" data-a="close">Close</button></div>`); return; }
@@ -4855,7 +4884,7 @@ function wNightHTML(d) { const R = wNightRows(d), tn = sum(R.map(r => r.net)), t
 WV.wme = () => zHead({ title: 'Profile', noMe: 1, hero: `<div class="zprof"><span class="zx"><b>${esc(S.me.name || 'JJ Traders')}</b>${S.me.phone ? `<small>${esc(S.me.phone)}</small>` : ''}<small>Owner · view only</small></span><span class="zme big">${esc(ini(S.me.name || 'JT'))}</span></div>` })
   + `<main class="zs"><div class="zin"><div class="zl zlift2">${zrow('data-a="wnight"', zi('moon', 'v', 'sm'), 'Night summary', dLabel(O.all.yday))}${zrow('data-a="wgo" data-v="walerts"', zi('bell', 'b', 'sm'), 'Alerts', (O.all.alerts || []).length ? (O.all.alerts || []).length + ' new' : 'Nothing new')}${zrow('data-a="wpickgo" data-v="All" data-p="wcompare"', zi('chart', 'g', 'sm'), 'All branches', 'Side by side')}</div>
     ${zsec('Branches', '', `<div class="zl">${BR.map(b => zrow(`data-a="wpickgo" data-v="${b}" data-p="wbranch"`, zbav(b, 'sm'), b, 'Today ' + inr(wTodayNet(b)), '')).join('')}</div>`)}
-    ${zsec('Account', '', `<div class="zl">${zrow('data-a="lswitch"', zi('user', 'b', 'sm'), 'Switch login', loginsList().length > 1 ? loginsList().length + ' logins on this device' : 'Admin, owner or branch manager')}${zrow('', zi('lock', 'y', 'sm'), 'PIN and password', 'The admin changes these')}${zrow('data-a="logout"', zi('out', 'r', 'sm'), 'Sign out', '', '', '', 'zred')}</div>`)}</div></main>`;
+    ${zsec('Account', '', `<div class="zl">${canSwitch() ? zrow('data-a="lswitch"', zi('user', 'b', 'sm'), 'Switch login', loginsList().length > 1 ? loginsList().length + ' logins on this device' : 'Admin, owner or branch manager') : ''}${zrow('', zi('lock', 'y', 'sm'), 'PIN and password', 'The admin changes these')}${zrow('data-a="logout"', zi('out', 'r', 'sm'), 'Sign out', '', '', '', 'zred')}</div>`)}</div></main>`;
 WV.wsearch = () => { const q = W.q.trim().toLowerCase(), R = [];
   if (q) { BR.filter(b => b.toLowerCase().includes(q)).forEach(b => R.push([`data-a="wpickgo" data-v="${b}" data-p="wbranch"`, zbav(b, 'sm'), b, 'Branch']));
     S.staff.filter(p => p.name.toLowerCase().includes(q)).forEach(p => R.push([`data-a="wprof" data-v="${esc(p.id)}"`, zini(p.name, p.branch), esc(p.name), GN[p.g] + ' · ' + p.branch]));
@@ -4887,7 +4916,7 @@ Object.assign(OACT, {
   wfull(el) { if (el.dataset.k === 'cl') { const b = W.wb, d = W.cd || '', day = zDay(b, d || ((mon(b).filter(x => x.status && x.status !== 'open' || x.den).map(x => x.date).reverse())[0] || O.all.yday)), x = ((day.rep || {}).snaps || {}).cl; if (x) zFull('Closing sheet · ' + b, zSW + sheetHTML(b, x.list || [], x.data || {}, x.mcAmt, { edit: false, at: 'closing' }) + '</div>'); return; }
     const s = zSheetOf(); if (s) zFull(s.t, zSW + sheetHTML(s.b, s.x.list || [], s.x.data || {}, s.x.mcAmt, { edit: false, at: 'sent ' + s.x.at + (s.x.edited ? ' · edited ' + s.x.edited : ''), date: s.d }) + '</div>', 'wsheetimg'); },
   wfz() { W.fit = W.fit ? 0 : 1; zFit(); },
-  wsheetimg() { const s = zSheetOf(); if (s) snapImage(`<div style="width:900px">${sheetHTML(s.b, s.x.list || [], s.x.data || {}, s.x.mcAmt, { edit: false, at: s.x.at, date: s.d })}</div>`, s.t); },
+  wsheetimg() { const s = zSheetOf(); if (s) snapImage(imgSheetHTML(s.b, s.x.list || [], s.x.data || {}, s.x.mcAmt, { at: s.x.at, date: s.d }), s.t); },
   wclo(el) { W.wb = el.dataset.b; W.cd = el.dataset.d || ''; S.page = 'wclosing'; render(); },
   wcd(el) { W.cd = el.dataset.v; render(); },
   wphoto(el) { const P = W.ph[el.dataset.k] || {}; zFull('Closing photo', `<img src="${P[el.dataset.v]}" alt="Closing photo" style="display:block;max-width:none;width:${Math.min(1200, innerWidth * 2)}px">`); },
