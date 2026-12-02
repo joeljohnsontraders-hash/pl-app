@@ -158,7 +158,7 @@ function daySum(att, rep, clo) {
   if (clo) { const sumL = (a, f) => (a || []).reduce((t, r) => t + N(r[f]), 0);
     Object.assign(o, { hasClo: true, den: DEN.reduce((t, d) => t + d * N((clo.den || {})[d]), 0), openTyped: String(clo.openTyped || "").trim(), tot: String(clo.totSales || "").trim() !== "" ? N(clo.totSales) : N(clo.grossAuto),
       exp: sumL(clo.exp, "a"), gp: sumL(clo.gpay, "a"), cd: sumL(clo.card, "a"), accC: sumL(clo.acc, "c"), accD: sumL(clo.acc, "d"),
-      adv: (clo.acc || []).filter((r) => r.s && N(r.d)).map((r) => ({ n: r.s, a: N(r.d), t: r.t || "" })), expL: (clo.exp || []).filter((r) => N(r.a)).map((r) => ({ t: String(r.t || "").trim(), a: N(r.a) })), issues: clo.issues || [], note: clo.note || "", sentAt: clo.sentAt || "", closed: clo.closedAt || "" }); }
+      adv: (clo.acc || []).filter((r) => r.s && N(r.d)).map((r) => ({ n: r.s, a: N(r.d), t: r.t || "" })), expL: (clo.exp || []).filter((r) => N(r.a)).map((r) => ({ t: String(r.t || "").trim(), a: N(r.a) })), accL: (clo.acc || []).filter((r) => N(r.d) || N(r.c)).map((r) => ({ t: String(r.t || "").trim(), d: N(r.d), c: N(r.c), s: r.s || "" })), issues: clo.issues || [], note: clo.note || "", sentAt: clo.sentAt || "", closed: clo.closedAt || "" }); }
   return o;
 }
 async function sums(ym, b, q = sql) {
@@ -168,7 +168,7 @@ async function sums(ym, b, q = sql) {
 }
 function monthSums(list0, b, ym, full) {
   const list = list0.filter((x) => x.branch === b && String(x.date).slice(0, 7) === ym).sort((p, q) => p.date < q.date ? -1 : 1); let prev = null;
-  const cashKeys = ["den", "openTyped", "tot", "exp", "gp", "cd", "accC", "accD", "adv", "expL", "issues", "note", "sentAt", "closed"];
+  const cashKeys = ["den", "openTyped", "tot", "exp", "gp", "cd", "accC", "accD", "adv", "expL", "accL", "issues", "note", "sentAt", "closed"];
   return list.map((x) => { const o = Object.assign({}, x); delete o.branch; delete o.hasClo;
     if (x.hasClo) { if (full) { const open = x.openTyped !== "" ? N(x.openTyped) : (prev || 0), bal = open + x.tot + x.prod + x.accC - x.exp - x.accD - x.cd - x.gp;
         Object.assign(o, { open, opened: x.openTyped !== "", bal, ex: x.den ? x.den - bal : null }); } if (x.den) prev = x.den; }
