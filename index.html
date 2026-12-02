@@ -1414,7 +1414,7 @@ body.cw-drag,body.cw-drag *{cursor:col-resize!important;user-select:none!importa
 
 /* stock (v16) */
 .stb{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.stb .ct{flex:1 1 260px}
-.stact{display:flex;gap:10px;flex-wrap:wrap}.sedl{display:grid;gap:10px;max-height:56vh;overflow:auto;margin:4px -4px 0;padding:2px 4px}.sedr{padding:12px;border-radius:16px;background:var(--soft)}.sedr>b{display:block;font-size:14.5px;margin-bottom:8px}.sedg{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}.sedg label{display:flex;flex-direction:column;gap:4px;min-width:0}.sedg small{font-size:11.5px;font-weight:700;color:var(--muted)}.sedg .tin{width:100%;text-align:center}.ctabs{display:flex;gap:6px;padding:5px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:14px}.ctabs button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;height:42px;border-radius:12px;font-weight:700;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ctabs button.on{background:var(--ink);color:var(--card)}.stc.nc{font-size:12px;font-weight:700;color:var(--muted)}.stc.z{color:var(--bad)}.cql{max-height:52vh;overflow:auto;margin:0 -4px;padding:0 4px}.cqr{cursor:text;gap:12px}.cqr .l{min-width:0}.cqr .tin{text-align:center;flex:none}.stpend{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.stact{display:flex;gap:10px;flex-wrap:wrap}.sedl{display:grid;gap:10px;max-height:56vh;overflow:auto;margin:4px -4px 0;padding:2px 4px}.sedr{padding:12px;border-radius:16px;background:var(--soft)}.sedr>b{display:block;font-size:14.5px;margin-bottom:8px}.sedg{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}.sedg label{display:flex;flex-direction:column;gap:4px;min-width:0}.sedg small{font-size:11.5px;font-weight:700;color:var(--muted)}.sedg .tin{width:100%;text-align:center}.lsv{display:grid;gap:8px;margin:4px 0 2px;text-align:left}.lsv>small{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8FA0B3}.lsb{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:#fff;text-align:left;cursor:pointer}.lsb>span:last-child{min-width:0}.lsb .wav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font-weight:800;font-size:13px;flex:none;color:inherit}.lsb b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lsb small{display:block;font-size:12px;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sh .lsb{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.sh .lsb.on{box-shadow:inset 0 0 0 2px var(--gt)}.sh .lsb .wav{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}.sh .lsb.add .wav{font-size:20px;font-weight:600}.ctabs{display:flex;gap:6px;padding:5px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:14px}.ctabs button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;height:42px;border-radius:12px;font-weight:700;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ctabs button.on{background:var(--ink);color:var(--card)}.stc.nc{font-size:12px;font-weight:700;color:var(--muted)}.stc.z{color:var(--bad)}.cql{max-height:52vh;overflow:auto;margin:0 -4px;padding:0 4px}.cqr{cursor:text;gap:12px}.cqr .l{min-width:0}.cqr .tin{text-align:center;flex:none}.stpend{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .stg{padding-top:4px}.stgh{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:14px 2px 4px}
 .str .l small{font-variant-numeric:tabular-nums}.stc{min-width:44px;text-align:center;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;padding:6px 10px;border-radius:12px;background:var(--soft)}
 .stc.lo{color:var(--warn);background:var(--warns)}.stc.z{color:var(--muted)}
@@ -1621,7 +1621,8 @@ const devId = () => { const ok = v => v && /^[a-f0-9]{32}$/.test(v) ? v : '';
     try { if (!/gtdev:/.test(window.name || '')) window.name = ((window.name || '') + ' gtdev:' + d).trim(); } catch (e) {} }
   return d; };
 async function devInfo() { const i = { ua: navigator.userAgent, plat: (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '', scr: screen.width + 'x' + screen.height, touch: navigator.maxTouchPoints > 1, lang: navigator.language || '' };
-  try { if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) { const h = await navigator.userAgentData.getHighEntropyValues(['model']); i.model = h.model || ''; } } catch (e) {} return i; }
+  try { if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) { const h = await navigator.userAgentData.getHighEntropyValues(['model']); i.model = h.model || ''; } } catch (e) {}
+  try { const q = await navigator.storage.estimate(); i.q = Math.round((q.quota || 0) / 1048576); } catch (e) {} return i; }
 let devP = null;
 function devBind() {
   if (!devP) devP = (async () => { const tok = S.tok, j = await post(SBAPI, 'appDevice', [tok, devId(), await devInfo()]);
@@ -1802,7 +1803,7 @@ function prepDays() {
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.me && S.me.role === 'manager' && S.today && istToday() !== S.today) { S.cdate = ''; boot(); } });
 
-function signOut(expired) { if (EMBED) { parent.postMessage('gt-close', location.origin); return; } ls('gt_role', null); ls('plbook_session', null); seen('off'); S.devTok = ''; { const o = document.getElementById('devwait'); if (o) { clearInterval(devWait.t); o.remove(); } } S.asBranch = null; O.all = null; O.mirror = false; ls('gt_office', null); const t = S.tok; S.tok = ''; ls('gt_tok', null); ls('gt_cache', null); ls('gt_q', null); dirty.clear(); S.me = null; S.days = {}; closeSheet(); if (t && !expired) call('logout', t).catch(() => {}); render(); if (expired) toast('Please sign in again'); }
+function signOut(expired) { if (EMBED) { parent.postMessage('gt-close', location.origin); return; } ls('gt_role', null); ls('plbook_session', null); seen('off'); S.devTok = ''; { const o = document.getElementById('devwait'); if (o) { clearInterval(devWait.t); o.remove(); } } S.asBranch = null; O.all = null; O.mirror = false; ls('gt_office', null); const t = S.tok; loginsDrop(t); S.tok = ''; ls('gt_tok', null); ls('gt_cache', null); ls('gt_q', null); dirty.clear(); S.me = null; S.days = {}; closeSheet(); if (t && !expired) call('logout', t).catch(() => {}); render(); if (expired) toast('Please sign in again'); }
 
 /* ---------------- sheet maths (same for every branch) ---------------- */
 const blankRow = () => ({ tgt: '', svc: '', man: '', bills: '', kids: '', prod: [], mc: '', rev: '' });
@@ -1880,7 +1881,7 @@ const closingBal = () => (openingCash() || 0) + totalSales() + prodSales() + inT
 const NAV = [['today', 'Today', 'today'], ['att', 'Attendance', 'staff'], ['report', 'Report', 'sheet'], ['closing', 'Closing', 'wallet'], ['stock', 'Stock', 'box'], ['team', 'Staff', 'user'], ['sales', 'Insights', 'chart'], ['inbox', 'Inbox', 'bell'], ['settings', 'Settings', 'gear']];
 let lastPage = ''; const SEEN = new Set(); /* pages already opened this session open without the entrance animation */
 function render() {
-  const app = document.getElementById('app');
+  const app = document.getElementById('app'); loginsKeep();
   if (!S.tok || !S.me) { app.innerHTML = loginView(); lastPage = ''; return; }
   if (isOffice() && !S.asBranch) { renderOffice(); beatCheck(); return; }
   if (!S.booted || !S.today) { app.innerHTML = `<div class="login"><div class="lcard"><img class="lgo big" src="${LOGO}" alt="Green Trends"><div class="spin"></div></div></div>`; return; }
@@ -1895,7 +1896,7 @@ function render() {
     <aside class="side"><div class="lg2"><img class="lgo" src="${LOGO}" alt="Green Trends"><small>${esc(ME())}</small></div>
       <div class="sl2">Daily work</div>${NAV.slice(0, 5).map(navBtn).join('')}<div class="sl2">Your branch</div>${NAV.slice(5).map(navBtn).join('')}
       <div class="who"><span class="wav">${esc(ini(S.me.name || 'M'))}</span><span><b>${esc(S.me.name)}</b>Manager · ${esc(ME())}</span></div>
-      <button class="it" data-a="logout">${ic('out')}Sign out</button></aside>
+      <button class="it" data-a="lswitch">${ic('user')}Switch login</button><button class="it" data-a="logout">${ic('out')}Sign out</button></aside>
     <main class="main">${S.asBranch ? `<div class="asbar"><span>${ic('eye', 15)} ${esc(S.asBranch)} manager app · your changes save into their app</span><span style="display:flex;gap:10px;align-items:center"><label class="cs" style="color:#fff;display:flex;gap:6px;align-items:center"><input type="checkbox" data-follow="1" ${S.follow ? 'checked' : ''}>Follow their page</label><button class="btn sm" data-a="asexit">Back</button></span></div>` : ''}<header class="hd"><div class="hdin"><div class="hrow"><div style="min-width:0"><div class="eb">${V.eb || ''}</div><div class="br">${V.title}</div><div class="dt">${V.sub}</div></div><div class="rt">${V.right !== undefined ? V.right : `<span class="pill ${cst[1]}">${cst[0]}</span>`}<span id="conn" class="pill p-mu">● Saved</span>${S.asBranch ? '' : `<button class="av hbell" data-a="go" data-v="inbox" aria-label="Inbox">${ic('bell')}${inboxCount() ? `<span class="bdg">${inboxCount()}</span>` : ''}</button>`}<button class="av" data-a="go" data-v="settings" aria-label="Settings">${esc(ini(S.me.name || 'M'))}</button></div></div>${V.hx || ''}</div></header>
       <div class="wrap"><div class="page">${S.page === 'inbox' ? '' : upBar()}${V.body}</div></div></main></div>
     <nav class="nav"><div class="navin">${NAV.filter(n => n[0] !== 'inbox' && n[0] !== 'settings').map(([id, t, i]) => `<button class="${S.page === id ? 'on' : ''}" data-a="go" data-v="${id}">${ic(i)}${t}${id === 'closing' && S.days[S.today].clo.status === 'back' ? '<span class="bd"></span>' : ''}</button>`).join('')}</div></nav>`;
@@ -1907,7 +1908,7 @@ function render() {
   const am = document.querySelector('.amon'); if (am) { const ox = am.closest('.ox'), td = am.querySelector('th.td'); if (ox && td && ox.scrollWidth > ox.clientWidth) ox.scrollLeft = Math.max(0, td.offsetLeft - ox.clientWidth * 0.6); }
 }
 const navBtn = ([id, t, i]) => `<button class="it ${S.page === id ? 'on' : ''}" data-a="go" data-v="${id}">${ic(i)}${t}${id === 'inbox' && inboxCount() ? `<span class="nb">${inboxCount()}</span>` : ''}</button>`;
-const loginView = () => `<div class="login"><div class="lcard"><img class="lgo big" src="${LOGO}" alt="Green Trends"><p>Sign in with your mobile number and PIN</p>
+const loginView = () => `<div class="login"><div class="lcard"><img class="lgo big" src="${LOGO}" alt="Green Trends">${loginsHTML() || '<p>Sign in with your mobile number and PIN</p>'}${privHint()}
   <form class="lf" id="lform"><input id="lph" inputmode="numeric" maxlength="10" placeholder="Mobile number" autocomplete="username"><input id="lpin" inputmode="numeric" maxlength="4" type="password" placeholder="4-digit PIN" autocomplete="current-password"><div class="lerr" id="lerr"></div><button class="lbtn" type="submit" id="lbtn">Sign in</button></form></div></div>`;
 const ring = (pct, label, sub) => { const r = 44, c = 2 * Math.PI * r, off = c * (1 - Math.min(1, pct));
   return `<div class="ring"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="${r}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"/><circle class="v" cx="52" cy="52" r="${r}" fill="none" stroke="#7EE0AE" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" style="--c:${c.toFixed(1)}"/></svg><div class="rv"><b>${label}</b><small>${sub}</small></div></div>`; };
@@ -2781,7 +2782,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 28;
+const APP_VER = 29;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -3085,7 +3086,7 @@ VIEWS.settings = () => {
     ${notes ? `<div class="sl3">What\u2019s new</div><p class="setnote">${esc(notes)}</p>` : ''}</section>`;
   const acc = S.asBranch ? '' : `<section class="card"><div class="ch"><div class="ct"><span class="ib n">${ic('user')}</span>Account</div></div>
     ${sr(esc(S.me.name), 'Manager · ' + esc(B))}
-    <div class="sha" style="justify-content:flex-start"><button class="btn sm gh" data-a="me">Change PIN</button><button class="btn sm gh" data-a="logout">${ic('out')}Sign out</button></div></section>`;
+    <div class="sha" style="justify-content:flex-start"><button class="btn sm gh" data-a="me">Change PIN</button><button class="btn sm gh" data-a="lswitch">${ic('user')}Switch login</button><button class="btn sm gh" data-a="logout">${ic('out')}Sign out</button></div></section>`;
   return { eb: 'This phone', title: 'Settings', sub: esc(B), right: '', body: look + app + acc };
 };
 
@@ -3734,7 +3735,7 @@ function renderOffice() {
     <aside class="side"><div class="lg2"><img class="lgo" src="${LOGO}" alt="Green Trends"><small>${role === 'controller' ? 'JJ Traders · Admin' : 'JJ Traders · 4 branches'}</small></div>
       ${nav.map(([id, t, i]) => `<button class="it ${S.page === id || (S.page === 'rday' && id === 'review') ? 'on' : ''}" data-a="ogo" data-v="${id}">${ic(i)}${t}${id === 'review' && O.all.review && O.all.review.length ? `<span class="nb">${O.all.review.length}</span>` : ''}</button>`).join('')}
       <div class="who"><span class="wav">${esc(ini(S.me.name || 'C'))}</span><span><b>${esc(S.me.name)}</b>${S.me.role === 'controller' ? 'Admin' : 'Owner'}</span></div>
-      <button class="it" data-a="logout">${ic('out')}Sign out</button></aside>
+      <button class="it" data-a="lswitch">${ic('user')}Switch login</button><button class="it" data-a="logout">${ic('out')}Sign out</button></aside>
     <main class="main">${O.mirror ? `<div class="asbar"><span>${ic('eye', 15)} The owner's screen · follows the page they are on</span><button class="btn sm" data-a="mirroroff">Back</button></div>` : ''}<header class="hd"><div class="hdin"><div class="hrow"><div style="min-width:0">${EMBED ? `<button class="eback" data-a="eclose">${ic('chev', 16)}P&amp;L book</button>` : ''}<div class="eb">${V.eb || ''}</div><div class="br">${V.title}</div><div class="dt">${V.sub || ''}</div></div><div class="rt">${V.right || ''}<span id="conn" class="pill p-mu">● Saved</span>${S.me.role === 'controller' && !O.mirror ? `<button class="av bellb" data-a="alerts" aria-label="Alerts">${ic('bell', 18)}${al ? `<span class="dot">${al}</span>` : ''}</button>` : ''}<button class="av" data-a="ome" aria-label="Account">${esc(ini(S.me.name || 'C'))}</button></div></div>${V.hx || ''}</div></header>
       <div class="wrap"><div class="page">${V.body}</div></div></main></div>
     <nav class="nav"><div class="navin">${mob.map(([id, t, i]) => `<button class="${S.page === id ? 'on' : ''}" data-a="ogo" data-v="${id}">${ic(i)}${t}</button>`).join('')}<button class="${rest.some(n => n[0] === S.page) ? 'on' : ''}" data-a="omore">${ic('more')}More</button></div></nav>`;
@@ -3981,7 +3982,7 @@ const OACT = {
   alerts() { const A2 = O.all.alerts || []; openSheet(`<h3>Alerts</h3><div class="sub">${A2.length} new</div>${A2.map(x => { const yc = /^ycl\|/.test(x.key || ''), cl = /^clo\|/.test(x.key || ''), p = String(x.key || '').split('|');
     return `<div class="row"><div class="l" style="white-space:normal"><b style="white-space:normal">${esc(x.text)}</b><small>${esc(x.ts)}</small></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${yc ? `<button class="btn sm gh" data-a="waive" data-b="${esc(p[1])}" data-d="${esc(p[2])}">Delete reminder</button>` : ''}${cl ? `<button class="btn sm gh" data-a="rday" data-b="${esc(p[1])}" data-v="${esc(p[2])}">Open</button>` : ''}${/^np\|/.test(x.key || '') ? `<button class="btn sm gh" data-a="npopen" data-b="${esc(p[1])}">Edit or delete</button>` : ''}<button class="xb" data-a="adone" data-v="${esc(x.id)}" aria-label="Done">✓</button></div></div>`; }).join('') || '<div class="empty">Nothing new.</div>'}<div class="sha"><button class="btn gh" data-a="close">Close</button></div>`); },
   async adone(el) { const id = el.dataset.v; O.all.alerts = (O.all.alerts || []).filter(x => x.id !== id); OACT.alerts(); render(); call('appAlertDone', S.tok, id).catch(() => {}); },
-  ome() { openSheet(`<h3>${esc(S.me.name)}</h3><div class="sub">${S.me.role === 'controller' ? 'Admin' : 'Owner'}</div><div class="sha"><button class="btn gh" data-a="logout">${ic('out')}Sign out</button><button class="btn gh" data-a="close">Close</button></div>`); },
+  ome() { openSheet(`<h3>${esc(S.me.name)}</h3><div class="sub">${S.me.role === 'controller' ? 'Admin' : 'Owner'}</div><div class="sha"><button class="btn gh" data-a="lswitch">${ic('user')}Switch login</button><button class="btn gh" data-a="logout">${ic('out')}Sign out</button><button class="btn gh" data-a="close">Close</button></div>`); },
   async asopen(el) { await enterBranch(el.dataset.v); },
   osend(el) { const id = el.dataset.v; openSheet(`<h3>Send them to</h3><div class="sub">Their app moves there quietly</div>${NAV.map(([p, t]) => `<button class="row tap" data-a="osendgo" data-v="${p}" data-u="${esc(id)}" style="width:100%"><b>${t}</b></button>`).join('')}<div class="sha"><button class="btn gh" data-a="close">Close</button></div>`); },
   async osendgo(el) { try { await call('appSend', S.tok, el.dataset.u, el.dataset.v); closeSheet(); toast('Sent · it moves within 20 seconds'); } catch (e) { toast(e.message); } },
@@ -4263,6 +4264,29 @@ function xDragStart(e) { const a = document.activeElement; if (!xOk(a)) return; 
       if (d && d.list.length) { xWrite(d.list.map(t => [t, d.v]), 'Copied to #'); const q = d.to; xs = { tb: d.p.tb, r0: d.p.r, c0: d.p.c, r1: q.r, c1: q.c }; xSelPaint(); }
       if (d && d.src.isConnected) d.src.focus({ preventScroll: true }); xhPlace(); };
   xh.addEventListener('pointermove', mv); xh.addEventListener('pointerup', up); xh.addEventListener('pointercancel', up); }
+
+/* ---------------- one person, several logins (admin, owner, a branch manager): switch without signing out ---------------- */
+function loginsList() { try { const L = JSON.parse(ls('gt_logins') || '[]'); return Array.isArray(L) ? L.filter(x => x && x.tok) : []; } catch (e) { return []; } }
+function loginsSave(L) { ls('gt_logins', JSON.stringify(L.slice(0, 8))); }
+const loginName = x => x.role === 'controller' ? 'Admin' : x.role === 'owner' ? 'Owner' : (x.branch || 'Branch') + ' manager';
+function loginsKeep() { if (!S.tok || !S.me || S.asBranch || (window.O && O.mirror)) return; const L = loginsList(), i = L.findIndex(x => x.tok === S.tok), me = { tok: S.tok, id: S.me.id || '', name: S.me.name || '', role: S.me.role, branch: S.me.branch || '' };
+  if (i >= 0 && L[i].role === me.role && L[i].name === me.name && L[i].branch === me.branch) return;
+  const M = L.filter((x, j) => j !== i && !(me.id && x.id === me.id && x.role === me.role)); M.unshift(me); loginsSave(M); }
+function loginsDrop(tok) { if (tok) loginsSave(loginsList().filter(x => x.tok !== tok)); }
+function loginsHTML() { const L = loginsList(); if (!L.length) return '';
+  return `<div class="lsv"><small>Continue as</small>${L.map((x, i) => `<button class="lsb" data-a="lgo" data-v="${i}"><span class="wav">${esc(ini(x.name || 'U'))}</span><span><b>${esc(loginName(x))}</b><small>${esc(x.name || '')}</small></span></button>`).join('')}</div><p style="margin-top:14px">or sign in with another login</p>`; }
+/* a private (incognito) tab forgets everything when it is closed */
+let privQ = null; try { navigator.storage.estimate().then(q => { privQ = Math.round((q.quota || 0) / 1048576); if (!S.tok && privQ && privQ < 400) render(); }).catch(() => {}); } catch (e) {}
+function privHint() { return privQ && privQ < 400 ? `<div class="lerr" style="color:#F5C26B;margin:-4px 0 12px">If this is a private (incognito) tab, open the app in a normal Chrome tab. A private tab forgets you every time it is closed.</div>` : ''; }
+async function loginSwitchTo(tok) { closeSheet(); try { if (S.me && S.me.role === 'manager' && dirty.size) { if (!(await flushNow())) { toast('No internet. Your changes are not saved yet.'); return; } } } catch (e) {}
+  seen('off'); ls('gt_cache', null); ls('gt_office', null); ls('gt_q', null); ls('gt_page', null); ls('gt_tok', tok || null); location.reload(); }
+document.addEventListener('click', async e => { const el = e.target.closest && e.target.closest('[data-a]'); if (!el) return; const a = el.dataset.a; if (a !== 'lswitch' && a !== 'lgo' && a !== 'ladd') return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  if (a === 'lswitch') { loginsKeep(); const L = loginsList();
+    openSheet(`<h3>Switch login</h3><div class="sub">Each login stays signed in on this device</div><div class="lsv dk">${L.map((x, i) => `<button class="lsb ${x.tok === S.tok ? 'on' : ''}" data-a="lgo" data-v="${i}"><span class="wav">${esc(ini(x.name || 'U'))}</span><span><b>${esc(loginName(x))}</b><small>${x.tok === S.tok ? 'Open now' : esc(x.name || '')}</small></span></button>`).join('')}
+      <button class="lsb add" data-a="ladd"><span class="wav">+</span><span><b>Add another login</b><small>Sign in once as admin, owner or a branch manager</small></span></button></div><div class="sha"><button class="btn gh" data-a="close">Close</button></div>`); return; }
+  if (a === 'lgo') { const x = loginsList()[+el.dataset.v]; if (!x) return; if (x.tok === S.tok) { closeSheet(); return; } loginSwitchTo(x.tok); return; }
+  if (a === 'ladd') { loginsKeep(); loginSwitchTo(''); } }, true);
 
 /* ======================= OWNER APP — pick a branch first, then everything about that branch ======================= */
 I.search = '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'; I.star = '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>';
@@ -4570,7 +4594,7 @@ function wNightHTML(d) { const R = wNightRows(d), tn = sum(R.map(r => r.net)), t
 WV.wme = () => zHead({ title: 'Profile', noMe: 1, hero: `<div class="zprof"><span class="zx"><b>${esc(S.me.name || 'JJ Traders')}</b>${S.me.phone ? `<small>${esc(S.me.phone)}</small>` : ''}<small>Owner · view only</small></span><span class="zme big">${esc(ini(S.me.name || 'JT'))}</span></div>` })
   + `<main class="zs"><div class="zin"><div class="zl zlift2">${zrow('data-a="wnight"', zi('moon', 'v', 'sm'), 'Night summary', dLabel(O.all.yday))}${zrow('data-a="wgo" data-v="walerts"', zi('bell', 'b', 'sm'), 'Alerts', (O.all.alerts || []).length ? (O.all.alerts || []).length + ' new' : 'Nothing new')}${zrow('data-a="wpickgo" data-v="All" data-p="wcompare"', zi('chart', 'g', 'sm'), 'All branches', 'Side by side')}</div>
     ${zsec('Branches', '', `<div class="zl">${BR.map(b => zrow(`data-a="wpickgo" data-v="${b}" data-p="wbranch"`, zbav(b, 'sm'), b, 'Today ' + inr(wTodayNet(b)), '')).join('')}</div>`)}
-    ${zsec('Account', '', `<div class="zl">${zrow('', zi('lock', 'y', 'sm'), 'PIN and password', 'The admin changes these')}${zrow('data-a="logout"', zi('out', 'r', 'sm'), 'Sign out', '', '', '', 'zred')}</div>`)}</div></main>`;
+    ${zsec('Account', '', `<div class="zl">${zrow('data-a="lswitch"', zi('user', 'b', 'sm'), 'Switch login', loginsList().length > 1 ? loginsList().length + ' logins on this device' : 'Admin, owner or branch manager')}${zrow('', zi('lock', 'y', 'sm'), 'PIN and password', 'The admin changes these')}${zrow('data-a="logout"', zi('out', 'r', 'sm'), 'Sign out', '', '', '', 'zred')}</div>`)}</div></main>`;
 WV.wsearch = () => { const q = W.q.trim().toLowerCase(), R = [];
   if (q) { BR.filter(b => b.toLowerCase().includes(q)).forEach(b => R.push([`data-a="wpickgo" data-v="${b}" data-p="wbranch"`, zbav(b, 'sm'), b, 'Branch']));
     S.staff.filter(p => p.name.toLowerCase().includes(q)).forEach(p => R.push([`data-a="wprof" data-v="${esc(p.id)}"`, zini(p.name, p.branch), esc(p.name), GN[p.g] + ' · ' + p.branch]));
