@@ -95,6 +95,49 @@ async function note(q, b, kind, title, body, by, key) {
   await q`insert into app_inbox (id, ts, branch, kind, title, body, by, key) values (${uid()}, ${stamp()}, ${b}, ${kind}, ${String(title || "").slice(0, 140)}, ${String(body || "").slice(0, 2000)}, ${by || ""}, ${key || ""})`;
 }
 const dNice = (d) => { const p = String(d || "").split("-"); return p.length === 3 ? +p[2] + " " + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+p[1] - 1] : d; };
+/* closing report credit labels -> the P&L book category that holds them (the book only knows these "Received" heads) */
+const CREDIT = { "Sitting (chair rent)": "Other income", "Tips received": "Other income", "Commission received": "Other income", "Scrap / old items sold": "Other income", "Sales outside billing": "Sales outside billing", "Cash from owner": "Cash from owner", "Other income": "Other income" };
+const bookCat = (c) => CREDIT[c] || c;
+/* same lines Google writes into the DAY BOOK, worked out here so the review opens at once */
+const BN = (v) => { const x = parseFloat(String(v == null ? "" : v).replace(/[₹,\s]/g, "")); return isNaN(x) ? 0 : x; };
+const BCATS = [["milk|tea|coffee|snack|biscuit|water|sugar|pantry", "Pantry"], ["lunch|breakfast|dinner|food|meal", "Staff food"], ["flower|pooja|camphor|agarbathi|incense", "Pooja & flowers"],
+  ["diesel|genset|petrol", "Generator fuel"], ["repair|service|plumb|electric", "Repairs & maintenance"], ["hostel|room|accommodation", "Accommodation expenses"], ["corporation|tax|licen", "Taxes & licences"],
+  ["courier|parcel|transport|auto|bus", "Travel & courier"], ["clean|phenyl|harpic|broom|tissue", "Cleaning"], ["handover|hand over|handed|sir|owner", "Given to owner"]];
+function guessCat(t, rules, cats) { const s = String(t || "").toLowerCase().trim(); if (!s) return "";
+  if (rules[s]) return rules[s]; const k = Object.keys(rules).find((x) => x && s.indexOf(x) >= 0); if (k) return rules[k];
+  const hit = BCATS.find(([re]) => new RegExp(re).test(s)); const g = hit ? hit[1] : "";
+  if (!cats.length) return g; if (cats.indexOf(g) >= 0) return g; const near = cats.find((c) => g && c.toLowerCase().indexOf(g.toLowerCase().split(" ")[0]) >= 0); return near || ""; }
+function bookLines(d, rules, cats, fix, gstS) {
+  const rep = d.rep || {}, clo = d.clo || {}, att = (d.att || {}).att || {};
+  const sn = rep.snaps && rep.snaps.cl, rws = (sn ? sn.data : rep.rows) || {}, mc = BN(sn ? sn.mcAmt : rep.mcAmt);
+  let svc = 0; Object.keys(rws).forEach((n) => svc += BN((rws[n] || {}).svc));
+  const net = String(clo.totSales || "").trim() !== "" ? BN(clo.totSales) : svc + mc, gst = BN(gstS) || 5;
+  const sumL = (a, f) => (a || []).reduce((t, r) => t + BN(r[f]), 0);
+  const den = [500, 200, 100, 50, 20, 10, 5, 2, 1].reduce((t, x) => t + x * BN((clo.den || {})[x]), 0);
+  const filled = (r) => Object.keys(r || {}).some((k) => k !== "y" && String(r[k] == null ? "" : r[k]).trim() !== "");
+  const cash = [], key = (i, t) => i + "|" + String(t || "").toLowerCase().trim(); fix = fix || {};
+  (clo.exp || []).filter(filled).forEach((r, i) => { const k2 = key("e" + i, r.t); cash.push({ k: k2, t: String(r.t || "Expense").toUpperCase(), out: BN(r.a), inn: "", cat: fix[k2] || guessCat(r.t, rules, cats), staff: "" }); });
+  (clo.acc || []).filter(filled).forEach((r, i) => { if (!BN(r.d) && !BN(r.c) && !String(r.t || "").trim()) return; const k2 = key("a" + i, r.t);
+    cash.push({ k: k2, t: String(r.t || (r.s ? "ADVANCE " + r.s : "")).toUpperCase(), out: BN(r.d) || "", inn: BN(r.c) || "", cat: fix[k2] || (r.s ? (cats.find((c) => /advance/i.test(c)) || "Salary advance") : guessCat(r.t, rules, cats)), staff: r.s || "" }); });
+  const prods = []; Object.keys(rws).forEach((n) => (Array.isArray((rws[n] || {}).prod) ? rws[n].prod : []).forEach((p) => prods.push({ item: p.n, q: BN(p.q), p: BN(p.p), staff: n, mode: p.pay === "G-Pay" ? "UPI" : p.pay || "Cash" })));
+  const atl = Object.keys(att).filter((n) => att[n] && (att[n].st === "off" || att[n].st === "lv")).map((n) => ({ staff: n, type: att[n].st === "off" ? "OFF" : "LEAVE" }));
+  const sales = Object.keys(rws).map((n) => ({ n, s: BN((rws[n] || {}).svc), bills: BN((rws[n] || {}).bills) })).filter((x) => x.s || x.bills);
+  return { bill: [Math.round(net * (1 + gst / 100)), net, sumL(clo.card, "a"), sumL(clo.gpay, "a"), den], cash, prods, att: atl, sales };
+}
+async function bookJob(tok, u, b, d, fix, replace) {
+  const fin = async (st, msg, extra) => { try { await lock(b + "|" + d, async (tx) => { const clo = (await getDay(b, d, tx)).clo || {}; clo.book = st; clo.bookMsg = msg || ""; clo._v = (clo._v || 0) + 1; await putPart(tx, b, d, "clo", clo, u.name);
+      if (st === "ok") await doneKey(tx, "book|" + b + "|" + d); else await alert(tx, b, "book", b + " " + dNice(d) + ": " + msg, "book|" + b + "|" + d);
+      if (extra) await log(tx, u, "", b, d, "P&L book", extra); }); } catch (e) {} };
+  try {
+    const [day, s] = await Promise.all([getDay(b, d), settings()]);
+    const s2 = Object.assign({}, s, { catRules: {} }); Object.keys(s.catRules || {}).forEach((k) => s2.catRules[k] = bookCat(s.catRules[k]));
+    const fx = {}; Object.keys(fix || {}).forEach((k) => fx[k] = bookCat(fix[k]));
+    let r, n = 0;
+    for (;;) { try { r = await gas("appBookWrite", [tok, b, d, day, s2, fx, replace]); break; } catch (e) { if (++n >= 3 || !/lock|timed out|busy/i.test(e.message)) throw e; await new Promise((ok) => setTimeout(ok, 4000)); } }
+    if (r && r.needReplace) return await fin("replace", "the P&L book already has entries typed for this day. Open the day and tap Replace in P&L book.");
+    await fin("ok", "", (r.missing || []).length ? "not in STAFF SALES: " + r.missing.join(", ") : "written");
+  } catch (e) { await fin("error", "could not write the P&L book (" + String(e.message || e).slice(0, 120) + "). Open the day and tap Try again."); }
+}
 async function setSetting(q, k, v) { await q`insert into app_settings (key, value) values (${k}, ${J(v)}) on conflict (key) do update set value = excluded.value`; }
 
 /* my staff that another branch marked as working there today: { name: host branch } */
@@ -742,19 +785,30 @@ const API = {
   /* admin: preview / approve (Google writes the P&L book) / send back / clear a reminder */
   async appReview(tok, b, d, act, f) {
     const u = ctrl(await who(tok)); f = f || {}; if (BR.indexOf(b) < 0) err("Pick the branch.");
-    if (act === "preview") { const [day, s] = await Promise.all([getDay(b, d), settings()]); const r = await gas("appBookPreview", [tok, b, d, day, s, f.fix || {}]); return { day, lines: r.lines, cats: r.cats }; }
-    if (act === "approve") {
-      const [day, s] = await Promise.all([getDay(b, d), settings()]);
-      const r = await gas("appBookWrite", [tok, b, d, day, s, f.fix || {}, !!f.replace]); if (r.needReplace) return r;
+    if (act === "status") return { day: await getDay(b, d) };
+    if (act === "preview") {
+      const [day, s] = await Promise.all([getDay(b, d), settings()]); let cats = Array.isArray(s.bookCats) ? s.bookCats : [];
+      const refresh = gas("appBookPreview", [tok, b, d, day, s, f.fix || {}]).then(async (r) => { if (r && Array.isArray(r.cats) && r.cats.length && JSON.stringify(r.cats) !== JSON.stringify(cats)) await setSetting(sql, "bookCats", r.cats); return r; });
+      if (!cats.length) { const r = await refresh; cats = r.cats || []; return { day, lines: r.lines, cats, credit: Object.keys(CREDIT) }; }
+      refresh.catch(() => {}); try { EdgeRuntime.waitUntil(refresh.catch(() => {})); } catch (e) {}
+      return { day, lines: bookLines(day, s.catRules || {}, cats, f.fix || {}, s.gst), cats, credit: Object.keys(CREDIT) };
+    }
+    if (act === "approve" || act === "bookwrite") {
+      /* fast: the day is approved here at once; the P&L book is written by Google in the background (it takes 10-20 s) */
+      const s = await settings(), fix = f.fix || {};
+      const rules = Object.assign({}, s.catRules || {}); Object.keys(fix).forEach((k) => { const t = k.split("|").slice(1).join("|"); if (t) rules[t] = fix[k]; });
       await lock(b + "|" + d, async (tx) => {
-        const rules = Object.assign({}, s.catRules || {}); Object.keys(f.fix || {}).forEach((k) => { const t = k.split("|").slice(1).join("|"); if (t) rules[t] = f.fix[k]; });
-        await setSetting(tx, "catRules", rules);
-        const clo = (await getDay(b, d, tx)).clo || {}; clo.status = "approved"; clo.approvedAt = istTime(); clo.note = ""; clo._v = (clo._v || 0) + 1;
-        await putPart(tx, b, d, "clo", clo, u.name); await doneKey(tx, "clo|" + b + "|" + d);
-        await note(tx, b, "ok", "Closing approved · " + dNice(d), "", u.name, "clo|" + b + "|" + d);
-        await log(tx, u, "", b, d, "approved", (r.missing || []).length ? "not in STAFF SALES: " + r.missing.join(", ") : "");
+        if (Object.keys(fix).length) await setSetting(tx, "catRules", rules);
+        const clo = (await getDay(b, d, tx)).clo || {};
+        if (act === "approve") { clo.status = "approved"; clo.approvedAt = istTime(); clo.note = ""; }
+        else if (clo.status !== "approved") err("Approve the day first.");
+        clo.book = "writing"; clo.bookMsg = ""; clo._v = (clo._v || 0) + 1;
+        await putPart(tx, b, d, "clo", clo, u.name);
+        if (act === "approve") { await doneKey(tx, "clo|" + b + "|" + d); await note(tx, b, "ok", "Closing approved · " + dNice(d), "", u.name, "clo|" + b + "|" + d); await log(tx, u, "", b, d, "approved", ""); }
       });
-      return { ok: true, missing: r.missing || [], day: await getDay(b, d) };
+      const job = bookJob(tok, u, b, d, fix, !!f.replace || act === "bookwrite");
+      try { EdgeRuntime.waitUntil(job); } catch (e) { await job; }
+      return { ok: true, bg: true, day: await getDay(b, d) };
     }
     if (act === "back" || act === "waive") {
       if (act === "back" && !String(f.note || "").trim()) err("Write what to fix.");
