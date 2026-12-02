@@ -111,7 +111,8 @@ function bookLines(d, rules, cats, fix, gstS) {
   const rep = d.rep || {}, clo = d.clo || {}, att = (d.att || {}).att || {};
   const sn = rep.snaps && rep.snaps.cl, rws = (sn ? sn.data : rep.rows) || {}, mc = BN(sn ? sn.mcAmt : rep.mcAmt);
   let svc = 0; Object.keys(rws).forEach((n) => svc += BN((rws[n] || {}).svc));
-  const net = String(clo.totSales || "").trim() !== "" ? BN(clo.totSales) : svc + mc, gst = BN(gstS) || 5;
+  /* net sales = the service sale of the closing report (+ member cards). The closing "Total sales" is the paid amount with GST, not net sales */
+  const net = Math.round((svc + mc) * 100) / 100, gst = BN(gstS) || 5;
   const sumL = (a, f) => (a || []).reduce((t, r) => t + BN(r[f]), 0);
   const den = [500, 200, 100, 50, 20, 10, 5, 2, 1].reduce((t, x) => t + x * BN((clo.den || {})[x]), 0);
   const filled = (r) => Object.keys(r || {}).some((k) => k !== "y" && String(r[k] == null ? "" : r[k]).trim() !== "");
@@ -133,7 +134,7 @@ async function bookJob(tok, u, b, d, fix, replace) {
     const s2 = Object.assign({}, s, { catRules: {} }); Object.keys(s.catRules || {}).forEach((k) => s2.catRules[k] = bookCat(s.catRules[k]));
     const fx = {}; Object.keys(fix || {}).forEach((k) => fx[k] = bookCat(fix[k]));
     let r, n = 0;
-    for (;;) { try { r = await gas("appBookWrite", [tok, b, d, day, s2, fx, replace]); break; } catch (e) { if (++n >= 3 || !/lock|timed out|busy/i.test(e.message)) throw e; await new Promise((ok) => setTimeout(ok, 4000)); } }
+    for (;;) { try { r = await gas("appBookWrite", [tok, b, d, Object.assign({}, day, { clo: Object.assign({}, day.clo || {}, { totSales: "" }) }), s2, fx, replace]); break; } catch (e) { if (++n >= 3 || !/lock|timed out|busy/i.test(e.message)) throw e; await new Promise((ok) => setTimeout(ok, 4000)); } }
     if (r && r.needReplace) return await fin("replace", "the P&L book already has entries typed for this day. Open the day and tap Replace in P&L book.");
     await fin("ok", "", (r.missing || []).length ? "not in STAFF SALES: " + r.missing.join(", ") : "written");
   } catch (e) { await fin("error", "could not write the P&L book (" + String(e.message || e).slice(0, 120) + "). Open the day and tap Try again."); }
