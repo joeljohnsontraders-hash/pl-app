@@ -57,7 +57,7 @@ html:has(#gti:not(.out))::-webkit-scrollbar{display:none}
 </style>
 <meta name="theme-color" content="#0E0C2B">
 <meta name="apple-mobile-web-app-title" content="P&amp;L">
-<script>if(location.pathname.indexOf("/c")===0)location.replace("/");</script>
+<script>if(location.pathname.indexOf("/c")===0&&!/[?&]emb=1/.test(location.search))location.replace("/");</script>
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/icon-96.png">
 <link rel="apple-touch-icon" href="/icon-180.png">
