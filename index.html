@@ -515,6 +515,14 @@ html:has(.ow){background:#07090C;color-scheme:dark}
 .zpfi{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none;display:grid;place-items:center;font-size:28px;font-weight:700}
 .zpf b{display:block;font-size:19px;font-weight:700;letter-spacing:-.01em}
 .zpf small{display:block;color:var(--mu);font-size:13px;margin-top:3px}
+.zk3>button{min-width:0;text-align:left;padding:0;background:none;color:inherit;font:inherit}
+.zk3>button small{display:block;font-size:12px;font-weight:600;color:var(--mu)}
+.zfoot{color:var(--mu);font-size:12px;text-align:center;margin:18px 0 4px}
+.zr.zcat{width:100%;text-align:left}
+.zr.zcat .zchv{margin-left:6px;transition:transform .2s;color:var(--mu)}
+.zr.zcat.op .zchv{transform:rotate(180deg)}
+.zsub{background:rgba(255,255,255,.025);border-top:1px solid var(--ln)}
+.zsub .zr{padding-left:28px}
 body:has(.ow){background:#07090C}
 .dvst{display:inline-flex;align-items:center;gap:6px;font-weight:700}.dvst i{width:8px;height:8px;border-radius:50%;background:#A7B2C0;display:inline-block}.dvst.on{color:#1E9E63}.dvst.on i{background:#1E9E63;box-shadow:0 0 0 3px rgba(30,158,99,.18)}.dvvis{max-height:60vh;overflow:auto}.dvb{display:flex;gap:8px;flex-shrink:0;justify-content:flex-end}@media (max-width:700px){.dvr{flex-wrap:wrap}.dvb{width:100%;justify-content:flex-start;padding-left:46px}}.dvr .nm small{white-space:normal}#devwait{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;padding:24px;background:radial-gradient(900px 500px at 85% 0%,rgba(37,184,119,.28),transparent 60%),#0A1A2B;color:#fff;overflow:auto}#devwait .dwc{width:min(420px,100%);display:grid;gap:12px;text-align:left}#devwait h1{font-size:26px;font-weight:800;margin:6px 0 0}#devwait p{color:#A9B9CA;font-size:15px;line-height:1.5;margin:0 0 8px}
 
@@ -2982,7 +2990,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 31;
+const APP_VER = 32;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -3953,7 +3961,7 @@ function renderOffice() {
   const app = document.getElementById('app');
   if (!O.all) { app.innerHTML = `<div class="login"><div class="lcard"><img class="lgo big" src="${LOGO}" alt="Green Trends"><div class="spin"></div></div></div>`; return; }
   if (oRole() === 'owner') { renderOwner(); return; }
-  const role = oRole(), nav = ONAV[role]; if (!nav.some(n => n[0] === S.page) && S.page !== 'rday') S.page = nav[0][0];
+  const role = oRole(), nav = ONAV[role]; if (!nav.some(n => n[0] === S.page) && !(['rday', 'live'].includes(S.page) && role === 'controller')) S.page = nav[0][0];
   const still = lastPage === 'o' + S.page || SEEN.has('o' + S.page); lastPage = 'o' + S.page; SEEN.add('o' + S.page); if (!EMBED) ls('gt_page', S.page);
   const y = window.scrollY, V = OVIEWS[S.page](), al = (O.all.alerts || []).length;
   const mob = nav.slice(0, 4), rest = nav.slice(4);
@@ -4018,7 +4026,16 @@ OVIEWS.osales = () => { const days = agg(), mx = Math.max(1, ...days.map(x => x.
   return { eb: monthName(O.all.today) + ' ' + O.all.today.slice(0, 4), title: 'Sales', sub: O.ob === 'All' ? 'All branches' : O.ob, hx: segBar('ob', true) + `<div class="glass" style="margin-top:14px"><div class="gl"><small>Services</small><b>${lk(sum(days.map(x => x.net)))}</b></div><div class="gl"><small>Retail</small><b>${lk(sum(days.map(x => x.prod)))}</b></div><div class="gl"><small>Per day</small><b>${days.length ? lk(sum(days.map(x => x.net)) / days.length) : '–'}</b></div></div>`,
     body: `<section class="card"><div class="ch"><div class="ct"><span class="ib g">${ic('sales')}</span>Trend</div></div>${areaChart(days.map(x => x.net), days.map(x => dnum(x.d) + ' ' + monthName(x.d).slice(0, 3)))}</section><section class="card"><div class="ch"><div class="ct"><span class="ib g">${ic('sales')}</span>Day by day</div></div>${days.slice().reverse().map(x => `<div style="padding:10px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;font-weight:800"><span>${dLabel(x.d)}</span><span class="num">${inr(x.net)} <span class="cs">· ${x.bills} bills${x.prod ? ' · retail ' + inr(x.prod) : ''}</span></span></div><div class="bar"><i style="width:${Math.round(x.net / mx * 100)}%"></i></div></div>`).join('') || '<div class="empty">No closed days yet.</div>'}</section>` }; };
 /* ---------- P&L (from the branch P&L books) ---------- */
-async function loadPL(b) { if (O.pl[b] && O.pl[b] !== 'loading') return; O.pl[b] = 'loading'; try { const d = await call('bookData', S.tok, BR.indexOf(b)); O.pl[b] = d && d.pl ? d : { pl: [] }; } catch (e) { O.pl[b] = { err: e instanceof NetErr ? 'No internet' : e.message }; } if (S.page === 'pl') render(); }
+/* the P&L book of a branch (Google): the statement, day-by-day profit and the categorised cash lines. Kept on the device so it opens at once */
+const PLRE = ['pl', 'wpl', 'wbranch', 'whome', 'wexp', 'wcompare'];
+async function loadPL(b, force) { const c = O.pl[b]; if (c === 'loading' || (c && !c.err && force !== true && Date.now() - (c.at || 0) < 300000)) return;
+  if (!c) { try { const k = JSON.parse(ls('gt_pl_' + b) || 'null'); if (k && k.pl) { O.pl[b] = k; if (Date.now() - (k.at || 0) < 300000) return; } } catch (e) {} }
+  const had = O.pl[b] && O.pl[b].pl; if (!had) O.pl[b] = 'loading';
+  try { let d = await call('getBook', S.tok, BR.indexOf(b)); if (typeof d === 'string') d = JSON.parse(d);
+    O.pl[b] = { pl: d.pl || [], calc: d.calc || {}, daily: (d.daily || []).map(x => ({ d: x.d, done: x.done, sales: x.sales, sal: x.sal, profit: x.profit, run: x.run, cashdiff: x.cashdiff })), foot: d.dailyFoot || [], flags: d.flags || {}, month: d.month || '', cash: (d.cash || []).map(x => ({ d: x.d, t: x.t, out: x.out, inn: x.inn, cat: x.cat, staff: x.staff })), at: Date.now() };
+    try { ls('gt_pl_' + b, JSON.stringify(O.pl[b])); } catch (e) {} }
+  catch (e) { if (!had) O.pl[b] = { err: e instanceof NetErr ? 'No internet' : e.message }; }
+  if (PLRE.includes(S.page) && !document.querySelector('.ov')) render(); }
 OVIEWS.pl = () => {
   const list = obr(); list.forEach(loadPL); const ready = list.every(b => O.pl[b] && O.pl[b] !== 'loading');
   const lines = {}, order = []; if (ready) list.forEach(b => (O.pl[b].pl || []).forEach(([n, v]) => { if (!(n in lines)) { lines[n] = null; order.push(n); } if (v !== null) lines[n] = (lines[n] || 0) + v; }));
@@ -4550,7 +4567,8 @@ function loginsKeep() { if (!S.tok || !S.me || S.asBranch || (window.O && O.mirr
   if (i >= 0 && L[i].role === me.role && L[i].name === me.name && L[i].branch === me.branch) return;
   const M = L.filter((x, j) => j !== i && !(me.id && x.id === me.id && x.role === me.role)); M.unshift(me); loginsSave(M); }
 function loginsDrop(tok) { if (tok) loginsSave(loginsList().filter(x => x.tok !== tok)); }
-function loginsHTML() { const L = loginsList(); if (!L.length || !L.some(x => x.role === 'controller')) return '';
+/* the sign-in page stays plain: switching lives inside the apps */
+function loginsHTML() { return ''; const L = loginsList(); if (!L.length || !L.some(x => x.role === 'controller')) return '';
   return `<div class="lsv"><small>Continue as</small>${L.map((x, i) => `<button class="lsb" data-a="lgo" data-v="${i}"><span class="wav">${esc(ini(x.name || 'U'))}</span><span><b>${esc(loginName(x))}</b><small>${esc(x.name || '')}</small></span></button>`).join('')}</div><p style="margin-top:14px">or sign in with another login</p>`; }
 /* a private (incognito) tab forgets everything when it is closed */
 let privQ = null; try { navigator.storage.estimate().then(q => { privQ = Math.round((q.quota || 0) / 1048576); if (!S.tok && privQ && privQ < 400) render(); }).catch(() => {}); } catch (e) {}
@@ -4562,7 +4580,7 @@ document.addEventListener('click', async e => { const el = e.target.closest && e
   if (!canSwitch()) { toast('Only the admin can switch logins.'); return; }
   if (a === 'lswitch') { loginsKeep(); const L = loginsList();
     openSheet(`<h3>Switch login</h3><div class="sub">Each login stays signed in on this device</div><div class="lsv dk">${L.map((x, i) => `<button class="lsb ${x.tok === S.tok ? 'on' : ''}" data-a="lgo" data-v="${i}"><span class="wav">${esc(ini(x.name || 'U'))}</span><span><b>${esc(loginName(x))}</b><small>${x.tok === S.tok ? 'Open now' : esc(x.name || '')}</small></span></button>`).join('')}
-      <button class="lsb add" data-a="ladd"><span class="wav">+</span><span><b>Add another login</b><small>Sign in once as admin, owner or a branch manager</small></span></button></div><div class="sha"><button class="btn gh" data-a="close">Close</button></div>`); return; }
+</div><p class="cs" style="margin:10px 2px 0">Add more logins from the admin app: Setup → Switch login.</p><div class="sha"><button class="btn gh" data-a="close">Close</button></div>`); return; }
   if (a === 'lgo') { const x = loginsList()[+el.dataset.v]; if (!x) return; if (x.tok === S.tok) { closeSheet(); return; } loginSwitchTo(x.tok); return; }
   if (a === 'ladd') { loginsKeep(); loginSwitchTo(''); } }, true);
 
@@ -4699,7 +4717,7 @@ WV.wbranch = () => { const b = W.wb, td = O.all.today, sn = zSnaps(b, td), lk2 =
   return zHead({ sw: 1, lift: 1, hero: zHero(lk2 ? 'Today so far · ' + zSl(SLOTS.findIndex(s => s[0] === lk2)) + ' report' : 'Today so far', inr(c ? c.net : 0)) + steps })
     + `<main class="zs"><div class="zin"><div class="zlift zl4">${zk4([['Bills', c ? fmt(c.G.bills) : '–'], ['ABV', c && c.G.bills ? inr(c.G.svc / c.G.bills) : '–'], ['Target', c && c.G.tgt ? wpct(c.G.svc, c.G.tgt) + '%' : '–'], ['Staff in', inN || '–']])}</div>
     <div class="zgrid zsec">${ZACT.map(([p, i, t, l]) => `<button data-a="wgo" data-v="${p}">${zi(i, t)}<span>${l}</span></button>`).join('')}</div>
-    ${zsec(wMon(), zmore('data-a="wgo" data-v="wsales"', 'Sales'), `<div class="zbox"><div class="zk3"><div><small>Sales</small><b>${lk(month)}</b></div><div><small>Expenses</small><b>${lk(sum(days.map(x => x.exp)))}</b></div><div><small>Profit</small><b class="${pl.profit < 0 ? 'zneg' : 'zpos'}">${pl.profit === null ? (pl.ready ? '–' : '…') : lk(pl.profit)}</b></div></div>${wArea(days.map(x => x.net + x.prod), days.length ? [dLabel(days[0].d).slice(5), dLabel(days[days.length - 1].d).slice(5)] : [], undefined, 150)}</div>`)}
+    ${zsec(wMon(), zmore('data-a="wgo" data-v="wsales"', 'Sales'), `<div class="zbox"><div class="zk3"><div><small>Sales</small><b>${lk(month)}</b></div><div><small>Expenses</small><b>${lk(sum(days.map(x => x.exp)))}</b></div><button data-a="wgo" data-v="wpl"><small>${pl.full ? 'Profit so far' : 'Profit before salary'}</small><b class="${(pl.profit || 0) < 0 ? 'zneg' : 'zpos'}">${pl.none ? (pl.ready ? '–' : '…') : (pl.profit < 0 ? '−' : '') + lk(Math.abs(pl.profit))}</b></button></div>${wArea(days.map(x => x.net + x.prod), days.length ? [dLabel(days[0].d).slice(5), dLabel(days[days.length - 1].d).slice(5)] : [], undefined, 150)}</div>`)}
     ${zsec('Top staff this month', zmore('data-a="wgo" data-v="wstaff"', 'All staff'), brd.length ? `<div class="zppl">${brd.map(x => `<button data-a="wprof" data-v="${esc(x.id)}">${zini(x.n, b)}<b>${esc(x.n.split(' ')[0])}</b><small>${zk(x.svc)}</small></button>`).join('')}</div>` : zempty('No sales yet this month.'))}
     ${al.length ? zsec('Alerts', zmore('data-a="wgo" data-v="walerts"', 'All'), `<div class="zl">${al.map(a => zrow('', zi('info', 'b'), esc(a.text), esc(a.ts), '', '', 'w')).join('')}</div>`) : ''}</div></main>`; };
 /* ---------- all branches side by side ---------- */
@@ -4710,7 +4728,9 @@ WV.wcompare = () => { W.wb = 'All'; const td = O.all.today, tot = sum(BR.map(wTo
     ${zsec(wMon(), '', `<div class="zbox">${zhbars(mm.map(x => ({ t: x.b, v: x.v, c: zth(x.b)[0], s: lk(x.v) })))}</div>`)}
     ${zsec('Look across branches', '', `<div class="zgrid">${ZACT.filter(x => !['wrep', 'wclosing', 'walerts'].includes(x[0])).map(([p, i, t, l]) => `<button data-a="wgo" data-v="${p}">${zi(i, t)}<span>${l}</span></button>`).join('')}</div>`)}</div></main>`; };
 /* ---------- reports: the five report times, shown short; the full sheet opens on tap ---------- */
-function zDayPick(b, d, act) { const md = monthDays().filter(x => x <= O.all.today && x >= O.all.today.slice(0, 7) + '-01').reverse(), opts = [O.all.today, O.all.yday].concat(md.filter(x => x !== O.all.today && x !== O.all.yday));
+/* the last 60 days, so last month's reports are always one tap away */
+const wLastDays = (n = 60) => Array.from({ length: n }, (_, i) => addDays(O.all.today, -i));
+function zDayPick(b, d, act) { const md = wLastDays(), opts = [O.all.today, O.all.yday].concat(md.filter(x => x !== O.all.today && x !== O.all.yday));
   return `<div class="zdp">${zseg([[O.all.today, 'Today'], [O.all.yday, 'Yesterday']], d, act)}<label class="zmon ${d !== O.all.today && d !== O.all.yday ? 'on' : ''}">${ic('cal', 15)}<span>${d !== O.all.today && d !== O.all.yday ? dLabel(d).slice(5) : 'Other day'}</span><select data-wday="${act}" aria-label="Day">${[...new Set(opts)].map(x => `<option value="${x}" ${x === d ? 'selected' : ''}>${dLabel(x)}</option>`).join('')}</select>${ic('chd', 14)}</label></div>`; }
 WV.wrep = () => { const b = W.wb, d = W.rd || O.all.today; wLoadDay(b, d); const busy = W.day[b + '|' + d] === 'loading', sn = zSnaps(b, d), keys = SLOTS.map(s => s[0]).filter(id => sn[id]);
   if (!keys.includes(W.rs)) W.rs = keys[keys.length - 1] || null; const id = W.rs, x = id ? sn[id] : null, c = x ? snapCalc(x) : null, i0 = SLOTS.findIndex(s => s[0] === id);
@@ -4735,8 +4755,8 @@ WV.wclosing = () => { const b = W.cb = W.wb, closed = mon(b).filter(x => x.statu
   const L = (a, f) => sum((a || []).map(r => num(r[f]))), exp = L(clo.exp, 'a'), gp = L(clo.gpay, 'a'), cd = L(clo.card, 'a'), den = DENOM.reduce((t, x) => t + x * num((clo.den || {})[x]), 0), bal = ms.bal, ex = ms.ex;
   const stp = { approved: ['Approved', 'g'], sent: ['Sent', 'b'], back: ['Sent back', 'r'], changed: ['Changed', 'y'], open: ['Not sent yet', 'n'] }[clo.status || 'open'] || ['–', 'n'];
   const li = rows => `<div class="zl">${rows.map(([t, v, cls]) => `<div class="zr zrs ${cls || ''}"><span class="zx"><b>${t}</b></span><span class="zv">${v}</span></div>`).join('')}</div>`;
-  const opts = (closed.includes(d) ? closed : [d].concat(closed)).slice(0, 40);
-  const pick = `<div class="zdp"><div class="zchips zdark">${opts.slice(0, 2).concat(opts.slice(2).includes(d) ? [d] : []).map(x => `<button class="zchip ${x === d ? 'on' : ''}" data-a="wcd" data-v="${x}">${x === O.all.yday ? 'Yesterday' : x === O.all.today ? 'Today' : dLabel(x)}</button>`).join('')}</div>${opts.length > 2 ? `<label class="zmon">${ic('cal', 15)}<span>Other day</span><select data-wcd="1" aria-label="Day">${opts.map(x => `<option value="${x}" ${x === d ? 'selected' : ''}>${dLabel(x)}</option>`).join('')}</select>${ic('chd', 14)}</label>` : ''}</div>`;
+  const opts = [...new Set([d].concat(closed, wLastDays().slice(1)))].sort().reverse();
+  const pick = `<div class="zdp"><div class="zchips zdark">${opts.slice(0, 2).map(x => `<button class="zchip ${x === d ? 'on' : ''}" data-a="wcd" data-v="${x}">${x === O.all.yday ? 'Yesterday' : x === O.all.today ? 'Today' : dLabel(x)}</button>`).join('')}</div>${opts.length > 2 ? `<label class="zmon ${opts.slice(0, 2).includes(d) ? '' : 'on'}">${ic('cal', 15)}<span>${opts.slice(0, 2).includes(d) ? 'Other day' : dLabel(d).slice(5)}</span><select data-wcd="1" aria-label="Day">${opts.map(x => `<option value="${x}" ${x === d ? 'selected' : ''}>${dLabel(x)}</option>`).join('')}</select>${ic('chd', 14)}</label>` : ''}</div>`;
   let body;
   if (W.day[b + '|' + d] === 'loading') body = zspin();
   else if (day.err) body = zempty(esc(day.err));
@@ -4766,27 +4786,61 @@ WV.wsales = () => { const days = wAll(), net = sum(days.map(x => x.net)), prod =
     ${zsec('Average by weekday', '', `<div class="zbox">${wBars(wk)}</div>`)}
     ${zsec('Days', '', days.length ? `<div class="zl">${days.slice().reverse().map(x => zrow('', `<span class="zdate"><b>${dnum(x.d)}</b><small>${DOW[dowOf(x.d)].slice(0, 3)}</small></span>`, inr(x.net + x.prod), `${x.bills} bills · ABV ${x.bills ? inr(x.net / x.bills) : '–'}${x.prod ? ' · product ' + inr(x.prod) : ''}`, `<small class="zsm">${stp(x)}</small>`)).join('')}</div>` : zempty('No closed days yet this month.'))}</div></main>`; };
 /* ---------- P&L (from the branch P&L books) ---------- */
-function wPL(list) { list = list || wbr(); list.forEach(loadPL); const ready = list.every(b => O.pl[b] && O.pl[b] !== 'loading'); if (!ready) return { ready: false, sales: null, profit: null, costs: null, order: [], lines: {}, per: {}, errs: [] };
-  const lines = {}, order = [], per = {}; list.forEach(b => { per[b] = {}; (O.pl[b].pl || []).forEach(([n, v]) => { if (!(n in lines)) { lines[n] = null; order.push(n); } if (v !== null) { lines[n] = (lines[n] || 0) + v; per[b][n] = v; } }); });
-  const find = re => { const n = order.find(x => re.test(x)); return n ? lines[n] : null; }, sales = find(/total (sales|income)|^sales$/i), profit = find(/net profit|^profit/i);
-  return { ready, lines, order, per, sales, profit, costs: sales !== null && profit !== null ? sales - profit : find(/total (cost|expense)/i), errs: list.filter(b => O.pl[b] && O.pl[b].err) }; }
-WV.wpl = () => { const P = wPL(), big = n => /total|profit|loss/i.test(n), prof = n => /profit|loss/i.test(n), col = zth(W.wb)[0];
-  const pf = (b, re) => { const L = (O.pl[b] && O.pl[b].pl) || []; const r = L.find(([n]) => re.test(n)); return r ? r[1] : null; };
-  return zHead({ title: 'P&L', sw: 'all', hero: zHero('Profit · ' + wMon(), P.profit === null ? (P.ready ? '–' : '…') : `<span class="${P.profit < 0 ? 'zneg2' : ''}">${P.profit < 0 ? '−' : ''}${lk(Math.abs(P.profit))}</span>`, [`Sales ${P.sales === null ? '–' : lk(P.sales)}`, `Costs ${P.costs === null ? '–' : lk(P.costs)}`, `Margin ${P.sales && P.profit !== null ? wpct(P.profit, P.sales) + '%' : '–'}`]) })
-    + `<main class="zs"><div class="zin">${!P.ready ? zspin() : `${P.errs.length ? `<div class="note n-warn">${P.errs.map(b => b + ': ' + esc(O.pl[b].err)).join('<br>')}</div>` : ''}
-    ${P.sales ? `<div class="zbox zdnw zlift2">${wDonut([{ v: Math.max(0, P.profit || 0), c: col }, { v: Math.max(0, P.sales - (P.profit || 0)), c: 'rgba(255,255,255,.12)' }], wpct(P.profit, P.sales) + '%', 'margin')}<div class="zlgd"><div><span><i style="background:${col}"></i>Profit</span><b class="${P.profit < 0 ? 'zneg' : ''}">${inr(P.profit)}</b></div><div><span><i style="background:rgba(255,255,255,.3)"></i>Costs</span><b>${inr(P.costs)}</b></div></div></div>` : ''}
-    ${W.wb === 'All' ? zsec('Profit by branch', '', `<div class="zbox">${zhbars(BR.map(b => { const v = pf(b, /net profit|^profit/i); return { t: b, v: v || 0, c: (v || 0) < 0 ? '#D64545' : zth(b)[0], s: v === null ? '–' : (v < 0 ? '−' : '') + lk(Math.abs(v)) }; }))}</div>`) : ''}
-    ${zsec('Statement', '', P.order.length ? `<div class="zl">${P.order.map(n => `<div class="zr zrs ${big(n) ? 'zsum' : ''}"><span class="zx"><b>${esc(n)}</b></span><span class="zv ${prof(n) && P.lines[n] !== null ? (P.lines[n] < 0 ? 'zneg' : 'zpos') : ''}">${P.lines[n] === null ? '' : inr(P.lines[n])}</span></div>`).join('')}</div>` : zempty('The P&L books have no figures yet.'))}`}</div></main>`; };
+/* P&L from each branch's book. Salary and fixed costs (rent, owner bills) show only when the admin allows it */
+const PL_FIX = /^(salaries|incentives \(salary\)|overtime|less: staff lent|shop rent|electricity|accommodation rent|accommodation electricity|depreciation|staff lunch \(owner\))/i;
+const PL_HEAD = /^[A-Z &/()'-]+$/;
+const plFixK = k => { const [sec, n] = k.split('|'); return !/cash short/i.test(n) && (PL_FIX.test(n) || /^YOUR OWN HEADS/.test(sec)); };
+function wPL(list) { list = list || wbr(); list.forEach(b => loadPL(b)); const got = list.filter(b => O.pl[b] && O.pl[b] !== 'loading' && !O.pl[b].err), errs = list.filter(b => O.pl[b] && O.pl[b].err);
+  const ready = list.every(b => O.pl[b] && O.pl[b] !== 'loading'); if (!got.length) return { ready, none: true, errs };
+  const full = got.every(b => (O.pl[b].flags || {}).viewFull), val = (b, re) => { const r = (O.pl[b].pl || []).find(([n]) => re.test(n)); return r && r[1] !== null ? +r[1] : 0; };
+  const lines = {}, order = []; got.forEach(b => { let sec = ''; (O.pl[b].pl || []).forEach(([n, v]) => { if (v === null) { sec = n; return; } if (PL_HEAD.test(n) || /^total |net margin/i.test(n)) return; const k = sec + '|' + n; if (!(k in lines)) { lines[k] = 0; order.push(k); } lines[k] += +v || 0; }); });
+  const sales = sum(got.map(b => val(b, /^NET SALES$/))), cos = sum(got.map(b => val(b, /^GROSS PROFIT$/))), costOfSales = sales - cos;
+  const fixed = order.filter(plFixK).reduce((t, k) => t + lines[k], 0);
+  const opex = sum(got.map(b => val(b, /^TOTAL EXPENSES$/))) + sum(got.map(b => val(b, /^Depreciation$/))), dayCost = costOfSales + opex - fixed, before = sales - dayCost;
+  const dl = got.map(b => (O.pl[b].daily || []).filter(x => x.done)), soFar = sum(dl.map(L => L.length ? +L[L.length - 1].run || 0 : 0)), salSoFar = -sum(dl.map(L => sum(L.map(x => +x.sal || 0))));
+  const pace = sum(got.map(b => +(O.pl[b].calc || {})['Profit at this pace'] || 0)), salesPace = sum(got.map(b => +(O.pl[b].calc || {})['Net sales at this pace'] || 0));
+  return { ready, errs, full, lines, order, sales, dayCost, before, fixed, soFar, salSoFar, pace, salesPace, profit: full ? soFar : before, month: (O.pl[got[0]] || {}).month || '' }; }
+WV.wpl = () => { const P = wPL(), col = zth(W.wb)[0], neg = v => v < 0 ? 'zneg' : 'zpos', sg = v => (v < 0 ? '−' : '') + inr(Math.abs(v));
+  if (P.none) return zHead({ title: 'P&L', sw: 'all', hero: zHero('Profit', P.ready ? '–' : '…', []) }) + `<main class="zs"><div class="zin">${P.ready ? zempty(P.errs.length ? P.errs.map(b => b + ': ' + esc(O.pl[b].err)).join('<br>') : 'The P&L book has no figures yet.') : zspin()}</div></main>`;
+  const sec = re => P.order.filter(k => re.test(k.split('|')[0]) && Math.round(P.lines[k]) !== 0 && (P.full || !plFixK(k)));
+  const rows = ks => ks.map(k => `<div class="zr zrs"><span class="zx"><b>${esc(k.split('|')[1].replace(/^Billing sales \(net\)$/, 'Services (billing)').replace(/^Products sold$/, 'Products & other sales'))}</b></span><span class="zv">${inr(P.lines[k])}</span></div>`).join('');
+  const tot = (t, v, c) => `<div class="zr zrs zsum"><span class="zx"><b>${t}</b></span><span class="zv ${c || ''}">${sg(v)}</span></div>`;
+  const costK = P.order.filter(k => !/^SALES/.test(k.split('|')[0]) && Math.round(P.lines[k]) !== 0 && !plFixK(k)), fixK = P.full ? P.order.filter(k => plFixK(k) && Math.round(P.lines[k]) !== 0) : [];
+  return zHead({ title: 'P&L', sw: 'all', hero: zHero((P.full ? 'Profit so far · ' : 'Profit before salary & fixed · ') + (P.month || wMon()), `<span class="${P.profit < 0 ? 'zneg2' : ''}">${P.profit < 0 ? '−' : ''}${lk(Math.abs(P.profit))}</span>`, [`Sales ${lk(P.sales)}`, `Day-to-day ${lk(P.dayCost)}`, P.full ? `Salary so far ${lk(P.salSoFar)}` : `Margin ${P.sales ? wpct(P.before, P.sales) + '%' : '–'}`]) })
+    + `<main class="zs"><div class="zin">${P.errs.length ? `<div class="note n-warn">${P.errs.map(b => b + ': ' + esc(O.pl[b].err)).join('<br>')}</div>` : ''}
+    ${P.sales ? `<div class="zbox zdnw zlift2">${wDonut([{ v: Math.max(0, P.before), c: col }, { v: Math.max(0, P.dayCost), c: 'rgba(255,255,255,.14)' }], wpct(P.before, P.sales) + '%', 'kept')}<div class="zlgd"><div><span><i style="background:${col}"></i>Before salary</span><b class="${neg(P.before)}">${sg(P.before)}</b></div><div><span><i style="background:rgba(255,255,255,.3)"></i>Day-to-day</span><b>${inr(P.dayCost)}</b></div>${P.full ? `<div><span><i style="background:#8FA3BF"></i>Salary so far</span><b>${inr(P.salSoFar)}</b></div>` : ''}</div></div>` : ''}
+    ${W.wb === 'All' ? zsec('By branch', '', `<div class="zbox">${zhbars(BR.map(b => { const Q = O.pl[b] && O.pl[b].pl ? wPL([b]) : null, v = Q && !Q.none ? Q.profit : 0; return { t: b, v: Math.abs(v), c: v < 0 ? '#D64545' : zth(b)[0], s: Q && !Q.none ? sg(v) : '–' }; }))}</div>`) : ''}
+    ${zsec('Sales', '', `<div class="zl">${rows(sec(/^SALES/))}${tot('Net sales', P.sales)}</div>`)}
+    ${zsec('Day-to-day costs', '', `<div class="zl">${rows(costK) || '<div class="zr zrs"><span class="zx"><small>Nothing yet</small></span></div>'}${tot('Profit before salary & fixed', P.before, neg(P.before))}</div>`)}
+    ${P.full ? zsec('Salary & fixed costs', '<span class="zcnt">full month</span>', `<div class="zl">${rows(fixK)}${tot('Salary counted so far (day by day)', -P.salSoFar)}${tot('Profit so far', P.soFar, neg(P.soFar))}</div>`) : ''}
+    ${P.salesPace ? zsec('If the month goes like this', '', `<div class="zbox">${zk4([['Sales', lk(P.salesPace)], ['Profit', (P.pace < 0 ? '−' : '') + lk(Math.abs(P.pace)), P.pace < 0 ? 'zneg' : '']])}</div>`) : ''}
+    <p class="zfoot">From the P&L book · approved days only</p></div></main>`; };
 /* ---------- expenses ---------- */
 const WCOL = ['#D6B36A', '#5B8CFF', '#34C28A', '#E8834E', '#9B7BFF', '#2CC4D4', '#E0566A', '#A3B86C', '#7F8A9C', '#F2A93B'];
-function wCat(t) { const r = S.settings.catRules || {}, s = String(t || '').toLowerCase().trim(); if (r[s]) return r[s]; const k2 = Object.keys(r).find(x => x && s.includes(String(x).toLowerCase())); return k2 ? r[k2] : (s ? s.replace(/^\w/, c => c.toUpperCase()) : 'Other'); }
-WV.wexp = () => { const L = []; wbr().forEach(b => mon(b).forEach(x => (x.expL || []).forEach(e => L.push({ b, d: x.date, t: e.t, a: e.a, c: wCat(e.t) })))); const tot = sum(L.map(x => x.a)), by = {};
-  L.forEach(x => { by[x.c] = (by[x.c] || 0) + x.a; }); const cats = Object.entries(by).sort((a, b) => b[1] - a[1]), top = cats.slice(0, 8), rest = sum(cats.slice(8).map(x => x[1])); if (rest) top.push(['Other', rest]);
-  return zHead({ title: 'Expenses', sw: 'all', month: 1, hero: zHero('Day-to-day · ' + wMon(), inr(tot), [L.length + ' entries', new Set(L.map(x => x.b + x.d)).size + ' days']) })
-    + `<main class="zs"><div class="zin">
-    ${zsec('By category', '', top.length ? `<div class="zbox"><div class="zdnw">${wDonut(top.map(([n, v], i) => ({ v, c: WCOL[i % 10] })), zk(tot), 'total')}</div><div class="zl zflat">${top.map(([n, v], i) => `<div class="zr zrs"><span class="zx"><b><i class="zsw" style="background:${WCOL[i % 10]}"></i>${esc(n)}</b></span><span class="zv">${inr(v)}<small>${wpct(v, tot)}%</small></span></div>`).join('')}</div></div>` : zempty('No expenses yet.'))}
-    ${W.wb === 'All' ? zsec('By branch', '', `<div class="zbox">${zhbars(BR.map(b => ({ t: b, v: sum(L.filter(x => x.b === b).map(x => x.a)), c: zth(b)[0] })))}</div>`) : ''}
-    ${zsec('Biggest single', '', L.length ? `<div class="zl">${L.slice().sort((a, b) => b.a - a.a).slice(0, 10).map(x => zrow(`data-a="wclo" data-b="${x.b}" data-d="${x.d}"`, zi('receipt', 'y', 'sm'), esc(x.t), dLabel(x.d) + ' · ' + esc(x.c) + (W.wb === 'All' ? ' · ' + x.b : ''), inr(x.a))).join('')}</div>` : zempty('No expenses yet.'))}</div></main>`; };
+/* each line gets the category the admin gave it when approving (kept by its words), else a good guess */
+const WGIN = [[/sitting|chair/, 'Sitting (chair rent)'], [/\btips?\b/, 'Tips received'], [/owner|sir/, 'Cash from owner'], [/scrap|old/, 'Scrap / old items sold']];
+const WGUESS = [[/\btips?\b/, 'Tips to staff'], [/handover|hand over|handed|\bsir\b|owner/, 'Given to owner'], [/milk|tea|coffee|snack|biscuit|water|sugar|pantry/, 'Pantry'], [/lunch|breakfast|dinner|food|meal|biryani/, 'Staff food'],
+  [/flower|pooja|camphor|agarbathi|incense|garland/, 'Pooja & flowers'], [/diesel|genset|generator|petrol|fuel/, 'Fuel & generator'], [/repair|service|plumb|electric|carpenter/, 'Repairs & maintenance'], [/hostel|room|accommodation/, 'Accommodation expenses'],
+  [/clean|phenyl|harpic|broom|tissue|laundry|wash/, 'Housekeeping & laundry'], [/courier|parcel|transport|auto|bus|travel/, 'Transport'], [/xerox|print|stationery|pen|bill book/, 'Stationery & printing'], [/recharge|internet|wifi|phone/, 'Phone & internet'], [/bank|deposit/, 'Bank deposit']];
+const WNOTCOST = ['Given to owner', 'Bank deposit', 'Staff advance', 'Salary paid', 'Savings / RD', 'Loan repayment', 'Tips to staff'];
+function wCat(t, credit) { const r = S.settings.catRules || {}, s = String(t || '').toLowerCase().trim(); if (r[s]) return r[s]; const k2 = Object.keys(r).find(x => x && x.length > 2 && s.includes(String(x).toLowerCase())); if (k2) return r[k2];
+  const g = (credit ? WGIN : WGUESS).find(([re]) => re.test(s)); return g ? g[1] : credit ? 'Other income' : 'Other expenses'; }
+function wMoney() { const out = [], inn = [], aside = []; wbr().forEach(b => mon(b).forEach(x => {
+    (x.expL || []).forEach(e => { const c = wCat(e.t); (WNOTCOST.includes(c) ? aside : out).push({ b, d: x.date, t: e.t, a: e.a, c, st: x.status }); });
+    (x.accL || []).forEach(e => { if (e.c) inn.push({ b, d: x.date, t: e.t || 'Money in', a: e.c, c: wCat(e.t, true), st: x.status }); if (e.d) { const c = e.s ? 'Staff advance' : wCat(e.t); (WNOTCOST.includes(c) ? aside : out).push({ b, d: x.date, t: e.t || (e.s ? 'Advance · ' + e.s : 'Money out'), a: e.d, c, st: x.status }); } }); }));
+  return { out, inn, aside }; }
+WV.wexp = () => { const M = wMoney(), tab = W.ext || 'out', L = M[tab], tot = sum(L.map(x => x.a)), by = {};
+  L.forEach(x => { (by[x.c] = by[x.c] || { v: 0, n: 0, items: [] }); by[x.c].v += x.a; by[x.c].n++; by[x.c].items.push(x); }); const cats = Object.entries(by).sort((a, b) => b[1].v - a[1].v);
+  const days = {}; L.forEach(x => { (days[x.d] = days[x.d] || []).push(x); });
+  const item = x => zrow(`data-a="wclo" data-b="${x.b}" data-d="${x.d}"`, '', esc(String(x.t).replace(/^\w/, c => c.toUpperCase())), dLabel(x.d) + (W.wb === 'All' ? ' · ' + x.b : '') + (x.st !== 'approved' ? ' · not approved yet' : ''), inr(x.a));
+  const lab = { out: 'Expenses', inn: 'Money in', aside: 'Given out' }[tab];
+  return zHead({ title: 'Expenses', sw: 'all', month: 1, hero: zHero(lab + ' · ' + wMon(), inr(tot), [cats.length + ' categories', L.length + ' entries', tab === 'out' ? 'Money in ' + inr(sum(M.inn.map(x => x.a))) : 'Expenses ' + inr(sum(M.out.map(x => x.a)))]) })
+    + `<main class="zs"><div class="zin">${zseg([['out', 'Expenses'], ['inn', 'Money in'], ['aside', 'Given out']], tab, 'wext')}
+    ${tab === 'aside' ? '<p class="zfoot" style="text-align:left;margin:10px 2px 0">Money that left the drawer but is not a cost: given to the owner, staff advances, bank deposits.</p>' : ''}
+    ${zsec('By category', '', cats.length ? `<div class="zbox"><div class="zdnw">${wDonut(cats.slice(0, 10).map(([n, o], i) => ({ v: o.v, c: WCOL[i % 10] })), zk(tot), 'total')}</div></div>
+      <div class="zl" style="margin-top:10px">${cats.map(([n, o], i) => `<button class="zr zrs zcat ${W.excat === n ? 'op' : ''}" data-a="wexcat" data-v="${esc(n)}"><span class="zx"><b><i class="zsw" style="background:${WCOL[i % 10]}"></i>${esc(n)}</b><small>${o.n} entr${o.n > 1 ? 'ies' : 'y'} · ${wpct(o.v, tot)}%</small></span><span class="zv">${inr(o.v)}</span><span class="zchv">${ic('chd', 14)}</span></button>${W.excat === n ? `<div class="zsub">${o.items.sort((a, b) => a.d < b.d ? 1 : -1).map(item).join('')}</div>` : ''}`).join('')}</div>` : zempty('Nothing this month.'))}
+    ${W.wb === 'All' && L.length ? zsec('By branch', '', `<div class="zbox">${zhbars(BR.map(b => ({ t: b, v: sum(L.filter(x => x.b === b).map(x => x.a)), c: zth(b)[0] })))}</div>`) : ''}
+    ${zsec('Day by day', '', Object.keys(days).length ? `<div class="zl">${Object.keys(days).sort().reverse().map(d => `<div class="zr zrs zsum"><span class="zx"><b>${dLabel(d)}</b></span><span class="zv">${inr(sum(days[d].map(x => x.a)))}</span></div>${days[d].map(x => zrow(`data-a="wclo" data-b="${x.b}" data-d="${x.d}"`, '', esc(String(x.t).replace(/^\w/, c => c.toUpperCase())), esc(x.c) + (W.wb === 'All' ? ' · ' + x.b : ''), inr(x.a))).join('')}`).join('')}</div>` : zempty('Nothing this month.'))}</div></main>`; };
 /* ---------- staff ---------- */
 const WSK = [['svc', 'Service sale'], ['pct', 'Target %'], ['abv', 'ABV'], ['prod', 'Product'], ['mc', 'Mem cards'], ['rev', 'Reviews']];
 function wBoard() { const out = []; wbr().forEach(b => S.staff.filter(x => x.branch === b && (x.g === 'G' || x.g === 'L')).forEach(p => { let svc = 0, bills = 0, mc = 0, rev = 0, prod = 0, days = 0, here = 0, away = 0;
@@ -4924,6 +4978,8 @@ Object.assign(OACT, {
   wprof(el) { W.p = el.dataset.v; S.page = 'wprofile'; render(); },
   wmvk(el) { W.mvk = el.dataset.v; render(); },
   wax(el) { W.ax = el.dataset.v; render(); },
+  wext(el) { W.ext = el.dataset.v; W.excat = ''; render(); },
+  wexcat(el) { W.excat = W.excat === el.dataset.v ? '' : el.dataset.v; render(); },
   wattgrid(el) { zFull('Attendance · ' + el.dataset.b, zAttGrid(el.dataset.b)); },
   wnight() { zFull('Night summary · ' + dLabel(O.all.yday), wNightHTML(O.all.yday), 'wnightimg'); },
   wnightimg() { snapImage(wNightHTML(O.all.yday), 'Night summary'); }
