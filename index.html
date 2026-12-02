@@ -1866,8 +1866,8 @@ body.mine .asbar{display:none!important}
 .m-rg .m-rgv{transition:stroke-dasharray 1s cubic-bezier(.2,.8,.2,1)}
 .m-share{display:flex;gap:3px;height:8px;margin-top:16px;border-radius:6px;overflow:hidden}.m-share i{border-radius:4px}
 .m-sharel{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:11.5px;opacity:.9}.m-sharel span{display:inline-flex;align-items:center;gap:5px}.m-sharel i{width:7px;height:7px;border-radius:50%}
-.m-mfoot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:14px;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.12)}
-.m-mfoot span{padding:10px 12px;background:rgba(9,14,30,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.m-mfoot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;border-radius:18px;overflow:hidden;background:rgba(9,14,30,.38);border:1px solid rgba(255,255,255,.1);isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)}
+.m-mfoot span{padding:10px 12px;min-width:0}.m-mfoot span+span{border-left:1px solid rgba(255,255,255,.12)}
 .m-mfoot small{display:block;font-size:11px;opacity:.75}.m-mfoot b{display:block;font-size:15.5px;font-weight:750;margin-top:1px;white-space:nowrap}
 /* bento */
 .m-bento{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto auto;gap:10px}
