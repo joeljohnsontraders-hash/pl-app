@@ -1970,6 +1970,13 @@ body.mine .asbar{display:none!important}
 .bk-sk{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;color:#8A94A3;font-size:13px;background:#0B0F15;z-index:1}
 #bkov.rdy .bk-sk{display:none}
 html.bkon,html.bkon body{overflow:hidden}
+.bk-bar{flex-wrap:wrap;row-gap:10px}
+.bk-br{order:3;flex:0 0 100%;overflow-x:auto;scrollbar-width:none;gap:6px}.bk-br::-webkit-scrollbar{display:none}
+.bk-br button{height:34px;padding:0 13px;flex:none}
+.bk-br:empty{display:none}
+.bk-ld{display:flex;gap:6px}.bk-ld i{width:10px;height:10px;border-radius:50%;background:#C8F25A;animation:bkP 1s ease-in-out infinite}.bk-ld i:nth-child(2){animation-delay:.15s;background:#8DB1FF}.bk-ld i:nth-child(3){animation-delay:.3s;background:#7CE3A8}
+@keyframes bkP{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-8px);opacity:1}}
+.bk-rt{margin-top:6px;background:rgba(255,255,255,.08)!important;color:#EEF2F7!important}
 /* ===== admin end */
 </style>
 </head><body>
@@ -3245,7 +3252,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 34;
+const APP_VER = 35;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -4287,7 +4294,7 @@ const PLRE = ['pl', 'wpl', 'wbranch', 'whome', 'wexp', 'wcompare', 'money'];
 async function loadPL(b, force) { const c = O.pl[b]; if (c === 'loading' || (c && !c.err && force !== true && Date.now() - (c.at || 0) < 300000)) return;
   if (!c) { try { const k = JSON.parse(ls('gt_pl_' + b) || 'null'); if (k && k.pl) { O.pl[b] = k; if (Date.now() - (k.at || 0) < 300000) return; } } catch (e) {} }
   const had = O.pl[b] && O.pl[b].pl; if (!had) O.pl[b] = 'loading';
-  try { let d = await call('getBook', S.tok, BR.indexOf(b)); if (typeof d === 'string') d = JSON.parse(d);
+  try { let d = await call('getBook', S.tok, BR.indexOf(b)); bookPrime(BR.indexOf(b), d); if (typeof d === 'string') d = JSON.parse(d);
     O.pl[b] = { pl: d.pl || [], calc: d.calc || {}, daily: (d.daily || []).map(x => ({ d: x.d, done: x.done, sales: x.sales, sal: x.sal, profit: x.profit, run: x.run, cashdiff: x.cashdiff })), foot: d.dailyFoot || [], flags: d.flags || {}, month: d.month || '', cash: (d.cash || []).map(x => ({ d: x.d, t: x.t, out: x.out, inn: x.inn, cat: x.cat, staff: x.staff })), at: Date.now() };
     try { ls('gt_pl_' + b, JSON.stringify(O.pl[b])); } catch (e) {} }
   catch (e) { if (!had) O.pl[b] = { err: e instanceof NetErr ? 'No internet' : e.message }; }
@@ -4722,22 +4729,35 @@ window.addEventListener('scroll', () => { if (document.querySelector('.m2')) mHd
 /* ---------- the P&L book pages (salary, attendance, daily sales…) open inside the app ---------- */
 const BOOKV = { pnl: 'Profit & Loss book', sales: 'Daily sales', pday: 'Profit by day', exp: 'Expenses book', checks: 'Month-end checks', staff: 'Staff (book)', att: 'Attendance', salary: 'Salary', inc: 'Incentives', stock: 'Stock & consumables', settings: 'Book settings', review: 'Entry book review', notes: 'Notifications', all: 'All branches side by side', analysis: 'Data analysis', people: 'People & PINs (book)', upload: 'Photo upload' };
 function bookBox(show) { let o = document.getElementById('bkov'); if (!o) { o = document.createElement('div'); o.id = 'bkov'; o.innerHTML = `<div class="bk-bar"><button class="m-ib" data-bk="back" aria-label="Back">${ic('chev', 20)}</button><b id="bkt"></b><div class="bk-br" id="bkbr"></div></div><div class="bk-fr" id="bkfr"></div>`; document.body.appendChild(o);
-    o.addEventListener('click', e => { const b = e.target.closest('[data-bk]'); if (!b) return; if (b.dataset.bk === 'back') { const f = o.querySelector('iframe'); if (f && o.dataset.ready === '1') f.contentWindow.postMessage({ cback: 1 }, location.origin); else bookBox(false); } else bookOpen(o.dataset.v, +b.dataset.bk); }); }
+    o.addEventListener('click', e => { const b = e.target.closest('[data-bk]'); if (!b) return; if (b.dataset.bk === 'retry') { o._re = 0; bookFrame(o.dataset.v || 'pnl', +o.dataset.bkn || 0); return; } if (b.dataset.bk === 'back') { const f = o.querySelector('iframe'); if (f && o.dataset.ready === '1') f.contentWindow.postMessage({ cback: 1 }, location.origin); else bookBox(false); } else bookOpen(o.dataset.v, +b.dataset.bk); }); }
   o.classList.toggle('on', !!show); document.documentElement.classList.toggle('bkon', !!show); return o; }
+/* the book's own copy of each branch, filled from here so the book opens at once */
+function bookPrime(i, raw) { try { const d = typeof raw === 'string' ? JSON.parse(raw) : raw, r = typeof raw === 'string' ? raw : JSON.stringify(raw); localStorage.setItem('plbook_cache:' + i, JSON.stringify({ t: Date.now(), data: r }));
+  const c = JSON.parse(localStorage.getItem('plbook_cache') || 'null'); if (!c || !c.books || !c.me) localStorage.setItem('plbook_cache', JSON.stringify({ t: Date.now(), me: d.me || { name: S.me.name, role: 'owner', core: true, edit: true, branch: '' }, books: BR.map((b, k) => ({ i: k, branch: b, month: k === i ? d.month || '' : '' })), cur: i, data: r })); } catch (e) {} }
+let BKP = false;
+function bookPrimeAll() { if (BKP || !S.tok) return; BKP = true; let k = 0; const next = () => { if (k >= BR.length) return; const i = k++; let c = null; try { c = JSON.parse(localStorage.getItem('plbook_cache:' + i) || 'null'); } catch (e) {}
+    if (c && c.data && Date.now() - c.t < 15 * 60e3) return next(); call('getBook', S.tok, i).then(raw => bookPrime(i, raw)).catch(() => {}).finally(() => setTimeout(next, 400)); }; next(); }
+const bookSrc = (v, bk) => `/c/?emb=1&v=${encodeURIComponent(v)}&bk=${bk}&cv=${APP_VER}.${Date.now() % 1e7}`;
+function bookFrame(v, bk) { const o = document.getElementById('bkov') || bookBox(false), fr = document.getElementById('bkfr'); o.dataset.ready = 'loading'; o.classList.remove('rdy'); clearTimeout(o._to); clearTimeout(o._to2);
+  fr.innerHTML = `<div class="bk-sk"><div class="bk-ld"><i></i><i></i><i></i></div><small id="bkmsg">Opening the book…</small><button class="m-ghost bk-rt" data-bk="retry" hidden>Try again</button></div><iframe src="${bookSrc(v, bk)}" title="P&L book"></iframe>`;
+  const f = fr.querySelector('iframe');
+  f.addEventListener('load', () => { let p = ''; try { p = f.contentWindow.location.pathname; } catch (e) {} if (p && p.indexOf('/c') !== 0 && !o._re) { o._re = 1; f.src = bookSrc(o.dataset.v || v, +o.dataset.bkn || 0); } });
+  o._to = setTimeout(() => { if (o.dataset.ready === '1') return; const m = document.getElementById('bkmsg'); if (m) m.textContent = 'Still opening — the sheet is slow right now'; }, 7000);
+  o._to2 = setTimeout(() => { if (o.dataset.ready === '1') return; const m = document.getElementById('bkmsg'), b = o.querySelector('.bk-rt'); if (m) m.textContent = 'The book is taking too long'; if (b) b.hidden = false; }, 16000); }
 function bookOpen(v, bk) { bk = isNaN(bk) ? Math.max(0, BR.indexOf(O.ob)) : bk; const o = bookBox(true), f = o.querySelector('iframe'); o.dataset.v = v; o.dataset.bkn = bk;
   document.getElementById('bkt').textContent = BOOKV[v] || 'P&L book';
-  document.getElementById('bkbr').innerHTML = v === 'all' ? '' : BR.map((b, i) => `<button class="${i === bk ? 'on' : ''}" data-bk="${i}" style="--bc:${BCOL[b]}"><i></i>${b.slice(0, 3)}</button>`).join('');
+  document.getElementById('bkbr').innerHTML = v === 'all' ? '' : BR.map((b, i) => `<button class="${i === bk ? 'on' : ''}" data-bk="${i}" style="--bc:${BCOL[b]}"><i></i><span>${b === 'Guduvanchery' ? 'Gudu' : b === 'Chengalpattu' ? 'Chengal' : b === 'Urapakkam' ? 'Urap' : b}</span></button>`).join('');
   try { ls('plbook_session', S.tok); } catch (e) {}
   if (f && o.dataset.ready === '1') { f.contentWindow.postMessage({ cgo: v, bk }, location.origin); return; }
-  if (f && o.dataset.ready === 'loading') { o.dataset.want = JSON.stringify({ cgo: v, bk }); return; }
-  o.dataset.ready = 'loading'; document.getElementById('bkfr').innerHTML = `<div class="bk-sk"><div class="spin"></div><small>Opening the book…</small></div><iframe src="/c/?emb=1&v=${encodeURIComponent(v)}&bk=${bk}" title="P&L book"></iframe>`; }
+  if (f && o.dataset.ready === 'loading' && Date.now() - (o._t0 || 0) < 6000) { o.dataset.want = JSON.stringify({ cgo: v, bk }); return; }
+  o._t0 = Date.now(); o._re = 0; bookFrame(v, bk); }
 window.addEventListener('message', e => { if (e.origin !== location.origin) return; const o = document.getElementById('bkov'); if (!o) return;
   if (e.data === 'c-close') bookBox(false);
-  else if (e.data === 'c-ready') { o.dataset.ready = '1'; o.classList.add('rdy'); const w = o.dataset.want; delete o.dataset.want; const f = o.querySelector('iframe'); if (w && f) f.contentWindow.postMessage(JSON.parse(w), location.origin); } });
+  else if (e.data === 'c-ready') { o.dataset.ready = '1'; o.classList.add('rdy'); clearTimeout(o._to); clearTimeout(o._to2); const w = o.dataset.want; delete o.dataset.want; const f = o.querySelector('iframe'); if (w && f) f.contentWindow.postMessage(JSON.parse(w), location.origin); } });
 /* the phone's back button closes the book first */
 window.addEventListener('popstate', () => { const o = document.getElementById('bkov'); if (o && o.classList.contains('on')) bookBox(false); });
-/* load the book once in the background so it opens at once */
-function bookWarm() { if (document.getElementById('bkov') || !S.tok || EMBED) return; const o = bookBox(false); o.dataset.ready = 'loading'; o.dataset.v = 'pnl'; try { ls('plbook_session', S.tok); } catch (e) {} document.getElementById('bkfr').innerHTML = `<div class="bk-sk"><div class="spin"></div><small>Opening the book…</small></div><iframe src="/c/?emb=1&v=pnl&bk=0" title="P&L book"></iframe>`; }
+/* fill the book's copies, then load it once in the background so it opens at once */
+function bookWarm() { if (document.getElementById('bkov') || !S.tok || EMBED) return; bookPrimeAll(); const o = bookBox(false); o.dataset.v = 'pnl'; o.dataset.bkn = 0; o._t0 = Date.now(); try { ls('plbook_session', S.tok); } catch (e) {} setTimeout(() => { if (o.dataset.ready !== '1' && !o.querySelector('iframe')) bookFrame('pnl', 0); }, 2500); }
 Object.assign(OACT, { book(el) { bookOpen(el.dataset.v, el.dataset.bk !== undefined ? +el.dataset.bk : NaN); } });
 /* ---------- pieces ---------- */
 const mRing = (pct, col, size = 64, sw = 7) => { const r = (size - sw) / 2, c = 2 * Math.PI * r, p = Math.max(0, Math.min(100, pct || 0));
