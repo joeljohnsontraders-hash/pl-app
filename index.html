@@ -1840,9 +1840,10 @@ body.mine .asbar{display:none!important}
 /* ===== my account v34: motion, mesh, bento ===== */
 .m-hd{position:sticky;top:0;z-index:25;transition:background .25s,backdrop-filter .25s,box-shadow .25s;padding-bottom:10px}
 .m-hd.sc{background:rgba(11,15,21,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 1px 0 rgba(255,255,255,.06)}
-.m2.enter .page>*{animation:mUp .55s cubic-bezier(.2,.8,.2,1) both}
-.m2.enter .page>*:nth-child(2){animation-delay:.05s}.m2.enter .page>*:nth-child(3){animation-delay:.1s}.m2.enter .page>*:nth-child(4){animation-delay:.15s}.m2.enter .page>*:nth-child(5){animation-delay:.2s}.m2.enter .page>*:nth-child(6){animation-delay:.25s}.m2.enter .page>*:nth-child(n+7){animation-delay:.3s}
-@keyframes mUp{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.m2.enter .m-hd>*{animation:mFade .3s ease both}@keyframes mFade{from{opacity:.4}to{opacity:1}}
+.m2.enter .page>*{animation:mUp .42s cubic-bezier(.22,.9,.24,1) both}
+.m2.enter .page>*:nth-child(2){animation-delay:.04s}.m2.enter .page>*:nth-child(3){animation-delay:.08s}.m2.enter .page>*:nth-child(4){animation-delay:.12s}.m2.enter .page>*:nth-child(5){animation-delay:.15s}.m2.enter .page>*:nth-child(n+6){animation-delay:.18s}
+@keyframes mUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 ::view-transition-old(root){animation:.18s ease both mOut}::view-transition-new(root){animation:.28s cubic-bezier(.2,.8,.2,1) both mIn}
 @keyframes mOut{to{opacity:0;transform:scale(.99)}}@keyframes mIn{from{opacity:0;transform:translateY(8px)}}
 .m2 button{transition:transform .15s ease}.m2 button:active{transform:scale(.97)}
@@ -1977,6 +1978,25 @@ html.bkon,html.bkon body{overflow:hidden}
 .bk-ld{display:flex;gap:6px}.bk-ld i{width:10px;height:10px;border-radius:50%;background:#C8F25A;animation:bkP 1s ease-in-out infinite}.bk-ld i:nth-child(2){animation-delay:.15s;background:#8DB1FF}.bk-ld i:nth-child(3){animation-delay:.3s;background:#7CE3A8}
 @keyframes bkP{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-8px);opacity:1}}
 .bk-rt{margin-top:6px;background:rgba(255,255,255,.08)!important;color:#EEF2F7!important}
+/* ===== manager app on small phones (v36) ===== */
+.navin .nlb{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gl b{overflow:visible!important;text-overflow:clip!important;font-size:clamp(14px,4.3vw,18px)!important}
+.gl small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xt th select{font:inherit!important;color:inherit!important;background:transparent!important;border:0!important;text-transform:uppercase;padding:0!important;max-width:100%}
+@media (max-width:520px){
+  .page .xsw{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .page .xsw>table.xt[data-cw=acc]{min-width:600px!important}
+  .page .xsw>table.xt[data-cw=gpay],.page .xsw>table.xt[data-cw=card]{min-width:500px!important}
+  .hd .rt:has(.btn) .pill:not(#conn){display:none}
+  .hd .rt:has(.btn) #conn{font-size:0!important;padding:0!important;width:10px;height:10px;min-width:0;border-radius:50%;overflow:hidden}
+  .hd .rt{flex-wrap:nowrap!important;gap:6px!important}
+  .hd .rt .btn{white-space:nowrap;padding-left:12px;padding-right:12px}
+}
+/* v36: the book swaps pages without a flash */
+#bkfr iframe{transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1)}
+#bkfr.sw iframe{opacity:0;transform:translateY(6px);transition:none}
+#bkov.on{animation:bkIn .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes bkIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
 /* ===== admin end */
 </style>
 </head><body>
@@ -2268,7 +2288,7 @@ function prepDays() {
   const a = A(), ya = S.days[S.yday].att;
   if (blank(a.ebY) && !blank(ya.ebEnd)) a.ebY = ya.ebEnd;
   /* yesterday's closing EB reading is today's opening reading (still editable) */
-  if (S.me && S.me.role === 'manager' && blank(a.ebStart) && !blank(ya.ebEnd)) { a.ebStart = ya.ebEnd; touch(S.today, 'att'); }
+  if (S.me && (S.me.role === 'manager' || S.asBranch) && blank(a.ebStart) && !blank(ya.ebEnd)) { a.ebStart = ya.ebEnd; touch(S.today, 'att'); }
   if (!S.cdate || (S.cdate !== S.today && S.cdate !== S.yday)) S.cdate = S.today;
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.me && S.me.role === 'manager' && S.today && istToday() !== S.today) { S.cdate = ''; boot(); } });
@@ -2369,7 +2389,7 @@ function render() {
       ${canSwitch() ? `<button class="it" data-a="lswitch">${ic('user')}Switch login</button>` : ''}<button class="it" data-a="logout">${ic('out')}Sign out</button></aside>
     <main class="main">${S.asBranch ? `<div class="asbar"><span>${ic('eye', 15)} ${esc(S.asBranch)} manager app · your changes save into their app</span><span style="display:flex;gap:10px;align-items:center"><label class="cs" style="color:#fff;display:flex;gap:6px;align-items:center"><input type="checkbox" data-follow="1" ${S.follow ? 'checked' : ''}>Follow their page</label><button class="btn sm" data-a="asexit">Back</button></span></div>` : ''}<header class="hd"><div class="hdin"><div class="hrow"><div style="min-width:0"><div class="eb">${V.eb || ''}</div><div class="br">${V.title}</div><div class="dt">${V.sub}</div></div><div class="rt">${V.right !== undefined ? V.right : `<span class="pill ${cst[1]}">${cst[0]}</span>`}<span id="conn" class="pill p-mu">● Saved</span>${S.asBranch ? '' : `<button class="av hbell" data-a="go" data-v="inbox" aria-label="Inbox">${ic('bell')}${inboxCount() ? `<span class="bdg">${inboxCount()}</span>` : ''}</button>`}<button class="av" data-a="go" data-v="settings" aria-label="Settings">${esc(ini(S.me.name || 'M'))}</button></div></div>${V.hx || ''}</div></header>
       <div class="wrap"><div class="page">${S.page === 'inbox' ? '' : upBar()}${V.body}</div></div></main></div>
-    <nav class="nav"><div class="navin">${NAV.filter(n => n[0] !== 'inbox' && n[0] !== 'settings').map(([id, t, i]) => `<button class="${S.page === id ? 'on' : ''}" data-a="go" data-v="${id}">${ic(i)}${t}${id === 'closing' && S.days[S.today].clo.status === 'back' ? '<span class="bd"></span>' : ''}</button>`).join('')}</div></nav>`;
+    <nav class="nav"><div class="navin">${NAV.filter(n => n[0] !== 'inbox' && n[0] !== 'settings').map(([id, t, i]) => `<button class="${S.page === id ? 'on' : ''}" data-a="go" data-v="${id}">${ic(i)}<span class="nlb">${id === 'att' ? 'Attend' : t}</span>${id === 'closing' && S.days[S.today].clo.status === 'back' ? '<span class="bd"></span>' : ''}</button>`).join('')}</div></nav>`;
   setSaved(dirty.size ? 'saving' : 'saved');
   if (S.page === 'closing' && cvOn()) { cvPlace(false); cvWatch(); }
   if (S.page === 'report') brefDots();
@@ -2981,10 +3001,17 @@ function shotFit(root) {
   root.style.width = (W + ex) + 'px'; root.style.minWidth = root.style.maxWidth = root.style.width; if (root.parentElement) root.parentElement.style.width = 'max-content';
   root.querySelectorAll('.xsh,.xsw').forEach(x => { x.style.width = W + 'px'; x.style.maxWidth = W + 'px'; x.style.boxSizing = 'border-box'; x.style.overflow = 'hidden'; });
 }
+/* a word typed into a narrow column (a name in "Bill no", "JJ Traders"…) must not wrap or get cut: the column grows to fit it */
+function cloWiden(cl) { const t = cl.querySelector('table'); if (!t) return 0; const w0 = Math.ceil(t.getBoundingClientRect().width);
+  t.querySelectorAll('.iv').forEach(iv => { if (iv.textContent.length <= 48) iv.style.whiteSpace = 'nowrap'; else { iv.style.whiteSpace = 'pre-wrap'; iv.style.minWidth = '300px'; } });
+  const over = [...t.querySelectorAll('.iv')].some(iv => iv.scrollWidth > iv.clientWidth + 1); if (!over) return 0;
+  t.style.setProperty('table-layout', 'auto', 'important'); t.style.setProperty('width', 'auto', 'important'); t.style.setProperty('max-width', 'none', 'important'); t.style.setProperty('min-width', w0 + 'px', 'important');
+  return Math.max(0, Math.ceil(t.getBoundingClientRect().width) - w0); }
 async function cloCanvas(id) {
   const cl = cloClone(id); if (!cl) return null; const host = document.createElement('div');
-  const tw = parseFloat((cl.querySelector('table') || {}).style ? cl.querySelector('table').style.width : 0) || 0;
+  let tw = parseFloat((cl.querySelector('table') || {}).style ? cl.querySelector('table').style.width : 0) || 0;
   host.style.cssText = `position:fixed;left:-9999px;top:0;background:#fff;width:${tw || (id === 'acc' ? 760 : id === 'den' ? 460 : 620)}px`; host.appendChild(cl); document.body.appendChild(host);
+  const grew = cloWiden(cl); if (grew) { if (tw) tw += grew; host.style.width = (tw || (id === 'acc' ? 760 : id === 'den' ? 460 : 620) + grew) + 'px'; }
   if (tw) { const t2 = cl.querySelector('table'); if (t2) host.style.width = Math.ceil(t2.getBoundingClientRect().width) + 'px'; }
   shotFit(cl);
   try { return await html2canvas(cl, { scale: 2, backgroundColor: '#ffffff' }); } finally { host.remove(); }
@@ -2993,7 +3020,7 @@ const cloName = l => `${ME()} ${l} ${CD()}.png`;
 async function cloImages() {
   const share = !!(navigator.canShare && window.File && navigator.canShare({ files: [new File([''], 'x.png', { type: 'image/png' })] }));
   openSheet(`<h3>Closing images</h3><div class="sub">${esc(ME())} · ${dLabel(CD())}</div><div class="cig" id="cig"><div class="empty">Making the images…</div></div><div class="err" id="serr"></div>
-    <div class="cs" style="margin:10px 0 0">Copy all copies the pictures one by one. Paste in WhatsApp, come back and press Copy next. Each table goes as its own picture.</div><div class="sha"><button class="btn gh" data-a="close">Close</button>${share ? '<button class="btn gh" data-a="closhare">Share all</button>' : ''}<button class="btn gh" data-a="clocopyall" id="clocopyall">Copy all</button><button class="btn" data-a="cloall">Download all</button></div>`);
+    <div class="cs" style="margin:10px 0 0">Copy all puts every table into one picture, ready to paste in WhatsApp. To send them as separate pictures, use Share all.</div><div class="sha"><button class="btn gh" data-a="close">Close</button>${share ? '<button class="btn gh" data-a="closhare">Share all</button>' : ''}<button class="btn gh" data-a="clocopyall" id="clocopyall">Copy all</button><button class="btn" data-a="cloall">Download all</button></div>`);
   if (!window.html2canvas) { document.getElementById('cig').innerHTML = '<div class="empty">The image maker did not load. Check the internet and try again.</div>'; return; }
   window.__clo = []; S.cloStep = 0;
   const hasVal = id => id === 'acc' || (id === 'den' ? denTot() > 0 : !(id === 'card' && C().noCard) && nFilled(id) > 0);
@@ -3090,7 +3117,7 @@ function billMatch(x, cands) {
 }
 function billOpen(keepScroll) { mvCapture(); const y = keepScroll ? (document.querySelector('.sh') || {}).scrollTop : 0; if (keepScroll && document.querySelector('#layer .sh')) sheetUpdate(billSheet()); else openSheet(billSheet()); const sh = document.querySelector('.sh'); if (sh) { sh.classList.add('wide'); if (y) sh.scrollTop = y; } const z = document.getElementById('bpaste'); if (z) z.focus({ preventScroll: true }); }
 document.addEventListener('paste', e => {
-  if (!S.me || S.me.role !== 'manager' || S.page !== 'report' || S.view !== 'live' || (!A().attDone && strictAtt())) return;
+  if (!mgrUI() || S.page !== 'report' || S.view !== 'live' || (!A().attDone && strictAtt())) return;
   const t = (e.clipboardData && e.clipboardData.getData('text/plain')) || '', B = parseBilling(t), ae = document.activeElement || {}, modal = !!document.querySelector('.ov');
   if (!B || !B.rows.some(x => !x.total)) { if (ae.id === 'bpaste') { e.preventDefault(); S.bill = null; S.billErr = 'That does not look like the staff sales table. Copy it again from the billing software, with its headings.'; billOpen(); S.billErr = ''; }
     else if (ae.id === 'brefzone') { e.preventDefault(); toast('That does not look like the staff sales table. Copy it again from billing.'); } return; }
@@ -3252,7 +3279,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 35;
+const APP_VER = 36;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -3718,6 +3745,8 @@ const SAVE = {
 };
 /* ---------------- images only after the report is sent (managers) ---------------- */
 const mgrOnly = () => S.me && S.me.role === 'manager' && !S.asBranch;
+/* the manager screens: a branch manager, or the admin working in a branch (My branch) */
+function mgrUI() { return !!(S.me && (S.me.role === 'manager' || S.asBranch)); }
 const stab = o => JSON.stringify(o, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v).sort().reduce((m, x) => (m[x] = v[x], m), {}) : v);
 const mySnap = () => { const r = R(), k = SLOTS.map(s => s[0]).filter(x => r.snaps[x]).pop(); return k ? Object.assign({ key: k }, r.snaps[k]) : null; };
 const repImgBtn = () => { const l = mySnap(), d = due(); return l && liveSent() ? `<button class="btn sm gh" id="repimg" data-a="img" data-v="${l.key}">${ic('img')}Image · ${slotName(l.key)} report</button>` : `<button class="btn sm gh off" id="repimg" data-a="imgwait" data-v="${d && d !== 'cl' ? d : ''}">${ic('img')}Image after sending</button>`; };
@@ -3762,7 +3791,7 @@ document.addEventListener('pointerdown', e => {
 }, true);
 document.addEventListener('dblclick', e => { const h = e.target.closest && e.target.closest('.cwh'); if (!h) return; e.preventDefault(); cwSave(h.closest('table').dataset.cw, null); render(); toast('Column widths back to normal'); });
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.cwh')) { e.preventDefault(); e.stopPropagation(); } }, true);
-new MutationObserver(() => { if (cwApply.q) return; cwApply.q = requestAnimationFrame(() => { cwApply.q = 0; if (S.me && S.me.role === 'manager') cwApply(document.getElementById('app')); }); }).observe(document.getElementById('app'), { childList: true, subtree: true });
+new MutationObserver(() => { if (cwApply.q) return; cwApply.q = requestAnimationFrame(() => { cwApply.q = 0; if (mgrUI()) cwApply(document.getElementById('app')); }); }).observe(document.getElementById('app'), { childList: true, subtree: true });
 
 /* ---------------- close the day: attendance with out times, EB closing reading and the closing report must all be in ---------------- */
 function dayChecks(d) {
@@ -3828,7 +3857,7 @@ setInterval(reqLoad, 90000);
 
 /* ---------------- assets and the weekly check ---------------- */
 S.assets = null;
-async function loadAssets(force) { if (loadAssets.busy || (S.assets && !force) || !S.tok || !S.me || S.me.role !== 'manager') return; loadAssets.busy = 1;
+async function loadAssets(force) { if (loadAssets.busy || (S.assets && !force) || !S.tok || !mgrUI()) return; loadAssets.busy = 1;
   try { S.assets = await call('appAssets', S.tok, ME(), 'list'); if (['stock', 'today', 'inbox'].includes(S.page) && !typing() && !document.querySelector('#layer .ov')) render(); } catch (e) {} loadAssets.busy = 0; }
 const assetDone = () => !!S.assets && (S.assets.checks || []).some(c => c.week === S.assets.week);
 const assetDue = () => !!S.assets && S.assets.assets.length > 0 && !assetDone();
@@ -3863,7 +3892,7 @@ Object.assign(SAVE, {
     S.assets = await call('appAssets', S.tok, ME(), 'check', { items, photos: S.acPh || [] }); S.acQ = {}; S.acN = {}; S.acPh = []; doneShow('Asset check saved', items.filter(x => x.qty !== x.was).length ? items.filter(x => x.qty !== x.was).length + ' count(s) changed · the admin is told' : 'All counts as before'); return true; }
 });
 document.addEventListener('click', async e => {
-  const el = e.target.closest('[data-a]'); if (!el || !S.me || S.me.role !== 'manager') return; const a = el.dataset.a, v = el.dataset.v;
+  const el = e.target.closest('[data-a]'); if (!el || !mgrUI()) return; const a = el.dataset.a, v = el.dataset.v;
   if (a === 'stkcheck') { S.closeAfter = v; S.scnt = {}; openSheet(countHTML('daily')); return; }
   if (await stkAct(a, v, el)) return;
   if (a === 'closeday') closeDay(v, el);
@@ -3879,7 +3908,7 @@ document.addEventListener('click', async e => {
 document.addEventListener('input', e => { const t = e.target, d = t.dataset;
   if (d.acq) { (S.acQ = S.acQ || {})[d.acq] = t.value.replace(/[^\d]/g, ''); }
   else if (d.acn) { (S.acN = S.acN || {})[d.acn] = t.value; } });
-document.addEventListener('change', async e => { const t = e.target, d = t.dataset; if (!S.me || S.me.role !== 'manager') return;
+document.addEventListener('change', async e => { const t = e.target, d = t.dataset; if (!mgrUI()) return;
   if (d.dco) { const [dd, ex, n] = d.dco.split('|'), a = S.days[dd] && S.days[dd].att; if (!a || !t.value) return; if (+ex >= 0) { if (a.extra[+ex]) a.extra[+ex].out = t.value; } else { (a.att[n] = a.att[n] || { st: 'in' }).out = t.value; } touch(dd, 'att'); render(); if (document.querySelector('#layer .sh')) sheetUpdate(closeSheetHTML(dd)); }
   else if (d.dceb) { const a = S.days[d.dceb] && S.days[d.dceb].att; if (!a || !t.value.trim()) return; a.ebEnd = t.value.trim(); touch(d.dceb, 'att'); if (d.dceb === S.yday && S.days[S.today] && blank(S.days[S.today].att.ebStart)) { S.days[S.today].att.ebStart = a.ebEnd; touch(S.today, 'att'); } render(); if (document.querySelector('#layer .sh')) sheetUpdate(closeSheetHTML(d.dceb)); }
   else if (d.up === 'ast' && t.files && t.files.length) { const files = [...t.files]; t.value = ''; S.acPh = S.acPh || []; toast('Uploading ' + files.length + ' photo' + (files.length > 1 ? 's' : '') + '…');
@@ -3913,7 +3942,7 @@ function refreshAccounts() {
 document.addEventListener('input', e => {
   const t = e.target, d = t.dataset || {};
   if (t.id === 'sfind') { const q = t.value.trim().toLowerCase(); document.querySelectorAll('#slist .row').forEach(r => r.style.display = !q || r.dataset.sn.includes(q) ? '' : 'none'); return; }
-  if (!S.me || S.me.role !== 'manager') return;
+  if (!mgrUI()) return;
   if (d.x && S.sed && S.view === S.sed.id) { const E = S.sed.rows; E[d.x] = Object.assign(blankRow(), E[d.x] || {}); E[d.x][d.f] = t.value.replace(/[^\d.]/g, ''); sedTotals(); }
   else if (d.x) { const r = R(); r.rows[d.x] = r.rows[d.x] || blankRow(); r.rows[d.x][d.f] = t.value.replace(/[^\d.]/g, ''); noAttTell(); refreshSheetTotals(); brefDots(); if (phone()) phoneRepRefresh(d.x); touch(S.today, 'rep'); }
   else if (d.mc) { R().mcAmt = t.value.replace(/[^\d.]/g, ''); refreshSheetTotals(); touch(S.today, 'rep'); }
@@ -3932,7 +3961,7 @@ document.addEventListener('input', e => {
   else if (d.yout) { A().yout = A().yout || {}; A().yout[d.yout] = t.value; t.classList.toggle('need', !t.value); touch(S.today, 'att'); }
 });
 document.addEventListener('change', async e => {
-  const t = e.target; if (!S.me || S.me.role !== 'manager') return;
+  const t = e.target; if (!mgrUI()) return;
   if (t.dataset.nocard) { C().noCard = t.checked; markChanged(); touch(CD(), 'clo'); render(); return; }
   if (t.dataset.l && t.tagName === 'SELECT') return;
   if (t.dataset.up === 'pic' && t.files && t.files.length) { const f = t.files[0], p = people().find(x => x.n === S.tmSel); t.value = ''; if (!p) return; toast('Saving the photo…');
@@ -4067,7 +4096,7 @@ document.addEventListener('click', async e => {
     case 'cloimgs': if (mgrOnly() && !cloSent()) { toast(C().status === 'changed' ? 'Send the closing report again first. The images are ready once it is sent.' : 'Send the closing report first. The images are ready once it is sent.'); break; } cloImages(); break;
     case 'clo1': cloSave(+v); break;
     case 'clocopy': { const x = (window.__clo || [])[+v]; if (x) copyCanvas(x.cv, x.l + ' copied · paste it in WhatsApp'); break; }
-    case 'clocopyall': { const L = window.__clo || []; if (!L.length) break; const i = (S.cloStep || 0) % L.length, x = L[i];
+    case 'clocopyall': { const L = window.__clo || []; if (!L.length) break; if (L.length > 1) { const j = cloJoined(); if (j) { await copyCanvas(j, 'All ' + L.length + ' tables copied as one picture · paste it in WhatsApp'); break; } } const i = (S.cloStep || 0) % L.length, x = L[i];
       const ok = await copyCanvas(x.cv, (i + 1) + ' of ' + L.length + ' copied · ' + x.l + (i + 1 < L.length ? ' · paste it in WhatsApp, then press Copy next' : ' · paste it in WhatsApp. All done'));
       if (ok) { S.cloStep = i + 1 >= L.length ? 0 : i + 1; document.querySelectorAll('#cig figure').forEach((f, k) => { f.classList.toggle('cpd', k <= i); f.classList.toggle('cpn', k === i); });
         el.textContent = S.cloStep ? 'Copy next · ' + (S.cloStep + 1) + ' of ' + L.length : 'Copy all again'; } break; }
@@ -4716,7 +4745,7 @@ function renderAdm() {
     <nav class="m-nav"><div class="m-navin">${MNAV.map(([id, t, i]) => `<button class="${tab === id ? 'on' : ''}" data-a="ogo" data-v="${id}" aria-label="${t}">${ic(i, 21)}<span>${t}</span>${id === 'review' && nrev ? `<i class="m-dot">${nrev}</i>` : ''}</button>`).join('')}</div></nav></div>`;
   const paint = () => { app.innerHTML = html; setSaved(S.offline ? 'offline' : 'saved'); window.scrollTo(0, still ? y : 0); mCount(still); mHdr(); };
   /* page changes slide in with the browser's view transitions; refreshes of the same page just repaint */
-  if (!still && mLast && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) { try { document.startViewTransition(paint); } catch (e) { paint(); } } else paint();
+  paint();   /* one smooth slide-in per page change (no double animation) */
   mLast = S.page;
 }
 /* numbers count up the first time a page opens */
@@ -4748,10 +4777,11 @@ function bookOpen(v, bk) { bk = isNaN(bk) ? Math.max(0, BR.indexOf(O.ob)) : bk; 
   document.getElementById('bkt').textContent = BOOKV[v] || 'P&L book';
   document.getElementById('bkbr').innerHTML = v === 'all' ? '' : BR.map((b, i) => `<button class="${i === bk ? 'on' : ''}" data-bk="${i}" style="--bc:${BCOL[b]}"><i></i><span>${b === 'Guduvanchery' ? 'Gudu' : b === 'Chengalpattu' ? 'Chengal' : b === 'Urapakkam' ? 'Urap' : b}</span></button>`).join('');
   try { ls('plbook_session', S.tok); } catch (e) {}
-  if (f && o.dataset.ready === '1') { f.contentWindow.postMessage({ cgo: v, bk }, location.origin); return; }
+  if (f && o.dataset.ready === '1') { const fr = document.getElementById('bkfr'), seq = (o._seq = (o._seq || 0) + 1); fr.classList.add('sw'); clearTimeout(o._sw); o._sw = setTimeout(() => fr.classList.remove('sw'), 700); f.contentWindow.postMessage({ cgo: v, bk, seq }, location.origin); return; }
   if (f && o.dataset.ready === 'loading' && Date.now() - (o._t0 || 0) < 6000) { o.dataset.want = JSON.stringify({ cgo: v, bk }); return; }
   o._t0 = Date.now(); o._re = 0; bookFrame(v, bk); }
 window.addEventListener('message', e => { if (e.origin !== location.origin) return; const o = document.getElementById('bkov'); if (!o) return;
+  if (e.data && e.data.cshown) { const fr = document.getElementById('bkfr'); if (fr && (!o._seq || e.data.cshown === o._seq)) { clearTimeout(o._sw); fr.classList.remove('sw'); } return; }
   if (e.data === 'c-close') bookBox(false);
   else if (e.data === 'c-ready') { o.dataset.ready = '1'; o.classList.add('rdy'); clearTimeout(o._to); clearTimeout(o._to2); const w = o.dataset.want; delete o.dataset.want; const f = o.querySelector('iframe'); if (w && f) f.contentWindow.postMessage(JSON.parse(w), location.origin); } });
 /* the phone's back button closes the book first */
