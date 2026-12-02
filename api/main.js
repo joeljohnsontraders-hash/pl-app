@@ -129,6 +129,27 @@ function bookLines(d, rules, cats, fix, gstS) {
 function bookDay(day) { const x = JSON.parse(JSON.stringify(day || {})); x.clo = Object.assign({}, x.clo || {}, { totSales: "" });
   const fixRows = (r) => { Object.keys(r || {}).forEach((n) => { const v = r[n]; if (v && typeof v === "object") { v.svc = String(Math.round((BN(v.svc) + BN(v.man)) * 100) / 100); v.man = ""; } }); };
   const rep = x.rep || {}; if (rep.snaps && rep.snaps.cl) fixRows(rep.snaps.cl.data); fixRows(rep.rows); return x; }
+/* the app's product names ("L'Oréal Absolut Repair Masque 250 g") and the P&L book's retail list ("Loreal Absolute Repair Mask") are written differently;
+   each sold product is matched to the book's own name, because the book only accepts names from its list */
+const PSYN = { masque: "mask", absolut: "absolute", conditionner: "conditioner", shampooing: "shampoo", serums: "serum", oils: "oil", creme: "cream" };
+const PSTOP = new Set(["and", "with", "for", "the", "of", "paris", "professionnel", "professional", "new", "pro"]);
+function pTok(x) { return String(x || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/l\s*['’`]?\s*oreal/g, "loreal").replace(/\d+(\.\d+)?\s*(ml|g|gm|gms|gram|grams|l|ltr|kg)\b/g, " ")
+  .split(/[^a-z0-9]+/).filter((w) => w && !PSTOP.has(w) && !/^\d+$/.test(w)).map((w) => PSYN[w] || w); }
+function pSize(x) { const m = /(\d+(?:\.\d+)?)\s*(ml|g|gm|gms|l|ltr|kg)\b/i.exec(String(x || "")); return m ? m[1] + m[2].toLowerCase().replace(/^gms?$/, "g") : ""; }
+function pMatch(name, list) {
+  const a = new Set(pTok(name)); if (!a.size) return null; let best = null, bs = 0;
+  list.forEach((it) => { const t = pTok(it); if (!t.length) return; const hit = t.filter((w) => a.has(w)).length, all = hit === t.length;
+    const za = pSize(name), zb = pSize(it), adj = za && zb ? (za === zb ? 5 : -30) : 0;
+    const sc = (all ? 10 + t.length : hit / new Set(t.concat([...a])).size) + adj; if (sc > bs) { bs = sc; best = it; } });
+  return bs >= 10 || (bs >= 0.6 && bs < 5) ? best : null; }
+const RETAIL = {};
+async function bookRetail(tok, b) { const c = RETAIL[b]; if (c && Date.now() - c.t < 30 * 60e3) return c.list;
+  let d = await gas("getBook", [tok, BR.indexOf(b)]); if (typeof d === "string") d = JSON.parse(d);
+  const list = (d.stock || []).filter((x) => x && x.type === "Retail" && String(x.item || "").trim()).map((x) => String(x.item).trim()); RETAIL[b] = { t: Date.now(), list }; return list; }
+function bookProds(day, list) { const miss = [], map = {}; const fix = (rows) => Object.keys(rows || {}).forEach((n) => { const v = rows[n]; if (!v || !Array.isArray(v.prod)) return;
+    v.prod = v.prod.filter((p) => { if (!p || !String(p.n || "").trim()) return false; if (list.indexOf(p.n) >= 0) return true; const m = pMatch(p.n, list);
+      if (m) { map[p.n] = m; p.n = m; return true; } miss.push(p.n + " (" + n + ")"); return false; }); });
+  const rep = day.rep || {}; if (rep.snaps && rep.snaps.cl) fix(rep.snaps.cl.data); fix(rep.rows); return { miss, map }; }
 async function bookJob(tok, u, b, d, fix, replace) {
   const fin = async (st, msg, extra) => { try { await lock(b + "|" + d, async (tx) => { const clo = (await getDay(b, d, tx)).clo || {}; clo.book = st; clo.bookMsg = msg || ""; clo._v = (clo._v || 0) + 1; await putPart(tx, b, d, "clo", clo, u.name);
       if (st === "ok") await doneKey(tx, "book|" + b + "|" + d); else await alert(tx, b, "book", b + " " + dNice(d) + ": " + msg, "book|" + b + "|" + d);
@@ -138,9 +159,12 @@ async function bookJob(tok, u, b, d, fix, replace) {
     const s2 = Object.assign({}, s, { catRules: {} }); Object.keys(s.catRules || {}).forEach((k) => s2.catRules[k] = bookCat(s.catRules[k]));
     const fx = {}; Object.keys(fix || {}).forEach((k) => fx[k] = bookCat(fix[k]));
     let r, n = 0;
-    for (;;) { try { r = await gas("appBookWrite", [tok, b, d, bookDay(day), s2, fx, replace]); break; } catch (e) { if (++n >= 3 || !/lock|timed out|busy/i.test(e.message)) throw e; await new Promise((ok) => setTimeout(ok, 4000)); } }
+    const bd = bookDay(day); let pm = { miss: [], map: {} }; try { pm = bookProds(bd, await bookRetail(tok, b)); } catch (e) {}
+    for (;;) { try { r = await gas("appBookWrite", [tok, b, d, bd, s2, fx, replace]); break; } catch (e) { if (++n >= 3 || !/lock|timed out|busy/i.test(e.message)) throw e; await new Promise((ok) => setTimeout(ok, 4000)); } }
     if (r && r.needReplace) return await fin("replace", "the P&L book already has entries typed for this day. Open the day and tap Replace in P&L book.");
-    await fin("ok", "", (r.missing || []).length ? "not in STAFF SALES: " + r.missing.join(", ") : "written");
+    const notes = [(r.missing || []).length ? "not in STAFF SALES: " + r.missing.join(", ") : "", Object.keys(pm.map).length ? "products matched: " + Object.keys(pm.map).map((k) => k + " → " + pm.map[k]).join("; ") : "", pm.miss.length ? "left out (not a retail product in the book): " + pm.miss.join(", ") : ""].filter(Boolean);
+    await fin("ok", "", notes.join(" · ") || "written");
+    if (pm.miss.length) try { await lock(b + "|" + d, async (tx) => { await alert(tx, b, "book", b + " " + dNice(d) + ": written to the P&L book, but these were left out because they are not retail products in the book (used in the salon, or not in its list): " + pm.miss.join(", ") + ". If one was really sold, add it to the book's retail list and tap Replace in P&L book.", "bookp|" + b + "|" + d); }); } catch (e) {}
   } catch (e) { await fin("error", "could not write the P&L book (" + String(e.message || e).slice(0, 120) + "). Open the day and tap Try again."); }
 }
 async function setSetting(q, k, v) { await q`insert into app_settings (key, value) values (${k}, ${J(v)}) on conflict (key) do update set value = excluded.value`; }
