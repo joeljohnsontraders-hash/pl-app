@@ -1837,6 +1837,139 @@ html.adm body:has(.m2),html.adm #app:has(.m2){background:#0B0F15}
 .wsdock button:not(.on) span{display:none}
 body.mine .asbar{display:none!important}
 @media (min-width:980px){.wsdock.br{bottom:24px}}
+/* ===== my account v34: motion, mesh, bento ===== */
+.m-hd{position:sticky;top:0;z-index:25;transition:background .25s,backdrop-filter .25s,box-shadow .25s;padding-bottom:10px}
+.m-hd.sc{background:rgba(11,15,21,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.m2.enter .page>*{animation:mUp .55s cubic-bezier(.2,.8,.2,1) both}
+.m2.enter .page>*:nth-child(2){animation-delay:.05s}.m2.enter .page>*:nth-child(3){animation-delay:.1s}.m2.enter .page>*:nth-child(4){animation-delay:.15s}.m2.enter .page>*:nth-child(5){animation-delay:.2s}.m2.enter .page>*:nth-child(6){animation-delay:.25s}.m2.enter .page>*:nth-child(n+7){animation-delay:.3s}
+@keyframes mUp{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+::view-transition-old(root){animation:.18s ease both mOut}::view-transition-new(root){animation:.28s cubic-bezier(.2,.8,.2,1) both mIn}
+@keyframes mOut{to{opacity:0;transform:scale(.99)}}@keyframes mIn{from{opacity:0;transform:translateY(8px)}}
+.m2 button{transition:transform .15s ease}.m2 button:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.m2.enter .page>*{animation:none}}
+/* hero: moving mesh gradient */
+.m-mesh{position:relative;overflow:hidden;border-radius:30px;padding:18px 18px 16px;color:#fff;isolation:isolate;background:#10204A;box-shadow:0 30px 60px -30px rgba(44,91,255,.8),inset 0 1px 0 rgba(255,255,255,.18)}
+.m-mesh::before{content:"";position:absolute;inset:-40%;z-index:-1;background:radial-gradient(40% 50% at 20% 30%,#2C5BFF 0%,transparent 70%),radial-gradient(35% 45% at 80% 20%,#16B4A8 0%,transparent 70%),radial-gradient(45% 50% at 70% 90%,#6D3BFF 0%,transparent 70%),radial-gradient(30% 40% at 10% 90%,#0E8BD8 0%,transparent 70%);filter:blur(10px);animation:mMesh 14s ease-in-out infinite alternate}
+.m-mesh::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 40%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E")}
+@keyframes mMesh{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(6%,-4%) rotate(8deg)}100%{transform:translate(-5%,5%) rotate(-6deg)}}
+.m-mtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.m-live{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:650;padding:6px 11px 6px 9px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18)}
+.m-live i{width:8px;height:8px;border-radius:50%;background:#C8F25A;box-shadow:0 0 0 0 rgba(200,242,90,.7);animation:mPulse 1.8s infinite}
+@keyframes mPulse{70%{box-shadow:0 0 0 9px rgba(200,242,90,0)}100%{box-shadow:0 0 0 0 rgba(200,242,90,0)}}
+.m-ghost{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:12.5px;font-weight:650;white-space:nowrap}
+.m-mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.m-big{display:block;font-size:42px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.m-msub{display:block;font-size:12.5px;opacity:.8;margin-top:8px}
+.m-mring{position:relative;flex:none;width:92px;height:92px}
+.m-mring>span{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.m-mring b{font-size:19px;font-weight:800}.m-mring small{font-size:9.5px;opacity:.75;line-height:1.15}
+.m-rg .m-rgv{transition:stroke-dasharray 1s cubic-bezier(.2,.8,.2,1)}
+.m-share{display:flex;gap:3px;height:8px;margin-top:16px;border-radius:6px;overflow:hidden}.m-share i{border-radius:4px}
+.m-sharel{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:11.5px;opacity:.9}.m-sharel span{display:inline-flex;align-items:center;gap:5px}.m-sharel i{width:7px;height:7px;border-radius:50%}
+.m-mfoot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:14px;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.12)}
+.m-mfoot span{padding:10px 12px;background:rgba(9,14,30,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.m-mfoot small{display:block;font-size:11px;opacity:.75}.m-mfoot b{display:block;font-size:15.5px;font-weight:750;margin-top:1px;white-space:nowrap}
+/* bento */
+.m-bento{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto auto;gap:10px}
+.m-bx{position:relative;display:grid;align-content:start;gap:6px;text-align:left;padding:14px;border-radius:24px;background:#141A23;border:1px solid rgba(255,255,255,.06);color:#EEF2F7;min-width:0;overflow:hidden}
+.m-bx b{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.m-bxl{font-size:12px;color:#8A94A3;line-height:1.3}
+.m-bxi{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:rgba(79,134,247,.16);color:#8DB1FF}
+.m-bxi.y{background:rgba(230,167,62,.16);color:#F2C56E}.m-bxi.r{background:rgba(240,103,93,.16);color:#FF958C}.m-bxi.g{background:rgba(200,242,90,.14);color:#C8F25A}
+.m-bx-a{grid-row:span 2;align-content:space-between;background:linear-gradient(160deg,#1A2235,#121822);min-height:190px}
+.m-bx-a b{font-size:48px}
+.m-bx-a.hot{background:linear-gradient(155deg,#C8F25A 0%,#8BE07A 60%,#46C79A 100%);color:#0B0F15;border-color:transparent;box-shadow:0 20px 40px -22px rgba(200,242,90,.7)}
+.m-bx-a.hot .m-bxl{color:#20301A;font-weight:600}.m-bx-a.hot .m-bxi{background:rgba(11,15,21,.12);color:#0B0F15}
+.m-bxd{display:flex;gap:4px}.m-bxd i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px rgba(11,15,21,.25)}
+.m-bxok{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:650;color:#7CE3A8}
+.m-bx.hot2{border-color:rgba(230,167,62,.35)}
+.m-bx-w{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:12px 14px}.m-bx-w .m-bxt{flex:1;display:flex;align-items:baseline;gap:10px}.m-bx-w b{font-size:22px}.m-bx-w>svg{color:#5E6876}
+.m-bx-a{min-height:0}
+/* branch carousel */
+.m-car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}.m-car::-webkit-scrollbar{display:none}
+.m-bc{flex:0 0 74%;max-width:300px;scroll-snap-align:start;position:relative;overflow:hidden;display:grid;gap:10px;text-align:left;padding:16px;border-radius:26px;background:linear-gradient(160deg,#18202C,#12171F);border:1px solid rgba(255,255,255,.07);color:#EEF2F7}
+.m-bc::before{content:"";position:absolute;width:220px;height:220px;right:-90px;top:-110px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--bc) 50%,transparent),transparent);opacity:.55}
+.m-bct{position:relative;display:flex;align-items:center;gap:12px}
+.m-bcr{position:relative;width:58px;height:58px;flex:none;display:grid;place-items:center}.m-bcr svg{position:absolute;inset:0}.m-bcr b{font-size:13px;font-weight:800}
+.m-bcn b{display:block;font-size:16px;font-weight:750}.m-bcn small{display:block;font-size:12px;color:#8A94A3;margin-top:2px}
+.m-bcv{position:relative;font-size:30px;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.m-bc .m-chip{justify-self:start}
+@media (min-width:760px){.m-car{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;margin:0;padding:0}.m-bc{max-width:none}}
+.m-bcn{min-width:0}.m-bcn b,.m-bcn small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* month */
+.m-month{padding-bottom:14px}
+.m-mm b{display:block;font-size:28px;font-weight:800;letter-spacing:-.03em}.m-mm span{display:block;font-size:12px;color:#8A94A3;margin-top:2px}
+.m-bars{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;align-items:end;height:96px;margin-top:14px}
+.m-bars span{height:100%;display:flex;align-items:flex-end}.m-bars i{display:block;width:100%;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,#4F86F7,#2C5BFF);opacity:.85}
+.m-bars span.last i{background:linear-gradient(180deg,#C8F25A,#7CD957);opacity:1}
+.m-bx2{display:flex;justify-content:space-between;font-size:11px;color:#5E6876;margin-top:6px}
+/* top staff */
+.m-staff{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none}.m-staff::-webkit-scrollbar{display:none}
+.m-staff button{flex:none;width:76px;display:grid;justify-items:center;gap:4px;color:#EEF2F7}
+.m-sav{position:relative}.m-sav .ini{width:58px;height:58px;border-radius:50%!important;font-size:17px;background:#1C2431!important;color:#E6EBF2;box-shadow:0 0 0 2px rgba(255,255,255,.08)}
+.m-sav em{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;background:#C8F25A;color:#0B0F15;box-shadow:0 0 0 2px #0B0F15}
+.m-staff b{font-size:12.5px;font-weight:650;max-width:76px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.m-staff small{font-size:11px;color:#8A94A3}
+.m-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.m-chips::-webkit-scrollbar{display:none}
+.m-chips button{flex:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px;border-radius:999px;background:#141A23;border:1px solid rgba(255,255,255,.08);color:#DCE2EA;font-weight:650;font-size:13px}
+/* reports */
+.m-dayrow{display:flex;gap:8px;align-items:center;margin-top:10px}
+.m-tabs.sm{margin-top:0;flex:1}
+.m-dsel{position:relative;display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);color:#AEB7C3;font-weight:650;font-size:13px;white-space:nowrap}
+.m-dsel.on{background:#F4F7FB;color:#0B0F15}.m-dsel select{position:absolute;inset:0;opacity:0}
+.m-tlc{padding:14px 10px}
+.m-tl{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.m-tl::before{content:"";position:absolute;left:10%;right:10%;top:17px;height:2px;background:rgba(255,255,255,.08)}
+.m-tn{position:relative;display:grid;justify-items:center;gap:3px;color:#8A94A3}
+.m-tn span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#1A212C;border:2px solid rgba(255,255,255,.1);font-weight:800;font-size:14px}
+.m-tn b{font-size:12px;font-weight:700;color:#DCE2EA}.m-tn small{font-size:10.5px}
+.m-tn.s-ok span{background:color-mix(in srgb,var(--bc) 22%,#141A23);border-color:var(--bc);color:#fff}
+.m-tn.s-miss span{border-color:#E6A73E;color:#F2C56E}.m-tn.s-skip span{color:#8A94A3}
+.m-tn.on span{background:var(--bc);box-shadow:0 0 0 5px color-mix(in srgb,var(--bc) 25%,transparent);color:#fff}
+.m-rep{position:relative;overflow:hidden;border-radius:26px;padding:18px;background:linear-gradient(150deg,color-mix(in srgb,var(--bc) 30%,#141A23) 0%,#141A23 65%);border:1px solid rgba(255,255,255,.07)}
+.m-reph{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.m-reph small{display:block;font-size:12px;color:#AEB7C3}.m-reph b{display:block;font-size:36px;font-weight:800;letter-spacing:-.035em;margin-top:4px}.m-reph em{display:block;font-style:normal;font-size:12px;color:#7CE3A8;margin-top:4px}
+.m-reph .m-bcr{width:76px;height:76px}.m-reph .m-bcr b{font-size:15px;margin:0}
+.m-k4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.m-k4 span{padding:10px;border-radius:16px;background:rgba(255,255,255,.05);min-width:0}.m-k4 small{display:block;font-size:10.5px;color:#8A94A3}.m-k4 b{display:block;font-size:14.5px;font-weight:750;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-sr{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.06)}.m-ch+.m-sr{border-top:0}
+.m-sr .ini{width:40px;height:40px;border-radius:50%!important;background:#1C2431!important;color:#E6EBF2;font-size:13px}
+.m-srx{flex:1;min-width:0}.m-srx b{display:block;font-size:14px;font-weight:650}.m-srx b em{font-style:normal;font-size:11px;color:#8DB1FF}.m-srx small{display:block;font-size:11.5px;color:#7D8796}
+.m-pb{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.07);margin-top:6px;overflow:hidden}.m-pb i{display:block;height:100%;border-radius:3px}
+.m-srv{text-align:right}.m-srv b{display:block;font-size:14.5px;font-weight:750}.m-srv small{display:block;font-size:11.5px;color:#8A94A3}
+.m-acts{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px}
+.m-acts button{white-space:nowrap;font-size:12.5px!important;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:52px;border-radius:18px;background:#141A23;border:1px solid rgba(255,255,255,.08);color:#E6EBF2;font-weight:700;font-size:13px}
+.m-acts button:first-child{background:#F4F7FB;color:#0B0F15;border-color:#F4F7FB}
+/* my account + tools */
+.m-me .m-ghost{margin-left:auto;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:#DCE2EA}
+.m-wsp2{padding-bottom:14px}
+.wsr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;margin-top:6px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);color:inherit}
+.wsi{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.07);font-style:normal}
+.wsr span{flex:1;min-width:0}.wsr b{display:block;font-size:14.5px;font-weight:700}.wsr small{display:block;font-size:12px;opacity:.65}
+.wsr em{font-style:normal;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:#C8F25A;color:#0B0F15}
+.wsr.on{background:#F4F7FB;color:#0B0F15;border-color:#F4F7FB}.wsr.on .wsi{background:#0B0F15;color:#C8F25A}
+.m-wsp2 .m-sel{margin-top:10px;background:rgba(255,255,255,.03)}
+.wsc .wsr{background:var(--soft);border-color:var(--line)}.wsc .wsr.on{background:var(--navy,#0A1A2B);color:#fff}.wsc .wsr.on .wsi{background:rgba(255,255,255,.12)}
+.wsl{padding:4px 12px 12px}
+.m-grp{display:grid;gap:10px}
+.m-gh{display:flex;align-items:baseline;gap:8px;margin:6px 4px -2px}.m-gh b{font-size:17px;font-weight:750;color:#F4F7FB}.m-gh small{font-size:12px;color:#7D8796}
+.m-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.m-tool{position:relative;display:grid;gap:4px;justify-items:start;text-align:left;padding:14px;border-radius:22px;background:#141A23;border:1px solid rgba(255,255,255,.06);color:#EEF2F7;min-width:0;overflow:hidden}
+.m-tool:nth-child(1){background:linear-gradient(160deg,#1B2440,#141A23)}
+.m-ti{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:rgba(79,134,247,.15);color:#8DB1FF;margin-bottom:6px}
+.m-tool b{font-size:14px;font-weight:700}.m-tool small{font-size:11.5px;color:#7D8796}
+.m-tool em{position:absolute;top:12px;right:12px;font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#C8F25A;opacity:.8}
+@media (min-width:760px){.m-tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* the P&L book, opened over the app */
+#bkov{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;background:#0B0F15}
+#bkov.on{display:flex;animation:mIn .28s cubic-bezier(.2,.8,.2,1)}
+.bk-bar{display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top,0px)) 12px 10px;background:rgba(14,18,25,.96);border-bottom:1px solid rgba(255,255,255,.07)}
+.bk-bar .m-ib svg{transform:rotate(180deg)}
+.bk-bar>b{flex:1;min-width:0;font-size:16px;font-weight:750;color:#F4F7FB;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-br{display:flex;gap:4px}.bk-br button{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 9px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#AEB7C3;font:650 12px Inter,system-ui,sans-serif}
+.bk-br button i{width:7px;height:7px;border-radius:50%;background:var(--bc)}.bk-br button.on{background:#F4F7FB;color:#0B0F15}
+.bk-fr{position:relative;flex:1}.bk-fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#121922}
+.bk-sk{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;color:#8A94A3;font-size:13px;background:#0B0F15;z-index:1}
+#bkov.rdy .bk-sk{display:none}
+html.bkon,html.bkon body{overflow:hidden}
 /* ===== admin end */
 </style>
 </head><body>
@@ -3112,7 +3245,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 33;
+const APP_VER = 34;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -3417,7 +3550,7 @@ VIEWS.settings = () => {
     ${sr('Version', outdated() ? 'A newer version is ready' : 'This is the latest version', String(APP_VER))}
     <div class="sha" style="justify-content:flex-start;margin-top:4px">${outdated() ? `<button class="btn sm" data-a="appupdate">Update now</button>` : `<button class="btn sm gh" data-a="appcheck">Check for update</button>`}</div>
     ${notes ? `<div class="sl3">What\u2019s new</div><p class="setnote">${esc(notes)}</p>` : ''}</section>`;
-  const acc = S.asBranch ? '' : `<section class="card"><div class="ch"><div class="ct"><span class="ib n">${ic('user')}</span>Account</div></div>
+  const acc = S.asBranch ? (S.me.role === 'controller' && O.mine ? `<section class="card wsc"><div class="ch"><div class="ct"><span class="ib n">${ic('user')}</span>Open as</div><span class="cs">same login</span></div>${wspRows()}</section>` : '') : `<section class="card"><div class="ch"><div class="ct"><span class="ib n">${ic('user')}</span>Account</div></div>
     ${sr(esc(S.me.name), 'Manager · ' + esc(B))}
     <div class="sha" style="justify-content:flex-start"><button class="btn sm gh" data-a="me">Change PIN</button>${canSwitch() ? `<button class="btn sm gh" data-a="lswitch">${ic('user')}Switch login</button>` : ''}<button class="btn sm gh" data-a="logout">${ic('out')}Sign out</button></div></section>`;
   return { eb: 'This phone', title: 'Settings', sub: esc(B), right: '', body: look + app + acc };
@@ -4542,59 +4675,142 @@ document.addEventListener('change', async e => { const t = e.target; if (t.datas
     toast('Photo saved'); if (document.querySelector('.ov')) OACT.ostaffedit({ dataset: { v: id } }); render(); }
   catch (x) { toast(x instanceof NetErr ? 'No internet. Try again.' : x.message); } });
 
-/* ======================= MY ACCOUNT · one login: admin, with the owner view and my own branch one tap away ======================= */
+/* ======================= MY ACCOUNT · one login: admin, with the owner view and my own branch ======================= */
 const MYBR = () => ls('gt_mybr') || 'Potheri';
-const WSPS = [['admin', 'Admin', 'bolt'], ['owner', 'Owner', 'chart'], ['branch', 'My branch', 'home']];
+const WSPS = [['admin', 'Admin', 'bolt'], ['owner', 'Owner view', 'chart'], ['branch', 'My branch', 'home']];
 const wspNow = () => S.asBranch && O.mine ? 'branch' : O.wsp === 'owner' ? 'owner' : 'admin';
 function wspGo(w) { closeSheet(); if (w === wspNow()) return;
-  if (w === 'branch') { O.wsp = 'admin'; O.mine = true; const p = enterBranch(MYBR()); S.follow = false; p.then(() => { S.follow = false; wspDock(); }); return; }
+  if (w === 'branch') { O.wsp = 'admin'; O.mine = true; const p = enterBranch(MYBR()); S.follow = false; p.then(() => { S.follow = false; }); return; }
   if (S.asBranch) { S.asBranch = null; S.follow = false; S.days = {}; lastPage = ''; O.mine = false; }
   O.wsp = w === 'owner' ? 'owner' : 'admin'; S.page = w === 'owner' ? 'whome' : 'mhome'; window.scrollTo(0, 0); render(); loadAll(true); }
-const wspSeg = () => `<div class="m-wsp" role="tablist">${WSPS.map(([id, t, i]) => `<button role="tab" class="${wspNow() === id ? 'on' : ''}" data-a="wsp" data-v="${id}">${ic(i, 15)}<span>${id === 'branch' ? esc(MYBR()) : t}</span></button>`).join('')}</div>`;
-/* in the owner view and in my branch, a small dock to jump back */
-function wspDock() { let d = document.getElementById('wsdock'); const show = S.tok && S.me && S.me.role === 'controller' && !EMBED && (O.wsp === 'owner' || (S.asBranch && O.mine));
-  document.body.classList.toggle('mine', !!(show && S.asBranch && O.mine)); if (!show) { if (d) d.remove(); return; } if (!d) { d = document.createElement('div'); d.id = 'wsdock'; document.body.appendChild(d); }
-  d.className = 'wsdock ' + (O.wsp === 'owner' ? 'own' : 'br'); d.innerHTML = WSPS.map(([id, t, i]) => `<button class="${wspNow() === id ? 'on' : ''}" data-a="wsp" data-v="${id}" aria-label="${id === 'branch' ? MYBR() : t}">${ic(i, 17)}<span>${id === 'branch' ? esc(MYBR()) : t}</span></button>`).join(''); }
+/* the switch lives on one page in each app: My account (admin), Profile (owner view), Settings (my branch) */
+const wspRows = () => WSPS.map(([id, t, i]) => `<button class="wsr ${wspNow() === id ? 'on' : ''}" data-a="wsp" data-v="${id}"><i class="wsi">${ic(i, 18)}</i><span><b>${id === 'branch' ? esc(MYBR()) + ' manager' : t}</b><small>${id === 'admin' ? 'Approve, control, books' : id === 'owner' ? 'What the owner sees' : 'Reports, closing, stock'}</small></span>${wspNow() === id ? '<em>Open</em>' : ic('chev', 15)}</button>`).join('');
+function wspDock() { const d = document.getElementById('wsdock'); if (d) d.remove(); document.body.classList.toggle('mine', !!(S.tok && S.me && S.me.role === 'controller' && S.asBranch && O.mine)); }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-a="wsp"]'); if (!b) return; e.preventDefault(); e.stopImmediatePropagation(); wspGo(b.dataset.v); }, true);
 
+/* ---------- shell ---------- */
 const MNAV = [['mhome', 'Home', 'home'], ['review', 'Approve', 'today'], ['oreports', 'Reports', 'sheet'], ['money', 'Money', 'cash'], ['more', 'More', 'more']];
 const MTAB = { rday: 'review', ostaff: 'more', ostock: 'more', omsg: 'more', people: 'more', live: 'more', settings: 'more', oadv: 'money', ocash: 'money' };
 const AV = {};
+let mLast = '';
 function renderAdm() {
   const app = document.getElementById('app'); if (!AV[S.page] && !OVIEWS[S.page]) S.page = 'mhome'; if (S.page === 'home') S.page = 'mhome';
   const still = lastPage === 'm' + S.page; lastPage = 'm' + S.page; ls('gt_page', S.page);
   const y = window.scrollY, V = AV[S.page] ? AV[S.page]() : OVIEWS[S.page](), al = (O.all.alerts || []).length, tab = MTAB[S.page] || S.page, nrev = (O.all.review || []).length;
   const back = V.back || (MTAB[S.page] && S.page !== 'rday' ? MTAB[S.page] : '');
-  app.innerHTML = `<div class="shell adm m2 ${still ? 'still' : ''}"><main class="main">
-    <header class="m-hd"><div class="m-hrow">${back ? `<button class="m-ib" data-a="ogo" data-v="${back === 'more' ? 'more' : back}" aria-label="Back">${ic('chev', 20)}</button>` : `<button class="m-av" data-a="ome" aria-label="My account">${esc(ini(S.me.name || 'N'))}</button>`}
+  const html = `<div class="shell adm m2 ${still ? 'still' : 'enter'}"><main class="main">
+    <header class="m-hd" id="mhd"><div class="m-hrow">${back ? `<button class="m-ib" data-a="ogo" data-v="${back}" aria-label="Back">${ic('chev', 20)}</button>` : `<button class="m-av" data-a="ogo" data-v="more" aria-label="My account">${esc(ini(S.me.name || 'N'))}</button>`}
       <div class="m-hx">${V.eb ? `<small>${V.eb}</small>` : ''}<b>${V.title}</b></div>
       <button class="m-ib" data-a="alerts" aria-label="Alerts">${ic('bell', 19)}${al ? `<i class="m-dot">${al > 9 ? '9+' : al}</i>` : ''}</button></div>
       ${V.top || ''}${V.sub && !V.hide ? `<div class="m-sub">${V.sub}</div>` : ''}${V.hx ? `<div class="m-hxx">${V.hx}</div>` : ''}</header>
     <div class="wrap"><div class="page">${V.body}</div></div></main>
     <nav class="m-nav"><div class="m-navin">${MNAV.map(([id, t, i]) => `<button class="${tab === id ? 'on' : ''}" data-a="ogo" data-v="${id}" aria-label="${t}">${ic(i, 21)}<span>${t}</span>${id === 'review' && nrev ? `<i class="m-dot">${nrev}</i>` : ''}</button>`).join('')}</div></nav></div>`;
-  setSaved(S.offline ? 'offline' : 'saved'); window.scrollTo(0, still ? y : 0);
+  const paint = () => { app.innerHTML = html; setSaved(S.offline ? 'offline' : 'saved'); window.scrollTo(0, still ? y : 0); mCount(still); mHdr(); };
+  /* page changes slide in with the browser's view transitions; refreshes of the same page just repaint */
+  if (!still && mLast && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) { try { document.startViewTransition(paint); } catch (e) { paint(); } } else paint();
+  mLast = S.page;
 }
+/* numbers count up the first time a page opens */
+function mCount(still) { document.querySelectorAll('[data-count]').forEach(el => { const to = +el.dataset.count || 0, fmt2 = el.dataset.fmt === 'lk' ? lk : inr; if (still) { el.textContent = fmt2(to); return; }
+  const t0 = performance.now(), dur = 900, ease = t => 1 - Math.pow(1 - t, 3); const step = now2 => { const k = Math.min(1, (now2 - t0) / dur); el.textContent = fmt2(Math.round(to * ease(k))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }); }
+/* the header turns into a frosted bar while scrolling */
+function mHdr() { const h = document.getElementById('mhd'); if (h) h.classList.toggle('sc', window.scrollY > 8); }
+window.addEventListener('scroll', () => { if (document.querySelector('.m2')) mHdr(); }, { passive: true });
+
+/* ---------- the P&L book pages (salary, attendance, daily sales…) open inside the app ---------- */
+const BOOKV = { pnl: 'Profit & Loss book', sales: 'Daily sales', pday: 'Profit by day', exp: 'Expenses book', checks: 'Month-end checks', staff: 'Staff (book)', att: 'Attendance', salary: 'Salary', inc: 'Incentives', stock: 'Stock & consumables', settings: 'Book settings', review: 'Entry book review', notes: 'Notifications', all: 'All branches side by side', analysis: 'Data analysis', people: 'People & PINs (book)', upload: 'Photo upload' };
+function bookBox(show) { let o = document.getElementById('bkov'); if (!o) { o = document.createElement('div'); o.id = 'bkov'; o.innerHTML = `<div class="bk-bar"><button class="m-ib" data-bk="back" aria-label="Back">${ic('chev', 20)}</button><b id="bkt"></b><div class="bk-br" id="bkbr"></div></div><div class="bk-fr" id="bkfr"></div>`; document.body.appendChild(o);
+    o.addEventListener('click', e => { const b = e.target.closest('[data-bk]'); if (!b) return; if (b.dataset.bk === 'back') { const f = o.querySelector('iframe'); if (f && o.dataset.ready === '1') f.contentWindow.postMessage({ cback: 1 }, location.origin); else bookBox(false); } else bookOpen(o.dataset.v, +b.dataset.bk); }); }
+  o.classList.toggle('on', !!show); document.documentElement.classList.toggle('bkon', !!show); return o; }
+function bookOpen(v, bk) { bk = isNaN(bk) ? Math.max(0, BR.indexOf(O.ob)) : bk; const o = bookBox(true), f = o.querySelector('iframe'); o.dataset.v = v; o.dataset.bkn = bk;
+  document.getElementById('bkt').textContent = BOOKV[v] || 'P&L book';
+  document.getElementById('bkbr').innerHTML = v === 'all' ? '' : BR.map((b, i) => `<button class="${i === bk ? 'on' : ''}" data-bk="${i}" style="--bc:${BCOL[b]}"><i></i>${b.slice(0, 3)}</button>`).join('');
+  try { ls('plbook_session', S.tok); } catch (e) {}
+  if (f && o.dataset.ready === '1') { f.contentWindow.postMessage({ cgo: v, bk }, location.origin); return; }
+  if (f && o.dataset.ready === 'loading') { o.dataset.want = JSON.stringify({ cgo: v, bk }); return; }
+  o.dataset.ready = 'loading'; document.getElementById('bkfr').innerHTML = `<div class="bk-sk"><div class="spin"></div><small>Opening the book…</small></div><iframe src="/c/?emb=1&v=${encodeURIComponent(v)}&bk=${bk}" title="P&L book"></iframe>`; }
+window.addEventListener('message', e => { if (e.origin !== location.origin) return; const o = document.getElementById('bkov'); if (!o) return;
+  if (e.data === 'c-close') bookBox(false);
+  else if (e.data === 'c-ready') { o.dataset.ready = '1'; o.classList.add('rdy'); const w = o.dataset.want; delete o.dataset.want; const f = o.querySelector('iframe'); if (w && f) f.contentWindow.postMessage(JSON.parse(w), location.origin); } });
+/* the phone's back button closes the book first */
+window.addEventListener('popstate', () => { const o = document.getElementById('bkov'); if (o && o.classList.contains('on')) bookBox(false); });
+/* load the book once in the background so it opens at once */
+function bookWarm() { if (document.getElementById('bkov') || !S.tok || EMBED) return; const o = bookBox(false); o.dataset.ready = 'loading'; o.dataset.v = 'pnl'; try { ls('plbook_session', S.tok); } catch (e) {} document.getElementById('bkfr').innerHTML = `<div class="bk-sk"><div class="spin"></div><small>Opening the book…</small></div><iframe src="/c/?emb=1&v=pnl&bk=0" title="P&L book"></iframe>`; }
+Object.assign(OACT, { book(el) { bookOpen(el.dataset.v, el.dataset.bk !== undefined ? +el.dataset.bk : NaN); } });
+/* ---------- pieces ---------- */
+const mRing = (pct, col, size = 64, sw = 7) => { const r = (size - sw) / 2, c = 2 * Math.PI * r, p = Math.max(0, Math.min(100, pct || 0));
+  return `<svg class="m-rg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="${sw}"/><circle class="m-rgv" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${(c * p / 100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/></svg>`; };
+const mBars = (vals, labels, col) => { const mx = Math.max(...vals, 1), n = vals.length;
+  return `<div class="m-bars" style="--n:${n}">${vals.map((v, i) => `<span class="${i === n - 1 ? 'last' : ''}" title="${labels[i]} · ${inr(v)}"><i style="height:${Math.max(3, Math.round(v / mx * 100))}%;${col ? 'background:' + col : ''}"></i></span>`).join('')}</div>`; };
+function mToday(b) { const sn = snapsOf(b, O.all.today), k = SLOTS.map(s => s[0]).filter(id => sn[id]).pop(), c = k ? snapCalc(sn[k]) : null; return { k, at: k ? sn[k].at : '', c, net: c ? c.net : 0, svc: c ? c.G.svc : 0, tgt: c ? c.G.tgt : 0, sn }; }
+function mMonth() { const by = {}; BR.forEach(b => mon(b).forEach(x => { by[x.date] = (by[x.date] || 0) + (x.date >= O.all.today ? 0 : x.net + x.prod); })); return by; }
+
 /* ---------- home ---------- */
-const mSpark = (vals, w = 300, h = 70, col = '#fff') => { if (vals.length < 2) vals = [0].concat(vals.length ? vals : [0]); const mx = Math.max(...vals, 1), sx = i => i * w / (vals.length - 1), sy = v => h - 6 - v / mx * (h - 14);
-  const d = vals.map((v, i) => (i ? 'L' : 'M') + sx(i).toFixed(1) + ' ' + sy(v).toFixed(1)).join(' ');
-  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" class="m-spark" aria-hidden="true"><defs><linearGradient id="msg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><path d="${d} L${w} ${h} L0 ${h} Z" fill="url(#msg)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${sx(vals.length - 1)}" cy="${sy(vals[vals.length - 1])}" r="4.5" fill="${col}"/></svg>`; };
-function mDaySales() { const by = {}; BR.forEach(b => mon(b).forEach(x => { if (x.date >= O.all.today) return; by[x.date] = (by[x.date] || 0) + x.net + x.prod; })); return Object.keys(by).sort().map(d => by[d]); }
 AV.mhome = () => {
-  const tdy = sum(BR.map(todayNet)), rep = BR.filter(b => SLOTS.some(([id]) => snapsOf(b, O.all.today)[id])).length, days = mDaySales(), msales = sum(days), yd = sum(BR.map(b => { const x = mon(b).find(m => m.date === O.all.yday); return x ? x.net + x.prod : 0; }));
-  const last = BR.map(b => { const sn = snapsOf(b, O.all.today), k = SLOTS.map(s => s[0]).filter(id => sn[id]).pop(); return k ? sn[k].at : ''; }).filter(Boolean).sort().pop();
-  setTimeout(() => stkRep(), 0); const SW = O.srep && !O.srep.err ? stkWait() : { pu: [], wo: [] }, req = (O.all.people || []).filter(p => p.role === 'request').length;
-  const need = [['review', 'Closings to approve', (O.all.review || []).length, 'today', 'b'], ['ostock', 'Stock to check', SW.pu.length + SW.wo.length, 'box', 'y'], ['_alerts', 'Alerts', (O.all.alerts || []).length, 'bell', 'r'], ['people', 'People waiting', req, 'user', 'g']];
-  const tile = b => { const sn = snapsOf(b, O.all.today), k = SLOTS.map(s => s[0]).filter(id => sn[id]).pop(), c2 = k ? snapCalc(sn[k]) : null, y = mon(b).find(m => m.date === O.all.yday) || {}, st = (STP[y.status] || STP.open);
-    return `<button class="m-bt" data-a="orep" data-b="${b}" data-v="${k || 's12'}" style="--bc:${BCOL[b]}"><span class="m-bth"><b>${b}</b><i></i></span><span class="m-btv">${c2 ? lk(c2.net) : '–'}</span><span class="m-bts">${k ? slotName(k) + ' · ' + sn[k].at : 'No report yet'}</span>
-      <span class="m-pips">${SLOTS.map(([id]) => `<i class="${sn[id] ? 'on' : ''}"></i>`).join('')}</span><span class="m-btf"><span class="m-chip ${st[1]}">${y.status ? 'Yesterday · ' + st[0] : 'Yesterday · not sent'}</span></span></button>`; };
-  return { title: esc(greet().split(',')[0]) + ', ' + esc(String(S.me.name || '').split(' ')[0] || 'Naveen'), eb: oEb(), top: wspSeg(),
-    body: `<section class="m-hero"><div class="m-hl"><small>All branches · today so far</small><b>${inr(tdy)}</b><span>${rep} of 4 reported${last ? ' · last ' + esc(last) : ''}</span></div>${days.length >= 3 ? mSpark(days.slice(-21)) : '<div style="height:18px"></div>'}
-      <div class="m-hchips"><span><small>This month</small><b>${lk(msales + tdy)}</b></span><span><small>Yesterday</small><b>${lk(yd)}</b></span><button data-a="night"><small>Night summary</small><b>Image ${ic('chev', 14)}</b></button></div></section>
-    <div class="m-h2">Needs you</div><div class="m-need">${need.map(([p, t, n, i, c]) => `<button class="m-nd ${n ? 'hot' : ''}" data-a="${p === '_alerts' ? 'alerts' : 'ogo'}" data-v="${p}"><span class="m-ndi ${c}">${ic(i, 18)}</span><b>${n}</b><small>${t}</small></button>`).join('')}</div>
-    <div class="m-h2">Branches <span>today</span></div><div class="m-bgrid">${BR.map(tile).join('')}</div>
-    <div class="m-h2">Quick</div><div class="m-quick">${[['ostaff', 'Staff', 'staff'], ['ostock', 'Stock', 'box'], ['omsg', 'Messages', 'chat'], ['live', 'Live', 'eye'], ['people', 'People', 'user'], ['settings', 'Settings', 'gear']].map(([p, t, i]) => `<button data-a="ogo" data-v="${p}"><span>${ic(i, 20)}</span><small>${t}</small></button>`).join('')}</div>` };
+  const T = BR.map(mToday), tdy = sum(T.map(t => t.net)), svc = sum(T.map(t => t.svc)), tgt = sum(T.map(t => t.tgt)), pct = tgt ? Math.round(svc / tgt * 100) : 0, rep = T.filter(t => t.k).length, last = T.map(t => t.at).filter(Boolean).sort().pop();
+  const by = mMonth(), md = monthDays().filter(d => d <= O.all.today), vals = md.map(d => d === O.all.today ? tdy : by[d] || 0), msales = sum(vals), done = md.filter(d => by[d]).length, best = md.filter(d => d < O.all.today).sort((a, b) => (by[b] || 0) - (by[a] || 0))[0];
+  const yd = sum(BR.map(b => { const x = mon(b).find(m => m.date === O.all.yday); return x ? x.net + x.prod : 0; }));
+  setTimeout(() => stkRep(), 0); const SW = O.srep && !O.srep.err ? stkWait() : { pu: [], wo: [] }, req = (O.all.people || []).filter(p => p.role === 'request').length, nrev = (O.all.review || []).length, al = (O.all.alerts || []).length;
+  setTimeout(bookWarm, 2500);
+  const card = (b, i) => { const t = T[i], y = mon(b).find(m => m.date === O.all.yday) || {}, st = (STP[y.status] || STP.open), p = t.tgt ? Math.round(t.svc / t.tgt * 100) : 0;
+    return `<button class="m-bc" data-a="orep" data-b="${b}" data-v="${t.k || 's12'}" style="--bc:${BCOL[b]}"><span class="m-bct"><span class="m-bcr">${mRing(p, BCOL[b], 58, 6)}<b>${t.k ? p + '%' : '–'}</b></span><span class="m-bcn"><b>${b}</b><small>${t.k ? slotName(t.k) + ' · ' + esc(t.at) : 'No report yet'}</small></span></span>
+      <span class="m-bcv">${t.k ? lk(t.net) : '—'}</span><span class="m-pips">${SLOTS.map(([id]) => `<i class="${t.sn[id] ? 'on' : ''}"></i>`).join('')}</span><span class="m-chip ${st[1]}">Yesterday · ${y.status ? st[0] : 'not sent'}</span></button>`; };
+  const shares = T.map((t, i) => ({ b: BR[i], v: t.net })).filter(x => x.v > 0);
+  const top = wWith('All', wBoard).filter(x => x.svc > 0).slice(0, 8);
+  return { title: esc(greet().split(',')[0]) + ', ' + esc(String(S.me.name || '').split(' ')[0] || 'Naveen'), eb: oEb(),
+    body: `<section class="m-mesh"><div class="m-mtop"><span class="m-live"><i></i>Live · all branches</span><button class="m-ghost" data-a="night">${ic('img', 15)}Night summary</button></div>
+      <div class="m-mrow"><div><b class="m-big" data-count="${Math.round(tdy)}">${inr(tdy)}</b><span class="m-msub">${rep} of 4 reported${last ? ' · last ' + esc(last) : ''}</span></div><div class="m-mring">${mRing(pct, '#C8F25A', 92, 9)}<span><b>${pct}%</b><small>of today's<br>target</small></span></div></div>
+      ${shares.length ? `<div class="m-share">${shares.map(x => `<i style="flex:${x.v};background:${BCOL[x.b]}"></i>`).join('')}</div><div class="m-sharel">${shares.map(x => `<span><i style="background:${BCOL[x.b]}"></i>${x.b.slice(0, 4)} ${lk(x.v)}</span>`).join('')}</div>` : ''}
+      <div class="m-mfoot"><span><small>This month</small><b data-count="${Math.round(msales)}" data-fmt="lk">${lk(msales)}</b></span><span><small>Yesterday</small><b>${lk(yd)}</b></span><span><small>Target</small><b>${tgt ? lk(tgt) : '–'}</b></span></div></section>
+    <div class="m-bento">
+      <button class="m-bx m-bx-a ${nrev ? 'hot' : ''}" data-a="ogo" data-v="review"><span class="m-bxi">${ic('today', 20)}</span><b>${nrev || '0'}</b><span class="m-bxl">${nrev ? 'Closings waiting for you' : 'Closings · all approved'}</span>${nrev ? `<span class="m-bxd">${(O.all.review || []).slice(0, 4).map(x => `<i style="background:${BCOL[x.b]}"></i>`).join('')}</span>` : `<span class="m-bxok">${ic('check', 14)} All caught up</span>`}</button>
+      <button class="m-bx ${SW.pu.length + SW.wo.length ? 'hot2' : ''}" data-a="ogo" data-v="ostock"><span class="m-bxi y">${ic('box', 18)}</span><b>${SW.pu.length + SW.wo.length}</b><span class="m-bxl">Stock to check</span></button>
+      <button class="m-bx" data-a="alerts"><span class="m-bxi r">${ic('bell', 18)}</span><b>${al}</b><span class="m-bxl">Alerts</span></button>
+      <button class="m-bx m-bx-w" data-a="ogo" data-v="people"><span class="m-bxi g">${ic('user', 18)}</span><span class="m-bxt"><b>${req}</b><span class="m-bxl">New logins waiting</span></span>${ic('chev', 16)}</button></div>
+    <div class="m-h2">Branches <span>swipe</span></div><div class="m-car">${BR.map(card).join('')}</div>
+    <section class="m-card m-month"><div class="m-ch">${esc(monthName(O.all.today))}<small>${done} day${done === 1 ? '' : 's'} closed</small></div>
+      <div class="m-mm"><b data-count="${Math.round(msales)}">${inr(msales)}</b><span>${done ? 'avg ' + lk(msales / Math.max(1, md.length)) + ' a day' : ''}${best && by[best] ? ' · best ' + dLabel(best).slice(0, 10) : ''}</span></div>
+      ${mBars(vals, md.map(dLabel))}<div class="m-bx2"><span>1</span><span>${md.length}</span></div></section>
+    ${top.length ? `<div class="m-h2">Top staff <span>this month</span></div><div class="m-staff">${top.map((x, i) => `<button data-a="ogo" data-v="ostaff"><span class="m-sav">${av(x.n, '', x.b)}${i < 3 ? `<em>${i + 1}</em>` : ''}</span><b>${esc(x.n)}</b><small>${lk(x.svc)}</small></button>`).join('')}</div>` : ''}
+    <div class="m-h2">From the books</div><div class="m-chips">${[['pnl', 'P&L', 'pl'], ['salary', 'Salary', 'wallet'], ['att', 'Attendance', 'clock'], ['sales', 'Daily sales', 'sales'], ['checks', 'Checks', 'check']].map(([v, t, i]) => `<button data-a="book" data-v="${v}">${ic(i, 15)}${t}</button>`).join('')}</div>` };
 };
-/* ---------- money: P&L, expenses, cash, advances ---------- */
+/* ---------- reports: like the owner's, any branch, any day ---------- */
+AV.oreports = () => { if (!W.wb || W.wb === 'All') W.wb = O.orb || 'Potheri'; const b = W.wb, d = W.rd || O.all.today; wLoadDay(b, d); const busy = W.day[b + '|' + d] === 'loading', sn = zSnaps(b, d), keys = SLOTS.map(s => s[0]).filter(id => sn[id]);
+  if (!keys.includes(W.rs)) W.rs = keys[keys.length - 1] || null; const id = W.rs, x = id ? sn[id] : null, c = x ? snapCalc(x) : null, i0 = SLOTS.findIndex(s => s[0] === id), pk = keys.slice(0, keys.indexOf(id)).pop(), pc = pk ? snapCalc(sn[pk]) : null;
+  const days = wLastDays(45), dsel = `<label class="m-dsel ${d !== O.all.today && d !== O.all.yday ? 'on' : ''}">${ic('cal', 15)}<span>${d !== O.all.today && d !== O.all.yday ? dLabel(d).slice(0, 11) : 'Other day'}</span><select data-wday="wrd" aria-label="Day">${days.map(x => `<option value="${x}" ${x === d ? 'selected' : ''}>${dLabel(x)}</option>`).join('')}</select></label>`;
+  const top = `<div class="m-bseg">${BR.map(x => `<button class="${b === x ? 'on' : ''}" data-a="mrb" data-v="${x}"><i style="background:${BCOL[x]}"></i>${x}</button>`).join('')}</div>
+    <div class="m-dayrow"><div class="m-tabs sm">${[[O.all.today, 'Today'], [O.all.yday, 'Yesterday']].map(([v, t]) => `<button class="${d === v ? 'on' : ''}" data-a="wrd" data-v="${v}">${t}</button>`).join('')}</div>${dsel}</div>`;
+  const tl = `<div class="m-tl" style="--bc:${BCOL[b]}">${SLOTS.map(([sid], i) => { const s = wSlot(b, d, sid, i); return `<button class="m-tn s-${s.st} ${id === sid ? 'on' : ''}" ${s.st === 'ok' ? `data-a="wss" data-v="${sid}"` : 'disabled'}><span>${s.st === 'ok' ? ic('check', 14) : s.st === 'miss' ? '!' : s.st === 'skip' ? '–' : ''}</span><b>${SLB[i]}</b><small>${s.st === 'ok' ? zk(s.net) : s.st === 'miss' ? 'Missing' : s.st === 'skip' ? 'Skipped' : 'Waiting'}</small></button>`; }).join('')}</div>`;
+  let body;
+  if (busy) body = `<section class="m-card"><div class="m-empty"><div class="spin"></div>Loading…</div></section>`;
+  else if (!c) body = `<section class="m-card"><div class="m-empty">${d === O.all.today ? 'No report sent yet today.' : 'No report for this day.'}</div></section>`;
+  else { const st = []; c.groups.forEach(g => { if (g.g === 'O') { const t = g.t; if (t.svc || t.bills || t.tgt) st.push({ n: 'OM', svc: t.svc, bills: t.bills, tgt: t.tgt, om: 1 }); } else g.rows.forEach(r => st.push({ n: r.p.n, g: r.p.g, from: r.p.from, svc: sv(r.v), bills: num(r.v.bills), tgt: tgtOf(r) })); });
+    st.sort((p, q) => q.svc - p.svc); const pr = []; c.groups.forEach(g => g.rows.forEach(r => (Array.isArray(r.v.prod) ? r.v.prod : []).forEach(q => pr.push({ n: q.n, q: num(q.q), a: num(q.q) * num(q.p), s: g.g === 'O' ? 'OM' : r.p.n }))));
+    const pt = c.G.tgt ? Math.round(c.G.svc / c.G.tgt * 100) : 0;
+    body = `<section class="m-rep" style="--bc:${BCOL[b]}"><div class="m-reph"><span><small>${esc(zSl(i0))} report · sent ${esc(x.at)}${x.edited ? ' · edited' : ''}</small><b data-count="${Math.round(c.net)}">${inr(c.net)}</b>${pc ? `<em>+${inr(Math.max(0, c.net - pc.net)).slice(1)} since ${esc(zSl(SLOTS.findIndex(s => s[0] === pk)))}</em>` : ''}</span><span class="m-bcr">${mRing(pt, pt >= 100 ? '#3DD68C' : BCOL[b], 76, 8)}<b>${c.G.tgt ? pt + '%' : '–'}</b></span></div>
+      <div class="m-k4">${[['Bills', fmt(c.G.bills)], ['ABV', c.G.bills ? inr(c.G.svc / c.G.bills) : '–'], ['Product', c.G.prod ? inr(c.G.prod) : '–'], ['Mem cards', c.G.mc || '–']].map(([l, v]) => `<span><small>${l}</small><b>${v}</b></span>`).join('')}</div></section>
+      <section class="m-card"><div class="m-ch">Staff<small>${st.length}</small></div>${st.map(s => { const p2 = s.tgt ? Math.round(s.svc / s.tgt * 100) : 0; return `<div class="m-sr">${s.om ? `<span class="ini">OM</span>` : av(s.n, s.g, b)}<span class="m-srx"><b>${esc(s.n)}${s.from ? ` <em>${esc(s.from)}</em>` : ''}</b><small>${s.bills} bill${s.bills === 1 ? '' : 's'}${s.tgt ? ' · target ' + inr(s.tgt) : ''}</small>${s.tgt ? `<span class="m-pb"><i style="width:${Math.min(100, p2)}%;background:${p2 >= 100 ? '#3DD68C' : BCOL[b]}"></i></span>` : ''}</span><span class="m-srv"><b>${inr(s.svc)}</b>${s.tgt ? `<small>${p2}%</small>` : ''}</span></div>`; }).join('')}</section>
+      ${pr.length ? `<section class="m-card"><div class="m-ch">Products sold<small>${inr(sum(pr.map(p => p.a)))}</small></div>${pr.map(p => `<div class="m-row"><span>${esc(p.n || 'Product')}<small>${esc(p.s)} · ${p.q} pc${p.q === 1 ? '' : 's'}</small></span><b>${inr(p.a)}</b></div>`).join('')}</section>` : ''}
+      <div class="m-acts"><button data-a="wfull" data-k="rep">${ic('sheet', 17)}Full sheet</button><button data-a="wsheetimg">${ic('img', 17)}Share image</button><button data-a="rday" data-b="${b}" data-v="${d}">${ic('wallet', 17)}Closing</button></div>`; }
+  return { title: 'Reports', eb: b + ' · ' + dLabel(d), top, body: `<section class="m-card m-tlc">${tl}</section>${body}` }; };
+
+/* ---------- more: my account + everything from the old admin, grouped ---------- */
+AV.more = () => { const tile = ([a, v, t, s2, i, bk]) => `<button class="m-tool" data-a="${a}" data-v="${v}"><span class="m-ti">${ic(i, 19)}</span><b>${t}</b><small>${s2}</small>${bk ? '<em>book</em>' : ''}</button>`;
+  const grp = (t, sub, L) => `<section class="m-grp"><div class="m-gh"><b>${t}</b><small>${sub}</small></div><div class="m-tools">${L.map(tile).join('')}</div></section>`;
+  return { title: 'My account', eb: 'Admin', body: `<section class="m-me"><span class="m-av big">${esc(ini(S.me.name || 'N'))}</span><span><b>${esc(S.me.name || '')}</b><small>Admin · one login for everything</small></span><button class="m-ghost" data-a="logout">${ic('out', 15)}Sign out</button></section>
+    <section class="m-card m-wsp2"><div class="m-ch">Open as<small>same login</small></div>${wspRows()}<label class="m-sel">${ic('home', 16)}<span>My branch</span><select data-mybr="1">${BR.map(x => `<option ${x === MYBR() ? 'selected' : ''}>${x}</option>`).join('')}</select></label></section>
+    ${grp('Money', 'Sales, profit and cash', [['ogo', 'money', 'Profit & loss', 'All branches, live', 'pl'], ['book', 'sales', 'Daily sales', 'Calendar, best days', 'sales', 1], ['book', 'pday', 'Profit by day', 'Day by day', 'chart', 1], ['book', 'exp', 'Expenses book', 'Heads, owner bills', 'receipt', 1], ['ogo', 'ocash', 'Cash excess / short', 'Every day', 'cash'], ['book', 'checks', 'Month-end checks', 'Bank, UPI, card', 'check', 1], ['book', 'analysis', 'Data analysis', 'Pace, break-even, patterns', 'spark', 1]])}
+    ${grp('Staff', 'People, pay and attendance', [['ogo', 'ostaff', 'Staff & leaderboard', 'Targets, photos', 'staff'], ['book', 'att', 'Attendance', 'Month calendar', 'clock', 1], ['book', 'salary', 'Salary', 'Earned, paid, balance', 'wallet', 1], ['book', 'inc', 'Incentives', 'Service & product', 'spark', 1], ['ogo', 'oadv', 'Advances', 'This month', 'card']])}
+    ${grp('Stock', 'Products and consumables', [['ogo', 'ostock', 'Retail stock', 'Bills to approve, missing', 'box'], ['book', 'stock', 'Stock in the book', 'Opening, used, closing', 'box', 1]])}
+    ${grp('Branches', 'Talk and watch', [['ogo', 'omsg', 'Messages', 'To the managers', 'chat'], ['ogo', 'live', 'Live', 'Who is on which page', 'eye'], ['book', 'notes', 'Notifications', 'From the book', 'bell', 1], ['book', 'all', 'All branches', 'Side by side', 'chart', 1]])}
+    ${grp('Setup', 'Logins, books and the app', [['ogo', 'people', 'People & devices', 'PINs, phones', 'user'], ['ogo', 'settings', 'App settings', 'Report times, sheet', 'gear'], ['book', 'settings', 'Book settings', 'Rates, heads, owner', 'sheet', 1], ['book', 'review', 'Entry book review', 'Changes to approve', 'today', 1], ['book', 'people', 'Book logins & PINs', 'Who can open the book', 'lock', 1], ['book', 'upload', 'Photo upload', 'Bills and slips', 'camera', 1]])}` }; };
+Object.assign(OACT, {
+  mcat(el) { O.mcat = O.mcat === el.dataset.v ? '' : el.dataset.v; render(); },
+  mrb(el) { W.wb = el.dataset.v; W.rs = null; render(); },
+  oplbook() { bookOpen('pnl'); }
+});
+{ const O0 = OACT.orep; OACT.orep = function (el) { if (typeof EMBED !== 'undefined' && !EMBED && S.me && S.me.role === 'controller') { W.wb = el.dataset.b; W.rd = ''; W.rs = el.dataset.v; S.page = 'oreports'; render(); return; } return O0.call(this, el); }; }
+document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.mybr) { ls('gt_mybr', t.value); render(); } });
 AV.money = () => { const t = O.mt || 'pl', list = obr(), M = { pl: 'P&L', exp: 'Expenses', cash: 'Cash', adv: 'Advances' };
   const bseg = `<div class="m-bseg">${['All'].concat(BR).map(b => `<button class="${O.ob === b ? 'on' : ''}" data-a="oseg" data-k="ob" data-v="${b}">${b !== 'All' ? `<i style="background:${BCOL[b]}"></i>` : ''}${b === 'All' ? 'All' : b}</button>`).join('')}</div>`;
   const tabs = `<div class="m-tabs">${Object.entries(M).map(([k, v]) => `<button class="${t === k ? 'on' : ''}" data-a="otab" data-k="mt" data-v="${k}">${v}</button>`).join('')}</div>`;
@@ -4621,20 +4837,6 @@ AV.money = () => { const t = O.mt || 'pl', list = obr(), M = { pl: 'P&L', exp: '
   else body = OVIEWS.oadv().body;
   return { title: 'Money', eb: monthName(O.all.ym + '-01') + ' ' + O.all.ym.slice(0, 4), top: tabs + bseg, body };
 };
-/* ---------- more: my account ---------- */
-AV.more = () => { const grp = (t, L) => `<div class="m-h2">${t}</div><section class="m-card m-list">${L.map(([p, tt, s2, i]) => `<button class="m-li" data-a="${p[0] === '_' ? p.slice(1) : 'ogo'}" data-v="${p}"><span class="m-lic">${ic(i, 18)}</span><span class="m-lit"><b>${tt}</b><small>${s2}</small></span>${ic('chev', 16)}</button>`).join('')}</section>`;
-  return { title: 'My account', eb: 'Admin', body: `<section class="m-me"><span class="m-av big">${esc(ini(S.me.name || 'N'))}</span><span><b>${esc(S.me.name || '')}</b><small>Admin · one login for everything</small></span></section>
-    <div class="m-h2">Open as</div><div class="m-wcards">${WSPS.map(([id, t, i]) => `<button class="m-wc ${wspNow() === id ? 'on' : ''}" data-a="wsp" data-v="${id}"><span>${ic(i, 20)}</span><b>${id === 'branch' ? esc(MYBR()) + ' manager' : t === 'Admin' ? 'Admin' : 'Owner view'}</b><small>${id === 'admin' ? 'Approve, control, settings' : id === 'owner' ? 'What the owner sees' : 'Reports, closing, stock'}</small></button>`).join('')}</div>
-    <label class="m-sel">${ic('home', 16)}<span>My branch</span><select data-mybr="1">${BR.map(b => `<option ${b === MYBR() ? 'selected' : ''}>${b}</option>`).join('')}</select></label>
-    ${grp('Team', [['ostaff', 'Staff & leaderboard', 'Targets, photos, edit staff', 'staff'], ['oadv', 'Staff advances', 'This month', 'wallet']])}
-    ${grp('Branches', [['ostock', 'Stock & consumables', 'Bills to approve, missing, counts', 'box'], ['omsg', 'Messages', 'To the managers’ inbox', 'chat'], ['live', 'Live', 'Who has which page open', 'eye']])}
-    ${grp('Setup', [['people', 'People & devices', 'PINs, phones, new logins', 'user'], ['settings', 'App settings', 'Report times, sheet, week offs', 'gear'], ['_oplbook', 'Full P&L book', 'Salary, entries, checks', 'sheet']])}
-    <button class="m-out" data-a="logout">${ic('out', 18)}Sign out</button>` }; };
-Object.assign(OACT, {
-  mcat(el) { O.mcat = O.mcat === el.dataset.v ? '' : el.dataset.v; render(); },
-  oplbook() { try { ls('plbook_session', S.tok); } catch (e) {} location.href = '/c/'; }
-});
-document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.mybr) { ls('gt_mybr', t.value); render(); } });
 /* ---------- beats (which page is open), quiet refresh, reminders ---------- */
 let lastBeat = '', beatT = 0;
 function beatCheck() { const key = S.page + '|' + (isOffice() ? O.ob : ''); if (key !== lastBeat) { lastBeat = key; clearTimeout(beatT); beatT = setTimeout(beatNow, 400); } }
@@ -4778,7 +4980,7 @@ function xDragStart(e) { const a = document.activeElement; if (!xOk(a)) return; 
 function loginsList() { try { const L = JSON.parse(ls('gt_logins') || '[]'); return Array.isArray(L) ? L.filter(x => x && x.tok) : []; } catch (e) { return []; } }
 function loginsSave(L) { ls('gt_logins', JSON.stringify(L.slice(0, 8))); }
 /* switching between saved logins is only for the admin: it shows only on a device where the admin has signed in */
-function canSwitch() { return !!((S.me && S.me.role === 'controller') || loginsList().some(x => x.role === 'controller')); }
+function canSwitch() { return false; }
 const loginName = x => x.role === 'controller' ? 'Admin' : x.role === 'owner' ? 'Owner' : (x.branch || 'Branch') + ' manager';
 function loginsKeep() { if (!S.tok || !S.me || S.asBranch || (window.O && O.mirror) || !canSwitch()) return; const L = loginsList(), i = L.findIndex(x => x.tok === S.tok), me = { tok: S.tok, id: S.me.id || '', name: S.me.name || '', role: S.me.role, branch: S.me.branch || '' };
   if (i >= 0 && L[i].role === me.role && L[i].name === me.name && L[i].branch === me.branch) return;
@@ -5155,6 +5357,7 @@ function wNightHTML(d) { const R = wNightRows(d), tn = sum(R.map(r => r.net)), t
 WV.wme = () => zHead({ title: 'Profile', noMe: 1, hero: `<div class="zprof"><span class="zx"><b>${esc(S.me.name || 'JJ Traders')}</b>${S.me.phone ? `<small>${esc(S.me.phone)}</small>` : ''}<small>Owner · view only</small></span><span class="zme big">${esc(ini(S.me.name || 'JT'))}</span></div>` })
   + `<main class="zs"><div class="zin"><div class="zl zlift2">${zrow('data-a="wnight"', zi('moon', 'v', 'sm'), 'Night summary', dLabel(O.all.yday))}${zrow('data-a="wgo" data-v="walerts"', zi('bell', 'b', 'sm'), 'Alerts', (O.all.alerts || []).length ? (O.all.alerts || []).length + ' new' : 'Nothing new')}${zrow('data-a="wpickgo" data-v="All" data-p="wcompare"', zi('chart', 'g', 'sm'), 'All branches', 'Side by side')}</div>
     ${zsec('Branches', '', `<div class="zl">${BR.map(b => zrow(`data-a="wpickgo" data-v="${b}" data-p="wbranch"`, zbav(b, 'sm'), b, 'Today ' + inr(wTodayNet(b)), '')).join('')}</div>`)}
+    ${S.me.role === 'controller' ? zsec('Open as', '<span class="zcnt">same login</span>', `<div class="zl wsl">${wspRows()}</div>`) : ''}
     ${zsec('Account', '', `<div class="zl">${canSwitch() ? zrow('data-a="lswitch"', zi('user', 'b', 'sm'), 'Switch login', loginsList().length > 1 ? loginsList().length + ' logins on this device' : 'Admin, owner or branch manager') : ''}${zrow('', zi('lock', 'y', 'sm'), 'PIN and password', 'The admin changes these')}${zrow('data-a="logout"', zi('out', 'r', 'sm'), 'Sign out', '', '', '', 'zred')}</div>`)}</div></main>`;
 WV.wsearch = () => { const q = W.q.trim().toLowerCase(), R = [];
   if (q) { BR.filter(b => b.toLowerCase().includes(q)).forEach(b => R.push([`data-a="wpickgo" data-v="${b}" data-p="wbranch"`, zbav(b, 'sm'), b, 'Branch']));
