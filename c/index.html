@@ -741,6 +741,10 @@ html{scroll-behavior:auto!important}#root.back{display:block;height:auto;min-wid
 body.dark .ND .ncard,body.dark .ND .nkt,body.dark .ND .nbnr,body.dark .ND .nag{background:#1A222D;border-color:#273242}
 body.dark,body.dark #root{background:#121922}
 body.dark .ND .cta,body.dark .cta{background:var(--ac);color:#fff}
+body.cemb #ndnav,body.cemb #ndside,.cemb #ndnav,.cemb #ndside{display:none!important}
+body.cemb #root,body.cemb.ndb.app #root{margin-left:0!important;padding-bottom:30px!important}
+body.cemb .ndh .ntop{display:none!important}
+body.cemb .ndh{padding-top:14px!important}
 </style></head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
 <svg class="gti-logo" viewBox="0 0 585 122" xmlns="http://www.w3.org/2000/svg">
@@ -781,6 +785,9 @@ if(R){new MutationObserver(chk).observe(R,{childList:true});chk()}
 (function(){
 /* ================= data: live from Google Sheets (Apps Script), or the preview's stand-in server ================= */
 const EXEC = window.EXEC_URL || "";
+/* opened inside the admin app ("My account"): one page of the book at a time, no menus of its own */
+const CQ = new URLSearchParams(location.search), CEMB = CQ.get("emb") === "1", CV0 = CQ.get("v") || "pnl", CBK = Math.max(0, +CQ.get("bk") || 0);
+if (CEMB) { document.documentElement.classList.add("cemb"); try { document.body && document.body.classList.add("cemb"); } catch (e) {} }
 /* the branch app (manager reports, closings, live view) opens inside this page */
 const GTM = [["review", "Approve closings", "inbox"], ["home", "Today's reports", "clock"], ["oreports", "Branch reports", "sales"], ["ocash", "Cash excess / short", "coins"], ["oadv", "Staff advances", "coins"], ["ostaff", "Staff & leaderboard", "staff"], ["ostock", "Retail stock list", "box"], ["settings", "App settings", "gear"]];
 /* one menu for the side bar and the phone's More screen: grouped by job, groups fold away */
@@ -1343,6 +1350,7 @@ const busy = (b, on, t) => { if (!b) return; b.disabled = on; if (t) b.dataset.t
 /* opens at once with the figures saved on this phone, then brings the latest from the sheet */
 async function start() {
   const c = TOKEN ? readCache() : null;
+  if (CEMB) { document.body.classList.add("cemb"); const k = bookCache(CBK); if (k && k.data && c && c.books) try { BOOKS = c.books; cur = CBK; ME = c.me; D = JSON.parse(k.data); M = model(D); M.P = buildPV(); stack = [{ v: CV0 }]; draw(); } catch (e) { D = null; } if (!D) root().innerHTML = SKEL("Opening…"); await openBook(CBK, !!D); try { parent.postMessage("c-ready", location.origin); } catch (e) {} return; }
   if (c && c.data) try { BOOKS = c.books || []; cur = c.cur || 0; ME = c.me; D = JSON.parse(c.data); M = model(D); lastLoad = new Date(c.t); stack = [{ v: "home" }]; draw(); } catch (e) { D = null; }
   if (!D) root().innerHTML = SKEL("Opening…");
   await openBook(c ? c.cur || 0 : 0, !!D);
@@ -1355,7 +1363,7 @@ async function openBook(i, quiet) {
   if (!BOOKS.length || !r.data) return fail("No branch books set up yet. Add them at the top of Code.gs.");
   const first = !D; cur = Math.max(0, BOOKS.findIndex(b => b.i === i));
   useData(r.data);
-  if (first) { stack = [{ v: "home" }]; if (!quiet && [...new Set(BOOKS.map(b => b.branch))].length > 1) return pickBranch(); }
+  if (first) { stack = [{ v: CEMB ? CV0 : "home" }]; if (!CEMB && !quiet && [...new Set(BOOKS.map(b => b.branch))].length > 1) return pickBranch(); }
   if (!$("#sheet")) draw();
 }
 async function enter() {
@@ -3647,7 +3655,7 @@ r.querySelectorAll('.ND [style*="animation-delay"]').forEach(el => { const v = p
 r.classList.remove("nenter"); void r.offsetWidth; r.classList.add("nenter");
 if (document.body.classList.contains("nboot")) { try { r.getAnimations({ subtree: true }).forEach(a => { const n = a.effect && a.effect.getTiming().iterations; if (n !== Infinity) a.finish(); }); } catch (e) {} }
 clearTimeout(r._ne); r._ne = setTimeout(() => r.classList.remove("nenter"), 500);
-if (!document.body.classList.contains("nboot")) setTimeout(() => { document.body.classList.add("nboot"); GT_WARM(); }, 1200);
+if (!document.body.classList.contains("nboot")) setTimeout(() => { document.body.classList.add("nboot"); if (!CEMB) GT_WARM(); }, 1200);
 }; }
 { const B0 = ndBind; ndBind = () => { if (!document.body.classList.contains("nstill")) B0(); }; }
 { const C0 = ndCount; ndCount = (el, to, ms) => { if (document.body.classList.contains("nstill") || document.body.classList.contains("nboot")) { if (el) el.textContent = inr(to); return; } C0(el, to, ms); }; }
@@ -3662,6 +3670,11 @@ try { history.scrollRestoration = "manual"; } catch (e) {}
     window.scrollTo(0, y);
     if (!ua) requestAnimationFrame(() => window.scrollTo(0, y));
   }; }
+/* the admin app asks for a page: {cgo: view, bk: branch book} */
+window.addEventListener("message", e => { if (e.origin !== location.origin || !e.data || !e.data.cback) return; if ($("#sheet")) return closeSheet(); if (stack.length > 1) back(); else parent.postMessage("c-close", location.origin); });
+window.addEventListener("message", async e => { if (e.origin !== location.origin || !e.data || !e.data.cgo) return; const v = String(e.data.cgo), bk = +e.data.bk;
+  closeSheet(); if (!isNaN(bk) && BOOKS[bk] && bk !== cur) { cur = bk; stack = [{ v }]; const k = bookCache(bk); if (k && k.data) { try { useData(k.data); draw(); } catch (x) {} } else root().innerHTML = SKEL("Loading…"); await refresh(); }
+  else { stack = [{ v }]; draw(); } window.scrollTo(0, 0); });
 /* ===== switch login: the admin signs in to the owner and branch-manager logins once, here; then switches with one tap ===== */
 const LG = { get: () => { try { const L = JSON.parse(localStorage.getItem("gt_logins") || "[]"); return Array.isArray(L) ? L.filter(x => x && x.tok) : []; } catch (e) { return []; } },
   put: L => { try { localStorage.setItem("gt_logins", JSON.stringify(L.slice(0, 8))); } catch (e) {} },
