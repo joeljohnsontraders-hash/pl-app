@@ -2781,7 +2781,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 27;
+const APP_VER = 28;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -3808,7 +3808,7 @@ OVIEWS.ocash = () => {
 /* ---------- staff: leaderboard + list ---------- */
 function boardData() { const out = []; obr().forEach(b => S.staff.filter(x => x.branch === b && (x.g === 'G' || x.g === 'L')).forEach(p => { let svc = 0, days = 0, here = 0;
   BR.forEach(b2 => mon(b2).forEach(x => { const v = num((x.staff || {})[p.name]); if (v) { svc += v; if (b2 === b) here += v; } if (b2 === b && (x.att[p.name] || {}).st === 'in') days++; }));
-  BR.forEach(b2 => { const r = (dayOf(b2, O.all.today).rep || {}).rows || {}; const v = sv(r[p.name]); svc += v; if (b2 === b) here += v; });
+  BR.forEach(b2 => { if (mon(b2).some(x => x.date === O.all.today)) return; const r = (dayOf(b2, O.all.today).rep || {}).rows || {}; const v = sv(r[p.name]); svc += v; if (b2 === b) here += v; });
   out.push({ id: p.id, n: p.name, g: p.g, b, svc, lent: svc - here, tgt: p.t * Math.max(1, days), days }); })); return out.map(x => Object.assign(x, { pct: x.tgt ? Math.round(x.svc / x.tgt * 100) : 0 })); }
 const BKEYS = [['svc', 'Service sale'], ['pct', 'Target %'], ['days', 'Days worked']];
 OVIEWS.ostaff = () => {
@@ -4478,7 +4478,8 @@ const WSK = [['svc', 'Service sale'], ['pct', 'Target %'], ['abv', 'ABV'], ['pro
 function wBoard() { const out = []; wbr().forEach(b => S.staff.filter(x => x.branch === b && (x.g === 'G' || x.g === 'L')).forEach(p => { let svc = 0, bills = 0, mc = 0, rev = 0, prod = 0, days = 0, here = 0, away = 0;
   BR.forEach(b2 => mon(b2).forEach(x => { const v = num((x.staff || {})[p.name]); if (v) { svc += v; if (b2 === b) here += v; else away++; } bills += num((x.staffB || {})[p.name]); mc += num((x.staffM || {})[p.name]); rev += num((x.staffR || {})[p.name]);
     (x.prods || []).forEach(q => { if (q.staff === p.name) prod += num(q.q) * num(q.p); }); if (b2 === b && ((x.att || {})[p.name] || {}).st === 'in') days++; }));
-  if (wLive()) BR.forEach(b2 => { const r = ((dayOf(b2, O.all.today).rep || {}).rows || {})[p.name]; if (r) { const v = sv(r); svc += v; if (b2 === b) here += v; bills += num(r.bills); mc += num(r.mc); rev += num(r.rev); (r.prod || []).forEach(q => prod += num(q.q) * num(q.p)); } });
+  /* today is already in the month figures once anything is saved; add the live sheet only when it is not */
+  if (wLive()) BR.forEach(b2 => { if (mon(b2).some(x => x.date === O.all.today)) return; const r = ((dayOf(b2, O.all.today).rep || {}).rows || {})[p.name]; if (r) { const v = sv(r); svc += v; if (b2 === b) here += v; bills += num(r.bills); mc += num(r.mc); rev += num(r.rev); (r.prod || []).forEach(q => prod += num(q.q) * num(q.p)); } });
   const tgt = p.t * Math.max(1, days); out.push({ id: p.id, n: p.name, g: p.g, b, svc, bills, mc, rev, prod, days, lent: svc - here, away, tgt, pct: tgt ? Math.round(svc / tgt * 100) : 0, abv: bills ? Math.round(svc / bills) : 0 }); })); return out.sort((a, b) => b.svc - a.svc); }
 WV.wstaff = () => { const L = wBoard(), k2 = W.sk, top = L.slice().sort((a, b) => b[k2] - a[k2]), mx = Math.max(1, ...top.map(x => x[k2])), show = (x, kk) => kk === 'pct' ? x.pct + '%' : kk === 'svc' || kk === 'abv' || kk === 'prod' ? inr(x[kk]) : x[kk];
   const n = S.staff.filter(x => wbr().includes(x.branch)).length;
