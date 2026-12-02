@@ -110,7 +110,7 @@ function guessCat(t, rules, cats) { const s = String(t || "").toLowerCase().trim
 function bookLines(d, rules, cats, fix, gstS) {
   const rep = d.rep || {}, clo = d.clo || {}, att = (d.att || {}).att || {};
   const sn = rep.snaps && rep.snaps.cl, rws = (sn ? sn.data : rep.rows) || {}, mc = BN(sn ? sn.mcAmt : rep.mcAmt);
-  let svc = 0; Object.keys(rws).forEach((n) => svc += BN((rws[n] || {}).svc));
+  let svc = 0; Object.keys(rws).forEach((n) => svc += BN((rws[n] || {}).svc) + BN((rws[n] || {}).man));
   /* net sales = the service sale of the closing report (+ member cards). The closing "Total sales" is the paid amount with GST, not net sales */
   const net = Math.round((svc + mc) * 100) / 100, gst = BN(gstS) || 5;
   const sumL = (a, f) => (a || []).reduce((t, r) => t + BN(r[f]), 0);
@@ -122,9 +122,13 @@ function bookLines(d, rules, cats, fix, gstS) {
     cash.push({ k: k2, t: String(r.t || (r.s ? "ADVANCE " + r.s : "")).toUpperCase(), out: BN(r.d) || "", inn: BN(r.c) || "", cat: fix[k2] || (r.s ? (cats.find((c) => /advance/i.test(c)) || "Salary advance") : guessCat(r.t, rules, cats)), staff: r.s || "" }); });
   const prods = []; Object.keys(rws).forEach((n) => (Array.isArray((rws[n] || {}).prod) ? rws[n].prod : []).forEach((p) => prods.push({ item: p.n, q: BN(p.q), p: BN(p.p), staff: n, mode: p.pay === "G-Pay" ? "UPI" : p.pay || "Cash" })));
   const atl = Object.keys(att).filter((n) => att[n] && (att[n].st === "off" || att[n].st === "lv")).map((n) => ({ staff: n, type: att[n].st === "off" ? "OFF" : "LEAVE" }));
-  const sales = Object.keys(rws).map((n) => ({ n, s: BN((rws[n] || {}).svc), bills: BN((rws[n] || {}).bills) })).filter((x) => x.s || x.bills);
+  const sales = Object.keys(rws).map((n) => ({ n, s: BN((rws[n] || {}).svc) + BN((rws[n] || {}).man), bills: BN((rws[n] || {}).bills) })).filter((x) => x.s || x.bills);
   return { bill: [Math.round(net * (1 + gst / 100)), net, sumL(clo.card, "a"), sumL(clo.gpay, "a"), den], cash, prods, att: atl, sales };
 }
+/* the day as the P&L book reads it: net sales = the staff report's service sale (billing + manual) + member cards, not the paid total with GST */
+function bookDay(day) { const x = JSON.parse(JSON.stringify(day || {})); x.clo = Object.assign({}, x.clo || {}, { totSales: "" });
+  const fixRows = (r) => { Object.keys(r || {}).forEach((n) => { const v = r[n]; if (v && typeof v === "object") { v.svc = String(Math.round((BN(v.svc) + BN(v.man)) * 100) / 100); v.man = ""; } }); };
+  const rep = x.rep || {}; if (rep.snaps && rep.snaps.cl) fixRows(rep.snaps.cl.data); fixRows(rep.rows); return x; }
 async function bookJob(tok, u, b, d, fix, replace) {
   const fin = async (st, msg, extra) => { try { await lock(b + "|" + d, async (tx) => { const clo = (await getDay(b, d, tx)).clo || {}; clo.book = st; clo.bookMsg = msg || ""; clo._v = (clo._v || 0) + 1; await putPart(tx, b, d, "clo", clo, u.name);
       if (st === "ok") await doneKey(tx, "book|" + b + "|" + d); else await alert(tx, b, "book", b + " " + dNice(d) + ": " + msg, "book|" + b + "|" + d);
@@ -134,7 +138,7 @@ async function bookJob(tok, u, b, d, fix, replace) {
     const s2 = Object.assign({}, s, { catRules: {} }); Object.keys(s.catRules || {}).forEach((k) => s2.catRules[k] = bookCat(s.catRules[k]));
     const fx = {}; Object.keys(fix || {}).forEach((k) => fx[k] = bookCat(fix[k]));
     let r, n = 0;
-    for (;;) { try { r = await gas("appBookWrite", [tok, b, d, Object.assign({}, day, { clo: Object.assign({}, day.clo || {}, { totSales: "" }) }), s2, fx, replace]); break; } catch (e) { if (++n >= 3 || !/lock|timed out|busy/i.test(e.message)) throw e; await new Promise((ok) => setTimeout(ok, 4000)); } }
+    for (;;) { try { r = await gas("appBookWrite", [tok, b, d, bookDay(day), s2, fx, replace]); break; } catch (e) { if (++n >= 3 || !/lock|timed out|busy/i.test(e.message)) throw e; await new Promise((ok) => setTimeout(ok, 4000)); } }
     if (r && r.needReplace) return await fin("replace", "the P&L book already has entries typed for this day. Open the day and tap Replace in P&L book.");
     await fin("ok", "", (r.missing || []).length ? "not in STAFF SALES: " + r.missing.join(", ") : "written");
   } catch (e) { await fin("error", "could not write the P&L book (" + String(e.message || e).slice(0, 120) + "). Open the day and tap Try again."); }
