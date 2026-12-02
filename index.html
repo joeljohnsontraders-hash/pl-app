@@ -1714,6 +1714,129 @@ html.adm .shell.adm .seg button.on i{box-shadow:0 0 0 2px rgba(18,25,34,.15)}
 /* report images: same layout everywhere */
 #snaphost .xs,#snaphost .mrep,#snaphost .ai,#snaphost table{filter:none!important}
 .ai.a3 table{table-layout:fixed}.ai.a3 td{white-space:normal;word-break:break-word}
+/* ===== my account (admin) v33 ===== */
+html.adm body:has(.m2),html.adm #app:has(.m2){background:#0B0F15}
+.shell.adm.m2{background:radial-gradient(900px 420px at 85% -120px,rgba(63,111,255,.20),transparent 60%),radial-gradient(600px 380px at -10% 10%,rgba(20,184,166,.10),transparent 60%),#0B0F15;min-height:100vh;color:#EEF2F7}
+.m2 .main{padding-bottom:120px}
+.m2 .page{margin-top:6px !important;gap:14px}
+.m2 .wrap{max-width:760px}
+.m-hd{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 6px}
+.m-hrow{display:flex;align-items:center;gap:12px}
+.m-hx{flex:1;min-width:0}
+.m-hx small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7D8796}
+.m-hx b{display:block;font-size:23px;font-weight:750;letter-spacing:-.025em;color:#F4F7FB;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-av{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:15px;color:#0B0F15;background:linear-gradient(135deg,#C8F25A,#5EE6C4);box-shadow:0 6px 18px -6px rgba(94,230,196,.6)}
+.m-av.big{width:60px;height:60px;font-size:20px}
+.m-ib{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);color:#E6EBF2;position:relative}
+.m-ib svg{flex:none}.m-hrow>.m-ib:first-child svg{transform:rotate(180deg)}
+.m-dot{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#C8F25A;color:#0B0F15;font-size:10.5px;font-weight:800;font-style:normal;display:grid;place-items:center;box-shadow:0 0 0 2px #0B0F15}
+.m-sub{color:#8A94A3;font-size:13px;margin-top:6px}
+.m-hxx{margin-top:4px}
+.m-wsp{display:flex;gap:4px;margin-top:16px;padding:4px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
+.m-wsp button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;border-radius:999px;color:#9AA4B2;font-weight:650;font-size:13.5px;transition:background .2s,color .2s}
+.m-wsp button.on{background:#F4F7FB;color:#0B0F15;box-shadow:0 4px 14px -4px rgba(0,0,0,.6)}
+.m-hero{position:relative;overflow:hidden;border-radius:28px;padding:20px 20px 16px;color:#fff;background:linear-gradient(135deg,#2C5BFF 0%,#1E86E0 52%,#16B4A8 100%);box-shadow:0 24px 50px -22px rgba(44,91,255,.75)}
+.m-hero::after{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-120px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.28),transparent);pointer-events:none}
+.m-hero.alt{background:linear-gradient(140deg,#1B2440 0%,#141A2B 55%,#0F1420 100%);border:1px solid rgba(255,255,255,.07);box-shadow:0 22px 44px -24px rgba(0,0,0,.9)}
+.m-hero.alt::after{background:radial-gradient(closest-side,rgba(200,242,90,.16),transparent)}
+.m-hl small{display:block;font-size:12.5px;font-weight:600;opacity:.85}
+.m-hl b{display:block;font-size:40px;font-weight:800;letter-spacing:-.035em;margin-top:4px;line-height:1.05;font-variant-numeric:tabular-nums}
+.m-hl b.neg{color:#FF8A8A}
+.m-hl span{display:block;font-size:12.5px;opacity:.85;margin-top:6px}
+.m-spark{display:block;width:calc(100% + 40px);height:70px;margin:8px -20px 0}
+.m-hchips{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.m-hchips>*{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:9px 11px;text-align:left;color:#fff;min-width:0}
+.m-hero.alt .m-hchips>*{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
+.m-hchips small{display:block;font-size:11px;opacity:.8;font-weight:600}
+.m-hchips b{display:flex;align-items:center;gap:2px;font-size:15px;font-weight:750;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-h2{display:flex;align-items:baseline;gap:8px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7D8796;margin:8px 4px -4px}
+.m-h2 span{font-weight:600;letter-spacing:0;text-transform:none;color:#5E6876}
+.m-need{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.m-nd{display:grid;justify-items:start;gap:6px;padding:12px 10px;border-radius:20px;background:#141A23;border:1px solid rgba(255,255,255,.06);text-align:left;min-width:0}
+.m-nd b{font-size:22px;font-weight:800;color:#5E6876;line-height:1}
+.m-nd.hot b{color:#F4F7FB}
+.m-nd small{font-size:11px;color:#8A94A3;line-height:1.25}
+.m-ndi{width:32px;height:32px;border-radius:11px;display:grid;place-items:center}
+.m-ndi.b{background:rgba(79,134,247,.16);color:#7EA6FF}.m-ndi.y{background:rgba(230,167,62,.16);color:#F0BD63}.m-ndi.r{background:rgba(240,103,93,.16);color:#FF8A80}.m-ndi.g{background:rgba(200,242,90,.14);color:#C8F25A}
+.m-nd.hot{border-color:rgba(200,242,90,.25);background:linear-gradient(160deg,#18202B,#141A23)}
+.m-bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.m-bt{position:relative;overflow:hidden;display:grid;gap:4px;text-align:left;padding:14px;border-radius:24px;background:#141A23;border:1px solid rgba(255,255,255,.06);min-width:0;color:#EEF2F7}
+.m-bt::before{content:"";position:absolute;width:160px;height:160px;right:-70px;top:-80px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--bc) 45%,transparent),transparent);opacity:.55}
+.m-bth{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.m-bth b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-bth i{width:9px;height:9px;border-radius:50%;background:var(--bc);box-shadow:0 0 0 4px color-mix(in srgb,var(--bc) 25%,transparent);flex:none}
+.m-btv{position:relative;font-size:24px;font-weight:800;letter-spacing:-.03em;margin-top:6px;font-variant-numeric:tabular-nums}
+.m-bts{font-size:11.5px;color:#8A94A3}
+.m-pips{display:flex;gap:5px;margin-top:4px}.m-pips i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.08)}.m-pips i.on{background:var(--bc)}
+.m-btf{margin-top:6px}
+.m-chip{display:inline-block;font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.06);color:#AEB7C3;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.m-chip.p-ok{background:rgba(61,214,140,.14);color:#6EE7A8}.m-chip.p-info{background:rgba(79,134,247,.16);color:#8DB1FF}.m-chip.p-warn{background:rgba(230,167,62,.16);color:#F2C56E}.m-chip.p-bad{background:rgba(240,103,93,.16);color:#FF958C}
+.m-quick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.m-quick button{display:grid;justify-items:center;gap:6px;color:#AEB7C3}
+.m-quick span{width:48px;height:48px;border-radius:18px;display:grid;place-items:center;background:#141A23;border:1px solid rgba(255,255,255,.07);color:#E6EBF2}
+.m-quick small{font-size:11px;font-weight:600}
+@media (max-width:380px){.m-quick{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}}
+.m-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:0 16px calc(14px + env(safe-area-inset-bottom,0px));pointer-events:none}
+.m-navin{pointer-events:auto;max-width:460px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:7px;border-radius:999px;background:rgba(19,24,32,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);box-shadow:0 20px 40px -12px rgba(0,0,0,.8)}
+.m-navin button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:48px;min-width:48px;padding:0 13px;border-radius:999px;color:#8A94A3;transition:background .25s,color .25s,padding .25s}
+.m-navin button span{display:none;font-size:13px;font-weight:750}
+.m-navin button.on{background:#F4F7FB;color:#0B0F15;padding:0 16px}
+.m-navin button.on span{display:inline}
+.m-navin .m-dot{top:4px;right:4px}
+.m-card{background:#141A23;border:1px solid rgba(255,255,255,.06);border-radius:22px;padding:6px 16px 8px}
+.m-ch{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:700;color:#F4F7FB;padding:12px 0 6px}
+.m-ch small{font-size:12px;font-weight:600;color:#8A94A3}
+.m-row{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 0;border-top:1px solid rgba(255,255,255,.06);color:#DCE2EA;font-size:14px}
+.m-ch+.m-row{border-top:0}
+.m-row span{min-width:0}.m-row span small{display:block;font-size:11.5px;color:#7D8796;margin-top:2px}
+.m-row b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.m-row.tot{font-weight:750;color:#F4F7FB}.m-row.tot b{font-size:15.5px}
+.m-row .neg,.m2 b.neg{color:#FF8A80}.m-row .pos{color:#7CE3A8}
+.m-bd{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}
+.m-empty{display:grid;justify-items:center;gap:10px;color:#8A94A3;font-size:13px;padding:22px 0;text-align:center}
+.m-tabs{display:flex;gap:4px;margin-top:16px;padding:4px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
+.m-tabs button{flex:1;height:38px;border-radius:12px;color:#9AA4B2;font-weight:650;font-size:13px}
+.m-tabs button.on{background:#F4F7FB;color:#0B0F15}
+.m-bseg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:10px;padding-bottom:2px}.m-bseg::-webkit-scrollbar{display:none}
+.m-bseg button{flex:none;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#AEB7C3;font-weight:600;font-size:12.5px}
+.m-bseg button i{width:8px;height:8px;border-radius:50%}
+.m-bseg button.on{background:rgba(200,242,90,.14);border-color:rgba(200,242,90,.45);color:#E4FBA9}
+.m-ring{position:absolute;right:18px;top:20px;width:86px;height:86px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,#151B2B 79%,transparent 80% 100%),conic-gradient(#C8F25A calc(var(--p)*1%),rgba(255,255,255,.08) 0)}
+.m-ring b{font-size:18px;font-weight:800}.m-ring small{font-size:9px;color:#9AA4B2;max-width:60px;line-height:1.15}
+.m-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px}.m-two small{display:block;font-size:11.5px;color:#8A94A3}.m-two b{font-size:19px;font-weight:800}
+.m-link{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:15px 16px;border-radius:20px;background:#141A23;border:1px solid rgba(255,255,255,.06);color:#E6EBF2}
+.m-link span{flex:1;font-weight:700}.m-link small{display:block;font-weight:500;font-size:12px;color:#8A94A3}
+.m-cat{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(60px,1fr) auto;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 0;border-top:1px solid rgba(255,255,255,.06);color:#DCE2EA}
+.m-ch+.m-cat{border-top:0}
+.m-cl b{display:block;font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.m-cl small{font-size:11.5px;color:#7D8796}
+.m-cbar{height:6px;border-radius:3px;background:rgba(255,255,255,.06);overflow:hidden}.m-cbar i{display:block;height:100%;border-radius:3px}
+.m-cat>b{font-variant-numeric:tabular-nums;font-size:14px}
+.m-sub2{margin:0 -16px;padding:0 16px;background:rgba(255,255,255,.025)}
+.m-me{display:flex;align-items:center;gap:14px;padding:18px;border-radius:24px;background:linear-gradient(135deg,#1B2440,#121826);border:1px solid rgba(255,255,255,.07)}
+.m-me b{display:block;font-size:18px;font-weight:750}.m-me small{display:block;font-size:12.5px;color:#8A94A3;margin-top:2px}
+.m-wcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.m-wc{display:grid;gap:6px;justify-items:start;text-align:left;padding:14px 12px;border-radius:20px;background:#141A23;border:1px solid rgba(255,255,255,.06);color:#E6EBF2;min-width:0}
+.m-wc span{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.06)}
+.m-wc b{font-size:13.5px;font-weight:700}.m-wc small{font-size:11px;color:#8A94A3;line-height:1.3}
+.m-wc.on{background:#F4F7FB;color:#0B0F15}.m-wc.on span{background:#0B0F15;color:#C8F25A}.m-wc.on small{color:#4A5566}
+.m-sel{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:18px;background:#141A23;border:1px solid rgba(255,255,255,.06);color:#AEB7C3;font-weight:600;font-size:13.5px}
+.m-sel span{flex:1}.m-sel select{background:transparent;border:0;color:#F4F7FB;font-weight:700;font-size:14px}
+.m-list{padding:4px 8px}
+.m-li{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 6px;border-top:1px solid rgba(255,255,255,.05);color:#7D8796}
+.m-li:first-child{border-top:0}
+.m-lic{width:38px;height:38px;border-radius:13px;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.06);color:#E6EBF2}
+.m-lit{flex:1;min-width:0}.m-lit b{display:block;font-size:14.5px;font-weight:650;color:#EEF2F7}.m-lit small{display:block;font-size:12px;color:#7D8796}
+.m-out{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:18px;background:rgba(240,103,93,.1);border:1px solid rgba(240,103,93,.25);color:#FF958C;font-weight:700;margin-top:4px}
+.m2 .card{border-radius:22px}
+/* the jump dock in the owner view and in my branch */
+.wsdock{position:fixed;left:50%;transform:translateX(-50%);z-index:60;display:flex;gap:3px;padding:4px;border-radius:999px;background:rgba(14,18,25,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);box-shadow:0 14px 34px -10px rgba(0,0,0,.75)}
+.wsdock.own{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.wsdock.br{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.wsdock button{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;color:#9AA4B2;font:600 12.5px Inter,system-ui,sans-serif}
+.wsdock button.on{background:#F4F7FB;color:#0B0F15}
+.wsdock button:not(.on) span{display:none}
+body.mine .asbar{display:none!important}
+@media (min-width:980px){.wsdock.br{bottom:24px}}
 /* ===== admin end */
 </style>
 </head><body>
@@ -1955,12 +2078,11 @@ window.addEventListener('beforeunload', e => { if (dirty.size && !S.offline) { f
 
 /* ---------------- your admin page (the P&L book app) opens at the same address ---------------- */
 async function toController(tok) {
-  ls('gt_role', 'controller'); if (tok) ls('plbook_session', tok);
-  document.getElementById('app').innerHTML = `<div class="login"><div class="lcard"><img class="lgo big" src="${LOGO}" alt="Green Trends"><div class="spin"></div></div></div>`;
-  try { const html = await (await fetch('/c/index.html', { cache: 'no-cache' })).text(); if (!/EXEC_URL/.test(html)) throw new Error('page');
-    let id = setTimeout(() => {}, 0); while (id > 0) { clearTimeout(id); clearInterval(id); id--; }
-    window.__GT_HANDOVER = 1; document.open(); document.write(html); document.close(); }
-  catch (e) { document.getElementById('app').innerHTML = `<div class="login"><div class="lcard"><img class="lgo big" src="${LOGO}" alt="Green Trends"><h1>No internet</h1><p>Connect and open the app again.</p><button class="lbtn" onclick="location.reload()">Try again</button></div></div>`; }
+  ls('gt_role', 'controller'); if (tok) { S.tok = tok; ls('gt_tok', tok); ls('plbook_session', tok); }
+  if (!S.me || S.me.role !== 'controller') S.me = { id: '', name: (S.me && S.me.name) || '', role: 'controller', branch: '' }; S.booted = true;
+  try { if (!O.all) O.all = JSON.parse(ls('gt_office') || 'null'); } catch (x) {} render();
+  try { const b = await call('appBoot', S.tok); if (b && b.me) S.me = b.me; } catch (e) { if (e instanceof NetErr) setOffline(true); }
+  render(); loadAll();
 }
 /* ---------------- boot ---------------- */
 async function boot() {
@@ -2990,7 +3112,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 32;
+const APP_VER = 33;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -3264,9 +3386,9 @@ function doneShow(title, sub) {
 const uiP = () => { try { return Object.assign({ theme: 'light' }, JSON.parse(ls('gt_ui') || '{}')); } catch (e) { return { theme: 'light' }; } };
 const darkMQ = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : { matches: false, addEventListener() {} };
 /* the admin screens always use their own slate theme */
-const admOn = () => { try { return !!(S.tok && S.me && S.me.role === 'controller' && !S.asBranch && !O.mirror); } catch (e) { return false; } };
+const admOn = () => { try { return !!(S.tok && S.me && S.me.role === 'controller' && !S.asBranch && !O.mirror && O.wsp !== 'owner'); } catch (e) { return false; } };
 function uiApply() { const p = uiP(), adm = admOn(), dk = adm || p.theme === 'dark' || (p.theme === 'auto' && darkMQ.matches), de = document.documentElement;
-  de.classList.toggle('dark', dk); de.classList.toggle('adm', adm);
+  de.classList.toggle('dark', dk); de.classList.toggle('adm', adm); try { wspDock(); } catch (e) {}
   const mt = document.querySelector('meta[name=theme-color]'); if (mt && adm) mt.setAttribute('content', '#151C26'); }
 try { darkMQ.addEventListener('change', uiApply); } catch (e) {}
 uiApply();
@@ -3705,7 +3827,7 @@ document.addEventListener('submit', async e => { if (e.target.id !== 'lform') re
   if (ph.length !== 10) { er.textContent = 'Enter your 10-digit mobile number.'; return; } if (!/^\d{4}$/.test(pin)) { er.textContent = 'Enter your 4-digit PIN.'; return; }
   er.textContent = ''; bt.disabled = true; bt.textContent = 'Signing in…';
   try { const r = await call('login', ph, pin, S.pickId || ''); S.pickId = '';
-    if (r.state === 'pick') { showPick(r.choices || []); bt.disabled = false; bt.textContent = 'Sign in'; return; }
+    if (r.state === 'pick') { const ad = (r.choices || []).find(c => c.label === 'Admin'); if (ad && !S.pickId) { S.pickId = ad.id; bt.disabled = false; document.getElementById('lform').requestSubmit(); return; } showPick(r.choices || []); bt.disabled = false; bt.textContent = 'Sign in'; return; }
     if (r.state === 'ok') { S.tok = r.token; ls('gt_tok', r.token); const role = r.me.role === 'viewer' ? 'owner' : r.me.role === 'owner' ? 'controller' : r.me.role; if (role === 'controller') { toController(r.token); return; } ls('gt_role', role); S.me = Object.assign({}, r.me, { role }); S.page = ''; S.booted = false; render(); await boot(); return; }
     if (r.state === 'password') { S.ticket = r.ticket; document.getElementById('lform').outerHTML = `<form class="lf" id="pform"><input id="lpw" type="password" placeholder="Password" autocomplete="current-password"><div class="lerr" id="lerr"></div><button class="lbtn" type="submit" id="lbtn">Sign in</button></form>`; const pw = document.getElementById('lpw'); if (pw) pw.focus(); return; }
     er.textContent = r.state === 'waiting' ? 'This number is not set up yet. Ask the admin.' : 'This number cannot sign in.'; }
@@ -3928,7 +4050,7 @@ const O = { all: null, ob: 'All', orb: 'Potheri', ors: null, odate: '', rd: null
 const ONAV = { controller: [['review', 'Review', 'today'], ['home', 'Branches', 'home'], ['oreports', 'Reports', 'sheet'], ['ocash', 'Cash', 'cash'], ['ostaff', 'Staff', 'staff'], ['oadv', 'Advances', 'wallet'], ['ostock', 'Stock', 'box'], ['omsg', 'Messages', 'chat'], ['people', 'People', 'user'], ['settings', 'Settings', 'gear']],
   owner: [['home', 'Home', 'home'], ['oreports', 'Reports', 'sheet'], ['osales', 'Sales', 'sales'], ['pl', 'P&L', 'pl'], ['ostaff', 'Staff', 'staff'], ['ocash', 'Cash', 'cash'], ['ostock', 'Stock', 'box']] };
 const isOffice = () => S.me && (S.me.role === 'controller' || S.me.role === 'owner');
-const oRole = () => O.mirror ? 'owner' : S.me.role;
+const oRole = () => O.mirror || O.wsp === 'owner' ? 'owner' : S.me.role;
 const lk = n => Math.abs(n) >= 100000 ? '₹' + (n / 100000).toFixed(2) + 'L' : inr(n);
 const obr = () => O.ob === 'All' ? BR : [O.ob];
 const mon = b => ((O.all || {}).month || {})[b] || [];
@@ -3961,6 +4083,7 @@ function renderOffice() {
   const app = document.getElementById('app');
   if (!O.all) { app.innerHTML = `<div class="login"><div class="lcard"><img class="lgo big" src="${LOGO}" alt="Green Trends"><div class="spin"></div></div></div>`; return; }
   if (oRole() === 'owner') { renderOwner(); return; }
+  if (oRole() === 'controller' && typeof EMBED !== 'undefined' && !EMBED) { renderAdm(); return; }
   const role = oRole(), nav = ONAV[role]; if (!nav.some(n => n[0] === S.page) && !(['rday', 'live'].includes(S.page) && role === 'controller')) S.page = nav[0][0];
   const still = lastPage === 'o' + S.page || SEEN.has('o' + S.page); lastPage = 'o' + S.page; SEEN.add('o' + S.page); if (!EMBED) ls('gt_page', S.page);
   const y = window.scrollY, V = OVIEWS[S.page](), al = (O.all.alerts || []).length;
@@ -4027,7 +4150,7 @@ OVIEWS.osales = () => { const days = agg(), mx = Math.max(1, ...days.map(x => x.
     body: `<section class="card"><div class="ch"><div class="ct"><span class="ib g">${ic('sales')}</span>Trend</div></div>${areaChart(days.map(x => x.net), days.map(x => dnum(x.d) + ' ' + monthName(x.d).slice(0, 3)))}</section><section class="card"><div class="ch"><div class="ct"><span class="ib g">${ic('sales')}</span>Day by day</div></div>${days.slice().reverse().map(x => `<div style="padding:10px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;font-weight:800"><span>${dLabel(x.d)}</span><span class="num">${inr(x.net)} <span class="cs">· ${x.bills} bills${x.prod ? ' · retail ' + inr(x.prod) : ''}</span></span></div><div class="bar"><i style="width:${Math.round(x.net / mx * 100)}%"></i></div></div>`).join('') || '<div class="empty">No closed days yet.</div>'}</section>` }; };
 /* ---------- P&L (from the branch P&L books) ---------- */
 /* the P&L book of a branch (Google): the statement, day-by-day profit and the categorised cash lines. Kept on the device so it opens at once */
-const PLRE = ['pl', 'wpl', 'wbranch', 'whome', 'wexp', 'wcompare'];
+const PLRE = ['pl', 'wpl', 'wbranch', 'whome', 'wexp', 'wcompare', 'money'];
 async function loadPL(b, force) { const c = O.pl[b]; if (c === 'loading' || (c && !c.err && force !== true && Date.now() - (c.at || 0) < 300000)) return;
   if (!c) { try { const k = JSON.parse(ls('gt_pl_' + b) || 'null'); if (k && k.pl) { O.pl[b] = k; if (Date.now() - (k.at || 0) < 300000) return; } } catch (e) {} }
   const had = O.pl[b] && O.pl[b].pl; if (!had) O.pl[b] = 'loading';
@@ -4418,6 +4541,100 @@ document.addEventListener('change', async e => { const t = e.target; if (t.datas
   try { const d = await picResize(f); S.staff = await call('appStaffOp', S.tok, p.branch, 'pic', { id, pic: d }); const r = S.staff.find(x => x.id === id); S.pics[id] = { v: r ? r.pv : 1, d }; try { ls('gt_pics', JSON.stringify(S.pics)); } catch (x) {}
     toast('Photo saved'); if (document.querySelector('.ov')) OACT.ostaffedit({ dataset: { v: id } }); render(); }
   catch (x) { toast(x instanceof NetErr ? 'No internet. Try again.' : x.message); } });
+
+/* ======================= MY ACCOUNT · one login: admin, with the owner view and my own branch one tap away ======================= */
+const MYBR = () => ls('gt_mybr') || 'Potheri';
+const WSPS = [['admin', 'Admin', 'bolt'], ['owner', 'Owner', 'chart'], ['branch', 'My branch', 'home']];
+const wspNow = () => S.asBranch && O.mine ? 'branch' : O.wsp === 'owner' ? 'owner' : 'admin';
+function wspGo(w) { closeSheet(); if (w === wspNow()) return;
+  if (w === 'branch') { O.wsp = 'admin'; O.mine = true; const p = enterBranch(MYBR()); S.follow = false; p.then(() => { S.follow = false; wspDock(); }); return; }
+  if (S.asBranch) { S.asBranch = null; S.follow = false; S.days = {}; lastPage = ''; O.mine = false; }
+  O.wsp = w === 'owner' ? 'owner' : 'admin'; S.page = w === 'owner' ? 'whome' : 'mhome'; window.scrollTo(0, 0); render(); loadAll(true); }
+const wspSeg = () => `<div class="m-wsp" role="tablist">${WSPS.map(([id, t, i]) => `<button role="tab" class="${wspNow() === id ? 'on' : ''}" data-a="wsp" data-v="${id}">${ic(i, 15)}<span>${id === 'branch' ? esc(MYBR()) : t}</span></button>`).join('')}</div>`;
+/* in the owner view and in my branch, a small dock to jump back */
+function wspDock() { let d = document.getElementById('wsdock'); const show = S.tok && S.me && S.me.role === 'controller' && !EMBED && (O.wsp === 'owner' || (S.asBranch && O.mine));
+  document.body.classList.toggle('mine', !!(show && S.asBranch && O.mine)); if (!show) { if (d) d.remove(); return; } if (!d) { d = document.createElement('div'); d.id = 'wsdock'; document.body.appendChild(d); }
+  d.className = 'wsdock ' + (O.wsp === 'owner' ? 'own' : 'br'); d.innerHTML = WSPS.map(([id, t, i]) => `<button class="${wspNow() === id ? 'on' : ''}" data-a="wsp" data-v="${id}" aria-label="${id === 'branch' ? MYBR() : t}">${ic(i, 17)}<span>${id === 'branch' ? esc(MYBR()) : t}</span></button>`).join(''); }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-a="wsp"]'); if (!b) return; e.preventDefault(); e.stopImmediatePropagation(); wspGo(b.dataset.v); }, true);
+
+const MNAV = [['mhome', 'Home', 'home'], ['review', 'Approve', 'today'], ['oreports', 'Reports', 'sheet'], ['money', 'Money', 'cash'], ['more', 'More', 'more']];
+const MTAB = { rday: 'review', ostaff: 'more', ostock: 'more', omsg: 'more', people: 'more', live: 'more', settings: 'more', oadv: 'money', ocash: 'money' };
+const AV = {};
+function renderAdm() {
+  const app = document.getElementById('app'); if (!AV[S.page] && !OVIEWS[S.page]) S.page = 'mhome'; if (S.page === 'home') S.page = 'mhome';
+  const still = lastPage === 'm' + S.page; lastPage = 'm' + S.page; ls('gt_page', S.page);
+  const y = window.scrollY, V = AV[S.page] ? AV[S.page]() : OVIEWS[S.page](), al = (O.all.alerts || []).length, tab = MTAB[S.page] || S.page, nrev = (O.all.review || []).length;
+  const back = V.back || (MTAB[S.page] && S.page !== 'rday' ? MTAB[S.page] : '');
+  app.innerHTML = `<div class="shell adm m2 ${still ? 'still' : ''}"><main class="main">
+    <header class="m-hd"><div class="m-hrow">${back ? `<button class="m-ib" data-a="ogo" data-v="${back === 'more' ? 'more' : back}" aria-label="Back">${ic('chev', 20)}</button>` : `<button class="m-av" data-a="ome" aria-label="My account">${esc(ini(S.me.name || 'N'))}</button>`}
+      <div class="m-hx">${V.eb ? `<small>${V.eb}</small>` : ''}<b>${V.title}</b></div>
+      <button class="m-ib" data-a="alerts" aria-label="Alerts">${ic('bell', 19)}${al ? `<i class="m-dot">${al > 9 ? '9+' : al}</i>` : ''}</button></div>
+      ${V.top || ''}${V.sub && !V.hide ? `<div class="m-sub">${V.sub}</div>` : ''}${V.hx ? `<div class="m-hxx">${V.hx}</div>` : ''}</header>
+    <div class="wrap"><div class="page">${V.body}</div></div></main>
+    <nav class="m-nav"><div class="m-navin">${MNAV.map(([id, t, i]) => `<button class="${tab === id ? 'on' : ''}" data-a="ogo" data-v="${id}" aria-label="${t}">${ic(i, 21)}<span>${t}</span>${id === 'review' && nrev ? `<i class="m-dot">${nrev}</i>` : ''}</button>`).join('')}</div></nav></div>`;
+  setSaved(S.offline ? 'offline' : 'saved'); window.scrollTo(0, still ? y : 0);
+}
+/* ---------- home ---------- */
+const mSpark = (vals, w = 300, h = 70, col = '#fff') => { if (vals.length < 2) vals = [0].concat(vals.length ? vals : [0]); const mx = Math.max(...vals, 1), sx = i => i * w / (vals.length - 1), sy = v => h - 6 - v / mx * (h - 14);
+  const d = vals.map((v, i) => (i ? 'L' : 'M') + sx(i).toFixed(1) + ' ' + sy(v).toFixed(1)).join(' ');
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" class="m-spark" aria-hidden="true"><defs><linearGradient id="msg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><path d="${d} L${w} ${h} L0 ${h} Z" fill="url(#msg)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${sx(vals.length - 1)}" cy="${sy(vals[vals.length - 1])}" r="4.5" fill="${col}"/></svg>`; };
+function mDaySales() { const by = {}; BR.forEach(b => mon(b).forEach(x => { if (x.date >= O.all.today) return; by[x.date] = (by[x.date] || 0) + x.net + x.prod; })); return Object.keys(by).sort().map(d => by[d]); }
+AV.mhome = () => {
+  const tdy = sum(BR.map(todayNet)), rep = BR.filter(b => SLOTS.some(([id]) => snapsOf(b, O.all.today)[id])).length, days = mDaySales(), msales = sum(days), yd = sum(BR.map(b => { const x = mon(b).find(m => m.date === O.all.yday); return x ? x.net + x.prod : 0; }));
+  const last = BR.map(b => { const sn = snapsOf(b, O.all.today), k = SLOTS.map(s => s[0]).filter(id => sn[id]).pop(); return k ? sn[k].at : ''; }).filter(Boolean).sort().pop();
+  setTimeout(() => stkRep(), 0); const SW = O.srep && !O.srep.err ? stkWait() : { pu: [], wo: [] }, req = (O.all.people || []).filter(p => p.role === 'request').length;
+  const need = [['review', 'Closings to approve', (O.all.review || []).length, 'today', 'b'], ['ostock', 'Stock to check', SW.pu.length + SW.wo.length, 'box', 'y'], ['_alerts', 'Alerts', (O.all.alerts || []).length, 'bell', 'r'], ['people', 'People waiting', req, 'user', 'g']];
+  const tile = b => { const sn = snapsOf(b, O.all.today), k = SLOTS.map(s => s[0]).filter(id => sn[id]).pop(), c2 = k ? snapCalc(sn[k]) : null, y = mon(b).find(m => m.date === O.all.yday) || {}, st = (STP[y.status] || STP.open);
+    return `<button class="m-bt" data-a="orep" data-b="${b}" data-v="${k || 's12'}" style="--bc:${BCOL[b]}"><span class="m-bth"><b>${b}</b><i></i></span><span class="m-btv">${c2 ? lk(c2.net) : '–'}</span><span class="m-bts">${k ? slotName(k) + ' · ' + sn[k].at : 'No report yet'}</span>
+      <span class="m-pips">${SLOTS.map(([id]) => `<i class="${sn[id] ? 'on' : ''}"></i>`).join('')}</span><span class="m-btf"><span class="m-chip ${st[1]}">${y.status ? 'Yesterday · ' + st[0] : 'Yesterday · not sent'}</span></span></button>`; };
+  return { title: esc(greet().split(',')[0]) + ', ' + esc(String(S.me.name || '').split(' ')[0] || 'Naveen'), eb: oEb(), top: wspSeg(),
+    body: `<section class="m-hero"><div class="m-hl"><small>All branches · today so far</small><b>${inr(tdy)}</b><span>${rep} of 4 reported${last ? ' · last ' + esc(last) : ''}</span></div>${days.length >= 3 ? mSpark(days.slice(-21)) : '<div style="height:18px"></div>'}
+      <div class="m-hchips"><span><small>This month</small><b>${lk(msales + tdy)}</b></span><span><small>Yesterday</small><b>${lk(yd)}</b></span><button data-a="night"><small>Night summary</small><b>Image ${ic('chev', 14)}</b></button></div></section>
+    <div class="m-h2">Needs you</div><div class="m-need">${need.map(([p, t, n, i, c]) => `<button class="m-nd ${n ? 'hot' : ''}" data-a="${p === '_alerts' ? 'alerts' : 'ogo'}" data-v="${p}"><span class="m-ndi ${c}">${ic(i, 18)}</span><b>${n}</b><small>${t}</small></button>`).join('')}</div>
+    <div class="m-h2">Branches <span>today</span></div><div class="m-bgrid">${BR.map(tile).join('')}</div>
+    <div class="m-h2">Quick</div><div class="m-quick">${[['ostaff', 'Staff', 'staff'], ['ostock', 'Stock', 'box'], ['omsg', 'Messages', 'chat'], ['live', 'Live', 'eye'], ['people', 'People', 'user'], ['settings', 'Settings', 'gear']].map(([p, t, i]) => `<button data-a="ogo" data-v="${p}"><span>${ic(i, 20)}</span><small>${t}</small></button>`).join('')}</div>` };
+};
+/* ---------- money: P&L, expenses, cash, advances ---------- */
+AV.money = () => { const t = O.mt || 'pl', list = obr(), M = { pl: 'P&L', exp: 'Expenses', cash: 'Cash', adv: 'Advances' };
+  const bseg = `<div class="m-bseg">${['All'].concat(BR).map(b => `<button class="${O.ob === b ? 'on' : ''}" data-a="oseg" data-k="ob" data-v="${b}">${b !== 'All' ? `<i style="background:${BCOL[b]}"></i>` : ''}${b === 'All' ? 'All' : b}</button>`).join('')}</div>`;
+  const tabs = `<div class="m-tabs">${Object.entries(M).map(([k, v]) => `<button class="${t === k ? 'on' : ''}" data-a="otab" data-k="mt" data-v="${k}">${v}</button>`).join('')}</div>`;
+  let body = '';
+  if (t === 'pl') { const P = wPL(list), sg = v => (v < 0 ? '−' : '') + inr(Math.abs(v));
+    if (P.none) body = `<section class="m-card"><div class="m-empty">${P.ready ? (P.errs.length ? P.errs.map(b => b + ': ' + esc(O.pl[b].err)).join('<br>') : 'The P&L book has no figures yet.') : '<div class="spin"></div>Opening the P&L books…'}</div></section>`;
+    else { const keep = P.sales ? Math.max(0, Math.min(100, Math.round(P.before / P.sales * 100))) : 0, ks = k => k.split('|')[1];
+      const costK = P.order.filter(k => !/^SALES/.test(k.split('|')[0]) && Math.round(P.lines[k]) !== 0 && !plFixK(k)), fixK = P.order.filter(k => plFixK(k) && Math.round(P.lines[k]) !== 0), salesK = P.order.filter(k => /^SALES/.test(k.split('|')[0]) && Math.round(P.lines[k]) !== 0);
+      const rows = L => L.map(k => `<div class="m-row"><span>${esc(ks(k).replace(/^Billing sales \(net\)$/, 'Services (billing)'))}</span><b>${inr(P.lines[k])}</b></div>`).join('');
+      body = `<section class="m-hero alt"><div class="m-hl"><small>Profit so far · ${esc(P.month || '')}</small><b class="${P.soFar < 0 ? 'neg' : ''}">${sg(P.soFar)}</b><span>Salary counted day by day</span></div>
+        <div class="m-ring" style="--p:${keep}"><b>${keep}%</b><small>kept before salary</small></div>
+        <div class="m-hchips"><span><small>Sales</small><b>${lk(P.sales)}</b></span><span><small>Day-to-day</small><b>${lk(P.dayCost)}</b></span><span><small>Salary so far</small><b>${lk(P.salSoFar)}</b></span></div></section>
+        ${list.length > 1 ? `<section class="m-card"><div class="m-ch">By branch</div>${list.map(b => { const Q = O.pl[b] && O.pl[b].pl ? wPL([b]) : null, v = Q && !Q.none ? Q.soFar : null; return `<div class="m-row"><span><i class="m-bd" style="background:${BCOL[b]}"></i>${b}</span><b class="${(v || 0) < 0 ? 'neg' : 'pos'}">${v === null ? '–' : sg(v)}</b></div>`; }).join('')}</section>` : ''}
+        <section class="m-card"><div class="m-ch">Sales</div>${rows(salesK)}<div class="m-row tot"><span>Net sales</span><b>${inr(P.sales)}</b></div></section>
+        <section class="m-card"><div class="m-ch">Day-to-day costs</div>${rows(costK) || '<div class="m-empty">Nothing yet.</div>'}<div class="m-row tot"><span>Profit before salary &amp; fixed</span><b class="${P.before < 0 ? 'neg' : 'pos'}">${sg(P.before)}</b></div></section>
+        <section class="m-card"><div class="m-ch">Salary &amp; fixed <small>full month</small></div>${rows(fixK)}<div class="m-row"><span>Counted so far (day by day)</span><b>−${inr(P.salSoFar)}</b></div><div class="m-row tot"><span>Profit so far</span><b class="${P.soFar < 0 ? 'neg' : 'pos'}">${sg(P.soFar)}</b></div></section>
+        ${P.salesPace ? `<section class="m-card m-two"><div><small>Sales at this pace</small><b>${lk(P.salesPace)}</b></div><div><small>Profit at this pace</small><b class="${P.pace < 0 ? 'neg' : ''}">${(P.pace < 0 ? '−' : '') + lk(Math.abs(P.pace))}</b></div></section>` : ''}
+        <button class="m-link" data-a="oplbook">${ic('sheet', 18)}<span>Open the full P&amp;L book<small>Salary, entries, month-end checks</small></span>${ic('chev', 16)}</button>`; } }
+  else if (t === 'exp') { const MM = wWith(O.ob, wMoney), mk = (L, title, empty) => { const tot = sum(L.map(x => x.a)), by = {}; L.forEach(x => { (by[x.c] = by[x.c] || { v: 0, items: [] }); by[x.c].v += x.a; by[x.c].items.push(x); }); const cats = Object.entries(by).sort((a, b) => b[1].v - a[1].v);
+      return `<section class="m-card"><div class="m-ch">${title}<small>${inr(tot)}</small></div>${cats.map(([n, o], i) => `<button class="m-cat ${O.mcat === title + n ? 'op' : ''}" data-a="mcat" data-v="${esc(title + n)}"><span class="m-cl"><b>${esc(n)}</b><small>${o.items.length} entr${o.items.length > 1 ? 'ies' : 'y'}</small></span><span class="m-cbar"><i style="width:${tot ? Math.max(4, Math.round(o.v / tot * 100)) : 0}%;background:${WCOL[i % 10]}"></i></span><b>${inr(o.v)}</b></button>${O.mcat === title + n ? `<div class="m-sub2">${o.items.map(x => `<button class="m-row" data-a="rday" data-b="${x.b}" data-v="${x.d}"><span>${esc(String(x.t).replace(/^\w/, c => c.toUpperCase()))}<small>${dLabel(x.d)}${list.length > 1 ? ' · ' + x.b : ''}${x.st !== 'approved' ? ' · not approved yet' : ''}</small></span><b>${inr(x.a)}</b></button>`).join('')}</div>` : ''}`).join('') || `<div class="m-empty">${empty}</div>`}</section>`; };
+    body = `<section class="m-hero alt"><div class="m-hl"><small>Expenses · ${esc(monthName(O.all.ym + '-01'))}</small><b>${inr(sum(MM.out.map(x => x.a)))}</b><span>${MM.out.length} entries · money in ${inr(sum(MM.inn.map(x => x.a)))}</span></div></section>`
+      + mk(MM.out, 'Expenses', 'No expenses this month.') + mk(MM.inn, 'Money in', 'Nothing came in.') + mk(MM.aside, 'Given out', 'Nothing given out.'); }
+  else if (t === 'cash') body = OVIEWS.ocash().body;
+  else body = OVIEWS.oadv().body;
+  return { title: 'Money', eb: monthName(O.all.ym + '-01') + ' ' + O.all.ym.slice(0, 4), top: tabs + bseg, body };
+};
+/* ---------- more: my account ---------- */
+AV.more = () => { const grp = (t, L) => `<div class="m-h2">${t}</div><section class="m-card m-list">${L.map(([p, tt, s2, i]) => `<button class="m-li" data-a="${p[0] === '_' ? p.slice(1) : 'ogo'}" data-v="${p}"><span class="m-lic">${ic(i, 18)}</span><span class="m-lit"><b>${tt}</b><small>${s2}</small></span>${ic('chev', 16)}</button>`).join('')}</section>`;
+  return { title: 'My account', eb: 'Admin', body: `<section class="m-me"><span class="m-av big">${esc(ini(S.me.name || 'N'))}</span><span><b>${esc(S.me.name || '')}</b><small>Admin · one login for everything</small></span></section>
+    <div class="m-h2">Open as</div><div class="m-wcards">${WSPS.map(([id, t, i]) => `<button class="m-wc ${wspNow() === id ? 'on' : ''}" data-a="wsp" data-v="${id}"><span>${ic(i, 20)}</span><b>${id === 'branch' ? esc(MYBR()) + ' manager' : t === 'Admin' ? 'Admin' : 'Owner view'}</b><small>${id === 'admin' ? 'Approve, control, settings' : id === 'owner' ? 'What the owner sees' : 'Reports, closing, stock'}</small></button>`).join('')}</div>
+    <label class="m-sel">${ic('home', 16)}<span>My branch</span><select data-mybr="1">${BR.map(b => `<option ${b === MYBR() ? 'selected' : ''}>${b}</option>`).join('')}</select></label>
+    ${grp('Team', [['ostaff', 'Staff & leaderboard', 'Targets, photos, edit staff', 'staff'], ['oadv', 'Staff advances', 'This month', 'wallet']])}
+    ${grp('Branches', [['ostock', 'Stock & consumables', 'Bills to approve, missing, counts', 'box'], ['omsg', 'Messages', 'To the managers’ inbox', 'chat'], ['live', 'Live', 'Who has which page open', 'eye']])}
+    ${grp('Setup', [['people', 'People & devices', 'PINs, phones, new logins', 'user'], ['settings', 'App settings', 'Report times, sheet, week offs', 'gear'], ['_oplbook', 'Full P&L book', 'Salary, entries, checks', 'sheet']])}
+    <button class="m-out" data-a="logout">${ic('out', 18)}Sign out</button>` }; };
+Object.assign(OACT, {
+  mcat(el) { O.mcat = O.mcat === el.dataset.v ? '' : el.dataset.v; render(); },
+  oplbook() { try { ls('plbook_session', S.tok); } catch (e) {} location.href = '/c/'; }
+});
+document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.mybr) { ls('gt_mybr', t.value); render(); } });
 /* ---------- beats (which page is open), quiet refresh, reminders ---------- */
 let lastBeat = '', beatT = 0;
 function beatCheck() { const key = S.page + '|' + (isOffice() ? O.ob : ''); if (key !== lastBeat) { lastBeat = key; clearTimeout(beatT); beatT = setTimeout(beatNow, 400); } }
