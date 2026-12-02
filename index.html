@@ -509,6 +509,12 @@ button.zr:active{background:rgba(255,255,255,.04)}
 .zfvi{box-shadow:0 30px 60px -30px rgba(0,0,0,.9);border-radius:6px;overflow:hidden}
 @media (hover:hover){button.zr:hover,button.zmr:hover{background:rgba(255,255,255,.035)}.zbrs button:hover{background:rgba(255,255,255,.03)}.zgrid button:hover .zi{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}}
 html:has(.ow){background:#07090C;color-scheme:dark}
+.zini.zph{overflow:hidden;padding:0;background:#1A2029}
+.zini.zph img{width:100%;height:100%;object-fit:cover;display:block}
+.zpf{display:flex;align-items:center;gap:16px;padding:16px;border-radius:20px;background:var(--card,#12161D);border:1px solid var(--ln);margin-bottom:12px}
+.zpfi{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none;display:grid;place-items:center;font-size:28px;font-weight:700}
+.zpf b{display:block;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.zpf small{display:block;color:var(--mu);font-size:13px;margin-top:3px}
 body:has(.ow){background:#07090C}
 .dvst{display:inline-flex;align-items:center;gap:6px;font-weight:700}.dvst i{width:8px;height:8px;border-radius:50%;background:#A7B2C0;display:inline-block}.dvst.on{color:#1E9E63}.dvst.on i{background:#1E9E63;box-shadow:0 0 0 3px rgba(30,158,99,.18)}.dvvis{max-height:60vh;overflow:auto}.dvb{display:flex;gap:8px;flex-shrink:0;justify-content:flex-end}@media (max-width:700px){.dvr{flex-wrap:wrap}.dvb{width:100%;justify-content:flex-start;padding-left:46px}}.dvr .nm small{white-space:normal}#devwait{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;padding:24px;background:radial-gradient(900px 500px at 85% 0%,rgba(37,184,119,.28),transparent 60%),#0A1A2B;color:#fff;overflow:auto}#devwait .dwc{width:min(420px,100%);display:grid;gap:12px;text-align:left}#devwait h1{font-size:26px;font-weight:800;margin:6px 0 0}#devwait p{color:#A9B9CA;font-size:15px;line-height:1.5;margin:0 0 8px}
 
@@ -1507,6 +1513,197 @@ body.cw-drag,body.cw-drag *{cursor:col-resize!important;user-select:none!importa
   .pesha{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom,0px));background:var(--card);margin:12px -4px -20px;padding:12px 4px calc(16px + env(safe-area-inset-bottom,0px));justify-content:space-between}
   .pesha .btn{flex:1;min-height:50px;font-size:15px}
 }
+/* ===== admin app: graphite slate, steel blue and brass — dark first, with light panels for contrast ===== */
+html.adm{background:#121922;color-scheme:dark}
+html.adm body{background:#121922}
+html.adm #app,html.adm #layer{--ground:#121922;--card:#1A222D;--card2:#212B38;--soft:#232D3A;--line:#2A3544;--ink:#E8EDF3;--muted:#8F9BAC;
+  --gt:#4F86F7;--gth:#D6A350;--gts:rgba(79,134,247,.16);--ok:#3DBE86;--oks:rgba(61,190,134,.15);--warn:#E6A73E;--warns:rgba(230,167,62,.15);--bad:#F0675D;--bads:rgba(240,103,93,.15);
+  --info:#7FA6FF;--infos:rgba(127,166,255,.15);--pink:#D6A350;--pinks:rgba(214,163,80,.15);--navy:#0F151D;
+  --brass:#D6A350;--steel:#4F86F7;--lite:#E7ECF2;--liteink:#121922;
+  --fd:'Inter',ui-sans-serif,system-ui,sans-serif;--fb:'Inter',ui-sans-serif,system-ui,sans-serif;
+  --ring1:rgba(255,255,255,.05);--glow:0 1px 0 rgba(255,255,255,.03) inset,0 12px 28px -14px rgba(0,0,0,.55)}
+html.adm #app{background:#121922;font-family:var(--fb);color:var(--ink);-webkit-font-smoothing:antialiased}
+html.adm .shell.adm{background:#121922}
+
+/* header: compact slate band */
+html.adm .shell.adm .hd{background:linear-gradient(180deg,#1C2633 0%,#161E29 70%,#121922 100%);color:var(--ink);padding-block:14px 50px;border-bottom:0}
+html.adm .shell.adm .hd::before,html.adm .shell.adm .hd::after,html.adm .shell.adm .hd .hdin::before{display:none}
+html.adm .shell.adm .hd .eb{color:var(--brass);font-size:10.5px;letter-spacing:.16em;font-weight:700}
+html.adm .shell.adm .hd .br{font-family:var(--fd);font-size:25px;font-weight:750;letter-spacing:-.025em;color:#F3F6F9;margin-top:3px}
+html.adm .shell.adm .hd .dt{color:var(--muted);font-size:12.5px;font-weight:550;margin-top:3px}
+html.adm .shell.adm .hd .rt{gap:8px}
+html.adm .shell.adm .hd .av{width:38px;height:38px;border-radius:12px;background:#232D3A;border:1px solid #2F3B4B;color:#E8EDF3;box-shadow:none}
+html.adm .shell.adm .hd .av .dot{background:var(--brass);color:#121922;box-shadow:0 0 0 2px #1C2633}
+html.adm .shell.adm .hd #conn{display:none}
+html.adm .hbk{width:34px;height:34px;border-radius:11px;background:#232D3A;border:1px solid #2F3B4B;color:#E8EDF3;display:grid;place-items:center;flex:none;margin-top:6px}
+html.adm .hbk svg{transform:rotate(180deg)}
+html.adm .shell.adm .hd .pill{box-shadow:none}
+
+/* branch chips */
+html.adm .shell.adm .seg{margin-top:14px;gap:6px}
+html.adm .shell.adm .seg button{background:#1F2935;border:1px solid #2C3848;color:#B9C3D0;font-weight:600;font-size:12.5px;padding:7px 12px}
+html.adm .shell.adm .seg button.on{background:var(--lite);color:var(--liteink);border-color:var(--lite);font-weight:700}
+
+/* KPI strip: the light panel */
+html.adm .shell.adm .glass{margin-top:14px !important;gap:0;background:var(--lite);border-radius:16px;padding:4px;box-shadow:0 10px 26px -12px rgba(0,0,0,.6)}
+html.adm .shell.adm .gl{background:transparent;border:0;border-radius:12px;padding:9px 11px;position:relative}
+html.adm .shell.adm .gl+.gl::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:1px;background:#CBD3DD}
+html.adm .shell.adm .gl small{color:#5D6878;font-size:10.5px;font-weight:650;letter-spacing:.02em;text-transform:uppercase}
+html.adm .shell.adm .gl b{color:#121922;font-family:var(--fd);font-size:18px;font-weight:750;letter-spacing:-.02em}
+html.adm .shell.adm .gl b.pos,html.adm .shell.adm .gl b[style*="7EE0AE"]{color:#15814F !important}
+html.adm .shell.adm .gl b.neg,html.adm .shell.adm .gl b[style*="FFB4A8"],html.adm .shell.adm .gl b[style*="FFC27A"]{color:#B4362B !important}
+
+/* page + cards */
+html.adm .shell.adm .page{gap:12px;margin-top:-34px}
+html.adm .shell.adm .card,html.adm .shell.adm .k,html.adm .shell.adm .bc{background:var(--card);border:1px solid #243041;border-radius:18px;box-shadow:var(--glow)}
+html.adm .shell.adm .card{padding:16px}
+html.adm .shell.adm .card.flat{padding:4px 14px}
+html.adm .shell.adm .ch{margin-bottom:10px}
+html.adm .shell.adm .ct{font-family:var(--fd);font-size:15.5px;font-weight:700;letter-spacing:-.01em;color:#F0F3F7}
+html.adm .shell.adm .ct .ib{width:30px;height:30px;border-radius:10px;background:#232D3A !important;color:var(--brass) !important;box-shadow:inset 0 0 0 1px #2F3B4B}
+html.adm .shell.adm .ct .ib svg{width:16px;height:16px}
+html.adm .shell.adm .cs{color:var(--muted)}
+html.adm .shell.adm .row{border-top-color:var(--line)}
+html.adm .shell.adm .row b{color:var(--ink)}
+html.adm .shell.adm .row small,html.adm .shell.adm .l small{color:var(--muted)}
+html.adm .shell.adm .ini,html.adm #layer .ini{background:#263142;color:#C9D3DF;border-radius:11px}
+html.adm .shell.adm .empty{color:var(--muted)}
+html.adm .shell.adm .gh4{color:var(--brass);letter-spacing:.12em}
+html.adm .shell.adm .num,html.adm .shell.adm .kv,html.adm .shell.adm .bv{font-family:var(--fd);letter-spacing:-.02em}
+html.adm .shell.adm .k{padding:13px 14px}
+html.adm .shell.adm .kp{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html.adm .shell.adm .kl{color:var(--muted);font-size:11.5px;font-weight:600}
+html.adm .shell.adm .kv{font-size:21px;font-weight:750;color:#F3F6F9}
+html.adm .shell.adm .kd{color:var(--muted);font-size:11.5px}
+@media (min-width:760px){html.adm .shell.adm .kp{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* pills */
+html.adm .shell.adm .pill,html.adm #layer .pill{font-weight:700;font-size:11px;padding:4px 9px;letter-spacing:.01em}
+html.adm .p-mu{background:#263142 !important;color:#AAB5C3 !important}
+
+/* buttons: steel primary, slate ghost, light for the strongest action */
+html.adm .shell.adm .btn,html.adm #layer .btn{background:var(--steel);background-image:none;color:#fff;border-radius:12px;font-weight:700;box-shadow:0 6px 16px -8px rgba(79,134,247,.7)}
+html.adm .shell.adm .btn.gh,html.adm #layer .btn.gh{background:#232D3A;color:#E3E8EE;box-shadow:inset 0 0 0 1px #313D4E}
+html.adm .shell.adm .btn.gh:hover:not(:disabled),html.adm #layer .btn.gh:hover:not(:disabled){background:#2A3544}
+html.adm .shell.adm .btn.ld{opacity:.7;pointer-events:none}
+
+/* tables */
+html.adm .shell.adm .rt2 th,html.adm .shell.adm .lvt th{color:#7F8B9C;font-weight:700}
+html.adm .shell.adm .rt2 td,html.adm .shell.adm .lvt td{border-top-color:var(--line);color:var(--ink)}
+html.adm .shell.adm .rt2 tfoot td{background:#212B38}
+html.adm .shell.adm .ox{scrollbar-width:thin}
+
+/* inputs */
+html.adm .shell.adm input,html.adm .shell.adm select,html.adm .shell.adm textarea,html.adm #layer input,html.adm #layer select,html.adm #layer textarea{background:#141B24;color:var(--ink);border-color:#323E4F}
+html.adm .shell.adm .csel{background:#141B24;border:1px solid #323E4F;color:var(--ink);border-radius:10px}
+html.adm .shell.adm .csel.need{border-color:rgba(230,167,62,.7);background:rgba(230,167,62,.1);color:#F2C77C}
+
+/* bottom nav */
+html.adm .shell.adm~.nav .navin,html.adm .nav .navin{background:rgba(22,29,39,.96);border:1px solid #2A3544;box-shadow:0 18px 40px -10px rgba(0,0,0,.7);border-radius:22px}
+html.adm .nav .navin button{color:#7F8B9C;font-weight:600}
+html.adm .nav .navin button.on{color:#F3F6F9;background:#252F3D}
+html.adm .nav .navin button.on svg{color:var(--brass)}
+html.adm .nav .navin button.on::after{background:var(--brass)}
+html.adm .nav .nbd{position:absolute;top:2px;right:calc(50% - 22px);min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:var(--brass);color:#121922;font-size:10px;font-weight:800;display:grid;place-items:center}
+
+/* sheets / overlays */
+html.adm #layer .ov{background:rgba(6,9,13,.62)}
+html.adm #layer .sheet,html.adm #layer .sh{background:#1A222D;color:var(--ink);border:1px solid #2A3544}
+html.adm #layer h3{color:#F3F6F9}
+html.adm #layer .sub{color:var(--muted)}
+html.adm #layer .row{border-top-color:var(--line)}
+
+/* desktop sidebar */
+html.adm .shell.adm .side{background:#161E28;border-right:1px solid #232D3A}
+html.adm .shell.adm .side .it{color:#9AA6B6}
+html.adm .shell.adm .side .it.on{background:#232D3A;color:#F3F6F9}
+html.adm .shell.adm .side .it.on svg{color:var(--brass)}
+html.adm .shell.adm .side .nb{background:var(--brass);color:#121922}
+
+/* ---- new admin pieces ---- */
+.otab{display:flex;gap:4px;background:#18202A;border:1px solid #263142;border-radius:14px;padding:4px;overflow-x:auto;scrollbar-width:none}
+.otab::-webkit-scrollbar{display:none}
+.otab button{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 10px;border-radius:10px;font-weight:650;font-size:12.5px;color:#93A0B1;white-space:nowrap}
+.otab button.on{background:var(--lite,#E7ECF2);color:#121922}
+.otab button span{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#2A3544;color:#E8EDF3;font-size:10.5px;font-weight:800;display:inline-grid;place-items:center}
+.otab button.on span{background:#121922;color:#E7ECF2}
+.orow,.lvr{display:flex;align-items:center;gap:12px;width:100%;padding:13px 0;text-align:left;border-top:1px solid var(--line);color:var(--ink)}
+.card.flat>.orow:first-child,.lvl>.lvr:first-child{border-top:0}
+.orow:active,.lvr:active{opacity:.75}
+.obar{width:4px;align-self:stretch;border-radius:3px;flex:none;min-height:34px}
+.ol{flex:1;min-width:0;display:grid;gap:2px}
+.ol b{font-size:14.5px;font-weight:700;color:#F0F3F7}
+.ol small{font-size:12px;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ol small em{font-style:normal;color:var(--warn)}
+.orow>svg{color:#5C687A;flex:none}
+.oclear{display:grid;justify-items:center;gap:4px;padding:26px 0;text-align:center;color:var(--muted)}
+.oclear svg{color:var(--ok);width:30px;height:30px;padding:8px;border-radius:50%;background:var(--oks);box-sizing:content-box}
+.oclear b{color:var(--ink);font-size:15px;margin-top:6px}
+.lvl{margin-top:2px}
+.lvr:disabled{opacity:1;cursor:default}
+.pips{display:flex;gap:4px;flex:none}
+.pips i{width:7px;height:7px;border-radius:50%;background:#2E3A4A}
+.pips i.on{background:var(--brass)}
+.lva{min-width:64px;text-align:right;font-family:var(--fd);font-weight:750;font-size:15px;letter-spacing:-.02em;color:#F3F6F9;font-variant-numeric:tabular-nums}
+.btiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.btl{position:relative;display:grid;gap:3px;text-align:left;padding:13px 14px 13px 16px;border-radius:16px;background:var(--card);border:1px solid #243041;overflow:hidden;min-width:0}
+.btl::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--bc)}
+.btl .bt{font-size:12px;font-weight:650;color:#AEB9C7}
+.btl b{font-family:var(--fd);font-size:19px;font-weight:750;letter-spacing:-.02em;color:#F3F6F9}
+.btl small{font-size:11px;color:var(--muted)}
+@media (min-width:760px){.btiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* closing review */
+.cl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.cl:first-of-type{border-top:0}
+.clt{min-width:0;display:grid;gap:2px}
+.clt b{font-size:13.5px;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+.clt small{font-size:11.5px;color:var(--brass);font-weight:600}
+.cla{font-family:var(--fd);font-weight:750;font-size:15px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.cla.out{color:#F3A39C}.cla.in{color:#6FD7A6}
+.cl .csel{grid-column:1 / -1;max-width:none;width:100%;padding:10px 12px;font-size:13.5px;font-weight:600}
+.bkg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.bkg div{background:#141B24;border:1px solid #29344317;border-radius:11px;padding:8px 6px;text-align:center;min-width:0}
+.bkg small{display:block;font-size:10px;color:var(--muted);font-weight:650;text-transform:uppercase;letter-spacing:.04em}
+.bkg b{display:block;font-size:13px;font-weight:750;color:var(--ink);margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bkst{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:16px;border:1px solid;flex-wrap:wrap}
+.bkst>div{flex:1;min-width:160px;display:grid;gap:2px}
+.bkst b{font-size:14px}.bkst small{font-size:12px;color:var(--muted)}
+.bkst.ok{background:rgba(61,190,134,.09);border-color:rgba(61,190,134,.3);color:#6FD7A6}
+.bkst.w{background:rgba(127,166,255,.08);border-color:rgba(127,166,255,.28);color:#A9C2FF}
+.bkst.bad{background:rgba(240,103,93,.08);border-color:rgba(240,103,93,.32);color:#F6A098}
+.bkst .spin.sm{width:18px;height:18px;border-width:2px}
+.oact{position:sticky;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;gap:8px;padding:10px;border-radius:18px;background:rgba(26,34,45,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #2C3848;box-shadow:0 14px 30px -10px rgba(0,0,0,.7)}
+.oact .btn{flex:1;padding:13px 12px !important;font-size:14px !important}
+.oact .btn.gh{flex:0 0 auto}
+.oact .ob{font-size:10.5px;font-weight:700;background:rgba(0,0,0,.25);padding:2px 7px;border-radius:8px}
+@media (min-width:980px){.oact{bottom:16px}}
+html.adm .note{border-radius:14px}
+html.adm .shell.adm .note.n-warn{background:rgba(230,167,62,.1);color:#F2C77C;border:1px solid rgba(230,167,62,.28)}
+html.adm .shell.adm .note.n-bad{background:rgba(240,103,93,.1);color:#F6A098;border:1px solid rgba(240,103,93,.3)}
+/* the report sheet and images stay light, like paper on a dark desk */
+html.adm .shell.adm .xs{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 14px 30px -14px rgba(0,0,0,.7)}
+/* staff photos */
+.pav{object-fit:cover;display:block}
+html.adm .shell.adm .sl{background:#1F2935;border:1px solid #2C3848;color:var(--ink)}
+html.adm .shell.adm .sl small{color:var(--muted)}
+html.adm .shell.adm .sl.on{background:var(--lite);border-color:var(--lite);color:#121922}
+html.adm .shell.adm .sl.on small{color:#4A5565}
+html.adm .shell.adm .sl.sent:not(.on){border-color:rgba(214,163,80,.45)}
+html.adm .lva.pos{color:#6FD7A6}.lva.neg{color:#F3A39C}
+html.adm .shell.adm [style*="#E0217A"]{background-color:#D6A350 !important}
+html.adm .shell.adm [style*="#2D4E9E"]{background-color:#4F86F7 !important}
+html.adm .shell.adm .seg button.on i{box-shadow:0 0 0 2px rgba(18,25,34,.15)}
+.pfh{display:flex;gap:16px;align-items:center;margin-bottom:8px}
+.pfh h3{margin:0}
+.pfp{position:relative;width:84px;height:84px;border-radius:50%;flex:none;cursor:pointer;background:#263142;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(214,163,80,.55)}
+.pfp img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.pfp span{font-size:26px;font-weight:750;color:#D6DEE8}
+.pfp i{position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;background:#D6A350;color:#121922;display:grid;place-items:center;border:2px solid #1A222D}
+.pfa{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pfa label.btn{cursor:pointer}
+.ini.hp{overflow:hidden;padding:0}
+.ini.hp img{width:100%;height:100%;object-fit:cover;display:block}
+/* ===== admin end */
 </style>
 </head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
@@ -1881,7 +2078,7 @@ const closingBal = () => (openingCash() || 0) + totalSales() + prodSales() + inT
 const NAV = [['today', 'Today', 'today'], ['att', 'Attendance', 'staff'], ['report', 'Report', 'sheet'], ['closing', 'Closing', 'wallet'], ['stock', 'Stock', 'box'], ['team', 'Staff', 'user'], ['sales', 'Insights', 'chart'], ['inbox', 'Inbox', 'bell'], ['settings', 'Settings', 'gear']];
 let lastPage = ''; const SEEN = new Set(); /* pages already opened this session open without the entrance animation */
 function render() {
-  const app = document.getElementById('app'); loginsKeep();
+  const app = document.getElementById('app'); loginsKeep(); uiApply();
   if (!S.tok || !S.me) { app.innerHTML = loginView(); lastPage = ''; return; }
   if (isOffice() && !S.asBranch) { renderOffice(); beatCheck(); return; }
   if (!S.booted || !S.today) { app.innerHTML = `<div class="login"><div class="lcard"><img class="lgo big" src="${LOGO}" alt="Green Trends"><div class="spin"></div></div></div>`; return; }
@@ -2782,7 +2979,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 29;
+const APP_VER = 30;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -3055,8 +3252,11 @@ function doneShow(title, sub) {
 /* ---------------- look: light / dark / same as the phone (kept on this device) ---------------- */
 const uiP = () => { try { return Object.assign({ theme: 'light' }, JSON.parse(ls('gt_ui') || '{}')); } catch (e) { return { theme: 'light' }; } };
 const darkMQ = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : { matches: false, addEventListener() {} };
-function uiApply() { const p = uiP(), dk = p.theme === 'dark' || (p.theme === 'auto' && darkMQ.matches), de = document.documentElement;
-  de.classList.toggle('dark', dk); }
+/* the admin screens always use their own slate theme */
+const admOn = () => { try { return !!(S.tok && S.me && S.me.role === 'controller' && !S.asBranch && !O.mirror); } catch (e) { return false; } };
+function uiApply() { const p = uiP(), adm = admOn(), dk = adm || p.theme === 'dark' || (p.theme === 'auto' && darkMQ.matches), de = document.documentElement;
+  de.classList.toggle('dark', dk); de.classList.toggle('adm', adm);
+  const mt = document.querySelector('meta[name=theme-color]'); if (mt && adm) mt.setAttribute('content', '#151C26'); }
 try { darkMQ.addEventListener('change', uiApply); } catch (e) {}
 uiApply();
 const uiSet = (k, v) => { const p = uiP(); p[k] = v; ls('gt_ui', JSON.stringify(p)); uiApply(); };
@@ -3689,7 +3889,7 @@ I.eye = '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx=
 I.gear = '<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/>';
 I.more = '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>';
 const BR = ['Potheri', 'Guduvanchery', 'Chengalpattu', 'Urapakkam'];
-const BCOL = { Potheri: '#CF0165', Guduvanchery: '#7E9BD9', Chengalpattu: '#7FB960', Urapakkam: '#E9915E' };
+const BCOL = { Potheri: '#E5484D', Guduvanchery: '#5B8CFF', Chengalpattu: '#34C28A', Urapakkam: '#E8834E' };
 const O = { all: null, ob: 'All', orb: 'Potheri', ors: null, odate: '', rd: null, rv: null, bk: 'svc', watch: null, mirror: false, pl: {}, photos: {} };
 const ONAV = { controller: [['review', 'Review', 'today'], ['home', 'Branches', 'home'], ['oreports', 'Reports', 'sheet'], ['ocash', 'Cash', 'cash'], ['ostaff', 'Staff', 'staff'], ['oadv', 'Advances', 'wallet'], ['ostock', 'Stock', 'box'], ['omsg', 'Messages', 'chat'], ['people', 'People', 'user'], ['settings', 'Settings', 'gear']],
   owner: [['home', 'Home', 'home'], ['oreports', 'Reports', 'sheet'], ['osales', 'Sales', 'sales'], ['pl', 'P&L', 'pl'], ['ostaff', 'Staff', 'staff'], ['ocash', 'Cash', 'cash'], ['ostock', 'Stock', 'box']] };
@@ -3731,19 +3931,24 @@ function renderOffice() {
   const still = lastPage === 'o' + S.page || SEEN.has('o' + S.page); lastPage = 'o' + S.page; SEEN.add('o' + S.page); if (!EMBED) ls('gt_page', S.page);
   const y = window.scrollY, V = OVIEWS[S.page](), al = (O.all.alerts || []).length;
   const mob = nav.slice(0, 4), rest = nav.slice(4);
-  app.innerHTML = `<div class="shell ${still ? 'still' : ''}">
+  app.innerHTML = `<div class="shell ${role === 'controller' && !O.mirror ? 'adm' : ''} ${still ? 'still' : ''}">
     <aside class="side"><div class="lg2"><img class="lgo" src="${LOGO}" alt="Green Trends"><small>${role === 'controller' ? 'JJ Traders · Admin' : 'JJ Traders · 4 branches'}</small></div>
       ${nav.map(([id, t, i]) => `<button class="it ${S.page === id || (S.page === 'rday' && id === 'review') ? 'on' : ''}" data-a="ogo" data-v="${id}">${ic(i)}${t}${id === 'review' && O.all.review && O.all.review.length ? `<span class="nb">${O.all.review.length}</span>` : ''}</button>`).join('')}
       <div class="who"><span class="wav">${esc(ini(S.me.name || 'C'))}</span><span><b>${esc(S.me.name)}</b>${S.me.role === 'controller' ? 'Admin' : 'Owner'}</span></div>
       <button class="it" data-a="lswitch">${ic('user')}Switch login</button><button class="it" data-a="logout">${ic('out')}Sign out</button></aside>
-    <main class="main">${O.mirror ? `<div class="asbar"><span>${ic('eye', 15)} The owner's screen · follows the page they are on</span><button class="btn sm" data-a="mirroroff">Back</button></div>` : ''}<header class="hd"><div class="hdin"><div class="hrow"><div style="min-width:0">${EMBED ? `<button class="eback" data-a="eclose">${ic('chev', 16)}P&amp;L book</button>` : ''}<div class="eb">${V.eb || ''}</div><div class="br">${V.title}</div><div class="dt">${V.sub || ''}</div></div><div class="rt">${V.right || ''}<span id="conn" class="pill p-mu">● Saved</span>${S.me.role === 'controller' && !O.mirror ? `<button class="av bellb" data-a="alerts" aria-label="Alerts">${ic('bell', 18)}${al ? `<span class="dot">${al}</span>` : ''}</button>` : ''}<button class="av" data-a="ome" aria-label="Account">${esc(ini(S.me.name || 'C'))}</button></div></div>${V.hx || ''}</div></header>
+    <main class="main">${O.mirror ? `<div class="asbar"><span>${ic('eye', 15)} The owner's screen · follows the page they are on</span><button class="btn sm" data-a="mirroroff">Back</button></div>` : ''}<header class="hd"><div class="hdin"><div class="hrow"><div style="min-width:0;display:flex;gap:10px;align-items:flex-start">${V.back ? `<button class="hbk" data-a="ogo" data-v="${V.back}" aria-label="Back">${ic('chev', 20)}</button>` : ''}<div style="min-width:0">${EMBED ? `<button class="eback" data-a="eclose">${ic('chev', 16)}P&amp;L book</button>` : ''}<div class="eb">${V.eb || ''}</div><div class="br">${V.title}</div><div class="dt">${V.sub || ''}</div></div></div><div class="rt">${V.right || ''}<span id="conn" class="pill p-mu">● Saved</span>${S.me.role === 'controller' && !O.mirror ? `<button class="av bellb" data-a="alerts" aria-label="Alerts">${ic('bell', 18)}${al ? `<span class="dot">${al}</span>` : ''}</button>` : ''}<button class="av" data-a="ome" aria-label="Account">${esc(ini(S.me.name || 'C'))}</button></div></div>${V.hx || ''}</div></header>
       <div class="wrap"><div class="page">${V.body}</div></div></main></div>
-    <nav class="nav"><div class="navin">${mob.map(([id, t, i]) => `<button class="${S.page === id ? 'on' : ''}" data-a="ogo" data-v="${id}">${ic(i)}${t}</button>`).join('')}<button class="${rest.some(n => n[0] === S.page) ? 'on' : ''}" data-a="omore">${ic('more')}More</button></div></nav>`;
+    <nav class="nav"><div class="navin">${mob.map(([id, t, i]) => `<button class="${S.page === id || (S.page === 'rday' && id === 'review') ? 'on' : ''}" data-a="ogo" data-v="${id}">${ic(i)}${t}${id === 'review' && (O.all.review || []).length ? `<span class="nbd">${O.all.review.length}</span>` : ''}</button>`).join('')}<button class="${rest.some(n => n[0] === S.page) ? 'on' : ''}" data-a="omore">${ic('more')}More</button></div></nav>`;
   setSaved(S.offline ? 'offline' : 'saved'); window.scrollTo(0, still ? y : 0);
 }
 const OVIEWS = {};
 
 /* ---------- home / branches ---------- */
+/* today, live: one line per branch with the four report times */
+function liveList() {
+  return `<div class="lvl">${obr().map(b => { const sn = snapsOf(b, O.all.today), done = SLOTS.filter(([id]) => sn[id]), last = done.length ? done[done.length - 1][0] : null, c2 = last ? snapCalc(sn[last]) : null;
+    return `<button class="lvr" ${last ? `data-a="orep" data-b="${b}" data-v="${last}"` : 'disabled'}><span class="obar" style="background:${BCOL[b]}"></span><span class="ol"><b>${b}</b><small>${last ? slotName(last) + ' · ' + sn[last].at + ' · ' + c2.G.bills + ' bills' : 'No report yet'}</small></span><span class="pips">${SLOTS.map(([id]) => `<i class="${sn[id] ? 'on' : ''}"></i>`).join('')}</span><b class="lva">${c2 ? lk(c2.net) : '–'}</b></button>`; }).join('')}</div>`;
+}
 function liveTable() {
   return `<div class="ox"><table class="lvt"><thead><tr><th>Branch</th>${SLOTS.map(s => `<th>${slotName(s[0])}</th>`).join('')}</tr></thead><tbody>${obr().map(b => { const sn = snapsOf(b, O.all.today), nx = SLOTS.findIndex(([id]) => !sn[id]);
     return `<tr><td><span style="display:inline-flex;align-items:center;gap:8px">${bdot(b)}${b}</span></td>${SLOTS.map(([id], i) => { const x = sn[id];
@@ -3756,11 +3961,11 @@ const nightHTML = d => { const R2 = nightRows(d), tn = sum(R2.map(r => r.net)), 
   <tr class="t"><td>Total</td><td>${fmt(tn)}</td><td>${tb}</td><td>${tb ? fmt(tn / tb) : '–'}</td><td></td></tr></table></div>`; };
 OVIEWS.home = () => {
   const days = agg(), msales = sum(days.map(x => x.net + x.prod)), bills = sum(days.map(x => x.bills)), tdy = sum(obr().map(todayNet)), cash = obr().map(exStats), net = sum(cash.map(t => t.net));
-  const bcards = O.ob === 'All' ? `<div class="bcards">${BR.map(b => { const v = sum(mon(b).filter(x => x.date < O.all.today).map(x => x.net + x.prod)), sn = snapsOf(b, O.all.today);
-    return `<button class="bc" data-a="oseg" data-k="ob" data-v="${b}"><span class="bt">${bdot(b)}${b}</span><span class="bv">${inr(v)}</span><span class="cs">This month · ${mon(b).filter(x => x.date < O.all.today).length} days</span><span class="mini">${SLOTS.map(([id]) => `<span class="${sn[id] ? 's' : ''}"></span>`).join('')}</span></button>`; }).join('')}</div>` : '';
+  const bcards = O.ob === 'All' ? `<div class="btiles">${BR.map(b => { const v = sum(mon(b).filter(x => x.date < O.all.today).map(x => x.net + x.prod));
+    return `<button class="btl" data-a="oseg" data-k="ob" data-v="${b}" style="--bc:${BCOL[b]}"><span class="bt">${b}</span><b>${lk(v)}</b><small>${mon(b).filter(x => x.date < O.all.today).length} days this month</small></button>`; }).join('')}</div>` : '';
   const yd = O.all.yday;
   return { eb: oEb(), title: O.ob === 'All' ? 'All branches' : O.ob, sub: S.me.role === 'owner' || O.mirror ? 'Good ' + (greet().split(',')[0].split(' ')[1] || 'day') : 'Admin', hx: segBar('ob', true) + `<div class="glass" style="margin-top:14px"><div class="gl"><small>Today so far</small><b>${lk(tdy)}</b></div><div class="gl"><small>This month</small><b>${lk(msales)}</b></div><div class="gl"><small>Excess / short</small><b style="color:${net >= 0 ? '#7EE0AE' : '#FFB4A8'}">${net >= 0 ? '+' : '−'}${fmt(Math.abs(net))}</b></div></div>`,
-    body: `<section class="card"><div class="ch"><div class="ct"><span class="ib g">${ic('clock')}</span>Today, live</div><span class="pill p-gt">● Live</span></div>${liveTable()}</section>
+    body: `<section class="card"><div class="ch"><div class="ct"><span class="ib g">${ic('clock')}</span>Today, live</div><span class="pill p-gt">● Live</span></div>${liveList()}</section>
     ${bcards}
     <div class="kp"><div class="k"><div class="kl">Sales this month</div><div class="kv">${inr(msales)}</div><div class="kd">services + retail</div></div><div class="k"><div class="kl">Retail</div><div class="kv">${inr(sum(days.map(x => x.prod)))}</div><div class="kd">from the reports</div></div><div class="k"><div class="kl">Bills</div><div class="kv">${fmt(bills)}</div><div class="kd">ABV ${bills ? inr(sum(days.map(x => x.net)) / bills) : '–'}</div></div><div class="k"><div class="kl">Days closed</div><div class="kv">${days.length}</div><div class="kd">${monthName(O.all.today)}</div></div></div>
     <section class="card"><div class="ch"><div class="ct"><span class="ib n">${ic('clock')}</span>Night summary · ${dLabel(yd)}</div><button class="btn sm gh" data-a="night">${ic('img')}Image for WhatsApp</button></div>
@@ -3803,7 +4008,8 @@ OVIEWS.ocash = () => {
   const strip = b => days.map(d => { const x = mon(b).find(m => m.date === d), v = x ? x.ex : null; const cls = v === null || v === undefined ? (d > O.all.today ? 'x-fut' : 'x-none') : v > 0 ? 'x-ex' : v < 0 ? 'x-sh' : 'x-ok';
     return `<div class="xd ${cls}" title="${dLabel(d)}${v ? ' · ' + (v > 0 ? 'excess ' : 'short ') + inr(Math.abs(v)) : v === 0 ? ' · matched' : ''}"><b>${dnum(d)}</b><span>${v ? (v > 0 ? '+' : '−') + fmt(Math.abs(v)) : v === 0 ? '✓' : ''}</span></div>`; }).join('');
   return { eb: monthName(O.all.today) + ' ' + O.all.today.slice(0, 4), title: 'Cash excess / short', sub: O.ob === 'All' ? 'All branches' : O.ob, hx: segBar('ob', true) + `<div class="glass" style="margin-top:14px"><div class="gl"><small>Excess</small><b style="color:#7EE0AE">+${fmt(tot.ex)}</b></div><div class="gl"><small>Short</small><b style="color:#FFB4A8">−${fmt(tot.sh)}</b></div><div class="gl"><small>Net</small><b>${tot.ex - tot.sh >= 0 ? '+' : '−'}${fmt(Math.abs(tot.ex - tot.sh))}</b></div></div>`,
-    body: list.map((b, i) => { const t = T[i]; return `<section class="card"><div class="ch"><div class="ct">${bdot(b)}${b}</div><span class="cs">${t.n0} matched · ${t.nE} excess · ${t.nS} short</span></div>
+    body: (list.length > 1 ? `<section class="card flat">${list.map((b, i) => { const t = T[i]; return `<button class="orow" data-a="otab" data-k="cashb" data-v="${b}"><span class="obar" style="background:${BCOL[b]}"></span><span class="ol"><b>${b}</b><small>${t.n0} matched · ${t.nE} excess · ${t.nS} short</small></span><b class="lva ${t.net > 0 ? 'pos' : t.net < 0 ? 'neg' : ''}">${t.net >= 0 ? '+' : '−'}${fmt(Math.abs(t.net))}</b>${ic('chev', 16)}</button>`; }).join('')}</section>` : '')
+      + list.map((b, i) => { if (list.length > 1 && b !== (O.cashb || list[0])) return ''; const t = T[i]; return `<section class="card"><div class="ch"><div class="ct">${bdot(b)}${b}</div><span class="cs">${t.n0} matched · ${t.nE} excess · ${t.nS} short</span></div>
       <div class="xstrip">${strip(b)}</div><div class="xsum"><span>Excess <b style="color:var(--ok)">+${fmt(t.ex)}</b></span><span>Short <b style="color:var(--bad)">−${fmt(t.sh)}</b></span><span>Net <b>${t.net >= 0 ? '+' : '−'}${fmt(Math.abs(t.net))}</b></span></div></section>`; }).join('') };
 };
 /* ---------- staff: leaderboard + list ---------- */
@@ -3825,52 +4031,82 @@ OVIEWS.ostaff = () => {
 OVIEWS.oadv = () => { const L2 = []; obr().forEach(b => mon(b).forEach(x => (x.adv || []).forEach(a => L2.push({ b, n: a.n, d: x.date, a: a.a })))); const by = {}; L2.forEach(x => { const k3 = x.b + '|' + x.n; (by[k3] = by[k3] || { b: x.b, n: x.n, t: 0, items: [] }); by[k3].t += x.a; by[k3].items.push(x); });
   const arr = Object.values(by).sort((a, b) => b.t - a.t);
   return { eb: monthName(O.all.today) + ' ' + O.all.today.slice(0, 4), title: 'Staff advances', sub: (O.ob === 'All' ? 'All branches' : O.ob), hx: segBar('ob', true) + `<div class="glass" style="margin-top:14px"><div class="gl"><small>Total advances</small><b>${inr(sum(L2.map(x => x.a)))}</b></div><div class="gl"><small>Staff</small><b>${arr.length}</b></div><div class="gl"><small>Entries</small><b>${L2.length}</b></div></div>`,
-    body: `<section class="card">${arr.map(x => `<div class="row" style="display:block"><div style="display:flex;justify-content:space-between;align-items:center"><div class="nm"><span class="ini">${esc(ini(x.n))}</span><div><b>${esc(x.n)}</b><small>${x.b}</small></div></div><b class="num" style="font-family:var(--fd);font-size:18px">${inr(x.t)}</b></div>
+    body: `<section class="card">${arr.map(x => `<div class="row" style="display:block"><div style="display:flex;justify-content:space-between;align-items:center"><div class="nm">${av(x.n, '', x.b)}<div><b>${esc(x.n)}</b><small>${x.b}</small></div></div><b class="num" style="font-family:var(--fd);font-size:18px">${inr(x.t)}</b></div>
       <div class="bmini" style="margin-left:47px">${x.items.sort((a, b) => a.d < b.d ? -1 : 1).map(i => `<span>${dLabel(i.d)} <b>${inr(i.a)}</b></span>`).join('')}</div></div>`).join('') || '<div class="empty">No advances this month.</div>'}</section>` }; };
 /* ---------- stock ---------- */
 function stockRows() { const by = {}; S.stock.filter(x => obr().includes(x.branch)).forEach(x => { const o = by[x.n] = by[x.n] || { n: x.n, mrp: x.mrp, c: 0, bs: [] }; o.c += x.c; o.bs.push(x.branch + ' ' + x.c); }); return Object.values(by).map(x => Object.assign(x, { bs: x.bs.join(' · ') })).sort((a, b) => a.n < b.n ? -1 : 1); }
 /* ---------- review & approve ---------- */
 const STP = { open: ['Not sent', 'p-mu'], sent: ['Waiting for you', 'p-info'], approved: ['Approved', 'p-ok'], back: ['Sent back', 'p-bad'], changed: ['Changed, waiting', 'p-warn'] };
+/* tabs inside a page: [[id, label, count]] */
+const otabs = (key, list) => `<div class="otab" role="tablist">${list.map(([id, t, n]) => `<button role="tab" class="${O[key] === id ? 'on' : ''}" data-a="otab" data-k="${key}" data-v="${id}">${t}${n ? `<span>${n}</span>` : ''}</button>`).join('')}</div>`;
 OVIEWS.review = () => {
   const wait = (O.all.review || []).filter(x => O.ob === 'All' || x.b === O.ob);
   const recent = []; obr().forEach(b => mon(b).filter(x => x.date < O.all.today && !['sent', 'changed'].includes(x.status)).forEach(x => recent.push({ b, date: x.date, status: x.status, sentAt: x.sentAt, issues: x.issues || [], waived: x.waived, closed: x.closed, hasClo: x.status !== 'open' || !!x.sentAt })));
   recent.sort((p, q) => p.date < q.date ? 1 : -1);
-  const row = x => `<button class="row tap" data-a="rday" data-b="${x.b}" data-v="${x.date}"><div class="nm">${bdot(x.b)}<div><b>${x.b} · ${dLabel(x.date)}</b><small>${x.status === 'open' ? (x.waived ? 'Reminder deleted' : 'Closing not sent yet') : x.sentAt ? 'Sent ' + esc(x.sentAt) : ''}${(x.issues || []).length > 1 ? ' · ' + (x.issues.length - 1) + ' to check' : ''}</small></div></div><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${x.status !== 'open' ? (x.closed ? `<span class="pill p-ok">Day closed</span>` : `<span class="pill p-warn">Accounts not closed</span>`) : ''}<span class="pill ${(STP[x.status] || STP.open)[1]}">${(STP[x.status] || STP.open)[0]}</span></span></button>`;
-  return { eb: 'Admin', title: 'Review & approve', sub: wait.length ? wait.length + ' day' + (wait.length > 1 ? 's' : '') + ' waiting' : 'Nothing waiting', hx: segBar('ob', true),
-    body: `${(setTimeout(() => stkRep(), 0), stkWaitCard())}<section class="card"><div class="ch"><div class="ct"><span class="ib b">${ic('sheet')}</span>Waiting for you</div></div>${wait.map(row).join('') || '<div class="empty">All caught up.</div>'}</section>
-    <section class="card"><div class="ch"><div class="ct"><span class="ib n">${ic('clock')}</span>This month</div></div>${recent.slice(0, 40).map(row).join('') || '<div class="empty">Nothing yet.</div>'}</section>` };
+  setTimeout(() => stkRep(), 0); const SW = O.srep && !O.srep.err ? stkWait() : { pu: [], wo: [] }, ns = SW.pu.length + SW.wo.length;
+  if (!O.rtab) O.rtab = 'wait';
+  const row = x => { const st = STP[x.status] || STP.open, iss = (x.issues || []).length > 1 ? (x.issues.length - 1) + ' to check' : '';
+    return `<button class="orow" data-a="rday" data-b="${x.b}" data-v="${x.date}"><span class="obar" style="background:${BCOL[x.b]}"></span><span class="ol"><b>${x.b}</b><small>${dLabel(x.date)}${x.status === 'open' ? ' · ' + (x.waived ? 'reminder deleted' : 'not sent yet') : x.sentAt ? ' · sent ' + esc(x.sentAt) : ''}${iss ? ' · ' + iss : ''}${x.status !== 'open' && !x.closed ? ' · <em>accounts open</em>' : ''}</small></span><span class="pill ${st[1]}">${st[0]}</span>${ic('chev', 16)}</button>`; };
+  const tab = O.rtab === 'stock' ? (stkWaitCard() || `<section class="card"><div class="empty">No stock waiting.</div></section>`)
+    : O.rtab === 'month' ? `<section class="card flat">${recent.slice(0, 60).map(row).join('') || '<div class="empty">Nothing yet.</div>'}</section>`
+    : `<section class="card flat">${wait.map(row).join('') || `<div class="oclear">${ic('check', 22)}<b>All caught up</b><small>No closing is waiting for you.</small></div>`}</section>`;
+  return { eb: 'Admin', title: 'Review', sub: wait.length ? wait.length + ' closing' + (wait.length > 1 ? 's' : '') + ' waiting' : 'Nothing waiting', hx: segBar('ob', true),
+    body: otabs('rtab', [['wait', 'Closings', wait.length], ['stock', 'Stock', ns], ['month', 'This month', 0]]) + tab };
 };
-async function openReview(b, d) { O.rd = { b, date: d }; O.rv = null; O.fix = {}; S.page = 'rday'; render();
-  try { O.rv = await call('appReview', S.tok, b, d, 'preview', {}); render(); const c = (O.rv.day.clo || {}); if ((c.photos || []).length) { O.photos = Object.assign(O.photos, await call('appPhoto', S.tok, b, d, 'list', c.photos)); render(); } }
+/* the P&L book is written in the background; look again until it is done */
+let bookT = null;
+function bookWatch(b, d, n = 0) { clearTimeout(bookT); bookT = setTimeout(async () => { try { const r = await call('appReview', S.tok, b, d, 'status', {}); const bk = (r.day.clo || {}).book;
+  if (O.rd && O.rd.b === b && O.rd.date === d && O.rv) { O.rv.day = r.day; if (S.page === 'rday' && !document.querySelector('.ov')) render(); }
+  if (bk === 'writing' && n < 12) bookWatch(b, d, n + 1); else if (bk === 'ok') toast(b + ' · ' + dLabel(d) + ' is in the P&L book'); else if (bk === 'replace' || bk === 'error') toast(b + ' · the P&L book needs you'); } catch (e) { if (n < 12) bookWatch(b, d, n + 1); } }, n ? 6000 : 9000); }
+async function openReview(b, d) { O.rd = { b, date: d }; O.rv = null; O.fix = {}; O.dtab = 'check'; S.page = 'rday'; render();
+  try { O.rv = await call('appReview', S.tok, b, d, 'preview', {}); render(); const c = (O.rv.day.clo || {}); if (c.book === 'writing') bookWatch(b, d); if ((c.photos || []).length) { O.photos = Object.assign(O.photos, await call('appPhoto', S.tok, b, d, 'list', c.photos)); render(); } }
   catch (e) { toast(e instanceof NetErr ? 'No internet.' : e.message); } }
+/* closing review: debit lines get expense heads, credit lines get money-in heads */
+const BOOK_IN = ['Sales outside billing', 'Other income', 'Cash from owner'];
+const CREDIT_DEF = ['Sitting (chair rent)', 'Tips received', 'Commission received', 'Scrap / old items sold', 'Sales outside billing', 'Cash from owner', 'Other income'];
 OVIEWS.rday = () => {
   const { b, date } = O.rd, rv = O.rv;
   if (!rv) return { eb: 'Review', title: b, sub: dLabel(date), body: `<section class="card"><div class="spin dk" style="margin:30px auto"></div></section>` };
   const d = rv.day, clo = d.clo || {}, rep = d.rep || {}, st = clo.status || 'open', m = mon(b).find(x => x.date === date) || {}, sn = rep.snaps && rep.snaps.cl, L2 = rv.lines;
-  const sheet = sn ? snapCalc(sn) : null, can = st === 'sent' || st === 'changed', cats = rv.cats.length ? rv.cats : ['Pantry', 'Staff food', 'Pooja & flowers', 'Generator fuel', 'Repairs & maintenance', 'Cleaning', 'Accommodation expenses', 'Given to owner', 'Other income', 'Other expenses', 'Salary advance'];
+  const sheet = sn ? snapCalc(sn) : null, can = st === 'sent' || st === 'changed';
+  const all = rv.cats.length ? rv.cats : ['Pantry', 'Staff food', 'Pooja & flowers', 'Fuel & generator', 'Repairs & maintenance', 'Housekeeping & laundry', 'Accommodation expenses', 'Given to owner', 'Other expenses', 'Staff advance'];
+  const debit = all.filter(c => !BOOK_IN.includes(c)), credit = (rv.credit && rv.credit.length ? rv.credit : CREDIT_DEF);
   const flt = r => Object.keys(r || {}).some(k3 => k3 !== 'y' && !blank(r[k3]));
   const lst = (rows, t) => `<table class="rt2"><thead><tr><th>Bill no</th><th>Client</th><th class="r">Amount</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.b)}</td><td>${esc(String(r.c || '').toUpperCase())}</td><td class="r">${fmt(num(r.a))}</td></tr>`).join('') || '<tr><td colspan="3" class="cs">None</td></tr>'}</tbody><tfoot><tr><td colspan="2">Total</td><td class="r">${fmt(t)}</td></tr></tfoot></table>`;
-  const gp = (clo.gpay || []).filter(flt), cd = (clo.card || []).filter(flt);
-  const cashRows = L2.cash.map(c => `<tr><td class="pt">${esc(c.t)}${c.staff ? `<span class="ftag">advance · ${esc(c.staff)}</span>` : ''}</td><td class="r">${c.out ? fmt(c.out) : ''}</td><td class="r">${c.inn ? fmt(c.inn) : ''}</td><td><select class="csel ${c.cat ? '' : 'need'}" data-fix="${esc(c.k)}" aria-label="Category for ${esc(c.t)}"><option value="">Pick category</option>${cats.map(k3 => `<option ${k3 === ((O.fix || {})[c.k] || c.cat) ? 'selected' : ''}>${esc(k3)}</option>`).join('')}</select></td></tr>`).join('');
-  const photos = clo.photos || [];
-  return { eb: 'Review', title: b, sub: dLabel(date) + (clo.sentAt ? ' · sent ' + clo.sentAt : ''), right: `<span class="pill ${(STP[st] || STP.open)[1]}">${(STP[st] || STP.open)[0]}</span>`,
-    hx: `<div class="glass" style="margin-top:18px"><div class="gl"><small>Net sale</small><b>${inr(L2.bill[1])}</b></div><div class="gl"><small>Bills</small><b>${sheet ? sheet.G.bills : '–'}</b></div><div class="gl"><small>${(m.ex || 0) >= 0 ? 'Excess' : 'Short'}</small><b style="color:${!m.ex ? '#7EE0AE' : '#FFC27A'}">${m.ex === null || m.ex === undefined ? '–' : inr(Math.abs(m.ex))}</b></div></div>`,
-    body: `<section class="card"><div class="xbar" style="margin:0"><button class="btn sm gh" data-a="ogo" data-v="review">← All days</button><div style="display:flex;gap:8px;flex-wrap:wrap">${can ? `<button class="btn sm gh" data-a="sendback">Send back</button><button class="btn sm" data-a="approve">${ic('send')}Approve into P&L book</button>` : st === 'open' || st === 'back' ? `${!clo.waived && st === 'open' ? `<button class="btn sm gh" data-a="waive">Delete reminder</button>` : ''}<span class="cs">${st === 'back' && clo.note ? 'Your note: ' + esc(clo.note) : 'Not sent yet'}</span>` : `<span class="cs">${st === 'approved' ? 'Approved ' + esc(clo.approvedAt || '') : ''}</span>`}</div></div>
-      ${(clo.issues || []).length ? `<div class="note n-warn" style="margin-top:12px"><b>From the manager's app</b><div style="margin-top:4px">${clo.issues.map(i => '• ' + esc(i)).join('<br>')}</div></div>` : ''}</section>
-    ${(rep.moves || []).length ? `<section class="card"><div class="ch"><div class="ct"><span class="ib y">${ic('staff')}</span>Bills moved between staff</div><span class="cs">${rep.moves.length} today</span></div>${rep.moves.map(m0 => { const m = m0.lines ? m0 : { from: m0.from, fromBills: m0.bills, lines: [{ to: m0.to, gross: m0.gross, net: m0.net, bills: m0.bills }], at: m0.at, by: m0.by }, b2 = n => n ? ' · ' + n + ' bill' + (n > 1 ? 's' : '') : '';
-      return `<div class="row"><div class="l"><b>From ${esc(m.from)}${b2(num(m.fromBills))}: ${m.lines.map(l => `${esc(l.to)} ${fmt(l.net)} net${b2(num(l.bills))}`).join(', ')}</b><small>gross ${m.lines.map(l => fmt(l.gross)).join(' + ')} · ${esc(m.at || '')}${m.by ? ' · ' + esc(m.by) : ''}</small></div></div>`; }).join('')}</section>` : ''}
-    ${sn ? sheetHTML(b, sn.list || [], sn.data || {}, sn.mcAmt, { edit: false, at: 'closing', date }) : ''}
-    <section class="card"><div class="ch"><div class="ct"><span class="ib g">${ic('sheet')}</span>Goes into the P&L book</div><span class="cs">${b} · DAY BOOK day ${dnum(date)}</span></div>
-      <div class="ox"><table class="rt2"><thead><tr><th class="r">Gross</th><th class="r">Net</th><th class="r">Card</th><th class="r">UPI</th><th class="r">Cash counted</th></tr></thead><tbody><tr>${L2.bill.map(v => `<td class="r">${fmt(v)}</td>`).join('')}</tr></tbody></table></div>
-      <div class="ox" style="margin-top:12px"><table class="rt2"><thead><tr><th>Cash lines</th><th class="r">Out</th><th class="r">In</th><th>Category</th></tr></thead><tbody>${cashRows || '<tr><td colspan="4" class="cs">None</td></tr>'}</tbody></table></div>
-      ${L2.prods.length ? `<div class="ox" style="margin-top:12px"><table class="rt2"><thead><tr><th>Products sold</th><th class="r">Qty</th><th class="r">Price</th><th>Staff</th><th>Paid</th></tr></thead><tbody>${L2.prods.map(p => `<tr><td>${esc(p.item)}</td><td class="r">${p.q}</td><td class="r">${fmt(p.p)}</td><td>${esc(p.staff)}</td><td>${esc(p.mode)}</td></tr>`).join('')}</tbody></table></div>` : ''}
-      <div class="bmini" style="margin-top:12px">${L2.att.map(a => `<span>${esc(a.staff)} <b>${a.type === 'OFF' ? 'Week off' : 'Leave'}</b></span>`).join('')}${L2.sales.length ? `<span>Staff sales <b>${L2.sales.length} staff</b></span>` : ''}</div></section>
-    <div class="cgrid"><section class="card"><div class="ch"><div class="ct"><span class="ib n">${ic('receipt')}</span>Accounts</div></div>
+  const gp = (clo.gpay || []).filter(flt), cd = (clo.card || []).filter(flt), photos = clo.photos || [];
+  const sel = c => { const isIn = !!c.inn && !c.out, opts = isIn ? credit : debit, cur = (O.fix || {})[c.k] || c.cat, list = cur && !opts.includes(cur) ? [cur].concat(opts) : opts;
+    return `<select class="csel ${cur ? '' : 'need'}" data-fix="${esc(c.k)}" aria-label="Category for ${esc(c.t)}"><option value="">${isIn ? 'Money in — pick' : 'Pick category'}</option>${list.map(k3 => `<option ${k3 === cur ? 'selected' : ''}>${esc(k3)}</option>`).join('')}</select>`; };
+  const cashRows = L2.cash.map(c => { const isIn = !!c.inn && !c.out;
+    return `<div class="cl"><div class="clt"><b>${esc(c.t)}</b>${c.staff ? `<small>advance · ${esc(c.staff)}</small>` : ''}</div><span class="cla ${isIn ? 'in' : 'out'}">${isIn ? '+ ' + fmt(c.inn) : '− ' + fmt(c.out || c.inn)}</span>${sel(c)}</div>`; }).join('');
+  const need = L2.cash.filter(c => !((O.fix || {})[c.k] || c.cat)).length;
+  const bk = clo.book, bookNote = st !== 'approved' ? '' : bk === 'writing' ? `<div class="bkst w"><span class="spin dk sm"></span><div><b>Writing into the P&L book…</b><small>Approved already. This takes a few seconds — you can leave this page.</small></div></div>`
+    : bk === 'replace' ? `<div class="bkst bad">${ic('sheet', 18)}<div><b>The P&L book already has ${dLabel(date)}</b><small>Entries were typed in the DAY BOOK. Replace them with this closing?</small></div><button class="btn sm" data-a="bookx">Replace in P&L book</button></div>`
+    : bk === 'error' ? `<div class="bkst bad">${ic('sheet', 18)}<div><b>The P&L book was not written</b><small>${esc(clo.bookMsg || '')}</small></div><button class="btn sm" data-a="bookx">Try again</button></div>`
+    : bk === 'ok' ? `<div class="bkst ok">${ic('check', 18)}<div><b>In the P&L book</b><small>Approved ${esc(clo.approvedAt || '')}</small></div></div>` : `<div class="bkst ok">${ic('check', 18)}<div><b>Approved</b><small>${esc(clo.approvedAt || '')}</small></div></div>`;
+  if (!O.dtab) O.dtab = 'check';
+  const T = O.dtab;
+  const checkTab = `${(clo.issues || []).length ? `<div class="note n-warn"><b>From the manager's app</b><div style="margin-top:4px">${clo.issues.map(i => '• ' + esc(i)).join('<br>')}</div></div>` : ''}
+    ${st === 'back' && clo.note ? `<div class="note n-bad"><b>You sent it back</b><div style="margin-top:4px">${esc(clo.note)}</div></div>` : ''}
+    <section class="card"><div class="ch"><div class="ct">Cash lines</div><span class="cs">${need ? `<b style="color:var(--warn)">${need} to categorise</b>` : L2.cash.length + ' lines'}</span></div>${cashRows || '<div class="empty">No expenses or cash in.</div>'}</section>
+    <section class="card"><div class="ch"><div class="ct">Accounts</div><span class="pill ${!m.ex ? 'p-ok' : 'p-warn'}">${m.ex === null || m.ex === undefined ? '–' : (m.ex >= 0 ? 'Excess ' : 'Short ') + inr(Math.abs(m.ex))}</span></div>
       <div class="acc"><div class="row"><b>Opening cash${m.opened ? ' <span class="ftag">changed by manager</span>' : ''}</b><span>${m.open !== undefined ? inr(m.open) : '–'}</span></div><div class="row"><b>Expenses</b><span>− ${inr(m.exp || 0)}</span></div><div class="row"><b>Card</b><span>− ${inr(m.cd || 0)}</span></div><div class="row"><b>G-Pay</b><span>− ${inr(m.gp || 0)}</span></div>
-      <div class="row"><b class="big">Closing balance</b><span class="big">${inr(m.bal || 0)}</span></div><div class="row"><b>Cash counted</b><span>${inr(m.den || 0)}</span></div><div class="row"><b>${(m.ex || 0) >= 0 ? 'Excess' : 'Short'}</b><span>${m.ex === null || m.ex === undefined ? '–' : inr(Math.abs(m.ex))}</span></div></div></section>
-    <section class="card"><div class="ch"><div class="ct"><span class="ib b">${ic('upi')}</span>G-Pay</div><span class="cs">Total ${inr(sum(gp.map(x => num(x.a))))}</span></div>${lst(gp, sum(gp.map(x => num(x.a))))}
-      <div class="ch" style="margin-top:14px"><div class="ct"><span class="ib p">${ic('card')}</span>Card</div><span class="cs">${clo.noCard ? 'No card sales' : 'Total ' + inr(sum(cd.map(x => num(x.a))))}</span></div>${clo.noCard ? '' : lst(cd, sum(cd.map(x => num(x.a))))}</section></div>
-    <section class="card"><div class="ch"><div class="ct"><span class="ib b">${ic('camera')}</span>Photos</div><span class="cs">${photos.length}</span></div>${photos.length ? `<div class="pgrid">${photos.map(id => `<div class="ph">${O.photos[id] ? `<img src="${O.photos[id]}" alt="Uploaded photo" data-a="oview" data-v="${esc(id)}">` : '<div class="spin dk"></div>'}</div>`).join('')}</div>` : '<div class="empty">No photos uploaded.</div>'}</section>` };
+      <div class="row"><b class="big">Closing balance</b><span class="big">${inr(m.bal || 0)}</span></div><div class="row"><b>Cash counted</b><span>${inr(m.den || 0)}</span></div></div></section>
+    <section class="card"><div class="ch"><div class="ct">Goes into the P&L book</div><span class="cs">DAY BOOK day ${dnum(date)}</span></div>
+      <div class="bkg">${[['Gross', 0], ['Net', 1], ['Card', 2], ['UPI', 3], ['Cash', 4]].map(([t, i]) => `<div><small>${t}</small><b>${fmt(L2.bill[i])}</b></div>`).join('')}</div>
+      ${L2.prods.length ? `<div class="ox" style="margin-top:12px"><table class="rt2"><thead><tr><th>Products sold</th><th class="r">Qty</th><th class="r">Price</th><th>Staff</th><th>Paid</th></tr></thead><tbody>${L2.prods.map(p => `<tr><td>${esc(p.item)}</td><td class="r">${p.q}</td><td class="r">${fmt(p.p)}</td><td>${esc(p.staff)}</td><td>${esc(p.mode)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+      ${L2.att.length || L2.sales.length ? `<div class="bmini" style="margin-top:12px">${L2.att.map(a => `<span>${esc(a.staff)} <b>${a.type === 'OFF' ? 'Week off' : 'Leave'}</b></span>`).join('')}${L2.sales.length ? `<span>Staff sales <b>${L2.sales.length} staff</b></span>` : ''}</div>` : ''}</section>`;
+  const sheetTab = `${sn ? sheetHTML(b, sn.list || [], sn.data || {}, sn.mcAmt, { edit: false, at: 'closing', date }) : '<section class="card"><div class="empty">No closing sheet.</div></section>'}
+    ${(rep.moves || []).length ? `<section class="card"><div class="ch"><div class="ct">Bills moved between staff</div><span class="cs">${rep.moves.length}</span></div>${rep.moves.map(m0 => { const mv = m0.lines ? m0 : { from: m0.from, fromBills: m0.bills, lines: [{ to: m0.to, gross: m0.gross, net: m0.net, bills: m0.bills }], at: m0.at, by: m0.by }, b2 = n => n ? ' · ' + n + ' bill' + (n > 1 ? 's' : '') : '';
+      return `<div class="row"><div class="l"><b>From ${esc(mv.from)}${b2(num(mv.fromBills))}: ${mv.lines.map(l => `${esc(l.to)} ${fmt(l.net)} net${b2(num(l.bills))}`).join(', ')}</b><small>gross ${mv.lines.map(l => fmt(l.gross)).join(' + ')} · ${esc(mv.at || '')}${mv.by ? ' · ' + esc(mv.by) : ''}</small></div></div>`; }).join('')}</section>` : ''}`;
+  const payTab = `<section class="card"><div class="ch"><div class="ct">G-Pay</div><span class="cs">Total ${inr(sum(gp.map(x => num(x.a))))}</span></div>${lst(gp, sum(gp.map(x => num(x.a))))}</section>
+    <section class="card"><div class="ch"><div class="ct">Card</div><span class="cs">${clo.noCard ? 'No card sales' : 'Total ' + inr(sum(cd.map(x => num(x.a))))}</span></div>${clo.noCard ? '' : lst(cd, sum(cd.map(x => num(x.a))))}</section>`;
+  const phTab = `<section class="card">${photos.length ? `<div class="pgrid">${photos.map(id => `<div class="ph">${O.photos[id] ? `<img src="${O.photos[id]}" alt="Uploaded photo" data-a="oview" data-v="${esc(id)}">` : '<div class="spin dk"></div>'}</div>`).join('')}</div>` : '<div class="empty">No photos uploaded.</div>'}</section>`;
+  const act = can ? `<div class="oact"><button class="btn gh" data-a="sendback">Send back</button><button class="btn" data-a="approve">${ic('check', 17)}Approve${need ? ` <span class="ob">${need} uncategorised</span>` : ''}</button></div>`
+    : st === 'open' && !clo.waived ? `<div class="oact"><button class="btn gh" data-a="waive">Delete the reminder</button></div>` : '';
+  return { eb: dLabel(date), title: b, sub: clo.sentAt ? 'Sent ' + clo.sentAt : (STP[st] || STP.open)[0], back: 'review', right: `<span class="pill ${(STP[st] || STP.open)[1]}">${(STP[st] || STP.open)[0]}</span>`,
+    hx: `<div class="glass"><div class="gl"><small>Net sale</small><b>${inr(L2.bill[1])}</b></div><div class="gl"><small>Bills</small><b>${sheet ? sheet.G.bills : '–'}</b></div><div class="gl"><small>${(m.ex || 0) >= 0 ? 'Excess' : 'Short'}</small><b class="${!m.ex ? 'pos' : 'neg'}">${m.ex === null || m.ex === undefined ? '–' : inr(Math.abs(m.ex))}</b></div></div>`,
+    body: `${bookNote}${otabs('dtab', [['check', 'Check', need], ['sheet', 'Sheet', 0], ['pay', 'G-Pay & card', 0], ['photos', 'Photos', photos.length]])}
+      ${T === 'sheet' ? sheetTab : T === 'pay' ? payTab : T === 'photos' ? phTab : checkTab}${act}` };
 };
 
 /* ---------- live view ---------- */
@@ -3960,6 +4196,8 @@ const OACT = {
   async ogo(el) { const v = el.dataset.v; if (v === 'omsg' && O.msgs) loadMsgs(); if (v === 'live') { O.watch = null; } S.page = v; closeSheet(); render(); if (v === 'live') pollWatch(); },
   omore() { const rest = ONAV[oRole()].slice(4); openSheet(`<h3>More</h3>${rest.map(([id, t, i]) => `<button class="row tap" data-a="ogo" data-v="${id}" style="width:100%"><div class="nm"><span class="ib n">${ic(i)}</span><b>${t}</b></div></button>`).join('')}<div class="sha"><button class="btn gh" data-a="close">Close</button></div>`); },
   oseg(el) { O[el.dataset.k] = el.dataset.v; render(); beatNow(); },
+  otab(el) { O[el.dataset.k] = el.dataset.v; render(); },
+  async opicrm(el) { const id = el.dataset.v, p = S.staff.find(x => x.id === id); if (!p) return; try { S.staff = await call('appStaffOp', S.tok, p.branch, 'pic', { id, pic: '' }); delete S.pics[id]; try { ls('gt_pics', JSON.stringify(S.pics)); } catch (e) {} toast('Photo removed'); closeSheet(); render(); } catch (e) { toast(e.message); } },
   ors(el) { O.ors = el.dataset.v; render(); },
   odate(el) { O.odate = el.dataset.v; O.ors = null; render(); },
   orep(el) { O.orb = el.dataset.b; O.ors = el.dataset.v; O.odate = O.all.today; S.page = 'oreports'; render(); },
@@ -3969,17 +4207,18 @@ const OACT = {
   oimg() { const b = O.orb, d = O.odate === O.all.yday ? O.all.yday : O.all.today, x = snapsOf(b, d)[O.ors]; if (!x) return; snapImage(`<div style="width:900px">${sheetHTML(b, x.list || [], x.data || {}, x.mcAmt, { edit: false, at: x.at, date: d })}</div>`, slotName(O.ors) + ' report ' + b); },
   rday(el) { openReview(el.dataset.b, el.dataset.v); },
   oview(el) { openSheet(`<div class="imgbox"><img src="${O.photos[el.dataset.v]}" alt="Photo"></div><div class="sha"><button class="btn gh" data-a="close">Close</button></div>`); },
-  async approve(el, replace) { const { b, date } = O.rd; el && (el.disabled = true);
-    try { const r = await call('appReview', S.tok, b, date, 'approve', { fix: O.fix || {}, replace: !!replace });
-      if (r.needReplace) { openSheet(`<h3>The P&L book already has ${dLabel(date)}</h3><div class="sub">${b} · DAY BOOK day ${dnum(date)} has entries typed already. Replace them with this closing?</div><div class="sha"><button class="btn gh" data-a="close">Keep the book</button><button class="btn" style="background:var(--bad)" data-a="approvex">Replace</button></div>`); if (el) el.disabled = false; return; }
-      closeSheet(); toast(b + ' · ' + dLabel(date) + ' approved' + (r.missing && r.missing.length ? ' · not in STAFF SALES: ' + r.missing.join(', ') : '')); await loadAll(true); openReview(b, date); }
+  async approve(el, replace) { const { b, date } = O.rd; el && (el.disabled = true, el.classList.add('ld'));
+    try { const r = await call('appReview', S.tok, b, date, replace === 'book' ? 'bookwrite' : 'approve', { fix: O.fix || {}, replace: !!replace });
+      closeSheet(); if (O.rv && r.day) O.rv.day = r.day; O.fix = {};
+      const w = (O.all.review || []).findIndex(x => x.b === b && x.date === date); if (w >= 0 && replace !== 'book') O.all.review.splice(w, 1);
+      toast(replace === 'book' ? 'Writing into the P&L book…' : b + ' · ' + dLabel(date) + ' approved'); render(); bookWatch(b, date); loadAll(true).then(() => { if (S.page === 'rday' || S.page === 'review') render(); }).catch(() => {}); }
     catch (e) { toast(e instanceof NetErr ? 'No internet.' : e.message); if (el) el.disabled = false; } },
-  approvex() { closeSheet(); OACT.approve(null, true); },
+  bookx() { closeSheet(); OACT.approve(null, 'book'); },
   sendback() { openSheet(`<h3>Send back to ${O.rd.b}</h3><div class="sub">${dLabel(O.rd.date)} · the manager sees your note</div><div class="fl"><label for="sbn">What to fix</label><input id="sbn"></div><div class="err" id="serr"></div><div class="sha"><button class="btn gh" data-a="close">Cancel</button><button class="btn" style="background:var(--bad)" data-a="sbsave">Send back</button></div>`); },
   async sbsave() { const nt = val('sbn').trim(); if (!nt) { document.getElementById('serr').textContent = 'Write what to fix.'; return; } busy(true);
     try { await call('appReview', S.tok, O.rd.b, O.rd.date, 'back', { note: nt }); closeSheet(); toast('Sent back'); await loadAll(true); openReview(O.rd.b, O.rd.date); } catch (e) { document.getElementById('serr').textContent = e.message; busy(false); } },
   async waive(el) { const b = el.dataset.b || O.rd.b, d = el.dataset.d || O.rd.date; try { await call('appReview', S.tok, b, d, 'waive', {}); toast('Reminder deleted for ' + b); await loadAll(true); if (S.page === 'rday') openReview(b, d); else if (document.querySelector('.ov')) OACT.alerts(); } catch (e) { toast(e.message); } },
-  alerts() { const A2 = O.all.alerts || []; openSheet(`<h3>Alerts</h3><div class="sub">${A2.length} new</div>${A2.map(x => { const yc = /^ycl\|/.test(x.key || ''), cl = /^clo\|/.test(x.key || ''), p = String(x.key || '').split('|');
+  alerts() { const A2 = O.all.alerts || []; openSheet(`<h3>Alerts</h3><div class="sub">${A2.length} new</div>${A2.map(x => { const yc = /^ycl\|/.test(x.key || ''), cl = /^(clo|book)\|/.test(x.key || ''), p = String(x.key || '').split('|');
     return `<div class="row"><div class="l" style="white-space:normal"><b style="white-space:normal">${esc(x.text)}</b><small>${esc(x.ts)}</small></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${yc ? `<button class="btn sm gh" data-a="waive" data-b="${esc(p[1])}" data-d="${esc(p[2])}">Delete reminder</button>` : ''}${cl ? `<button class="btn sm gh" data-a="rday" data-b="${esc(p[1])}" data-v="${esc(p[2])}">Open</button>` : ''}${/^np\|/.test(x.key || '') ? `<button class="btn sm gh" data-a="npopen" data-b="${esc(p[1])}">Edit or delete</button>` : ''}<button class="xb" data-a="adone" data-v="${esc(x.id)}" aria-label="Done">✓</button></div></div>`; }).join('') || '<div class="empty">Nothing new.</div>'}<div class="sha"><button class="btn gh" data-a="close">Close</button></div>`); },
   async adone(el) { const id = el.dataset.v; O.all.alerts = (O.all.alerts || []).filter(x => x.id !== id); OACT.alerts(); render(); call('appAlertDone', S.tok, id).catch(() => {}); },
   ome() { openSheet(`<h3>${esc(S.me.name)}</h3><div class="sub">${S.me.role === 'controller' ? 'Admin' : 'Owner'}</div><div class="sha"><button class="btn gh" data-a="lswitch">${ic('user')}Switch login</button><button class="btn gh" data-a="logout">${ic('out')}Sign out</button><button class="btn gh" data-a="close">Close</button></div>`); },
@@ -4011,7 +4250,8 @@ const OACT = {
   async orule(el) { const r = Object.assign({}, S.settings.catRules || {}); delete r[el.dataset.v]; try { S.settings = await call('appSetting', S.tok, 'catRules', r); O.all.settings = S.settings; render(); } catch (e) { toast(e.message); } },
   ostaffadd(el) { openSheet(`<h3>Add staff · ${esc(el.dataset.b)}</h3>${fl('sa_n', 'Name', '')}<div class="f2">${fl('sa_g', 'Section', 'G', '', [['G', 'Gents SSP'], ['L', 'Ladies SSP'], ['O', 'OM'], ['H', 'HK']])}${fl('sa_t', 'Day target ₹', '', 'n')}</div>${fl('sa_d', 'Designation', '', '', [['', '–']].concat(DES.map(d => [d, d])))}<input type="hidden" id="sa_b" value="${esc(el.dataset.b)}"><div class="err" id="serr"></div><div class="sha"><button class="btn gh" data-a="close">Cancel</button><button class="btn" data-a="ostaffsave">Add</button></div>`); },
   async ostaffsave() { busy(true); try { const b = val('sa_b'); S.staff = await call('appStaffOp', S.tok, b, 'add', { name: val('sa_n').trim(), g: val('sa_g'), des: val('sa_d') }); const p = S.staff.filter(x => x.branch === b && x.name === val('sa_n').trim()).pop(); if (p && val('sa_t')) S.staff = await call('appStaffOp', S.tok, b, 'edit', { id: p.id, t: val('sa_t') }); O.all.staff = S.staff; closeSheet(); render(); } catch (e) { document.getElementById('serr').textContent = e.message; busy(false); } },
-  ostaffedit(el) { const p = S.staff.find(x => x.id === el.dataset.v); if (!p) return; openSheet(`<h3>${esc(p.name)}</h3><div class="sub">${esc(p.branch)}</div>${fl('se_n', 'Name', p.name)}<div class="f2">${fl('se_g', 'Section', p.g, '', [['G', 'Gents SSP'], ['L', 'Ladies SSP'], ['O', 'OM'], ['H', 'HK']])}${fl('se_t', 'Day target ₹', p.t || '', 'n')}</div><div class="f2">${fl('se_d', 'Designation', p.des || '', '', [['', '–']].concat(DES.map(d => [d, d])))}${fl('se_b', 'Branch', p.branch, '', BR.map(b => [b, b]))}</div><input type="hidden" id="se_id" value="${esc(p.id)}"><div class="err" id="serr"></div><div class="sha"><button class="btn gh" style="color:var(--bad)" data-a="ostaffrm">Remove</button><button class="btn" data-a="ostaffupd">Save</button></div>`); },
+  ostaffedit(el) { const p = S.staff.find(x => x.id === el.dataset.v); if (!p) return; const pic = S.pics[p.id] && S.pics[p.id].d;
+    openSheet(`<div class="pfh"><label class="pfp">${pic ? `<img src="${pic}" alt="${esc(p.name)}">` : `<span>${esc(ini(p.name))}</span>`}<input type="file" accept="image/*" data-oup="pic" data-v="${esc(p.id)}" hidden><i>${ic('camera', 15)}</i></label><div><h3>${esc(p.name)}</h3><div class="sub">${esc(p.branch)} · ${GN[p.g] || ''}</div><div class="pfa"><label class="btn sm gh">${ic('camera', 15)}${pic ? 'Change photo' : 'Add photo'}<input type="file" accept="image/*" data-oup="pic" data-v="${esc(p.id)}" hidden></label>${pic ? `<button class="btn sm gh" style="color:var(--bad)" data-a="opicrm" data-v="${esc(p.id)}">Remove</button>` : ''}</div></div></div>${fl('se_n', 'Name', p.name)}<div class="f2">${fl('se_g', 'Section', p.g, '', [['G', 'Gents SSP'], ['L', 'Ladies SSP'], ['O', 'OM'], ['H', 'HK']])}${fl('se_t', 'Day target ₹', p.t || '', 'n')}</div><div class="f2">${fl('se_d', 'Designation', p.des || '', '', [['', '–']].concat(DES.map(d => [d, d])))}${fl('se_b', 'Branch', p.branch, '', BR.map(b => [b, b]))}</div><input type="hidden" id="se_id" value="${esc(p.id)}"><div class="err" id="serr"></div><div class="sha"><button class="btn gh" style="color:var(--bad)" data-a="ostaffrm">Remove</button><button class="btn" data-a="ostaffupd">Save</button></div>`); },
   async ostaffupd() { busy(true); try { const p = S.staff.find(x => x.id === val('se_id')); S.staff = await call('appStaffOp', S.tok, p.branch, 'edit', { id: p.id, name: val('se_n').trim(), g: val('se_g'), t: val('se_t'), branch: val('se_b'), des: val('se_d') }); O.all.staff = S.staff; closeSheet(); render(); } catch (e) { document.getElementById('serr').textContent = e.message; busy(false); } },
   async ostaffrm() { const er = document.getElementById('serr'); if (er.dataset.ok !== '1') { er.dataset.ok = '1'; er.textContent = 'Press Remove again to take them off the list.'; return; } busy(true); try { const p = S.staff.find(x => x.id === val('se_id')); S.staff = await call('appStaffOp', S.tok, p.branch, 'remove', { id: p.id, reason: 'Removed by admin' }); O.all.staff = S.staff; closeSheet(); render(); } catch (e) { er.textContent = e.message; busy(false); } },
   async olock() { try { const list = await call('appStockOp', S.tok, O.ob, 'lock', { n: '' }); S.stock = S.stock.filter(x => x.branch !== O.ob).concat(list); O.all.stock = S.stock; toast('List locked'); render(); } catch (e) { toast(e.message); } },
@@ -4030,7 +4270,7 @@ const OACT = {
   async omrpsave() { busy(true); try { const list = await call('appStockOp', S.tok, O.ob, 'mrp', { n: val('mr_n'), mrp: val('mr_v'), q: 1 }); S.stock = S.stock.filter(x => x.branch !== O.ob).concat(list); O.all.stock = S.stock; closeSheet(); render(); } catch (e) { document.getElementById('serr').textContent = e.message; busy(false); } }
 };
 document.addEventListener('click', async e => { if (!isOffice() || S.asBranch) return; const el = e.target.closest('[data-a]'); if (!el) return; const f = OACT[el.dataset.a]; if (f) { e.stopImmediatePropagation(); await f(el); } }, true);
-document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.fix !== undefined) { O.fix = O.fix || {}; O.fix[t.dataset.fix] = t.value; t.classList.toggle('need', !t.value); } });
+document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.fix !== undefined) { O.fix = O.fix || {}; O.fix[t.dataset.fix] = t.value; t.classList.toggle('need', !t.value); if (S.page === 'rday') { const y = window.scrollY; render(); window.scrollTo(0, y); } } });
 
 /* ---------- the admin inside a branch's manager app ---------- */
 async function enterBranch(b) {
@@ -4092,16 +4332,18 @@ OVIEWS.ostock = () => {
   return { eb: 'Retail products', title: 'Stock', sub: (O.ob === 'All' ? 'All branches' : O.ob) + ' · ' + monthName((R && R.ym || O.all.today.slice(0, 7)) + '-01'),
     hx: segBar('ob', true) + `<div class="glass" style="margin-top:14px"><div class="gl"><small>Value at MRP</small><b>${lk(val)}</b></div><div class="gl"><small>Pieces</small><b>${sum(stockAll.map(x => x.c))}</b></div><div class="gl"><small>Missing this month</small><b style="color:#FF9A9A">${R && !R.err ? lk(missV) : '–'}</b></div></div>`,
     body: !R ? '<section class="card"><div class="empty">Loading…</div></section>' : R.err ? `<section class="card"><div class="empty">${esc(R.err)}</div></section>` :
-      `<div class="seg" style="margin-bottom:12px">${yms.map(m => `<button class="${(R.ym === m) ? 'on' : ''}" data-a="sym" data-v="${m}">${monthName(m + '-01')}</button>`).join('')}</div>`
-      + stkWaitCard(true) + oConsCard()
+      (() => { const W = stkWait(), nw = W.pu.length + W.wo.length, nm = miss.filter(x => x.status === 'open').length, tb = O.stab || (nw ? 'wait' : 'products');
+      return otabs('stab', [['products', 'Products', 0], ['wait', 'Waiting', nw], ['cons', 'Consumables', 0], ['check', 'Missing', nm + flags.length]]) + (tb === 'products' ? `<div class="seg" style="margin-bottom:12px">${yms.map(m => `<button class="${(R.ym === m) ? 'on' : ''}" data-a="sym" data-v="${m}">${monthName(m + '-01')}</button>`).join('')}</div>`
+      : '') + (tb === 'wait' ? (stkWaitCard(true) || '<section class="card"><div class="empty">Nothing waiting.</div></section>') : '') + (tb === 'cons' ? oConsCard() : '') + (tb === 'check' ? ''
       + `<section class="card"><div class="ch"><div class="ct"><span class="ib p">${ic('box')}</span>Missing</div><span class="cs">${miss.filter(x => x.status === 'open').length} open</span></div>${miss.map(mrow).join('') || '<div class="empty">Nothing missing.</div>'}</section>`
       + (flags.length ? `<section class="card"><div class="ch"><div class="ct"><span class="ib y">${ic('bell')}</span>Check these</div></div>${flags.map(f => `<div class="row"><div class="l"><small style="font-size:13px;color:var(--ink);font-weight:600">${f}</small></div></div>`).join('')}</section>` : '')
       + (extra.length ? `<section class="card"><div class="ch"><div class="ct"><span class="ib b">${ic('box')}</span>More than expected</div></div>${extra.map(x => `<div class="row"><div class="l"><b>${bdot(x.branch)} ${esc(x.product)} +${x.diff}</b><small>${esc(x.branch)} · ${dLabel(x.date)} · ${SKN[x.kind] || ''} · stock that came in without being entered, or a sale entered twice</small></div>${ctl ? `<button class="btn sm gh" data-a="scntok" data-v="${x.id}">OK</button>` : ''}</div>`).join('')}</section>` : '')
       + ((R.adj || []).filter(a => obr().includes(a.branch)).length ? `<section class="card"><div class="ch"><div class="ct"><span class="ib n">${ic('box')}</span>Taken out and put back</div><span class="cs">with the reason</span></div>${(R.adj || []).filter(a => obr().includes(a.branch)).slice(0, 40).map(a => `<div class="row"><div class="l"><b>${bdot(a.branch)} ${esc(a.product)}</b><small>${esc(a.branch)} · ${esc(a.ts)} · ${esc(a.reason)} · ${esc(a.by)}</small></div><span class="pill ${num(a.qty) > 0 ? 'p-ok' : 'p-bad'}">${num(a.qty) > 0 ? '+' : ''}${a.qty}</span></div>`).join('')}</section>` : '')
+      : '') + (tb === 'products' ? ''
       + `<section class="card"><div class="ch"><div class="ct"><span class="ib g">${ic('sheet')}</span>Every product · ${monthName(R.ym + '-01')}</div>${ctl ? `<button class="btn sm gh" data-a="scatadd">${ic('plus')}New product</button>` : ''}</div>
         <div class="fl" style="margin:0 0 6px"><input id="sfind2" placeholder="Find a product" autocomplete="off" aria-label="Find a product"></div>
         <div class="stt" id="slist2"><div class="stth"><span>Product</span><span>In hand</span><span>Came in</span><span>Sold</span><span>Sent</span><span>Write-off</span><span>Out / back</span><span>Count diff.</span></div>
-        ${T.map(x => `<div class="sttr" data-sn="${esc((x.n + ' ' + x.pid).toLowerCase())}"><span class="sttn"><b>${esc(x.n)}</b><small>${esc(x.pid)} · MRP ${x.mrp ? inr(x.mrp) : '<span style="color:var(--bad)">not set</span>'}${O.ob === 'All' && x.bs.length ? ' · ' + esc(x.bs.join(' · ')) : ''}</small>${ctl ? `<button class="lnk" data-a="scat" data-v="${esc(x.pid)}">Edit</button>` : ''}</span><span data-l="In hand"><b>${x.c}</b></span><span data-l="Came in">${x.bought + x.tin || ''}</span><span data-l="Sold">${x.sold || ''}</span><span data-l="Sent">${x.tout || ''}</span><span data-l="Write-off">${x.wo || ''}</span><span data-l="Out / back">${x.out || x.back ? (x.out ? '−' + x.out : '') + (x.out && x.back ? ' / ' : '') + (x.back ? '+' + x.back : '') : ''}</span><span data-l="Count diff." style="${x.cnt < 0 ? 'color:var(--bad);font-weight:800' : x.cnt > 0 ? 'color:#9A6200;font-weight:800' : ''}">${x.cnt ? (x.cnt > 0 ? '+' : '') + x.cnt : ''}</span></div>`).join('')}</div></section>` };
+        ${T.map(x => `<div class="sttr" data-sn="${esc((x.n + ' ' + x.pid).toLowerCase())}"><span class="sttn"><b>${esc(x.n)}</b><small>${esc(x.pid)} · MRP ${x.mrp ? inr(x.mrp) : '<span style="color:var(--bad)">not set</span>'}${O.ob === 'All' && x.bs.length ? ' · ' + esc(x.bs.join(' · ')) : ''}</small>${ctl ? `<button class="lnk" data-a="scat" data-v="${esc(x.pid)}">Edit</button>` : ''}</span><span data-l="In hand"><b>${x.c}</b></span><span data-l="Came in">${x.bought + x.tin || ''}</span><span data-l="Sold">${x.sold || ''}</span><span data-l="Sent">${x.tout || ''}</span><span data-l="Write-off">${x.wo || ''}</span><span data-l="Out / back">${x.out || x.back ? (x.out ? '−' + x.out : '') + (x.out && x.back ? ' / ' : '') + (x.back ? '+' + x.back : '') : ''}</span><span data-l="Count diff." style="${x.cnt < 0 ? 'color:var(--bad);font-weight:800' : x.cnt > 0 ? 'color:#9A6200;font-weight:800' : ''}">${x.cnt ? (x.cnt > 0 ? '+' : '') + x.cnt : ''}</span></div>`).join('')}</div></section>` : ''); })() };
 };
 Object.assign(OACT, {
   sym(el) { O.sym = el.dataset.v; O.srep = null; render(); stkRep(true); },
@@ -4126,6 +4368,13 @@ Object.assign(OACT, {
   async scataddx() { try { const r = await call('appStock', S.tok, '', 'catadd', { disp: val('ca_d').trim(), mrp: val('ca_m'), group: val('ca_g') }); closeSheet(); toast(r.pid + ' added to all branches'); await Promise.all([stkRep(true), loadAll(true)]); } catch (e) { document.getElementById('serr').textContent = e.message; } },
 });
 document.addEventListener('input', e => { if (e.target.id === 'sfind2') { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll('#slist2 .sttr').forEach(r => r.style.display = !q || r.dataset.sn.includes(q) ? '' : 'none'); } });
+
+/* admin: staff photo — shows everywhere the staff member appears (owner, manager and admin) */
+document.addEventListener('change', async e => { const t = e.target; if (t.dataset.oup !== 'pic' || !t.files || !t.files.length || !isOffice()) return;
+  const id = t.dataset.v, p = S.staff.find(x => x.id === id), f = t.files[0]; t.value = ''; if (!p) return; toast('Saving the photo…');
+  try { const d = await picResize(f); S.staff = await call('appStaffOp', S.tok, p.branch, 'pic', { id, pic: d }); const r = S.staff.find(x => x.id === id); S.pics[id] = { v: r ? r.pv : 1, d }; try { ls('gt_pics', JSON.stringify(S.pics)); } catch (x) {}
+    toast('Photo saved'); if (document.querySelector('.ov')) OACT.ostaffedit({ dataset: { v: id } }); render(); }
+  catch (x) { toast(x instanceof NetErr ? 'No internet. Try again.' : x.message); } });
 /* ---------- beats (which page is open), quiet refresh, reminders ---------- */
 let lastBeat = '', beatT = 0;
 function beatCheck() { const key = S.page + '|' + (isOffice() ? O.ob : ''); if (key !== lastBeat) { lastBeat = key; clearTimeout(beatT); beatT = setTimeout(beatNow, 400); } }
@@ -4334,7 +4583,8 @@ const zsgn = v => v === null || v === undefined ? '–' : v === 0 ? '0' : (v > 0
 const TINT = { g: ['rgba(63,211,154,.12)', '#5BE0AC'], b: ['rgba(91,140,255,.14)', '#8FAEFF'], p: ['rgba(214,179,106,.13)', '#E2C27E'], y: ['rgba(245,180,81,.13)', '#F7C574'], v: ['rgba(155,123,255,.14)', '#B8A3FF'], t: ['rgba(44,196,212,.13)', '#62D9E6'], r: ['rgba(255,107,112,.13)', '#FF8F93'], n: ['rgba(255,255,255,.07)', '#C9D0DB'] };
 const zi = (i, t, cls) => { const c = TINT[t] || TINT.n; return `<span class="zi ${cls || ''}" style="background:${c[0]};color:${c[1]}">${ic(i)}</span>`; };
 const zbav = (b, cls) => `<span class="zbav ${cls || ''}" style="${zthv(b)}">${BSH[b] || 'All'}</span>`;
-const zini = (n, b) => { const t = zth(b); return `<span class="zini" style="background:${t[2]};color:${t[0]}">${esc(ini(n))}</span>`; };
+const zpic = (n, b) => { const r = staffRec(n, b); return r && S.pics[r.id] && S.pics[r.id].d; };
+const zini = (n, b) => { const t = zth(b), pic = zpic(n, b); return pic ? `<span class="zini zph" style="box-shadow:0 0 0 2px ${t[0]}55"><img src="${pic}" alt=""></span>` : `<span class="zini" style="background:${t[2]};color:${t[0]}">${esc(ini(n))}</span>`; };
 const zrow = (at, lead, t, s, r, rs, cls) => { const tag = at ? 'button' : 'div'; return `<${tag} class="zr ${cls || ''}" ${at || ''}>${lead || ''}<span class="zx"><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span>${r !== undefined && r !== '' ? `<span class="zv">${r}${rs ? `<small>${rs}</small>` : ''}</span>` : ''}${at ? `<span class="zchv">${ic('chr')}</span>` : ''}</${tag}>`; };
 const zsec = (t, more, body) => `<section class="zsec"><div class="zsh"><h2>${t}</h2>${more || ''}</div>${body}</section>`;
 const zmore = (at, t) => `<button class="zmore" ${at}>${t}${ic('chr')}</button>`;
@@ -4374,19 +4624,30 @@ const zHero = (small, big, chips, cls) => `<div class="zhero ${cls || ''}"><smal
 const zMonSel = () => { const L = (W.mo || []).map(x => x.ym), cur = O.all.today.slice(0, 7), ms = [...new Set(L.concat([cur, O.all.ym]))].sort().reverse();
   return `<label class="zmon">${ic('cal', 15)}<span>${monthName(O.all.ym + '-01')} ${O.all.ym.slice(0, 4)}</span><select data-wmon="1" aria-label="Month">${ms.map(m => `<option value="${m}" ${m === O.all.ym ? 'selected' : ''}>${monthName(m + '-01')} ${m.slice(0, 4)}</option>`).join('')}</select>${ic('chd', 14)}</label>`; };
 const WV = {};
+/* back button: the app keeps its own page stack; the browser history only holds one guard entry, so Back never loops
+   and the app always opens on the home page */
+W.sid = Math.random().toString(36).slice(2);
+const wArm = () => { try { history.pushState({ gt: W.sid }, ''); } catch (x) {} };
+function ownerBack() { let p = W.stk.pop(); while (p && (p === S.page || !WV[p])) p = W.stk.pop(); W.pop = 1; S.page = p || zPar(S.page) || 'whome'; if (S.page === W.hp && S.page !== 'whome') S.page = 'whome'; W.hp = S.page; closeSheet(); render(); }
 function renderOwner() {
-  const app = document.getElementById('app'); if (!WV[S.page]) S.page = 'whome';
+  const app = document.getElementById('app'); const own = S.me.role === 'owner' && !O.mirror;
+  if (own && !W.boot) { W.boot = 1; S.page = 'whome'; W.stk = []; W.hp = 'whome'; try { history.replaceState({ gtb: W.sid }, ''); } catch (x) {} wArm(); }
+  if (!WV[S.page]) S.page = 'whome';
   if (ONE.includes(S.page) && (!W.wb || W.wb === 'All')) { if (S.page === 'wbranch') S.page = W.wb === 'All' ? 'wcompare' : 'whome'; else W.wb = W.wb === 'All' ? 'Potheri' : W.wb || 'Potheri'; }
   if (!W.mo && !W.moBusy) { W.moBusy = 1; call('appMonths', S.tok).then(r => { W.mo = r; if (['wmonths', 'wsales', 'wexp', 'wstaff', 'watt', 'wcash', 'wadv'].includes(S.page)) render(); }).catch(() => { W.mo = []; }); }
   const same = W.lastP === S.page, y = same ? window.scrollY : (W.pop ? W.sy[S.page] || 0 : 0); if (W.lastP && !same) W.sy[W.lastP] = window.scrollY;
-  if (S.me.role === 'owner' && !O.mirror && W.hp !== S.page) { try { if (W.hp && !W.pop) { history.pushState({ w: S.page }, ''); W.stk.push(W.hp); } else history.replaceState({ w: S.page }, ''); } catch (x) {} W.hp = S.page; } W.pop = 0;
+  if (own && W.hp !== S.page) { if (!W.pop && W.hp) { W.stk.push(W.hp); if (W.stk.length > 30) W.stk.shift(); } W.hp = S.page; } W.pop = 0;
   const html = WV[S.page](); W.lastP = S.page; ls('gt_page', S.page);
   { const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.setAttribute('content', '#07090C'); }
   const home = ['whome', 'wcompare', 'walerts', 'wme', 'wsearch'].includes(S.page), pb = S.page === 'wprofile' ? (S.staff.find(x => x.id === W.p) || {}).branch : W.wb;
   app.innerHTML = `<div class="ow" style="${zthv(home || !pb || pb === 'All' ? '' : pb)}">${O.mirror ? `<div class="asbar"><span>${ic('eye', 15)} The owner's screen</span><button class="btn sm" data-a="mirroroff">Back</button></div>` : ''}${html}</div>`;
   window.scrollTo({ top: y, left: 0, behavior: 'instant' });
 }
-window.addEventListener('popstate', e => { if (!S.me || S.me.role !== 'owner' || O.mirror || !isOffice()) return; const p = e.state && e.state.w; closeSheet(); if (!p || !WV[p]) return; W.stk.pop(); W.pop = 1; W.hp = p; S.page = p; render(); });
+window.addEventListener('popstate', e => { if (!S.me || S.me.role !== 'owner' || O.mirror || !isOffice()) return; const st = e.state || {};
+  if (st.gt === W.sid) return;
+  if (document.querySelector('.ov')) { closeSheet(); wArm(); return; }
+  if (S.page === 'whome' && !W.stk.length) { try { history.back(); } catch (x) {} return; }
+  ownerBack(); wArm(); });
 /* ---------- home: pick a branch ---------- */
 WV.whome = () => {
   const hr = istHM()[0], hi = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening', td = O.all.today;
@@ -4520,7 +4781,7 @@ WV.wprofile = () => { const p = S.staff.find(x => x.id === W.p); if (!p) { S.pag
   const where = {}; all.forEach(x => where[x.b] = (where[x.b] || 0) + x.v); const col = zth(b)[0];
   const first = (dowOf(md[0]) + 6) % 7, cal = Array(first).fill('<span></span>').concat(md.map(d => { const a = att(d), s = a.st; return `<span class="zcd ${s ? 'c-' + s : d > O.all.today ? 'c-f' : ''}" title="${dLabel(d)}"><b>${dnum(d)}</b><small>${s === 'in' ? esc(a.in ? t12(a.in).replace(' ', '') : '✓') : s === 'off' ? 'Off' : s === 'lv' ? 'Leave' : s === 'ob' ? 'Away' : ''}</small></span>`; })).join('');
   return zHead({ title: esc(p.name), sub: GN[p.g] + (p.des ? ' · ' + esc(p.des) : '') + ' · ' + b, hero: zHero('Service sale · ' + wMon(), inr(svc), [B.pct + '% of target', 'ABV ' + (B.abv ? inr(B.abv) : '–'), daysIn + ' days worked']) })
-    + `<main class="zs"><div class="zin"><div class="zbox zlift2">${zk4([['Mem cards', B.mc], ['Reviews', B.rev + ' ★'], ['Week offs', wo], ['Leave', lv, lv ? 'zneg' : '']])}</div>
+    + `<main class="zs"><div class="zin"><div class="zpf zlift2">${(() => { const pic = zpic(p.name, b), t = zth(b); return pic ? `<img class="zpfi" src="${pic}" alt="${esc(p.name)}" style="box-shadow:0 0 0 3px ${t[0]}">` : `<span class="zpfi" style="background:${t[2]};color:${t[0]};box-shadow:0 0 0 3px ${t[0]}55">${esc(ini(p.name))}</span>`; })()}<div><b>${esc(p.name)}</b><small>${GN[p.g]}${p.des ? ' · ' + esc(p.des) : ''} · ${b}</small></div></div><div class="zbox">${zk4([['Mem cards', B.mc], ['Reviews', B.rev + ' ★'], ['Week offs', wo], ['Leave', lv, lv ? 'zneg' : '']])}</div>
     ${zsec('Daily sales', Object.keys(where).length > 1 ? '<span class="zlg"><i class="zsw" style="background:#F0A030"></i>At another branch</span>' : '', `<div class="zbox">${wBars(md.filter(d => d <= O.all.today).map(d => { const L = all.filter(x => x.d === d); return { v: sum(L.map(x => x.v)), c: L.some(x => x.b !== b) ? '#F0A030' : col, l: dnum(d) % 5 === 1 ? dnum(d) : '', t: dLabel(d) }; }), 'sm')}</div>`)}
     ${Object.keys(where).length > 1 ? zsec('Where ' + (p.g === 'L' ? 'she' : 'he') + ' sold', '', `<div class="zbox">${zhbars(Object.entries(where).map(([b2, v]) => ({ t: b2, v, c: zth(b2)[0] })))}</div>`) : ''}
     ${zsec('Attendance', '', `<div class="zbox"><div class="zcal">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<span class="zch2">${x}</span>`).join('')}${cal}</div></div>`)}
@@ -4619,7 +4880,7 @@ Object.assign(OACT, {
   wbsw(el) { const all = !!el.dataset.all, L = (all ? ['All'] : []).concat(BR);
     openSheet(`<div class="zbsheet"><h3>Choose a branch</h3><div class="zl">${L.map(b => `<button class="zr ${W.wb === b ? 'on' : ''}" data-a="wbset" data-v="${b}">${b === 'All' ? zi('grid', 'n', 'sm') : zbav(b, 'sm')}<span class="zx"><b>${b === 'All' ? 'All branches' : b}</b><small>Today ${inr(b === 'All' ? sum(BR.map(wTodayNet)) : wTodayNet(b))}</small></span>${W.wb === b ? `<span class="zok">${ic('check')}</span>` : ''}</button>`).join('')}</div></div>`); },
   wbset(el) { W.wb = el.dataset.v; W.rs = null; W.cd = ''; closeSheet(); if (W.wb === 'All' && S.page === 'wbranch') S.page = 'wcompare'; render(); },
-  wback() { if (W.stk.length && history.state && history.state.w === S.page) history.back(); else { S.page = zPar(S.page) || 'whome'; render(); } },
+  wback() { ownerBack(); },
   wrepgo(el) { W.wb = el.dataset.b; W.rd = el.dataset.d === O.all.today ? '' : el.dataset.d || ''; W.rs = el.dataset.s || null; S.page = 'wrep'; render(); },
   wrd(el) { W.rd = el.dataset.v === O.all.today ? '' : el.dataset.v; W.rs = null; render(); },
   wss(el) { W.rs = el.dataset.v; render(); },
