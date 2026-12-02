@@ -799,6 +799,22 @@ body.cemb .nsh h2,body.cemb .sh h2{color:#F4F7FB!important}
 body.cemb .ND td{color:#DCE2EA!important}
 body.cemb .ND .ncard span>b,body.cemb .ND .ncard span>em{color:#EEF2F7}
 body.cemb .nswn button[aria-selected=true]{background:#F4F7FB!important;color:#0B0F15!important;border-color:#F4F7FB!important}
+/* v36: the same moving colour card as the app's home */
+body.cemb .ndh{color:#fff!important;border:0!important;background:radial-gradient(42% 60% at 14% 18%,rgba(44,91,255,.95),transparent 70%),radial-gradient(36% 56% at 88% 8%,rgba(22,180,168,.85),transparent 70%),radial-gradient(46% 62% at 76% 104%,rgba(109,59,255,.9),transparent 70%),radial-gradient(34% 52% at 4% 100%,rgba(14,139,216,.75),transparent 70%),#10204A!important;background-size:150% 150%!important;animation:cMesh 14s ease-in-out infinite alternate;box-shadow:0 30px 60px -30px rgba(44,91,255,.8),inset 0 1px 0 rgba(255,255,255,.18)!important}
+@keyframes cMesh{0%{background-position:0% 0%}50%{background-position:60% 30%}100%{background-position:100% 100%}}
+body.cemb .ndh .nhl,body.cemb .ndh .nl,body.cemb .ndh small{color:rgba(255,255,255,.78)!important}
+body.cemb .ndh .nhc,body.cemb .ndh .nmon{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.2)!important;color:#fff!important}
+body.cemb .ndh .nswn{background:rgba(9,14,30,.35)!important;border-color:rgba(255,255,255,.15)!important}
+body.cemb .ndh .nswn button{color:rgba(255,255,255,.8)!important}
+body.cemb .ndh .nswn button[aria-selected=true]{background:#fff!important;color:#0B0F15!important}
+body.cemb .ND .pn{animation:cIn .32s cubic-bezier(.2,.8,.2,1) both!important}
+@keyframes cIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){body.cemb .ndh{animation:none}}
+body.cemb .ndh{background:#10204A!important;isolation:isolate!important;position:relative!important;overflow:hidden!important;animation:none!important}
+body.cemb .ndh::before{content:"";position:absolute;inset:-40%;z-index:-1;pointer-events:none;background:radial-gradient(40% 50% at 20% 30%,#2C5BFF 0%,transparent 70%),radial-gradient(35% 45% at 80% 20%,#16B4A8 0%,transparent 70%),radial-gradient(45% 50% at 70% 90%,#6D3BFF 0%,transparent 70%),radial-gradient(30% 40% at 10% 90%,#0E8BD8 0%,transparent 70%);filter:blur(10px);animation:cMesh2 14s ease-in-out infinite alternate}
+body.cemb .ndh::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 40%)}
+@keyframes cMesh2{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(6%,-4%) rotate(8deg)}100%{transform:translate(-5%,5%) rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){body.cemb .ndh::before{animation:none}}
 </style></head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
 <svg class="gti-logo" viewBox="0 0 585 122" xmlns="http://www.w3.org/2000/svg">
@@ -2805,7 +2821,7 @@ const ND_LOGO = "/icon-96.png";
 const ND_NEW = new Set(["home", "analysis", "upload", "sales"]);
 const NDC = { "Potheri": ["#D9534F", "#E17976"], "Guduvanchery": ["#4F86F7", "#76A1F9"], "Chengalpattu": ["#2FA37A", "#5DB797"], "Urapakkam": ["#D98A3D", "#E1A468"] };
 const ndAcc = b => NDC[b] || ["#14805E", "#8FD3B6"];
-function ndTheme(b) { const [a, h] = ndAcc(b); const s = document.documentElement.style; s.setProperty("--ac", a); s.setProperty("--ach", h); document.body.classList.add("ndb"); }
+function ndTheme(b) { const [a, h] = CEMB ? ["#4F86F7", "#8DB1FF"] : ndAcc(b); const s = document.documentElement.style; s.setProperty("--ac", a); s.setProperty("--ach", h); document.body.classList.add("ndb"); }
 const NDP = {
 home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z", sales: "M4 20h16M7 16v-5M12 16V7M17 16v-8", pnl: "M3 17l6-6 4 4 8-8M15 7h6v6",
 staff: "M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35M15.5 4.15a3.5 3.5 0 0 1 0 6.7",
@@ -3735,8 +3751,9 @@ try { history.scrollRestoration = "manual"; } catch (e) {}
 /* the admin app asks for a page: {cgo: view, bk: branch book} */
 window.addEventListener("message", e => { if (e.origin !== location.origin || !e.data || !e.data.cback) return; if ($("#sheet")) return closeSheet(); if (stack.length > 1) back(); else parent.postMessage("c-close", location.origin); });
 window.addEventListener("message", async e => { if (e.origin !== location.origin || !e.data || !e.data.cgo) return; const v = String(e.data.cgo), bk = +e.data.bk;
-  closeSheet(); if (!isNaN(bk) && BOOKS[bk] && bk !== cur) { cur = bk; stack = [{ v }]; const k = bookCache(bk); let okk = false; if (k && k.data) { try { const dd = JSON.parse(k.data); if (!dd.branch || dd.branch === BOOKS[bk].branch) { useData(k.data); draw(); okk = true; } } catch (x) {} } if (!okk) root().innerHTML = SKEL("Loading…"); await refresh(); }
-  else { stack = [{ v }]; draw(); } window.scrollTo(0, 0); });
+  const shown = () => { window.scrollTo(0, 0); requestAnimationFrame(() => requestAnimationFrame(() => { try { parent.postMessage({ cshown: e.data.seq || 1 }, location.origin); } catch (x) {} })); };
+  closeSheet(); if (!isNaN(bk) && BOOKS[bk] && bk !== cur) { cur = bk; stack = [{ v }]; const k = bookCache(bk); let okk = false; if (k && k.data) { try { const dd = JSON.parse(k.data); if (!dd.branch || dd.branch === BOOKS[bk].branch) { useData(k.data); draw(); okk = true; } } catch (x) {} } if (!okk) root().innerHTML = SKEL("Loading…"); shown(); await refresh(); }
+  else { stack = [{ v }]; draw(); shown(); } });
 /* ===== switch login: the admin signs in to the owner and branch-manager logins once, here; then switches with one tap ===== */
 const LG = { get: () => { try { const L = JSON.parse(localStorage.getItem("gt_logins") || "[]"); return Array.isArray(L) ? L.filter(x => x && x.tok) : []; } catch (e) { return []; } },
   put: L => { try { localStorage.setItem("gt_logins", JSON.stringify(L.slice(0, 8))); } catch (e) {} },
