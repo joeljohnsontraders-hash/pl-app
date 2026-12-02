@@ -891,7 +891,9 @@ function useData(raw) { D = JSON.parse(raw); ME = D.me; lastLoad = new Date(); M
 try { TOKEN = localStorage.getItem(KEY) || ""; } catch (e) {}
 const msgOf = e => String(e && e.message || e).replace(/^Error:\s*/, "").replace(/^Exception:\s*/, "");
 async function loadBook() {
-  useData(await api("getBook", TOKEN, BOOKS[cur].i));
+  const at = cur, raw = await api("getBook", TOKEN, BOOKS[at].i);
+  if (at !== cur) return;                                   /* the branch was changed while this was loading */
+  useData(raw);
 }
 let refreshing = false;
 async function doRefresh() {
@@ -1406,7 +1408,7 @@ const busy = (b, on, t) => { if (!b) return; b.disabled = on; if (t) b.dataset.t
 async function start() {
   const c = TOKEN ? readCache() : null;
   if (CEMB) { document.body.classList.add("cemb"); const ready = () => { try { parent.postMessage("c-ready", location.origin); } catch (e) {} };
-    const k = bookCache(CBK); if (k && k.data) try { D = JSON.parse(k.data); BOOKS = (c && c.books) || ["Potheri", "Guduvanchery", "Chengalpattu", "Urapakkam"].map((b, i) => ({ i, branch: b, month: "" })); cur = CBK; ME = (c && c.me) || D.me; M = model(D); M.P = buildPV(); stack = [{ v: CV0 }]; draw(); } catch (e) { D = null; }
+    const k = bookCache(CBK), bn = ["Potheri", "Guduvanchery", "Chengalpattu", "Urapakkam"]; if (k && k.data) try { D = JSON.parse(k.data); if (D.branch && D.branch !== ((c && c.books && c.books[CBK]) || {}).branch && D.branch !== bn[CBK]) throw 0; BOOKS = (c && c.books) || ["Potheri", "Guduvanchery", "Chengalpattu", "Urapakkam"].map((b, i) => ({ i, branch: b, month: "" })); cur = CBK; ME = (c && c.me) || D.me; M = model(D); M.P = buildPV(); stack = [{ v: CV0 }]; draw(); } catch (e) { D = null; }
     if (D) { ready(); openBook(CBK, true).catch(() => {}); return; }
     root().innerHTML = SKEL("Opening…"); try { await openBook(CBK, false); } catch (e) { fail(msgOf(e)); } ready(); return; }
   if (c && c.data) try { BOOKS = c.books || []; cur = c.cur || 0; ME = c.me; D = JSON.parse(c.data); M = model(D); lastLoad = new Date(c.t); stack = [{ v: "home" }]; draw(); } catch (e) { D = null; }
@@ -1415,6 +1417,7 @@ async function start() {
 }
 async function openBook(i, quiet) {
   let r; try { r = await api("start", TOKEN, i); } catch (e) { if (quiet) return toast("No connection — showing the last saved figures", 1); return fail(msgOf(e)); }
+  if (quiet && D && BOOKS.length && cur !== Math.max(0, BOOKS.findIndex(x => x.i === i))) return;
   if (r.setup) { D = null; return setupPage(); }
   if (!r.me) { keep(""); D = null; return login(); }
   ME = r.me; BOOKS = r.books || [];
@@ -3732,7 +3735,7 @@ try { history.scrollRestoration = "manual"; } catch (e) {}
 /* the admin app asks for a page: {cgo: view, bk: branch book} */
 window.addEventListener("message", e => { if (e.origin !== location.origin || !e.data || !e.data.cback) return; if ($("#sheet")) return closeSheet(); if (stack.length > 1) back(); else parent.postMessage("c-close", location.origin); });
 window.addEventListener("message", async e => { if (e.origin !== location.origin || !e.data || !e.data.cgo) return; const v = String(e.data.cgo), bk = +e.data.bk;
-  closeSheet(); if (!isNaN(bk) && BOOKS[bk] && bk !== cur) { cur = bk; stack = [{ v }]; const k = bookCache(bk); if (k && k.data) { try { useData(k.data); draw(); } catch (x) {} } else root().innerHTML = SKEL("Loading…"); await refresh(); }
+  closeSheet(); if (!isNaN(bk) && BOOKS[bk] && bk !== cur) { cur = bk; stack = [{ v }]; const k = bookCache(bk); let okk = false; if (k && k.data) { try { const dd = JSON.parse(k.data); if (!dd.branch || dd.branch === BOOKS[bk].branch) { useData(k.data); draw(); okk = true; } } catch (x) {} } if (!okk) root().innerHTML = SKEL("Loading…"); await refresh(); }
   else { stack = [{ v }]; draw(); } window.scrollTo(0, 0); });
 /* ===== switch login: the admin signs in to the owner and branch-manager logins once, here; then switches with one tap ===== */
 const LG = { get: () => { try { const L = JSON.parse(localStorage.getItem("gt_logins") || "[]"); return Array.isArray(L) ? L.filter(x => x && x.tok) : []; } catch (e) { return []; } },
