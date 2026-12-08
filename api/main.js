@@ -96,7 +96,7 @@ async function note(q, b, kind, title, body, by, key) {
 }
 const dNice = (d) => { const p = String(d || "").split("-"); return p.length === 3 ? +p[2] + " " + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+p[1] - 1] : d; };
 /* closing report credit labels -> the P&L book category that holds them (the book only knows these "Received" heads) */
-const CREDIT = { "Sitting (chair rent)": "Other income", "Tips received": "Other income", "Commission received": "Other income", "Scrap / old items sold": "Other income", "Sales outside billing": "Sales outside billing", "Cash from owner": "Cash from owner", "Other income": "Other income" };
+const CREDIT = { "Sitting (package paid in advance)": "Sales outside billing", "Sitting (chair rent)": "Sales outside billing", "Tips received": "Other income", "Commission received": "Other income", "Scrap / old items sold": "Other income", "Sales outside billing": "Sales outside billing", "Cash from owner": "Cash from owner", "Other income": "Other income" };
 const bookCat = (c) => CREDIT[c] || c;
 /* same lines Google writes into the DAY BOOK, worked out here so the review opens at once */
 const BN = (v) => { const x = parseFloat(String(v == null ? "" : v).replace(/[₹,\s]/g, "")); return isNaN(x) ? 0 : x; };
@@ -141,15 +141,31 @@ function pMatch(name, list) {
   list.forEach((it) => { const t = pTok(it); if (!t.length) return; const hit = t.filter((w) => a.has(w)).length, all = hit === t.length;
     const za = pSize(name), zb = pSize(it), adj = za && zb ? (za === zb ? 5 : -30) : 0;
     const sc = (all ? 10 + t.length : hit / new Set(t.concat([...a])).size) + adj; if (sc > bs) { bs = sc; best = it; } });
-  return bs >= 10 || (bs >= 0.6 && bs < 5) ? best : null; }
+  return bs >= 10 ? best : null; }
 const RETAIL = {};
-async function bookRetail(tok, b) { const c = RETAIL[b]; if (c && Date.now() - c.t < 30 * 60e3) return c.list;
+/* what the P&L book of this branch knows: its retail and salon-use (consumable) products, its staff, and its empty rows */
+async function bookInfo(tok, b, fresh) { const c = RETAIL[b]; if (!fresh && c && Date.now() - c.t < 30 * 60e3) return c;
   let d = await gas("getBook", [tok, BR.indexOf(b)]); if (typeof d === "string") d = JSON.parse(d);
-  const list = (d.stock || []).filter((x) => x && x.type === "Retail" && String(x.item || "").trim()).map((x) => String(x.item).trim()); RETAIL[b] = { t: Date.now(), list }; return list; }
-function bookProds(day, list) { const miss = [], map = {}; const fix = (rows) => Object.keys(rows || {}).forEach((n) => { const v = rows[n]; if (!v || !Array.isArray(v.prod)) return;
-    v.prod = v.prod.filter((p) => { if (!p || !String(p.n || "").trim()) return false; if (list.indexOf(p.n) >= 0) return true; const m = pMatch(p.n, list);
-      if (m) { map[p.n] = m; p.n = m; return true; } miss.push(p.n + " (" + n + ")"); return false; }); });
-  const rep = day.rep || {}; if (rep.snaps && rep.snaps.cl) fix(rep.snaps.cl.data); fix(rep.rows); return { miss, map }; }
+  const st = (d.stock || []).filter((x) => x && String(x.item || "").trim()), sr = d.staffRows || [];
+  const o = { t: Date.now(), retail: st.filter((x) => x.type === "Retail").map((x) => String(x.item).trim()), cons: st.filter((x) => x.type !== "Retail").map((x) => String(x.item).trim()),
+    freeRetail: ((d.stockFree || {}).Retail || []).slice(), staff: sr.filter((x) => String(x.name || "").trim()).map((x) => String(x.name).trim()), freeStaff: sr.filter((x) => !String(x.name || "").trim()).map((x) => x.r) };
+  RETAIL[b] = o; return o; }
+const pClean = (n) => String(n || "").replace(/\s*·\s*₹\s*[\d,]+\s*$/, "").trim();
+/* products: same name → kept; written differently → the book's name; a salon-use product → left out; new → added to an empty retail row of the book.
+   staff who sold but are not in the book's STAFF list → added to an empty staff row */
+function bookPlan(day, info) { const miss = [], map = {}, add = {}, addSt = [], ops = []; let fr = info.freeRetail.slice(), fs = info.freeStaff.slice();
+  const fix = (rows) => Object.keys(rows || {}).forEach((n) => { const v = rows[n]; if (!v || !Array.isArray(v.prod)) return;
+    v.prod = v.prod.filter((p) => { const nm = String(p && p.n || "").trim(); if (!nm) return false; if (info.retail.indexOf(nm) >= 0) return true;
+      const m = pMatch(nm, info.retail); if (m) { map[nm] = m; p.n = m; return true; }
+      if (info.cons.indexOf(nm) >= 0 || pMatch(nm, info.cons)) { miss.push(nm + " (" + n + ")"); return false; }
+      const cl = pClean(nm); if (add[cl]) { p.n = cl; return true; }
+      const r = fr.shift(); if (!r) { miss.push(nm + " (" + n + ")"); return false; }
+      add[cl] = r; ops.push({ s: "STOCK", r, c: 2, v: cl }); if (Number(p.p) > 0) ops.push({ s: "STOCK", r, c: 6, v: Number(p.p) }); p.n = cl; return true; }); });
+  const rep = day.rep || {}, rows = (rep.snaps && rep.snaps.cl ? rep.snaps.cl.data : rep.rows) || {}; fix(rep.snaps && rep.snaps.cl ? rep.snaps.cl.data : null); fix(rep.rows);
+  const low = info.staff.map((x) => x.toLowerCase());
+  Object.keys(rows).forEach((n) => { const v = rows[n] || {}; if (!(BN(v.svc) || BN(v.man) || BN(v.bills) || (Array.isArray(v.prod) && v.prod.length))) return;
+    if (low.indexOf(String(n).trim().toLowerCase()) >= 0) return; const r = fs.shift(); if (!r) return; ops.push({ s: "STAFF", r, c: 2, v: String(n).trim() }); addSt.push(n); low.push(String(n).trim().toLowerCase()); });
+  return { miss, map, add: Object.keys(add), addSt, ops }; }
 async function bookJob(tok, u, b, d, fix, replace) {
   const fin = async (st, msg, extra) => { try { await lock(b + "|" + d, async (tx) => { const clo = (await getDay(b, d, tx)).clo || {}; clo.book = st; clo.bookMsg = msg || ""; clo._v = (clo._v || 0) + 1; await putPart(tx, b, d, "clo", clo, u.name);
       if (st === "ok") await doneKey(tx, "book|" + b + "|" + d); else await alert(tx, b, "book", b + " " + dNice(d) + ": " + msg, "book|" + b + "|" + d);
@@ -159,12 +175,13 @@ async function bookJob(tok, u, b, d, fix, replace) {
     const s2 = Object.assign({}, s, { catRules: {} }); Object.keys(s.catRules || {}).forEach((k) => s2.catRules[k] = bookCat(s.catRules[k]));
     const fx = {}; Object.keys(fix || {}).forEach((k) => fx[k] = bookCat(fix[k]));
     let r, n = 0;
-    const bd = bookDay(day); let pm = { miss: [], map: {} }; try { pm = bookProds(bd, await bookRetail(tok, b)); } catch (e) {}
+    const bd = bookDay(day); let pm = { miss: [], map: {}, add: [], addSt: [], ops: [] };
+    try { pm = bookPlan(bd, await bookInfo(tok, b)); if (pm.ops.length) { await gas("save", [tok, BR.indexOf(b), pm.ops, ""]); delete RETAIL[b]; } } catch (e) { pm.ops = []; }
     for (;;) { try { r = await gas("appBookWrite", [tok, b, d, bd, s2, fx, replace]); break; } catch (e) { if (++n >= 3 || !/lock|timed out|busy/i.test(e.message)) throw e; await new Promise((ok) => setTimeout(ok, 4000)); } }
     if (r && r.needReplace) return await fin("replace", "the P&L book already has entries typed for this day. Open the day and tap Replace in P&L book.");
-    const notes = [(r.missing || []).length ? "not in STAFF SALES: " + r.missing.join(", ") : "", Object.keys(pm.map).length ? "products matched: " + Object.keys(pm.map).map((k) => k + " → " + pm.map[k]).join("; ") : "", pm.miss.length ? "left out (not a retail product in the book): " + pm.miss.join(", ") : ""].filter(Boolean);
+    const notes = [(r.missing || []).length ? "not in STAFF SALES: " + r.missing.join(", ") : "", Object.keys(pm.map).length ? "products matched: " + Object.keys(pm.map).map((k) => k + " → " + pm.map[k]).join("; ") : "", pm.add.length ? "added to the book's retail list: " + pm.add.join(", ") : "", pm.addSt.length ? "added to the book's staff list: " + pm.addSt.join(", ") : "", pm.miss.length ? "left out (not a retail product in the book): " + pm.miss.join(", ") : ""].filter(Boolean);
     await fin("ok", "", notes.join(" · ") || "written");
-    if (pm.miss.length) try { await lock(b + "|" + d, async (tx) => { await alert(tx, b, "book", b + " " + dNice(d) + ": written to the P&L book, but these were left out because they are not retail products in the book (used in the salon, or not in its list): " + pm.miss.join(", ") + ". If one was really sold, add it to the book's retail list and tap Replace in P&L book.", "bookp|" + b + "|" + d); }); } catch (e) {}
+    if (pm.miss.length) try { await lock(b + "|" + d, async (tx) => { await alert(tx, b, "book", b + " " + dNice(d) + ": written to the P&L book, but these were left out because they are salon-use products in the book, not retail (or the book's retail list is full): " + pm.miss.join(", ") + ". If one was really sold, add it to the book's retail list and tap Replace in P&L book.", "bookp|" + b + "|" + d); }); } catch (e) {}
   } catch (e) { await fin("error", "could not write the P&L book (" + String(e.message || e).slice(0, 120) + "). Open the day and tap Try again."); }
 }
 async function setSetting(q, k, v) { await q`insert into app_settings (key, value) values (${k}, ${J(v)}) on conflict (key) do update set value = excluded.value`; }
@@ -818,9 +835,9 @@ const API = {
     if (act === "preview") {
       const [day, s] = await Promise.all([getDay(b, d), settings()]); let cats = Array.isArray(s.bookCats) ? s.bookCats : [];
       const refresh = gas("appBookPreview", [tok, b, d, day, s, f.fix || {}]).then(async (r) => { if (r && Array.isArray(r.cats) && r.cats.length && JSON.stringify(r.cats) !== JSON.stringify(cats)) await setSetting(sql, "bookCats", r.cats); return r; });
-      if (!cats.length) { const r = await refresh; cats = r.cats || []; return { day, lines: r.lines, cats, credit: Object.keys(CREDIT) }; }
+      if (!cats.length) { const r = await refresh; cats = r.cats || []; return { day, lines: r.lines, cats, credit: Object.keys(CREDIT).filter((k) => k !== "Sitting (chair rent)") }; }
       refresh.catch(() => {}); try { EdgeRuntime.waitUntil(refresh.catch(() => {})); } catch (e) {}
-      return { day, lines: bookLines(day, s.catRules || {}, cats, f.fix || {}, s.gst), cats, credit: Object.keys(CREDIT) };
+      return { day, lines: bookLines(day, s.catRules || {}, cats, f.fix || {}, s.gst), cats, credit: Object.keys(CREDIT).filter((k) => k !== "Sitting (chair rent)") };
     }
     if (act === "approve" || act === "bookwrite") {
       /* fast: the day is approved here at once; the P&L book is written by Google in the background (it takes 10-20 s) */
