@@ -3044,7 +3044,7 @@ on("m-d", () => { document.body.classList.toggle("dark"); try { localStorage.set
 };
 }
 const ndSoon = (title, sub, what) => `<div class="ND">${ndHeader({ back: "Home", body: `<div style="position:relative"><div class="ndl">${esc(sub)}</div><div class="ngr">${title}</div></div>` })}
-<main class="ndm">${ndCard("", `<div style="display:flex;gap:14px;align-items:center"><span class="nic46" style="background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac)">${ndi("clock", 22)}</span><div><b style="font-size:15px">Being built</b><div class="nmu" style="font-size:13px;margin-top:2px">${what}</div></div></div>`)}</main></div>`;
+<main class="ndm">${ndCard("", `<div style="display:flex;gap:14px;align-items:center"><span class="nic46" style="background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac)">${ndi(/Coming|admin|owner/i.test(what) ? "clock" : "staff", 22)}</span><div><b style="font-size:15px">${/Coming|admin|owner/i.test(what) ? "Being built" : "Nothing here yet"}</b><div class="nmu" style="font-size:13px;margin-top:2px">${what}</div></div></div>`)}</main></div>`;
 VIEWS.analysis = () => ndSoon("Data analysis", "Admin only · read-only", "Every number of all four branches, with charts and a free explorer. Coming in stage 5.");
 VIEWS.upload = () => ndSoon("Upload reports", "Admin only · all branches", "Drop the closing-report photos of any branch and day; the app reads them and fills the books. Coming in stage 4.");
 function ndSub(title, body, o = {}) {
@@ -3318,7 +3318,7 @@ const ndSt = { in: ["In", "ok"], ob: ["Other branch", "in"], off: ["Week off", "
 const ndOrd = n => n + (["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th");
 const ndBack = (title, body, right = "") => `<header class="ndh">${ndRings0}<div class="ntop" style="position:relative"><button class="ni44" data-back aria-label="Back">${ndi("back")}</button><span class="nst">${title}</span><span style="flex:1"></span>${right}<button class="ni44" data-refresh aria-label="Refresh">${ndi("refresh", 18)}</button></div>${body || ""}</header>`;
 VIEWS.day = s => {
-const d = s.d, x = dayOf(d); if (!x) return ndSoon("Day report", "", "This day is not in the book.");
+const d = s.d, x = dayOf(d); if (!x) return ndSoon("Day report", "", "No report has been entered for this day yet.");
 const P = M.daily_.find(y => y.d === d), wd = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(x.dow), week = [...Array(7)].map((_, k) => d - wd + k);
 const rank = M.entered.slice().sort((a, b) => b.total - a.total).findIndex(y => y.d === d) + 1;
 const cash = D.cash.filter(c => c.d === d), exps = cash.filter(c => c.out > 0 && !NONEXP.includes(c.cat)), ins = cash.filter(c => c.inn > 0);
@@ -3499,9 +3499,17 @@ return `<span class="m ncd2 ${fu ? "fu" : ""}" style="${st && st !== "in" ? `bac
 const gtNk = n => (String(n || "").toLowerCase().replace(/\(.*?\)/g, " ").replace(/[^a-z ]/g, " ").trim().split(/\s+/)[0] || "");
 const gtAppStaff = () => { try { const a = JSON.parse(localStorage.getItem("gt_appstaff") || "null"), b = (BOOKS[cur] || {}).branch; return a && b && Array.isArray(a[b]) && a[b].length ? a[b] : null; } catch (e) { return null; } };
 const gtInApp = (L, n) => !L || L.some(a => { const x = gtNk(a), y = gtNk(n); return x && y && x === y; });
+/* a person with no daily entries this month: show what the salary sheet has, never an empty "being built" page */
+const gtPersonLite = n => { const r = (D.salary || []).find(q => q.Staff === n) || (D.salary || []).find(q => gtNk(q.Staff) === gtNk(n)), inApp = gtInApp(gtAppStaff(), n);
+const v = k => (r && +r[k]) || 0, rows = [["Monthly salary", v("Fixed salary")], ["Leave cut", -v("Leave cut")], ["Service incentive", v("Service incentive")], ["Retail incentive", v("Product incentive")], ["Overtime", v("Overtime")], ["Advances", -(v("Advance") + v("Old advance"))], ["Salary already paid", -v("Salary paid")]].filter(q => q[1]);
+const note = !inApp ? `This name is in the ${esc((BOOKS[cur] || {}).branch || "")} P&amp;L sheet but not in the app's staff list.` : "No sales or attendance entered for this person this month yet.";
+return `<div class="ND">${ndBack("Staff", `<div class="nph" style="position:relative">${ndAv(n, 64, 1).replace("background:var(--sf)", "background:#fff")}<span style="flex:1;min-width:0"><b class="nO nell">${esc(n)}</b><span class="nell">${inApp ? "In the app" : "Only in the P&amp;L sheet"}</span></span></div>
+${r ? `<div class="nhero2 pn" style="position:relative">${ndHero("Salary · to pay at month end", v("Balance to pay"), "", [["", "salary " + inr(v("Fixed salary"))]])}</div>` : ""}`)}
+<main class="ndm">${r ? ndCard("How it adds up", rows.map(([l, a]) => ndRow(l, (a < 0 ? "−" : "") + inr(Math.abs(a)))).join("") + `<div class="nptot"><span>To pay</span><b>${inr(v("Balance to pay"))}</b></div>`, { ic: "coins" }) : ""}
+${ndCard("", `<div style="display:flex;gap:14px;align-items:center"><span class="nic46" style="background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac)">${ndi("staff", 22)}</span><div style="flex:1"><b style="font-size:15px">${inApp ? "No daily entries yet" : "Not in the app"}</b><div class="nmu" style="font-size:13px;margin-top:2px">${note}</div></div></div>${inApp ? "" : `<button class="nbtn ndkb" style="margin-top:12px" onclick="parent.postMessage({gtgo:'osync'},location.origin)">${ndi("staff", 16)}Fix the staff list</button>`}`)}</main></div>`; };
 const ndPH = (x, sub, right = "") => `<div class="nph" style="position:relative">${ndAv(x.name, 64, 1).replace("background:var(--sf)", "background:#fff")}<span style="flex:1;min-width:0"><b class="nO nell">${esc(x.name)}</b><span class="nell">${sub}</span></span>${right}</div>`;
 VIEWS.person = s => {
-const x = M.byName[s.n]; if (!x) return ndSoon(esc(s.n || "Staff record"), "", gtInApp(gtAppStaff(), s.n) ? "No sales or attendance for this person in the P&L sheet yet this month." : "This name is in the P&L sheet but not in the app. Fix it from Book staff & products.");
+const x = M.byName[s.n]; if (!x) return gtPersonLite(s.n);
 const S = x.s || {}, rank = M.ranked.indexOf(x) + 1, L = M.days.filter(dd => dd.d <= M.lastDay), mx = Math.max(1, ...L.map(dd => (x.svc[dd.d - 1] || 0) + (x.ret[dd.d - 1] || 0)));
 const tkN = x.tk.filter(v => v).length, pinc = S["Product incentive"] || 0, psales = S["Product sales"] || 0, lvl = S.Level || 5000;
 const bars = `<div role="img" aria-label="${esc(x.name)} sales each day"><div class="npb">${L.map((dd, i) => { const k = dd.d - 1, sv = x.svc[k] || 0, rt = x.ret[k] || 0;
@@ -3560,7 +3568,7 @@ ${grid}<div class="ndk2"><div>${each}</div><div>${offC}${sppC}${sgC}</div></div>
 };
 VIEWS.att_bind = () => ndBind();
 VIEWS.patt = s => {
-const x = M.byName[s.n]; if (!x) return ndSoon("Attendance", "", "This person is not in the book.");
+const x = M.byName[s.n]; if (!x) return gtPersonLite(s.n);
 let wk = 0; const ev = [];
 x.st.forEach((v, k) => { const d = k + 1, b = `<b>${dayOf(d).dow} ${d}</b>`;
 if (v === "off") { wk++; ev.push(["nt", `Week off on ${b} — ${wk} of ${x.allowed} earned.`]); }
