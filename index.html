@@ -608,205 +608,73 @@ body:has(.ow){background:#1A1F29}
 .zdet .zhb{margin-bottom:6px}
 .zboxb{cursor:pointer;transition:transform .15s,border-color .15s}.zboxb:hover{border-color:rgba(201,168,106,.35)!important}.zboxb:active{transform:scale(.99)}
 .ow .zbig{text-shadow:none!important}
-/* v38: softer dark — slate, not black */
-.ow{background:radial-gradient(1000px 600px at 100% -10%,rgba(214,179,106,.14),transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(122,77,255,.10),transparent 60%),linear-gradient(180deg,#1E2430,#1A1F29)!important;background-attachment:fixed!important}
-.ow .zbox,.ow .zl{box-shadow:0 18px 40px -28px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04)!important;border-color:rgba(255,255,255,.08)!important}
-.ow{--mu:#A3ACBB}
-/* v38: computer — slim rail that opens on hover */
-@media (min-width:1100px){
-  .ow{padding-left:108px!important}
-  .zside{width:76px!important;padding:18px 10px!important;transition:width .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s;overflow-x:hidden!important}
-  .zside:hover{width:244px!important;box-shadow:30px 0 60px -30px rgba(0,0,0,.6)}
-  .zside nav button,.zsbr button{padding:0 16px!important;white-space:nowrap}
-  .zside span,.zside small,.zside .zslogo,.zsme b{transition:opacity .18s}
-  .zside:not(:hover) nav button span,.zside:not(:hover) .zsbr small,.zside:not(:hover) .zslogo,.zside:not(:hover) .zsme b,.zside:not(:hover) .zsme small{opacity:0}
-  .zside:not(:hover) .zsbr button{font-size:0;gap:0}
-  .zside:not(:hover) .zsbr button i{width:10px;height:10px;margin-left:5px}
-  .zside .zsmark{display:grid;place-items:center;position:absolute;top:18px;left:18px;width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#F2C46A,#C8763A);color:#1A1F29;font-weight:900;font-size:14px;transition:opacity .18s}
-  .zside:hover .zsmark{opacity:0}
-  .zsme{grid-template-columns:36px 1fr!important;padding:8px!important}
-}
-.zsmark{display:none}
 
-/* v38: everything you can tap */
-.zhbb{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:8px 10px;margin:0 -10px;width:calc(100% + 20px);border-radius:12px;cursor:pointer;transition:background .15s,transform .15s}
-.zhbb:hover{background:rgba(255,255,255,.05)}.zhbb:active{transform:scale(.99)}
-.zhbb .zhbt b{display:flex;align-items:center;gap:4px}.zhbb .zchv{display:inline-flex;opacity:.45}.zhbb .zchv svg{width:14px;height:14px}
-.ow button.zr{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
-.ow button.zr:hover{background:rgba(255,255,255,.035)}
-.zdet .zdeth{display:flex;flex-direction:column;gap:2px;margin:2px 2px 14px}
-.zdet .zdeth small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#C9A86A;font-weight:700}
-.zdet .zdeth b{font-size:26px;font-weight:800;letter-spacing:-.02em}
-.zdet .zdeth .zcnt{align-self:flex-start;margin-top:6px}
-.zdet .zhb{margin-bottom:6px}
-.zboxb{cursor:pointer;transition:transform .15s,border-color .15s}.zboxb:hover{border-color:rgba(201,168,106,.35)!important}.zboxb:active{transform:scale(.99)}
-.ow .zbig{text-shadow:none!important}
-/* v38: softer dark — slate, not black */
-.ow{background:radial-gradient(1000px 600px at 100% -10%,rgba(214,179,106,.14),transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(122,77,255,.10),transparent 60%),linear-gradient(180deg,#1E2430,#1A1F29)!important;background-attachment:fixed!important}
-.ow .zbox,.ow .zl{box-shadow:0 18px 40px -28px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04)!important;border-color:rgba(255,255,255,.08)!important}
-.ow{--mu:#A3ACBB}
-/* v38: computer — slim rail that opens on hover */
-@media (min-width:1100px){
-  .ow{padding-left:108px!important}
-  .zside{width:76px!important;padding:18px 10px!important;transition:width .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s;overflow-x:hidden!important}
-  .zside:hover{width:244px!important;box-shadow:30px 0 60px -30px rgba(0,0,0,.6)}
-  .zside nav button,.zsbr button{padding:0 16px!important;white-space:nowrap}
-  .zside span,.zside small,.zside .zslogo,.zsme b{transition:opacity .18s}
-  .zside:not(:hover) nav button span,.zside:not(:hover) .zsbr small,.zside:not(:hover) .zslogo,.zside:not(:hover) .zsme b,.zside:not(:hover) .zsme small{opacity:0}
-  .zside:not(:hover) .zsbr button{font-size:0;gap:0}
-  .zside:not(:hover) .zsbr button i{width:10px;height:10px;margin-left:5px}
-  .zside .zsmark{display:grid;place-items:center;position:absolute;top:18px;left:18px;width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#F2C46A,#C8763A);color:#1A1F29;font-weight:900;font-size:14px;transition:opacity .18s}
-  .zside:hover .zsmark{opacity:0}
-  .zsme{grid-template-columns:36px 1fr!important;padding:8px!important}
-}
-.zsmark{display:none}
+/* ===== v38b: two-tone — deep ink base, warm ivory highlights ===== */
+.ow{--ivo:#FBF7EF;--ivo2:#EFE5D2;--ink2:#151A23;--imu:#776F60;--gold2:#A8782E;
+  background:radial-gradient(1100px 620px at 105% -12%,rgba(214,179,106,.16),transparent 62%),radial-gradient(900px 620px at -12% 112%,rgba(91,140,255,.10),transparent 60%),linear-gradient(180deg,#171C25,#12161D)!important;background-attachment:fixed!important}
+body:has(.ow){background:#12161D}
+/* dark cards: a touch deeper so the ivory pieces stand out */
+.ow .zbox,.ow .zl:not(.zflat){background:linear-gradient(165deg,#222936,#1B212B)!important;border:1px solid rgba(255,255,255,.07)!important}
+/* page summary — ivory card */
+.ow .zh .zhero{position:relative;overflow:hidden;isolation:isolate;margin:16px 0 0;padding:20px 22px 18px;border-radius:26px;background:linear-gradient(150deg,#FFFDF9 0%,var(--ivo) 45%,var(--ivo2) 100%);color:var(--ink2);box-shadow:0 30px 60px -34px rgba(0,0,0,.85),inset 0 1px 0 #fff}
+.ow .zh .zhero::after{content:"";position:absolute;z-index:-1;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c,#D6B36A) 30%,transparent),transparent 70%)}
+.ow .zh .zhero small{color:var(--imu)!important;font-weight:650;letter-spacing:.01em}
+.ow .zh .zhero .zbig{color:var(--ink2)!important}
+.ow .zh .zhero .zneg2{color:#C2412F!important}
+.ow .zh .zhero .zhk span{background:rgba(21,26,35,.06);box-shadow:inset 0 0 0 1px rgba(21,26,35,.08);color:#3A3E46;font-weight:650}
+.ow .zh .zhero .zhk span:first-child{background:var(--ink2);color:#F3E6C8;box-shadow:none}
+/* home: the big today card goes ivory */
+.ow .zlift{background:linear-gradient(140deg,#FFFDF9 0%,var(--ivo) 40%,var(--ivo2) 100%)!important;color:var(--ink2)!important;box-shadow:0 34px 70px -36px rgba(0,0,0,.9),inset 0 1px 0 #fff!important}
+.ow .zlift::before{opacity:.22;filter:saturate(1.2)}
+.ow .zlift::after{display:none}
+.ow .zlift small{color:var(--imu)!important}
+.ow .zlift .zbig2,.ow .zlift b{color:var(--ink2)!important}
+.ow .zlift .zcta{background:var(--ink2)!important;border:0!important;color:#F3E6C8!important}
+.ow .zlift .zcta svg{color:#F3E6C8!important;background:rgba(243,230,200,.1)!important;box-shadow:none!important}
+.ow .zlift .zkc{background:rgba(21,26,35,.05)!important;box-shadow:inset 0 0 0 1px rgba(21,26,35,.07)!important}
+.ow .zlift .zkc small{color:var(--imu)!important}.ow .zlift .zkc b{color:var(--ink2)!important}
+/* branch picker — light tiles */
+.ow .zbrs button{background:linear-gradient(170deg,#FFFFFF,#F3EEE4)!important;border:1px solid rgba(255,255,255,.6)!important;box-shadow:0 18px 36px -26px rgba(0,0,0,.9)}
+.ow .zbrs button b{color:var(--ink2)!important;font-weight:700}
+.ow .zbrs button small{color:var(--imu)!important}
+.ow .zbrs button:hover{border-color:#D6B36A!important}
+/* tabs: the chosen one is ivory */
+.ow .zseg{background:rgba(255,255,255,.05)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.ow .zseg button.on{background:var(--ivo)!important;color:var(--ink2)!important;box-shadow:0 6px 16px -8px rgba(0,0,0,.6)!important}
+/* quick-look icons: ivory discs */
+.ow .zgrid .zi{background:var(--ivo)!important;box-shadow:none!important}
+.ow .zgrid .zi svg{color:var(--ink2)!important}
+/* side menu: ivory pill for the open page */
+.ow .zside nav button.on{background:var(--ivo)!important;color:var(--ink2)!important;box-shadow:0 8px 20px -10px rgba(0,0,0,.7)!important}
+.ow .zside nav button.on svg{color:var(--ink2)!important}
+.zside{background:linear-gradient(175deg,#1D232E,#151A22)!important}
+/* buttons on dark */
+.ow .zbtn.zw{background:var(--ivo)!important;color:var(--ink2)!important}
+.ow .zbtn.zw svg{color:var(--ink2)!important}
+.ow .zgreet b{background:linear-gradient(90deg,#FFFFFF,#EAD7AE)!important;-webkit-background-clip:text!important;background-clip:text!important}
 
-/* v38: everything you can tap */
-.zhbb{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:8px 10px;margin:0 -10px;width:calc(100% + 20px);border-radius:12px;cursor:pointer;transition:background .15s,transform .15s}
-.zhbb:hover{background:rgba(255,255,255,.05)}.zhbb:active{transform:scale(.99)}
-.zhbb .zhbt b{display:flex;align-items:center;gap:4px}.zhbb .zchv{display:inline-flex;opacity:.45}.zhbb .zchv svg{width:14px;height:14px}
-.ow button.zr{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
-.ow button.zr:hover{background:rgba(255,255,255,.035)}
-.zdet .zdeth{display:flex;flex-direction:column;gap:2px;margin:2px 2px 14px}
-.zdet .zdeth small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#C9A86A;font-weight:700}
-.zdet .zdeth b{font-size:26px;font-weight:800;letter-spacing:-.02em}
-.zdet .zdeth .zcnt{align-self:flex-start;margin-top:6px}
-.zdet .zhb{margin-bottom:6px}
-.zboxb{cursor:pointer;transition:transform .15s,border-color .15s}.zboxb:hover{border-color:rgba(201,168,106,.35)!important}.zboxb:active{transform:scale(.99)}
-.ow .zbig{text-shadow:none!important}
-/* v38: softer dark — slate, not black */
-.ow{background:radial-gradient(1000px 600px at 100% -10%,rgba(214,179,106,.14),transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(122,77,255,.10),transparent 60%),linear-gradient(180deg,#1E2430,#1A1F29)!important;background-attachment:fixed!important}
-.ow .zbox,.ow .zl{box-shadow:0 18px 40px -28px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04)!important;border-color:rgba(255,255,255,.08)!important}
-.ow{--mu:#A3ACBB}
-/* v38: computer — slim rail that opens on hover */
+/* ===== v38b: computer — use the whole screen ===== */
 @media (min-width:1100px){
-  .ow{padding-left:108px!important}
-  .zside{width:76px!important;padding:18px 10px!important;transition:width .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s;overflow-x:hidden!important}
-  .zside:hover{width:244px!important;box-shadow:30px 0 60px -30px rgba(0,0,0,.6)}
-  .zside nav button,.zsbr button{padding:0 16px!important;white-space:nowrap}
-  .zside span,.zside small,.zside .zslogo,.zsme b{transition:opacity .18s}
-  .zside:not(:hover) nav button span,.zside:not(:hover) .zsbr small,.zside:not(:hover) .zslogo,.zside:not(:hover) .zsme b,.zside:not(:hover) .zsme small{opacity:0}
-  .zside:not(:hover) .zsbr button{font-size:0;gap:0}
-  .zside:not(:hover) .zsbr button i{width:10px;height:10px;margin-left:5px}
-  .zside .zsmark{display:grid;place-items:center;position:absolute;top:18px;left:18px;width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#F2C46A,#C8763A);color:#1A1F29;font-weight:900;font-size:14px;transition:opacity .18s}
-  .zside:hover .zsmark{opacity:0}
-  .zsme{grid-template-columns:36px 1fr!important;padding:8px!important}
+  .ow .zin{max-width:none!important}
+  .ow .zh,.ow .zs{padding-left:28px!important;padding-right:32px!important}
+  .zgridpg .zs>.zin{gap:0 26px!important}
+  /* other pages: sections flow into two columns */
+  .ow:not(.zgridpg) .zs>.zin{columns:2;column-gap:26px}
+  .ow:not(.zgridpg) .zs>.zin>*{break-inside:avoid}
+  .ow:not(.zgridpg) .zs>.zin>*+*{margin-top:0}
+  .ow:not(.zgridpg) .zs>.zin>.zseg,.ow:not(.zgridpg) .zs>.zin>.zchips,.ow:not(.zgridpg) .zs>.zin>.note,.ow:not(.zgridpg) .zs>.zin>.zfoot,.ow:not(.zgridpg) .zs>.zin>.zbtns,.ow:not(.zgridpg) .zs>.zin>.zdp{column-span:all}
+  .ow:not(.zgridpg) .zs>.zin>*:has(.zl>:nth-child(12)){column-span:all}
+  .ow:not(.zgridpg) .zs>.zin>.zl:has(>:nth-child(12)){column-span:all}
+  .ow .zs .zl:has(>:nth-child(12)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ow .zs .zl:has(>:nth-child(12))>*{min-width:0}
+  .ow .zh .zhero{max-width:none}
+  .zgridpg .zbrs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 }
-.zsmark{display:none}
-
-/* v38: everything you can tap */
-.zhbb{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:8px 10px;margin:0 -10px;width:calc(100% + 20px);border-radius:12px;cursor:pointer;transition:background .15s,transform .15s}
-.zhbb:hover{background:rgba(255,255,255,.05)}.zhbb:active{transform:scale(.99)}
-.zhbb .zhbt b{display:flex;align-items:center;gap:4px}.zhbb .zchv{display:inline-flex;opacity:.45}.zhbb .zchv svg{width:14px;height:14px}
-.ow button.zr{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
-.ow button.zr:hover{background:rgba(255,255,255,.035)}
-.zdet .zdeth{display:flex;flex-direction:column;gap:2px;margin:2px 2px 14px}
-.zdet .zdeth small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#C9A86A;font-weight:700}
-.zdet .zdeth b{font-size:26px;font-weight:800;letter-spacing:-.02em}
-.zdet .zdeth .zcnt{align-self:flex-start;margin-top:6px}
-.zdet .zhb{margin-bottom:6px}
-.zboxb{cursor:pointer;transition:transform .15s,border-color .15s}.zboxb:hover{border-color:rgba(201,168,106,.35)!important}.zboxb:active{transform:scale(.99)}
-/* v38: softer dark — slate, not black */
-.ow{background:radial-gradient(1000px 600px at 100% -10%,rgba(214,179,106,.14),transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(122,77,255,.10),transparent 60%),linear-gradient(180deg,#1E2430,#1A1F29)!important;background-attachment:fixed!important}
-.ow .zbox,.ow .zl{box-shadow:0 18px 40px -28px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04)!important;border-color:rgba(255,255,255,.08)!important}
-.ow{--mu:#A3ACBB}
-/* v38: computer — slim rail that opens on hover */
-@media (min-width:1100px){
-  .ow{padding-left:108px!important}
-  .zside{width:76px!important;padding:18px 10px!important;transition:width .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s;overflow-x:hidden!important}
-  .zside:hover{width:244px!important;box-shadow:30px 0 60px -30px rgba(0,0,0,.6)}
-  .zside nav button,.zsbr button{padding:0 16px!important;white-space:nowrap}
-  .zside span,.zside small,.zside .zslogo,.zsme b{transition:opacity .18s}
-  .zside:not(:hover) nav button span,.zside:not(:hover) .zsbr small,.zside:not(:hover) .zslogo,.zside:not(:hover) .zsme b,.zside:not(:hover) .zsme small{opacity:0}
-  .zside:not(:hover) .zsbr button{font-size:0;gap:0}
-  .zside:not(:hover) .zsbr button i{width:10px;height:10px;margin-left:5px}
-  .zside .zsmark{display:grid;place-items:center;position:absolute;top:18px;left:18px;width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#F2C46A,#C8763A);color:#1A1F29;font-weight:900;font-size:14px;transition:opacity .18s}
-  .zside:hover .zsmark{opacity:0}
-  .zsme{grid-template-columns:36px 1fr!important;padding:8px!important}
+@media (min-width:1600px){
+  .zgridpg .zs>.zin{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .ow:not(.zgridpg) .zs>.zin{columns:3}
+  .ow .zs .zl:has(>:nth-child(12)){grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-.zsmark{display:none}
-
-/* v38: everything you can tap */
-.zhbb{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:8px 10px;margin:0 -10px;width:calc(100% + 20px);border-radius:12px;cursor:pointer;transition:background .15s,transform .15s}
-.zhbb:hover{background:rgba(255,255,255,.05)}.zhbb:active{transform:scale(.99)}
-.zhbb .zhbt b{display:flex;align-items:center;gap:4px}.zhbb .zchv{display:inline-flex;opacity:.45}.zhbb .zchv svg{width:14px;height:14px}
-.ow button.zr{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
-.ow button.zr:hover{background:rgba(255,255,255,.035)}
-.zdet .zdeth{display:flex;flex-direction:column;gap:2px;margin:2px 2px 14px}
-.zdet .zdeth small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#C9A86A;font-weight:700}
-.zdet .zdeth b{font-size:26px;font-weight:800;letter-spacing:-.02em}
-.zdet .zdeth .zcnt{align-self:flex-start;margin-top:6px}
-.zdet .zhb{margin-bottom:6px}
-.zboxb{cursor:pointer;transition:transform .15s,border-color .15s}.zboxb:hover{border-color:rgba(201,168,106,.35)!important}.zboxb:active{transform:scale(.99)}
-/* v38: softer dark — slate, not black */
-.ow{background:radial-gradient(1000px 600px at 100% -10%,rgba(214,179,106,.14),transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(122,77,255,.10),transparent 60%),linear-gradient(180deg,#1E2430,#1A1F29)!important;background-attachment:fixed!important}
-.ow .zbox,.ow .zl{box-shadow:0 18px 40px -28px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04)!important;border-color:rgba(255,255,255,.08)!important}
-.ow{--mu:#A3ACBB}
-/* v38: computer — slim rail that opens on hover */
-@media (min-width:1100px){
-  .ow{padding-left:108px!important}
-  .zside{width:76px!important;padding:18px 10px!important;transition:width .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s;overflow-x:hidden!important}
-  .zside:hover{width:244px!important;box-shadow:30px 0 60px -30px rgba(0,0,0,.6)}
-  .zside nav button,.zsbr button{padding:0 16px!important;white-space:nowrap}
-  .zside span,.zside small,.zside .zslogo,.zsme b{transition:opacity .18s}
-  .zside:not(:hover) nav button span,.zside:not(:hover) .zsbr small,.zside:not(:hover) .zslogo,.zside:not(:hover) .zsme b,.zside:not(:hover) .zsme small{opacity:0}
-  .zside:not(:hover) .zsbr button{font-size:0;gap:0}
-  .zside:not(:hover) .zsbr button i{width:10px;height:10px;margin-left:5px}
-  .zside .zsmark{display:grid;place-items:center;position:absolute;top:18px;left:18px;width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#F2C46A,#C8763A);color:#1A1F29;font-weight:900;font-size:14px;transition:opacity .18s}
-  .zside:hover .zsmark{opacity:0}
-  .zsme{grid-template-columns:36px 1fr!important;padding:8px!important}
-}
-.zsmark{display:none}
-
-/* v38: everything you can tap */
-.zhbb{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:8px 10px;margin:0 -10px;width:calc(100% + 20px);border-radius:12px;cursor:pointer;transition:background .15s,transform .15s}
-.zhbb:hover{background:rgba(255,255,255,.05)}.zhbb:active{transform:scale(.99)}
-.zhbb .zhbt b{display:flex;align-items:center;gap:4px}.zhbb .zchv{display:inline-flex;opacity:.45}.zhbb .zchv svg{width:14px;height:14px}
-.ow button.zr{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
-.ow button.zr:hover{background:rgba(255,255,255,.035)}
-.zdet .zdeth{display:flex;flex-direction:column;gap:2px;margin:2px 2px 14px}
-.zdet .zdeth small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#C9A86A;font-weight:700}
-.zdet .zdeth b{font-size:26px;font-weight:800;letter-spacing:-.02em}
-.zdet .zdeth .zcnt{align-self:flex-start;margin-top:6px}
-.zdet .zhb{margin-bottom:6px}
-/* v38: softer dark — slate, not black */
-.ow{background:radial-gradient(1000px 600px at 100% -10%,rgba(214,179,106,.14),transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(122,77,255,.10),transparent 60%),linear-gradient(180deg,#1E2430,#1A1F29)!important;background-attachment:fixed!important}
-.ow .zbox,.ow .zl{box-shadow:0 18px 40px -28px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04)!important;border-color:rgba(255,255,255,.08)!important}
-.ow{--mu:#A3ACBB}
-/* v38: computer — slim rail that opens on hover */
-@media (min-width:1100px){
-  .ow{padding-left:108px!important}
-  .zside{width:76px!important;padding:18px 10px!important;transition:width .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s;overflow-x:hidden!important}
-  .zside:hover{width:244px!important;box-shadow:30px 0 60px -30px rgba(0,0,0,.6)}
-  .zside nav button,.zsbr button{padding:0 16px!important;white-space:nowrap}
-  .zside span,.zside small,.zside .zslogo,.zsme b{transition:opacity .18s}
-  .zside:not(:hover) nav button span,.zside:not(:hover) .zsbr small,.zside:not(:hover) .zslogo,.zside:not(:hover) .zsme b,.zside:not(:hover) .zsme small{opacity:0}
-  .zside:not(:hover) .zsbr button{font-size:0;gap:0}
-  .zside:not(:hover) .zsbr button i{width:10px;height:10px;margin-left:5px}
-  .zside .zsmark{display:grid;place-items:center;position:absolute;top:18px;left:18px;width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#F2C46A,#C8763A);color:#1A1F29;font-weight:900;font-size:14px;transition:opacity .18s}
-  .zside:hover .zsmark{opacity:0}
-  .zsme{grid-template-columns:36px 1fr!important;padding:8px!important}
-}
-.zsmark{display:none}
-/* v38: softer dark — slate, not black */
-.ow{background:radial-gradient(1000px 600px at 100% -10%,rgba(214,179,106,.14),transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(122,77,255,.10),transparent 60%),linear-gradient(180deg,#1E2430,#1A1F29)!important;background-attachment:fixed!important}
-.ow .zbox,.ow .zl{box-shadow:0 18px 40px -28px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04)!important;border-color:rgba(255,255,255,.08)!important}
-.ow{--mu:#A3ACBB}
-/* v38: computer — slim rail that opens on hover */
-@media (min-width:1100px){
-  .ow{padding-left:108px!important}
-  .zside{width:76px!important;padding:18px 10px!important;transition:width .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s;overflow-x:hidden!important}
-  .zside:hover{width:244px!important;box-shadow:30px 0 60px -30px rgba(0,0,0,.6)}
-  .zside nav button,.zsbr button{padding:0 16px!important;white-space:nowrap}
-  .zside span,.zside small,.zside .zslogo,.zsme b{transition:opacity .18s}
-  .zside:not(:hover) nav button span,.zside:not(:hover) .zsbr small,.zside:not(:hover) .zslogo,.zside:not(:hover) .zsme b,.zside:not(:hover) .zsme small{opacity:0}
-  .zside:not(:hover) .zsbr button{font-size:0;gap:0}
-  .zside:not(:hover) .zsbr button i{width:10px;height:10px;margin-left:5px}
-  .zside .zsmark{display:grid;place-items:center;position:absolute;top:18px;left:18px;width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#F2C46A,#C8763A);color:#1A1F29;font-weight:900;font-size:14px;transition:opacity .18s}
-  .zside:hover .zsmark{opacity:0}
-  .zsme{grid-template-columns:36px 1fr!important;padding:8px!important}
-}
-.zsmark{display:none}
 .dvst{display:inline-flex;align-items:center;gap:6px;font-weight:700}.dvst i{width:8px;height:8px;border-radius:50%;background:#A7B2C0;display:inline-block}.dvst.on{color:#1E9E63}.dvst.on i{background:#1E9E63;box-shadow:0 0 0 3px rgba(30,158,99,.18)}.dvvis{max-height:60vh;overflow:auto}.dvb{display:flex;gap:8px;flex-shrink:0;justify-content:flex-end}@media (max-width:700px){.dvr{flex-wrap:wrap}.dvb{width:100%;justify-content:flex-start;padding-left:46px}}.dvr .nm small{white-space:normal}#devwait{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;padding:24px;background:radial-gradient(900px 500px at 85% 0%,rgba(37,184,119,.28),transparent 60%),#0A1A2B;color:#fff;overflow:auto}#devwait .dwc{width:min(420px,100%);display:grid;gap:12px;text-align:left}#devwait h1{font-size:26px;font-weight:800;margin:6px 0 0}#devwait p{color:#A9B9CA;font-size:15px;line-height:1.5;margin:0 0 8px}
 
 /* shell */
@@ -2394,6 +2262,19 @@ html.bkon,html.bkon body{overflow:hidden}
 .m-pfr>i{height:7px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden}
 .m-pfr>i em{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#C8F25A,#5BD6A0)}
 .m-pfr b{font-size:14px;font-weight:750}
+/* v38b: computer — use the whole screen */
+@media (min-width:1100px){
+  .m2 .m-hd,.m2 .wrap{max-width:none!important;margin-left:0!important;margin-right:0!important}
+  .m2 .main{padding-right:32px}
+  .m2 .m-hd{padding-left:4px;padding-right:4px}
+  .m2 .page>.m-grp{grid-column:span 4}
+  .m2 .m-tools{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))!important}
+}
+@media (min-width:1600px){
+  .m2 .page>.m-mesh{grid-column:span 6}.m2 .page>.m-bento{grid-column:span 6}
+  .m2 .page>.m-month{grid-column:span 8}.m2 .page>.m-topst{grid-column:span 4}
+  .m2 .page>.m-books{grid-column:span 12}
+}
 /* ===== admin end */
 </style>
 </head><body>
@@ -3679,7 +3560,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 38;
+const APP_VER = 39;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -5614,7 +5495,7 @@ const zseg = (L, cur, act) => `<div class="zseg">${L.map(([v, t]) => `<button cl
 const zchips = (L, cur, act) => `<div class="zchips">${L.map(([v, t]) => `<button class="zchip ${cur === v ? 'on' : ''}" data-a="${act}" data-v="${v}">${t}</button>`).join('')}</div>`;
 const zbar = (p, col) => `<span class="zpb"><i style="width:${Math.max(0, Math.min(100, p))}%;${col ? 'background:' + col : ''}"></i></span>`;
 /* the five report times of a branch as a ring around its circle */
-function zring(b, d) { const L = SLOTS.map(([id], i) => wSlot(b, d, id, i)), C = { ok: '#3FD39A', miss: '#F5B451', skip: '#4E5665', wait: 'rgba(255,255,255,.09)' };
+function zring(b, d) { const L = SLOTS.map(([id], i) => wSlot(b, d, id, i)), C = { ok: '#3FD39A', miss: '#F5B451', skip: '#4E5665', wait: 'rgba(140,150,166,.26)' };
   const r = 30, c = 2 * Math.PI * r, seg = c / 5, gap = 4;
   return `<svg class="zrg" viewBox="0 0 68 68" aria-hidden="true">${L.map((x, i) => `<circle cx="34" cy="34" r="${r}" fill="none" stroke="${C[x.st]}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${seg - gap} ${c - seg + gap}" stroke-dashoffset="${-(i * seg) + c / 4}"/>`).join('')}</svg>`; }
 const zdot = st => `<span class="zd s-${st}">${st === 'ok' ? ic('check') : st === 'miss' ? '!' : st === 'skip' ? '–' : ''}</span>`;
