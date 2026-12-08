@@ -2305,6 +2305,62 @@ html.bkon,html.bkon body{overflow:hidden}
 .m2 button:active{transition-duration:.08s}
 .m2 .m-bx:active,.m2 .m-bc:active,.m2 .m-tool:active{transform:scale(.98)}
 @media (min-width:1100px){html:has(.m2){scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.14) transparent}}
+/* ===== v42: back on every page, full-width computer layout, the More page as tidy grouped cards ===== */
+/* manager app back arrow */
+.hti{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.hback{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(127,127,127,.10);border:1px solid rgba(127,127,127,.18);color:inherit;cursor:pointer;transition:transform .15s,background .15s}
+.hback svg{transform:rotate(180deg)}
+.hback:hover{background:rgba(127,127,127,.18)}.hback:active{transform:scale(.94)}
+.m-back{transition:transform .15s,background .15s}.m-back:hover{background:rgba(255,255,255,.12)}.m-back:active{transform:scale(.94)}
+/* group accents */
+.m-grp{--ga:#8DB1FF;--gb:rgba(79,134,247,.15)}
+.m-grp.g-money{--ga:#C8F25A;--gb:rgba(200,242,90,.13)}
+.m-grp.g-staff{--ga:#7FB2FF;--gb:rgba(79,134,247,.16)}
+.m-grp.g-stock{--ga:#F5C46B;--gb:rgba(245,180,81,.15)}
+.m-grp.g-branches{--ga:#B69CFF;--gb:rgba(155,123,255,.16)}
+.m-grp.g-setup{--ga:#5EE0CC;--gb:rgba(45,212,191,.14)}
+.m-grp .m-ti{background:var(--gb);color:var(--ga)}
+.m-grp .m-gh b{display:flex;align-items:center;gap:9px}
+.m-grp .m-gh b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ga);box-shadow:0 0 0 4px var(--gb)}
+.m-tch{display:none}
+.m-grps{display:grid;gap:22px}
+@media (min-width:1100px){
+  .m2 .main{margin-left:0!important;padding-left:116px!important;padding-right:36px!important}
+  .m2 .wrap{padding-left:0!important;padding-right:0!important}
+  .m2 .m-hd{padding-left:0!important;padding-right:0!important}
+  #bkov{left:116px!important}
+  /* More page: profile + "open as" side by side, then the groups as cards in balanced columns */
+  .m2 .page>.m-me{grid-column:span 4;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px;padding:26px}
+  .m2 .page>.m-me .m-av.big{width:64px;height:64px;font-size:22px}
+  .m2 .page>.m-me .m-ghost{margin-left:0}
+  .m2 .page>.m-wsp2{grid-column:span 8}
+  .m2 .page>.m-grps{display:block;columns:3 340px;column-gap:18px}
+  .m-grps .m-grp{break-inside:avoid;margin:0 0 18px;padding:16px 14px 10px;border-radius:24px;background:linear-gradient(165deg,#161C26,#11161E);border:1px solid rgba(255,255,255,.06);gap:6px}
+  .m-grps .m-grp::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(150deg,color-mix(in srgb,var(--ga) 45%,transparent),rgba(255,255,255,.04) 35%,transparent 65%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  .m-grps .m-gh{margin:0 6px 6px}
+  .m-grps .m-tools{display:flex!important;flex-direction:column;gap:2px}
+  .m-grps .m-tool{display:grid;grid-template-columns:40px minmax(0,1fr) auto 18px;grid-template-rows:auto auto;column-gap:12px;row-gap:1px;align-items:center;padding:10px;border-radius:16px;background:transparent;border:0;transform:none!important}
+  .m-grps .m-tool::before{display:none}
+  .m-grps .m-tool:hover{background:rgba(255,255,255,.045)}
+  .m-grps .m-ti{grid-row:1/3;margin:0;width:40px;height:40px;border-radius:13px}
+  .m-grps .m-tool b{grid-column:2;font-size:14.5px}
+  .m-grps .m-tool small{grid-column:2;grid-row:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .m-grps .m-tool em{position:static;grid-column:3;grid-row:1/3;align-self:center;padding:3px 8px;border-radius:999px;background:rgba(200,242,90,.1);opacity:1}
+  .m-grps .m-tch{display:grid;grid-column:4;grid-row:1/3;color:#5E6876;transition:transform .2s,color .2s}
+  .m-grps .m-tool:hover .m-tch{transform:translateX(3px);color:var(--ga)}
+  .m-grps .m-tool:hover .m-ti{transform:scale(1.06)}
+  .m-grps .m-ti{transition:transform .2s ease}
+}
+.m-mestat{display:none}
+@media (min-width:1100px){
+  .m2 .page>.m-me .m-mestat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+  .m-mestat button{display:grid;gap:2px;text-align:left;padding:12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);color:inherit;cursor:pointer;transition:background .15s,transform .15s}
+  .m-mestat button:hover{background:rgba(255,255,255,.08);transform:translateY(-1px)}
+  .m-mestat b{font-family:'Outfit',sans-serif;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+  .m-mestat small{font-size:11.5px;color:#8D97A6}
+  .enter .page>*:nth-child(5){animation-delay:.16s}.enter .page>*:nth-child(6){animation-delay:.2s}.enter .page>*:nth-child(n+7){animation-delay:.24s}
+  .m2 .m-hd{position:sticky;top:0;z-index:15}
+}
 /* ===== admin end */
 </style>
 </head><body>
@@ -2697,7 +2753,7 @@ function render() {
       <div class="sl2">Daily work</div>${NAV.slice(0, 5).map(navBtn).join('')}<div class="sl2">Your branch</div>${NAV.slice(5).map(navBtn).join('')}
       <div class="who"><span class="wav">${esc(ini(S.me.name || 'M'))}</span><span><b>${esc(S.me.name)}</b>Manager · ${esc(ME())}</span></div>
       ${canSwitch() ? `<button class="it" data-a="lswitch">${ic('user')}Switch login</button>` : ''}<button class="it" data-a="logout">${ic('out')}Sign out</button></aside>
-    <main class="main">${S.asBranch ? `<div class="asbar"><span>${ic('eye', 15)} ${esc(S.asBranch)} manager app · your changes save into their app</span><span style="display:flex;gap:10px;align-items:center"><label class="cs" style="color:#fff;display:flex;gap:6px;align-items:center"><input type="checkbox" data-follow="1" ${S.follow ? 'checked' : ''}>Follow their page</label><button class="btn sm" data-a="asexit">Back</button></span></div>` : ''}<header class="hd"><div class="hdin"><div class="hrow"><div style="min-width:0"><div class="eb">${V.eb || ''}</div><div class="br">${V.title}</div><div class="dt">${V.sub}</div></div><div class="rt">${V.right !== undefined ? V.right : `<span class="pill ${cst[1]}">${cst[0]}</span>`}<span id="conn" class="pill p-mu">● Saved</span>${S.asBranch ? '' : `<button class="av hbell" data-a="go" data-v="inbox" aria-label="Inbox">${ic('bell')}${inboxCount() ? `<span class="bdg">${inboxCount()}</span>` : ''}</button>`}<button class="av" data-a="go" data-v="settings" aria-label="Settings">${esc(ini(S.me.name || 'M'))}</button></div></div>${V.hx || ''}</div></header>
+    <main class="main">${S.asBranch ? `<div class="asbar"><span>${ic('eye', 15)} ${esc(S.asBranch)} manager app · your changes save into their app</span><span style="display:flex;gap:10px;align-items:center"><label class="cs" style="color:#fff;display:flex;gap:6px;align-items:center"><input type="checkbox" data-follow="1" ${S.follow ? 'checked' : ''}>Follow their page</label><button class="btn sm" data-a="asexit">Back</button></span></div>` : ''}<header class="hd"><div class="hdin"><div class="hrow"><div class="hti">${S.page !== 'today' ? `<button class="hback" data-a="navback" data-v="today" aria-label="Back">${ic('chev', 20)}</button>` : ''}<div style="min-width:0;flex:1"><div class="eb">${V.eb || ''}</div><div class="br">${V.title}</div><div class="dt">${V.sub}</div></div></div><div class="rt">${V.right !== undefined ? V.right : `<span class="pill ${cst[1]}">${cst[0]}</span>`}<span id="conn" class="pill p-mu">● Saved</span>${S.asBranch ? '' : `<button class="av hbell" data-a="go" data-v="inbox" aria-label="Inbox">${ic('bell')}${inboxCount() ? `<span class="bdg">${inboxCount()}</span>` : ''}</button>`}<button class="av" data-a="go" data-v="settings" aria-label="Settings">${esc(ini(S.me.name || 'M'))}</button></div></div>${V.hx || ''}</div></header>
       <div class="wrap"><div class="page">${S.page === 'inbox' ? '' : upBar()}${V.body}</div></div></main></div>
     <nav class="nav"><div class="navin">${NAV.filter(n => n[0] !== 'inbox' && n[0] !== 'settings').map(([id, t, i]) => `<button class="${S.page === id ? 'on' : ''}" data-a="go" data-v="${id}">${ic(i)}<span class="nlb">${id === 'att' ? 'Attend' : t}</span>${id === 'closing' && S.days[S.today].clo.status === 'back' ? '<span class="bd"></span>' : ''}</button>`).join('')}</div></nav>`;
   setSaved(dirty.size ? 'saving' : 'saved');
@@ -3590,7 +3646,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 41;
+const APP_VER = 42;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -5057,9 +5113,9 @@ function renderAdm() {
   const still = lastPage === 'm' + S.page; lastPage = 'm' + S.page; ls('gt_page', S.page);
   let V; try { V = AV[S.page] ? AV[S.page]() : OVIEWS[S.page](); } catch (e) { console.error(e); if (S.page !== 'mhome') { S.page = 'mhome'; return renderAdm(); } V = { title: 'Loading', body: `<div class="m-card" style="text-align:center;padding:30px"><div class="spin"></div></div>` }; }
   const y = window.scrollY, al = (O.all.alerts || []).length, tab = MTAB[S.page] || S.page, nrev = (O.all.review || []).length;
-  const back = V.back || (MTAB[S.page] && S.page !== 'rday' ? MTAB[S.page] : '');
+  const back = S.page === 'mhome' ? '' : (V.back || MTAB[S.page] || 'mhome');
   const html = `<div class="shell adm m2 ${still ? 'still' : 'enter'}"><main class="main">
-    <header class="m-hd" id="mhd"><div class="m-hrow">${back ? `<button class="m-ib" data-a="ogo" data-v="${back}" aria-label="Back">${ic('chev', 20)}</button>` : `<button class="m-av" data-a="ogo" data-v="more" aria-label="My account">${esc(ini(S.me.name || 'N'))}</button>`}
+    <header class="m-hd" id="mhd"><div class="m-hrow">${back ? `<button class="m-ib m-back" data-a="navback" data-v="${back}" aria-label="Back">${ic('chev', 20)}</button>` : `<button class="m-av" data-a="ogo" data-v="more" aria-label="My account">${esc(ini(S.me.name || 'N'))}</button>`}
       <div class="m-hx">${V.eb ? `<small>${V.eb}</small>` : ''}<b>${V.title}</b></div>
       <button class="m-ib" data-a="alerts" aria-label="Alerts">${ic('bell', 19)}${al ? `<i class="m-dot">${al > 9 ? '9+' : al}</i>` : ''}</button></div>
       ${V.top || ''}${V.sub && !V.hide ? `<div class="m-sub">${V.sub}</div>` : ''}${V.hx ? `<div class="m-hxx">${V.hx}</div>` : ''}</header>
@@ -5107,7 +5163,7 @@ window.addEventListener('message', e => { if (e.origin !== location.origin) retu
   if (e.data === 'c-close') bookBox(false);
   else if (e.data === 'c-ready') { o.dataset.ready = '1'; o.classList.add('rdy'); clearTimeout(o._to); clearTimeout(o._to2); const w = o.dataset.want; delete o.dataset.want; const f = o.querySelector('iframe'); if (w && f) f.contentWindow.postMessage(JSON.parse(w), location.origin); } });
 /* the phone's back button closes the book first */
-window.addEventListener('popstate', () => { const o = document.getElementById('bkov'); if (o && o.classList.contains('on')) bookBox(false); });
+/* phone back / swipe: handled for every page in tail.js (navBack) */
 /* fill the book's copies, then load it once in the background so it opens at once */
 function bookWarm() { if (document.getElementById('bkov') || !S.tok || EMBED) return; bookPrimeAll(); const o = bookBox(false); o.dataset.v = 'pnl'; o.dataset.bkn = 0; o._t0 = Date.now(); try { ls('plbook_session', S.tok); } catch (e) {} setTimeout(() => { if (o.dataset.ready !== '1' && !o.querySelector('iframe')) bookFrame('pnl', 0); }, 2500); }
 
@@ -5239,15 +5295,15 @@ AV.oreports = () => { if (!W.wb || W.wb === 'All') W.wb = O.orb || 'Potheri'; co
   return { title: 'Reports', eb: b + ' · ' + dLabel(d), top, body: `<section class="m-card m-tlc">${tl}</section>${body}` }; };
 
 /* ---------- more: my account + everything from the old admin, grouped ---------- */
-AV.more = () => { const tile = ([a, v, t, s2, i, bk]) => `<button class="m-tool" data-a="${a}" data-v="${v}"><span class="m-ti">${ic(i, 19)}</span><b>${t}</b><small>${s2}</small>${bk ? '<em>book</em>' : ''}</button>`;
-  const grp = (t, sub, L) => `<section class="m-grp"><div class="m-gh"><b>${t}</b><small>${sub}</small></div><div class="m-tools">${L.map(tile).join('')}</div></section>`;
-  return { title: 'My account', eb: 'Admin', body: `<section class="m-me"><span class="m-av big">${esc(ini(S.me.name || 'N'))}</span><span><b>${esc(S.me.name || '')}</b><small>Admin · one login for everything</small></span><button class="m-ghost" data-a="logout">${ic('out', 15)}Sign out</button></section>
+AV.more = () => { const tile = ([a, v, t, s2, i, bk]) => `<button class="m-tool" data-a="${a}" data-v="${v}"><span class="m-ti">${ic(i, 19)}</span><b>${t}</b><small>${s2}</small>${bk ? '<em>book</em>' : ''}<span class="m-tch">${ic('chev', 15)}</span></button>`;
+  const grp = (t, sub, L) => `<section class="m-grp g-${t.toLowerCase()}"><div class="m-gh"><b>${t}</b><small>${sub}</small></div><div class="m-tools">${L.map(tile).join('')}</div></section>`;
+  return { title: 'My account', eb: 'Admin', body: `<section class="m-me"><span class="m-av big">${esc(ini(S.me.name || 'N'))}</span><span><b>${esc(S.me.name || '')}</b><small>Admin · one login for everything</small></span><span class="m-mestat"><button data-a="ogo" data-v="ostaff"><b>${S.staff.length}</b><small>Staff</small></button><button data-a="ogo" data-v="people"><b>${(O.all.people || []).filter(p => p.role !== 'request').length}</b><small>Logins</small></button><button data-a="ogo" data-v="review"><b>${(O.all.review || []).length}</b><small>To approve</small></button></span><button class="m-ghost" data-a="logout">${ic('out', 15)}Sign out</button></section>
     <section class="m-card m-wsp2"><div class="m-ch">Open as<small>same login</small></div>${wspRows()}<label class="m-sel">${ic('home', 16)}<span>My branch</span><select data-mybr="1">${BR.map(x => `<option ${x === MYBR() ? 'selected' : ''}>${x}</option>`).join('')}</select></label></section>
-    ${grp('Money', 'Sales, profit and cash', [['ogo', 'money', 'Profit & loss', 'All branches, live', 'pl'], ['book', 'sales', 'Daily sales', 'Calendar, best days', 'sales', 1], ['book', 'pday', 'Profit by day', 'Day by day', 'chart', 1], ['book', 'exp', 'Expenses book', 'Heads, owner bills', 'receipt', 1], ['ogo', 'ocash', 'Cash excess / short', 'Every day', 'cash'], ['book', 'checks', 'Month-end checks', 'Bank, UPI, card', 'check', 1], ['book', 'analysis', 'Data analysis', 'Pace, break-even, patterns', 'spark', 1]])}
+    <div class="m-grps">${grp('Money', 'Sales, profit and cash', [['ogo', 'money', 'Profit & loss', 'All branches, live', 'pl'], ['book', 'sales', 'Daily sales', 'Calendar, best days', 'sales', 1], ['book', 'pday', 'Profit by day', 'Day by day', 'chart', 1], ['book', 'exp', 'Expenses book', 'Heads, owner bills', 'receipt', 1], ['ogo', 'ocash', 'Cash excess / short', 'Every day', 'cash'], ['book', 'checks', 'Month-end checks', 'Bank, UPI, card', 'check', 1], ['book', 'analysis', 'Data analysis', 'Pace, break-even, patterns', 'spark', 1]])}
     ${grp('Staff', 'People, pay and attendance', [['ogo', 'ostaff', 'Staff & leaderboard', 'Targets, photos', 'staff'], ['book', 'att', 'Attendance', 'Month calendar', 'clock', 1], ['book', 'salary', 'Salary', 'Earned, paid, balance', 'wallet', 1], ['book', 'inc', 'Incentives', 'Service & product', 'spark', 1], ['ogo', 'oadv', 'Advances', 'This month', 'card'], ['ogo', 'osync', 'Book staff & products', 'Names, salary, retail list', 'sheet']])}
     ${grp('Stock', 'Products and consumables', [['ogo', 'ostock', 'Retail stock', 'Bills to approve, missing', 'box'], ['book', 'stock', 'Stock in the book', 'Opening, used, closing', 'box', 1]])}
     ${grp('Branches', 'Talk and watch', [['ogo', 'omsg', 'Messages', 'To the managers', 'chat'], ['ogo', 'live', 'Live', 'Who is on which page', 'eye'], ['book', 'notes', 'Notifications', 'From the book', 'bell', 1], ['book', 'all', 'All branches', 'Side by side', 'chart', 1]])}
-    ${grp('Setup', 'Logins, books and the app', [['ogo', 'people', 'People & devices', 'PINs, phones', 'user'], ['ogo', 'settings', 'App settings', 'Report times, sheet', 'gear'], ['book', 'settings', 'Book settings', 'Rates, heads, owner', 'sheet', 1], ['book', 'review', 'Entry book review', 'Changes to approve', 'today', 1], ['book', 'people', 'Book logins & PINs', 'Who can open the book', 'lock', 1], ['book', 'upload', 'Photo upload', 'Bills and slips', 'camera', 1]])}` }; };
+    ${grp('Setup', 'Logins, books and the app', [['ogo', 'people', 'People & devices', 'PINs, phones', 'user'], ['ogo', 'settings', 'App settings', 'Report times, sheet', 'gear'], ['book', 'settings', 'Book settings', 'Rates, heads, owner', 'sheet', 1], ['book', 'review', 'Entry book review', 'Changes to approve', 'today', 1], ['book', 'people', 'Book logins & PINs', 'Who can open the book', 'lock', 1], ['book', 'upload', 'Photo upload', 'Bills and slips', 'camera', 1]])}</div>` }; };
 Object.assign(OACT, {
   mcat(el) { O.mcat = O.mcat === el.dataset.v ? '' : el.dataset.v; render(); },
   mrb(el) { W.wb = el.dataset.v; W.rs = null; render(); },
@@ -5466,6 +5522,32 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 document.addEventListener('keydown', e => { const t = e.target; if (!t || t.id !== 'ppq') return; const box = document.getElementById('ppl'); if (!box) return; const L = [...box.querySelectorAll('.ppi')]; if (!L.length) return; let i = L.findIndex(x => x.classList.contains('on'));
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); e.stopPropagation(); L.forEach(x => x.classList.remove('on')); i = (i + (e.key === 'ArrowDown' ? 1 : -1) + L.length) % L.length; L[i].classList.add('on'); L[i].scrollIntoView({ block: 'nearest' }); }
   else if (e.key === 'Enter') { e.preventDefault(); pPick((L[i] || L[0]).dataset.pick); } }, true);
+/* ---------- back: the on-screen back arrow, the phone back button and the swipe-back gesture all walk back
+   through the pages you opened (sheets and the book close first). The browser history holds one guard entry,
+   so a swipe never drops you out of the app; at the first page a second swipe closes it. ---------- */
+const NAVB = { stk: [], last: null, pop: 0, armed: 0, sid: Math.random().toString(36).slice(2), exitAt: 0 };
+const navOwn = () => !!(S.me && S.me.role === 'owner' && !O.mirror);
+const navHome = () => !S.me ? '' : S.me.role === 'manager' || S.asBranch ? 'today' : /^w/.test(S.page) && WV[S.page] ? 'whome' : 'mhome';
+function navArm() { try { history.pushState({ gtn: NAVB.sid }, ''); NAVB.armed = 1; } catch (e) {} }
+const navRender0 = render;
+render = function () { const r = navRender0.apply(this, arguments);
+  try { if (S.me && S.tok && !navOwn()) { const k = (S.asBranch ? 'b:' : '') + S.page;
+      if (NAVB.last && NAVB.last !== k && !NAVB.pop) { NAVB.stk.push(NAVB.last); if (NAVB.stk.length > 40) NAVB.stk.shift(); }
+      NAVB.last = k; NAVB.pop = 0; if (!NAVB.armed) { try { history.replaceState({ gtb: NAVB.sid }, ''); } catch (e) {} navArm(); } } } catch (e) {}
+  return r; };
+function navBack() { const lay = document.getElementById('layer'); if (lay && lay.innerHTML.trim()) { closeSheet(); return true; }
+  const bk = document.getElementById('bkov'); if (bk && bk.classList.contains('on')) { const b = bk.querySelector('[data-bk=back]'); if (b) b.click(); else bookBox(false); return true; }
+  const pre = S.asBranch ? 'b:' : ''; let p = NAVB.stk.pop(); while (p && (p === pre + S.page || !p.startsWith(pre) || (pre && false))) p = NAVB.stk.pop();
+  let pg = p ? p.slice(pre.length) : ''; if (pg.startsWith('b:')) pg = '';
+  if (!pg) { const h = navHome(); if (h && S.page !== h) pg = h; }
+  if (!pg) return false;
+  NAVB.pop = 1; S.page = pg; render(); return true; }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-a=navback]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+  if (!navBack()) { const v = b.dataset.v; if (v && v !== S.page) { NAVB.pop = 1; S.page = v; render(); } } }, true);
+window.addEventListener('popstate', e => { if (!S.me || navOwn()) return; const st = e.state || {}; if (st.gtn === NAVB.sid) return;
+  if (navBack()) { navArm(); return; }
+  if (Date.now() - NAVB.exitAt < 2200) { try { history.back(); } catch (x) {} return; }
+  NAVB.exitAt = Date.now(); toast('Swipe back once more to close the app'); navArm(); });
 
 /* ======================= OWNER APP — pick a branch first, then everything about that branch ======================= */
 I.search = '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'; I.star = '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>';
@@ -5875,7 +5957,7 @@ Object.assign(OACT, {
   wbsw(el) { const all = !!el.dataset.all, L = (all ? ['All'] : []).concat(BR);
     openSheet(`<div class="zbsheet"><h3>Choose a branch</h3><div class="zl">${L.map(b => `<button class="zr ${W.wb === b ? 'on' : ''}" data-a="wbset" data-v="${b}">${b === 'All' ? zi('grid', 'n', 'sm') : zbav(b, 'sm')}<span class="zx"><b>${b === 'All' ? 'All branches' : b}</b><small>Today ${inr(b === 'All' ? sum(BR.map(wTodayNet)) : wTodayNet(b))}</small></span>${W.wb === b ? `<span class="zok">${ic('check')}</span>` : ''}</button>`).join('')}</div></div>`); },
   wbset(el) { W.wb = el.dataset.v; W.rs = null; W.cd = ''; closeSheet(); if (W.wb === 'All' && S.page === 'wbranch') S.page = 'wcompare'; render(); },
-  wback() { ownerBack(); },
+  wback() { if (S.me && S.me.role === 'owner' && !O.mirror) ownerBack(); else if (!navBack()) { S.page = zPar(S.page) || 'whome'; render(); } },
   wrepgo(el) { W.wb = el.dataset.b; W.rd = el.dataset.d === O.all.today ? '' : el.dataset.d || ''; W.rs = el.dataset.s || null; S.page = 'wrep'; render(); },
   wrd(el) { W.rd = el.dataset.v === O.all.today ? '' : el.dataset.v; W.rs = null; render(); },
   wss(el) { W.rs = el.dataset.v; render(); },
