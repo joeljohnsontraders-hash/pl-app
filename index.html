@@ -617,7 +617,8 @@ body:has(.ow){background:#1A1F29}
   /* other pages: sections flow into two columns */
   .ow:not(.zgridpg) .zs>.zin{columns:2;column-gap:26px}
   .ow:not(.zgridpg) .zs>.zin>*{break-inside:avoid}
-  .ow:not(.zgridpg) .zs>.zin>*+*{margin-top:0}
+  .ow:not(.zgridpg) .zs>.zin>*{margin-top:0!important;margin-bottom:24px}
+  .ow:not(.zgridpg) .zs>.zin>.zseg,.ow:not(.zgridpg) .zs>.zin>.zchips{margin-bottom:18px}
   .ow:not(.zgridpg) .zs>.zin>.zseg,.ow:not(.zgridpg) .zs>.zin>.zchips,.ow:not(.zgridpg) .zs>.zin>.note,.ow:not(.zgridpg) .zs>.zin>.zfoot,.ow:not(.zgridpg) .zs>.zin>.zbtns,.ow:not(.zgridpg) .zs>.zin>.zdp{column-span:all}
   .ow:not(.zgridpg) .zs>.zin>*:has(.zl>:nth-child(12)){column-span:all}
   .ow:not(.zgridpg) .zs>.zin>.zl:has(>:nth-child(12)){column-span:all}
@@ -631,6 +632,53 @@ body:has(.ow){background:#1A1F29}
   .ow:not(.zgridpg) .zs>.zin{columns:3}
   .ow .zs .zl:has(>:nth-child(12)){grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* ===== v41: refined — type, depth and motion (colours unchanged) ===== */
+.ow{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif!important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.ow ::selection{background:rgba(214,179,106,.35);color:#fff}
+.ow .zbig,.ow .zbig2,.ow .zgreet b,.ow .zdeth b,.ow .zins b,.ow .zkc b,.ow .zbrs small,.ow .zv,.ow .zhbt b,.ow .zlgd b{font-variant-numeric:tabular-nums}
+.ow .zbig,.ow .zbig2,.ow .zgreet b,.ow .zdeth b,.ow .zins b{font-family:'Outfit','Plus Jakarta Sans',sans-serif!important;font-weight:700!important;letter-spacing:-.025em!important}
+.ow .zbig{font-size:44px}
+@media (min-width:1100px){.ow .zbig{font-size:52px}.ow .zlift .zbig2{font-size:54px!important}}
+/* section titles: gold caps with a fine rule */
+.ow .zsec .zsh h2{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
+.ow .zsec .zsh h2::after{content:"";flex:1;min-width:24px;height:1px;background:linear-gradient(90deg,rgba(214,179,106,.38),rgba(214,179,106,0))}
+/* cards: hairline light edge, softer shadow */
+.ow .zbox,.ow .zl:not(.zflat){position:relative}
+.ow .zbox::before,.ow .zl:not(.zflat)::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;background:linear-gradient(145deg,rgba(214,179,106,.30),rgba(255,255,255,.05) 30%,rgba(255,255,255,0) 60%,rgba(122,77,255,.16));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+/* rows: gold marker and sliding arrow on hover */
+.ow button.zr{transition:background .18s ease}
+.ow button.zr::after{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(#E9C77F,#B8893B);transform:scaleY(0);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.ow .zchv{transition:transform .2s ease,opacity .2s}
+@media (hover:hover){
+  .ow button.zr:hover::after{transform:scaleY(1)}
+  .ow button.zr:hover .zchv{transform:translateX(3px);opacity:1}
+  .ow .zgrid button:hover .zi{transform:translateY(-2px) scale(1.04)}
+  .ow .zbrs button:hover .zrw{transform:scale(1.04)}
+}
+.ow .zi,.ow .zrw{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.ow button:active{transition-duration:.08s}
+.ow .zgrid button:active,.ow .zbrs button:active,.ow .zins button:active{transform:scale(.97)}
+/* today's card: a soft moving sheen */
+.ow .zlift{transition:transform .25s ease,box-shadow .25s ease}
+.ow .zlift .zx{position:relative;z-index:1}
+@media (hover:hover){.ow .zlift:hover{transform:translateY(-2px)}}
+/* quick figures under today's card */
+.zins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.zins button{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:10px;align-items:center;text-align:left;padding:14px 14px 13px;border-radius:20px;background:linear-gradient(165deg,#283040,#1F2632);border:1px solid rgba(255,255,255,.06);color:inherit;font:inherit;cursor:pointer;overflow:hidden;transition:transform .2s ease,border-color .2s ease}
+.zins button::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(145deg,rgba(214,179,106,.28),rgba(255,255,255,0) 45%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.zinsi{grid-row:1/2;width:28px;height:28px;border-radius:10px;display:grid;place-items:center;background:rgba(214,179,106,.12);color:#E2C27F}
+.zins small{grid-column:2;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9AA3B2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zins b{grid-column:1/-1;margin-top:10px;font-size:22px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zins em{grid-column:1/-1;font-style:normal;font-size:12px;color:#8D96A6;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (hover:hover){.zins button:hover{transform:translateY(-2px);border-color:rgba(214,179,106,.32)}}
+@media (min-width:760px){.zins{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1100px){.zgridpg .zs>.zin>.zins{grid-column:1/-1;margin-top:14px}.zins b{font-size:26px}}
+/* header buttons and alerts dot */
+.ow .zib,.ow .zme{transition:transform .2s ease,background .2s ease}
+@media (hover:hover){.ow .zib:hover,.ow .zme:hover{transform:translateY(-1px)}}
+/* computer: thin scrollbars */
+@media (min-width:1100px){html:has(.ow){scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.14) transparent}}
 .dvst{display:inline-flex;align-items:center;gap:6px;font-weight:700}.dvst i{width:8px;height:8px;border-radius:50%;background:#A7B2C0;display:inline-block}.dvst.on{color:#1E9E63}.dvst.on i{background:#1E9E63;box-shadow:0 0 0 3px rgba(30,158,99,.18)}.dvvis{max-height:60vh;overflow:auto}.dvb{display:flex;gap:8px;flex-shrink:0;justify-content:flex-end}@media (max-width:700px){.dvr{flex-wrap:wrap}.dvb{width:100%;justify-content:flex-start;padding-left:46px}}.dvr .nm small{white-space:normal}#devwait{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;padding:24px;background:radial-gradient(900px 500px at 85% 0%,rgba(37,184,119,.28),transparent 60%),#0A1A2B;color:#fff;overflow:auto}#devwait .dwc{width:min(420px,100%);display:grid;gap:12px;text-align:left}#devwait h1{font-size:26px;font-weight:800;margin:6px 0 0}#devwait p{color:#A9B9CA;font-size:15px;line-height:1.5;margin:0 0 8px}
 
 /* shell */
@@ -2231,6 +2279,32 @@ html.bkon,html.bkon body{overflow:hidden}
   .m2 .page>.m-month{grid-column:span 8}.m2 .page>.m-topst{grid-column:span 4}
   .m2 .page>.m-books{grid-column:span 12}
 }
+/* ===== v41: refined — type, depth and motion (colours unchanged) ===== */
+.m2{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.m2 ::selection{background:rgba(200,242,90,.3);color:#fff}
+.m-big,.m-bcv,.m-mm b,.m-bx b,.m-hl b,.m-mfoot b,.m-hchips b,.m-reph b,.m-pfk b,.m-srv b,.m-row b,.m-k4 b,.m-ring b,.glass b,.lva{font-variant-numeric:tabular-nums}
+.m-big,.m-bcv,.m-mm b,.m-bx>b,.m-hl b,.m-reph b,.m-pf b{font-family:'Outfit','Plus Jakarta Sans',sans-serif!important;letter-spacing:-.025em!important}
+/* section titles with a fine rule */
+.m-h2::after{content:"";flex:1;align-self:center;height:1px;margin-left:6px;background:linear-gradient(90deg,rgba(255,255,255,.14),rgba(255,255,255,0))}
+.m-ch{position:relative}
+/* cards: hairline light edge */
+.m2 .m-card,.m2 .m-bx,.m2 .card,.m2 .m-tool,.m2 .m-grp{position:relative}
+.m2 .m-card::before,.m2 .m-bx::before,.m2 .card::before,.m2 .m-tool::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(145deg,rgba(200,242,90,.20),rgba(255,255,255,.05) 30%,rgba(255,255,255,0) 60%,rgba(63,111,255,.16));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+/* rows: lime marker and sliding arrow on hover */
+.m2 .m-rowb,.m2 .orow,.m2 .rowb,.m2 .m-pfr{position:relative}
+.m2 .m-rowb::after,.m2 .orow::after,.m2 .rowb::after{content:"";position:absolute;left:-16px;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(#D8F77A,#7CCB3A);transform:scaleY(0);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.m2 .m-rowb>svg,.m2 .orow>svg{transition:transform .2s ease,opacity .2s}
+@media (hover:hover){
+  .m2 .m-rowb:hover::after,.m2 .orow:hover::after,.m2 .rowb:hover::after{transform:scaleY(1)}
+  .m2 .m-rowb:hover>svg,.m2 .orow:hover>svg{transform:translateX(3px);opacity:.9}
+  .m2 .m-staff button:hover .m-sav{transform:translateY(-2px)}
+  .m2 .m-mesh:hover{box-shadow:0 30px 70px -36px rgba(63,111,255,.55)}
+}
+.m2 .m-sav{transition:transform .2s ease}
+.m2 .m-mesh{transition:box-shadow .3s ease}
+.m2 button:active{transition-duration:.08s}
+.m2 .m-bx:active,.m2 .m-bc:active,.m2 .m-tool:active{transform:scale(.98)}
+@media (min-width:1100px){html:has(.m2){scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.14) transparent}}
 /* ===== admin end */
 </style>
 </head><body>
@@ -3516,7 +3590,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 40;
+const APP_VER = 41;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -5510,6 +5584,14 @@ window.addEventListener('popstate', e => { if (!S.me || S.me.role !== 'owner' ||
   if (S.page === 'whome' && !W.stk.length) { try { history.back(); } catch (x) {} return; }
   ownerBack(); wArm(); });
 /* ---------- home: pick a branch ---------- */
+/* four quick figures under today's card — each opens its page */
+function zIns(tot) { const val = x => (x.net || 0) + (x.prod || 0), yd = sum(BR.map(b => { const x = mon(b).find(m => m.date === O.all.yday); return x ? val(x) : 0; }));
+  const past = sum(BR.map(b => sum(wDays(b).map(val)))), nd = new Set(BR.flatMap(b => wDays(b).map(x => x.date))).size, best = BR.slice().sort((a, c) => wTodayNet(c) - wTodayNet(a))[0], bv = wTodayNet(best);
+  const T = [[`data-a="wpickgo" data-v="All" data-p="wsales"`, 'sales', 'This month', lk(past + tot), nd + ' day' + (nd === 1 ? '' : 's') + ' closed'],
+    [`data-a="wnight" data-d="${O.all.yday}"`, 'moon', 'Yesterday', lk(yd), dLabel(O.all.yday).slice(0, 10)],
+    [`data-a="wpickgo" data-v="All" data-p="wsales"`, 'chart', 'Daily average', nd ? lk(past / nd) : '–', 'closed days'],
+    [`data-a="wpickgo" data-v="${best}" data-p="wbranch"`, 'pl', 'Leading today', bv ? esc(best) : '–', bv ? zk(bv) + ' so far' : 'no report yet']];
+  return `<div class="zins">${T.map(([at, i, l, v, s2]) => `<button ${at}><span class="zinsi">${ic(i, 16)}</span><small>${l}</small><b>${v}</b><em>${s2}</em></button>`).join('')}</div>`; }
 WV.whome = () => {
   const hr = istHM()[0], hi = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening', td = O.all.today;
   const tot = sum(BR.map(wTodayNet)), last = BR.map(b => lastSnap(b, td)).filter(Boolean).map(x => x.at), sentB = BR.filter(b => lastSnap(b, td)).length;
@@ -5517,6 +5599,7 @@ WV.whome = () => {
   (O.all.alerts || []).slice(0, Math.max(0, 4 - fy.length)).forEach(a => fy.push(zrow('data-a="wgo" data-v="walerts"', a.b && BTH[a.b] ? zbav(a.b, 'sm') : zi('info', 'b'), esc(a.text), esc(a.ts), '', '', 'w')));
   return zHead({ home: 1, lift: 1, hero: `<div class="zgreet"><small>${hi}</small><b>${esc((S.me.name || 'Welcome').split(' ')[0])}</b></div><button class="zsrch" data-a="wgo" data-v="wsearch">${ic('search')}<span>Search staff, product or expense</span></button>` })
     + `<main class="zs"><div class="zin"><button class="zlift" data-a="wpickgo" data-v="All" data-p="wcompare"><span class="zx"><small>All branches · today so far</small><b class="zbig2">${inr(tot)}</b><small>${sentB ? sentB + ' of 4 branches reported · last ' + last.sort().pop() : 'No report yet today'}</small></span><span class="zcta">${ic('chart')}<span>Compare</span></span></button>
+    ${zIns(tot)}
     ${zsec('Choose a branch', '', `<div class="zbrs">${BR.map(b => `<button data-a="wpickgo" data-v="${b}" data-p="wbranch"><span class="zrw">${zring(b, td)}${zbav(b)}</span><b>${b}</b><small>${zk(wTodayNet(b))}</small></button>`).join('')}</div>`)}
     ${zsec('Today\'s reports', `<span class="zlg">${zdot('ok')}Sent ${zdot('miss')}Missing</span>`, `<div class="zbox">${zMatrix(td)}</div>`)}
     ${zsec('Quick look', '', `<div class="zgrid">${[['wnight', '', 'moon', 'v', 'Last night'], ['wpickgo', 'wcompare', 'chart', 'b', 'Compare'], ['wpickgo', 'wpl', 'pl', 'g', 'P&L'], ['wpickgo', 'wstaff', 'staff', 'p', 'Staff']].map(([a, p, i, t, l]) => `<button data-a="${a}" ${p ? `data-v="All" data-p="${p}"` : ''}>${zi(i, t)}<span>${l}</span></button>`).join('')}</div>`)}
