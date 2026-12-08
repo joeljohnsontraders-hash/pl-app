@@ -2417,6 +2417,11 @@ html.adm .nav .navin>.gt-pill{background:#252F3D}
   html.bkon .m2 .m-nav{z-index:86!important}
   .ov{z-index:90}
 }
+/* ===== v45: report text for WhatsApp ===== */
+.watx{margin:12px 0 10px;padding:14px 16px;border-radius:16px;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.18);font:500 13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;max-height:46vh;overflow:auto;user-select:text;-webkit-user-select:text}
+.wains{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:14px;background:rgba(127,127,127,.06);border:1px solid rgba(127,127,127,.15);font-weight:650;font-size:14px}
+a#wago{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.wains input{width:90px;height:38px;border-radius:10px;border:1px solid rgba(127,127,127,.3);background:transparent;color:inherit;text-align:center;font:700 16px inherit}
 /* ===== admin end */
 </style>
 </head><body>
@@ -3079,7 +3084,7 @@ VIEWS.report = () => {
   const body = `<section class="card">${chips}</section>
     ${live && phoneRep() ? repPhoneHTML() : live ? `<div class="rsplit ${S.bref ? 'on' : ''}"><div class="rmain">${sheetHTML(ME(), present(), r.rows, r.mcAmt, { edit: true, prev: last ? r.snaps[last].data : null })}</div>${S.bref ? brefHTML() : ''}</div>` : S.sed && S.sed.id === S.view ? sheetHTML(ME(), snap.list || [], S.sed.rows, sedMc(), { edit: true, at: 'editing · sent ' + snap.at }) : sheetHTML(ME(), snap.list || [], snap.data || {}, snap.mcAmt, { edit: false, at: 'sent ' + snap.at + (snap.edited ? ' · edited ' + snap.edited : '') })}
     <section class="card"><div class="xbar" style="margin:0">${live ? `<span class="saved" id="savedmark">Saved as you type</span>` : S.sed && S.sed.id === S.view ? `<span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="cs" style="color:var(--warn)">Editing the ${slotName(S.view)} report</span><button class="btn sm gh" data-a="sedcancel">Cancel</button><button class="btn sm" data-a="sedsave">${ic('send')}Send updated report</button></span><span id="sederr" class="err"></span>` : `<span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="cs">The ${slotName(S.view)} report as it was sent${snap.edited ? ' · edited ' + esc(snap.edited) : ''}.</span>${slotEditable(S.view) ? `<button class="btn sm" data-a="sedopen" data-v="${S.view}">${ic('sheet')}Edit this report</button>` : ''}</span>`}
-      <div style="display:flex;gap:8px;flex-wrap:wrap">${live ? `<button class="btn sm gh" data-a="addother">${ic('plus')}Staff from another branch</button>` : ''}${live && mgrOnly() ? repImgBtn() : S.sed && S.sed.id === S.view ? '' : `<button class="btn sm gh" data-a="img">${ic('img')}Image for WhatsApp</button>`}${live && d && d !== 'cl' ? (slotWait(d) ? `<button class="btn sm off" disabled>${ic('clock')}${slotName(d)} report opens at ${slotWait(d)}</button>` : `<button class="btn sm" data-a="sendslot">${ic('send')}Send ${slotName(d)} report</button>`) : ''}${live && d === 'cl' ? `<button class="btn sm" data-a="go" data-v="closing">Closing report</button>` : ''}</div></div><div id="gwarn"></div></section>`;
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${live ? `<button class="btn sm gh" data-a="addother">${ic('plus')}Staff from another branch</button>` : ''}${live && mgrOnly() ? repImgBtn() : S.sed && S.sed.id === S.view ? '' : `<button class="btn sm gh" data-a="img">${ic('img')}Image for WhatsApp</button>`}${S.sed && S.sed.id === S.view ? '' : `<button class="btn sm gh" data-a="watext">${ic('chat')}Copy text</button>`}${live && d && d !== 'cl' ? (slotWait(d) ? `<button class="btn sm off" disabled>${ic('clock')}${slotName(d)} report opens at ${slotWait(d)}</button>` : `<button class="btn sm" data-a="sendslot">${ic('send')}Send ${slotName(d)} report</button>`) : ''}${live && d === 'cl' ? `<button class="btn sm" data-a="go" data-v="closing">Closing report</button>` : ''}</div></div><div id="gwarn"></div></section>`;
   return { eb: 'Day target sheet', title: 'Report', sub: dLabel(S.today) + ' · ' + esc(ME()), hx, body };
 };
 
@@ -3702,7 +3707,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 44;
+const APP_VER = 45;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -5621,6 +5626,26 @@ function gtPills() { [['.m-navin', ':scope>button'], ['.nav .navin', ':scope>but
   if (from && p.animate) { const f = r => vert ? { top: r.y + 'px', height: r.h + 'px' } : { left: r.x + 'px', width: r.w + 'px', top: r.y + 'px', height: r.h + 'px' };
     const an = p.animate([f(from), f(t)], { duration: 440, easing: 'cubic-bezier(.34,1.3,.42,1)' }); an.currentTime = Math.max(0, now - t0); }
 } catch (e) {} }); }
+/* ---------- the report as text for the WhatsApp group (the same lines the managers type today) ----------
+   one product piece sold counts as one bill */
+const waP2 = n => String(n).padStart(2, '0');
+function waReport() { const r = R(), live = S.view === 'live' || !r.snaps[S.view], sn = live ? null : r.snaps[S.view];
+  const list = live ? present() : sn.list || [], data = live ? r.rows || {} : sn.data || {}, mc = live ? r.mcAmt : sn.mcAmt, c = sheetCalc(list, data, mc);
+  const grp = g => (c.groups.find(x => x.g === g) || { t: { svc: 0, bills: 0 } }).t, G = grp('G'), L = grp('L');
+  let pb = 0; Object.keys(data).forEach(n => { const v = data[n] || {}; if (Array.isArray(v.prod)) pb += sum(v.prod.map(x => num(x.q) || 0)); else if (num(v.prod)) pb += 1; });
+  const sb = c.G.bills, gl = G.svc + L.svc, ab = (s2, b) => b ? Math.round(s2 / b) : 0, d = S.today, key = 'gt_insta|' + ME() + '|' + d;
+  let ins = 0; try { ins = +localStorage.getItem(key) || 0; } catch (e) {}
+  const txt = `*GT-${ME()}*✨ \n\nDate ${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}(${monthName(d).slice(0, 3)})\n       \nService Net Sale:${Math.round(c.net)}\nTotal bill :${sb + pb}\nTotal salon abv:${ab(gl, sb)}\nProduct sale:${Math.round(c.G.prod)}\n\n\nGents Sales:${Math.round(G.svc)}\nTotal Bill :${waP2(G.bills)}\nGents ABV:${ab(G.svc, G.bills)}\n\nLadies sales :${Math.round(L.svc)}\nTotal Bill :${waP2(L.bills)}\nLadies ABV :${ab(L.svc, L.bills)}\n\nKid's Bill:${c.G.kids}\n\nProduct bill:${pb}\n\nGoogle Review-${waP2(c.G.rev)}\n\nM.Card.${waP2(c.G.mc)}\n\nInsta follow:${ins}`;
+  return { txt, key, ins, label: live ? 'Live sheet (not sent yet)' : slotName(S.view) + ' report · sent ' + sn.at }; }
+function waOpen() { const w = waReport();
+  openSheet(`<h3>Text for the WhatsApp group</h3><div class="sub">${esc(w.label)}</div><pre class="watx" id="watx">${esc(w.txt)}</pre>
+    <label class="wains"><span>Insta follow</span><input type="number" inputmode="numeric" min="0" id="wains" value="${w.ins}"></label>
+    <div class="sha"><a class="btn gh" id="wago" href="https://wa.me/?text=${encodeURIComponent(w.txt)}" target="_blank" rel="noopener">${ic('send')}Open WhatsApp</a><button class="btn" data-a="wacopy">${ic('check')}Copy text</button></div>`); }
+async function waCopy(btn) { const t = (document.getElementById('watx') || {}).textContent || ''; let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch (e) { try { const a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); ok = document.execCommand('copy'); a.remove(); } catch (x) {} }
+  toast(ok ? 'Copied · paste it in the group' : 'Could not copy — press and hold the text to copy'); if (ok && btn) { btn.innerHTML = ic('check') + 'Copied'; } }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-a=watext],[data-a=wacopy]'); if (!b) return; e.preventDefault(); e.stopPropagation(); if (b.dataset.a === 'watext') waOpen(); else waCopy(b); }, true);
+document.addEventListener('input', e => { if (!e.target || e.target.id !== 'wains') return; const w0 = waReport(); try { localStorage.setItem(w0.key, String(Math.max(0, +e.target.value || 0))); } catch (x) {} const w = waReport(), pre = document.getElementById('watx'), a = document.getElementById('wago'); if (pre) pre.textContent = w.txt; if (a) a.href = 'https://wa.me/?text=' + encodeURIComponent(w.txt); });
 
 /* ======================= OWNER APP — pick a branch first, then everything about that branch ======================= */
 I.search = '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'; I.star = '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>';
