@@ -609,50 +609,6 @@ body:has(.ow){background:#1A1F29}
 .zboxb{cursor:pointer;transition:transform .15s,border-color .15s}.zboxb:hover{border-color:rgba(201,168,106,.35)!important}.zboxb:active{transform:scale(.99)}
 .ow .zbig{text-shadow:none!important}
 
-/* ===== v38b: two-tone — deep ink base, warm ivory highlights ===== */
-.ow{--ivo:#FBF7EF;--ivo2:#EFE5D2;--ink2:#151A23;--imu:#776F60;--gold2:#A8782E;
-  background:radial-gradient(1100px 620px at 105% -12%,rgba(214,179,106,.16),transparent 62%),radial-gradient(900px 620px at -12% 112%,rgba(91,140,255,.10),transparent 60%),linear-gradient(180deg,#171C25,#12161D)!important;background-attachment:fixed!important}
-body:has(.ow){background:#12161D}
-/* dark cards: a touch deeper so the ivory pieces stand out */
-.ow .zbox,.ow .zl:not(.zflat){background:linear-gradient(165deg,#222936,#1B212B)!important;border:1px solid rgba(255,255,255,.07)!important}
-/* page summary — ivory card */
-.ow .zh .zhero{position:relative;overflow:hidden;isolation:isolate;margin:16px 0 0;padding:20px 22px 18px;border-radius:26px;background:linear-gradient(150deg,#FFFDF9 0%,var(--ivo) 45%,var(--ivo2) 100%);color:var(--ink2);box-shadow:0 30px 60px -34px rgba(0,0,0,.85),inset 0 1px 0 #fff}
-.ow .zh .zhero::after{content:"";position:absolute;z-index:-1;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c,#D6B36A) 30%,transparent),transparent 70%)}
-.ow .zh .zhero small{color:var(--imu)!important;font-weight:650;letter-spacing:.01em}
-.ow .zh .zhero .zbig{color:var(--ink2)!important}
-.ow .zh .zhero .zneg2{color:#C2412F!important}
-.ow .zh .zhero .zhk span{background:rgba(21,26,35,.06);box-shadow:inset 0 0 0 1px rgba(21,26,35,.08);color:#3A3E46;font-weight:650}
-.ow .zh .zhero .zhk span:first-child{background:var(--ink2);color:#F3E6C8;box-shadow:none}
-/* home: the big today card goes ivory */
-.ow .zlift{background:linear-gradient(140deg,#FFFDF9 0%,var(--ivo) 40%,var(--ivo2) 100%)!important;color:var(--ink2)!important;box-shadow:0 34px 70px -36px rgba(0,0,0,.9),inset 0 1px 0 #fff!important}
-.ow .zlift::before{opacity:.22;filter:saturate(1.2)}
-.ow .zlift::after{display:none}
-.ow .zlift small{color:var(--imu)!important}
-.ow .zlift .zbig2,.ow .zlift b{color:var(--ink2)!important}
-.ow .zlift .zcta{background:var(--ink2)!important;border:0!important;color:#F3E6C8!important}
-.ow .zlift .zcta svg{color:#F3E6C8!important;background:rgba(243,230,200,.1)!important;box-shadow:none!important}
-.ow .zlift .zkc{background:rgba(21,26,35,.05)!important;box-shadow:inset 0 0 0 1px rgba(21,26,35,.07)!important}
-.ow .zlift .zkc small{color:var(--imu)!important}.ow .zlift .zkc b{color:var(--ink2)!important}
-/* branch picker — light tiles */
-.ow .zbrs button{background:linear-gradient(170deg,#FFFFFF,#F3EEE4)!important;border:1px solid rgba(255,255,255,.6)!important;box-shadow:0 18px 36px -26px rgba(0,0,0,.9)}
-.ow .zbrs button b{color:var(--ink2)!important;font-weight:700}
-.ow .zbrs button small{color:var(--imu)!important}
-.ow .zbrs button:hover{border-color:#D6B36A!important}
-/* tabs: the chosen one is ivory */
-.ow .zseg{background:rgba(255,255,255,.05)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
-.ow .zseg button.on{background:var(--ivo)!important;color:var(--ink2)!important;box-shadow:0 6px 16px -8px rgba(0,0,0,.6)!important}
-/* quick-look icons: ivory discs */
-.ow .zgrid .zi{background:var(--ivo)!important;box-shadow:none!important}
-.ow .zgrid .zi svg{color:var(--ink2)!important}
-/* side menu: ivory pill for the open page */
-.ow .zside nav button.on{background:var(--ivo)!important;color:var(--ink2)!important;box-shadow:0 8px 20px -10px rgba(0,0,0,.7)!important}
-.ow .zside nav button.on svg{color:var(--ink2)!important}
-.zside{background:linear-gradient(175deg,#1D232E,#151A22)!important}
-/* buttons on dark */
-.ow .zbtn.zw{background:var(--ivo)!important;color:var(--ink2)!important}
-.ow .zbtn.zw svg{color:var(--ink2)!important}
-.ow .zgreet b{background:linear-gradient(90deg,#FFFFFF,#EAD7AE)!important;-webkit-background-clip:text!important;background-clip:text!important}
-
 /* ===== v38b: computer — use the whole screen ===== */
 @media (min-width:1100px){
   .ow .zin{max-width:none!important}
@@ -3560,7 +3516,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 39;
+const APP_VER = 40;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
