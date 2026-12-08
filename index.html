@@ -679,6 +679,31 @@ body:has(.ow){background:#1A1F29}
 @media (hover:hover){.ow .zib:hover,.ow .zme:hover{transform:translateY(-1px)}}
 /* computer: thin scrollbars */
 @media (min-width:1100px){html:has(.ow){scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.14) transparent}}
+
+/* ===== v43: gloss — light catches the cards, colours glow (same palette) ===== */
+.ow{background:radial-gradient(1100px 640px at 108% -14%,rgba(214,179,106,.20),transparent 60%),radial-gradient(900px 640px at -14% 108%,rgba(122,77,255,.16),transparent 60%),radial-gradient(700px 480px at 50% 40%,color-mix(in srgb,var(--c) 9%,transparent),transparent 70%),linear-gradient(180deg,#1E2430,#181D26)!important;background-attachment:fixed!important}
+/* cards: a soft sheen across the top, lit edge, deeper float */
+.ow .zbox,.ow .zl:not(.zflat),.ow .zbrs button,.ow .zgrid button{background-image:linear-gradient(180deg,rgba(255,255,255,.075) 0%,rgba(255,255,255,.02) 38%,rgba(255,255,255,0) 60%),linear-gradient(160deg,#2A3343,#1E2531)!important;box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 26px 50px -30px rgba(0,0,0,.95),0 10px 24px -18px rgba(0,0,0,.6)!important}
+/* today's card: brighter glass on the colour mesh */
+.ow .zlift::after{display:block!important;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 42%,transparent 60%)!important}
+.ow .zlift{box-shadow:0 34px 70px -32px rgba(228,87,122,.6),0 18px 40px -26px rgba(122,77,255,.55),inset 0 1px 0 rgba(255,255,255,.22)!important}
+/* round icons: glossy discs */
+.ow .zi{position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -6px 12px rgba(0,0,0,.18),0 8px 18px -10px rgba(0,0,0,.8)!important}
+.ow .zi::after{content:"";position:absolute;left:12%;right:12%;top:6%;height:42%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0));pointer-events:none}
+.ow .zbav{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 22px -10px color-mix(in srgb,var(--c,#000) 70%,transparent)}
+/* branch rings glow a little */
+.ow .zrw svg{filter:drop-shadow(0 0 6px rgba(63,211,154,.25))}
+/* section titles: gold that shines */
+.ow .zsec .zsh h2{background:linear-gradient(90deg,#F3DCA6,#C9A86A 60%,#B88A3E);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ow .zsec .zsh h2::after{-webkit-text-fill-color:initial}
+/* chips and tabs: glassy */
+.ow .zhk span,.ow .zseg,.ow .zbsw,.ow .zmon,.ow .zchips button{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ow .zseg button.on{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.08))!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 16px -8px rgba(0,0,0,.7)!important}
+/* the big numbers: crisp white with a faint warm light */
+.ow .zbig,.ow .zbig2{background:linear-gradient(180deg,#FFFFFF 30%,#E9DDC4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ow .zbig .zneg2,.ow .zbig2 .zneg2{-webkit-text-fill-color:#FF8A8F}
+/* side menu: glass */
+.zside{background:linear-gradient(175deg,rgba(44,52,66,.9),rgba(30,36,47,.92))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),20px 0 50px -30px rgba(0,0,0,.8)!important}
 .dvst{display:inline-flex;align-items:center;gap:6px;font-weight:700}.dvst i{width:8px;height:8px;border-radius:50%;background:#A7B2C0;display:inline-block}.dvst.on{color:#1E9E63}.dvst.on i{background:#1E9E63;box-shadow:0 0 0 3px rgba(30,158,99,.18)}.dvvis{max-height:60vh;overflow:auto}.dvb{display:flex;gap:8px;flex-shrink:0;justify-content:flex-end}@media (max-width:700px){.dvr{flex-wrap:wrap}.dvb{width:100%;justify-content:flex-start;padding-left:46px}}.dvr .nm small{white-space:normal}#devwait{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;padding:24px;background:radial-gradient(900px 500px at 85% 0%,rgba(37,184,119,.28),transparent 60%),#0A1A2B;color:#fff;overflow:auto}#devwait .dwc{width:min(420px,100%);display:grid;gap:12px;text-align:left}#devwait h1{font-size:26px;font-weight:800;margin:6px 0 0}#devwait p{color:#A9B9CA;font-size:15px;line-height:1.5;margin:0 0 8px}
 
 /* shell */
@@ -2361,6 +2386,28 @@ html.bkon,html.bkon body{overflow:hidden}
   .enter .page>*:nth-child(5){animation-delay:.16s}.enter .page>*:nth-child(6){animation-delay:.2s}.enter .page>*:nth-child(n+7){animation-delay:.24s}
   .m2 .m-hd{position:sticky;top:0;z-index:15}
 }
+/* ===== v43: sliding tab highlight ===== */
+.has-pill{position:relative}
+.has-pill>button{position:relative;z-index:1}
+.gt-pill{position:absolute;z-index:0;display:block;pointer-events:none}
+.has-pill>button.on{background:transparent!important;box-shadow:none!important}
+.m-navin>.gt-pill{border-radius:999px;background:#F4F7FB;box-shadow:0 8px 22px -8px rgba(244,247,251,.45)}
+.nav .navin>.gt-pill{border-radius:16px;background:rgba(255,255,255,.1)}
+html.adm .nav .navin>.gt-pill{background:#252F3D}
+.zside nav>.gt-pill{border-radius:12px;background:linear-gradient(90deg,rgba(214,179,106,.2),rgba(214,179,106,.05));box-shadow:inset 2px 0 0 #D6B36A}
+@media (min-width:1100px){
+  .m2 .m-navin>.gt-pill{border-radius:12px;background:linear-gradient(90deg,rgba(200,242,90,.18),rgba(200,242,90,.04));box-shadow:inset 2px 0 0 #C8F25A}
+}
+/* ===== v43: gloss for the admin cards (same colours) ===== */
+.m2 .m-card,.m2 .m-bx,.m2 .card,.m2 .m-tool,.m2 .m-grps .m-grp,.m2 .m-me,.m2 .m-bc{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 24px 48px -30px rgba(0,0,0,.95),0 8px 20px -16px rgba(0,0,0,.6)}
+.m2 .m-card::after,.m2 .m-bx::after,.m2 .card::after,.m2 .m-grps .m-grp::after,.m2 .m-me::after,.m2 .m-bc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(255,255,255,.055) 0%,rgba(255,255,255,.012) 34%,rgba(255,255,255,0) 56%)}
+.m2 .m-me{position:relative}
+.m2 .m-grps .m-tool{box-shadow:none}
+.m2 .m-mesh{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 34px 70px -34px rgba(63,111,255,.6),0 14px 30px -22px rgba(0,0,0,.8)}
+.m2 .m-ti,.m2 .m-bxi{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 14px -8px rgba(0,0,0,.7)}
+.m2 .m-big{background:linear-gradient(180deg,#FFFFFF 35%,#D7E4FF);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.m2 .m-hd.sc{backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3)}
+.m2 .m-navin{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 44px -14px rgba(0,0,0,.85)}
 /* ===== admin end */
 </style>
 </head><body>
@@ -3646,7 +3693,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 42;
+const APP_VER = 43;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -5530,7 +5577,7 @@ const navOwn = () => !!(S.me && S.me.role === 'owner' && !O.mirror);
 const navHome = () => !S.me ? '' : S.me.role === 'manager' || S.asBranch ? 'today' : /^w/.test(S.page) && WV[S.page] ? 'whome' : 'mhome';
 function navArm() { try { history.pushState({ gtn: NAVB.sid }, ''); NAVB.armed = 1; } catch (e) {} }
 const navRender0 = render;
-render = function () { const r = navRender0.apply(this, arguments);
+render = function () { const r = navRender0.apply(this, arguments); try { gtStaffShare(); } catch (e) {} try { gtPills(); } catch (e) {}
   try { if (S.me && S.tok && !navOwn()) { const k = (S.asBranch ? 'b:' : '') + S.page;
       if (NAVB.last && NAVB.last !== k && !NAVB.pop) { NAVB.stk.push(NAVB.last); if (NAVB.stk.length > 40) NAVB.stk.shift(); }
       NAVB.last = k; NAVB.pop = 0; if (!NAVB.armed) { try { history.replaceState({ gtb: NAVB.sid }, ''); } catch (e) {} navArm(); } } } catch (e) {}
@@ -5548,6 +5595,23 @@ window.addEventListener('popstate', e => { if (!S.me || navOwn()) return; const 
   if (navBack()) { navArm(); return; }
   if (Date.now() - NAVB.exitAt < 2200) { try { history.back(); } catch (x) {} return; }
   NAVB.exitAt = Date.now(); toast('Swipe back once more to close the app'); navArm(); });
+/* the P&L book (inside the app) reads the app's staff list, so its salary page shows this branch's real people */
+let gtStaffRef = null;
+function gtStaffShare() { try { if (!S.staff || S.staff === gtStaffRef) return; gtStaffRef = S.staff; const o = {}; S.staff.forEach(p => { (o[p.branch] = o[p.branch] || []).push(p.name); }); localStorage.setItem('gt_appstaff', JSON.stringify(o)); } catch (e) {} }
+window.addEventListener('message', e => { if (e.origin !== location.origin || !e.data || !e.data.gtgo) return; if (typeof bookBox === 'function') bookBox(false); S.page = String(e.data.gtgo); render(); });
+/* the highlighted tab in the menus slides from where it was to the new page instead of jumping */
+const GTP = {};
+function gtPills() { [['.m-navin', ':scope>button'], ['.nav .navin', ':scope>button'], ['.zside nav', ':scope>button']].forEach(([sel, bs]) => { try {
+  const c = document.querySelector(sel); if (!c) return; const L = [...c.querySelectorAll(bs)], a = L.find(b => b.classList.contains('on')); if (!a || getComputedStyle(c).display === 'none') return; c.classList.add('has-pill');
+  const vert = L.length > 1 && L[1].offsetTop - L[0].offsetTop > 4, t = { x: a.offsetLeft, y: a.offsetTop, w: a.offsetWidth, h: a.offsetHeight }, k = sel + (vert ? 'v' : 'h');
+  c.classList.add('has-pill'); const p = document.createElement('i'); p.className = 'gt-pill' + (vert ? ' v' : ''); c.insertBefore(p, c.firstChild);
+  const put = r => { p.style.top = r.y + 'px'; p.style.height = r.h + 'px'; if (!vert) { p.style.left = r.x + 'px'; p.style.width = r.w + 'px'; } else { p.style.left = a.offsetLeft + 'px'; p.style.right = Math.max(0, c.clientWidth - a.offsetLeft - a.offsetWidth) + 'px'; } };
+  const st = GTP[k], now = performance.now(), same = r => r && r.x === t.x && r.y === t.y && r.w === t.w; let from = null, t0 = now;
+  if (st && !same(st.to)) from = st.to; else if (st && st.from && now - st.t0 < 440) { from = st.from; t0 = st.t0; }
+  GTP[k] = { from, to: t, t0 }; put(t);
+  if (from && p.animate) { const f = r => vert ? { top: r.y + 'px', height: r.h + 'px' } : { left: r.x + 'px', width: r.w + 'px', top: r.y + 'px', height: r.h + 'px' };
+    const an = p.animate([f(from), f(t)], { duration: 440, easing: 'cubic-bezier(.34,1.3,.42,1)' }); an.currentTime = Math.max(0, now - t0); }
+} catch (e) {} }); }
 
 /* ======================= OWNER APP — pick a branch first, then everything about that branch ======================= */
 I.search = '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'; I.star = '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>';
@@ -5681,7 +5745,6 @@ WV.whome = () => {
   (O.all.alerts || []).slice(0, Math.max(0, 4 - fy.length)).forEach(a => fy.push(zrow('data-a="wgo" data-v="walerts"', a.b && BTH[a.b] ? zbav(a.b, 'sm') : zi('info', 'b'), esc(a.text), esc(a.ts), '', '', 'w')));
   return zHead({ home: 1, lift: 1, hero: `<div class="zgreet"><small>${hi}</small><b>${esc((S.me.name || 'Welcome').split(' ')[0])}</b></div><button class="zsrch" data-a="wgo" data-v="wsearch">${ic('search')}<span>Search staff, product or expense</span></button>` })
     + `<main class="zs"><div class="zin"><button class="zlift" data-a="wpickgo" data-v="All" data-p="wcompare"><span class="zx"><small>All branches · today so far</small><b class="zbig2">${inr(tot)}</b><small>${sentB ? sentB + ' of 4 branches reported · last ' + last.sort().pop() : 'No report yet today'}</small></span><span class="zcta">${ic('chart')}<span>Compare</span></span></button>
-    ${zIns(tot)}
     ${zsec('Choose a branch', '', `<div class="zbrs">${BR.map(b => `<button data-a="wpickgo" data-v="${b}" data-p="wbranch"><span class="zrw">${zring(b, td)}${zbav(b)}</span><b>${b}</b><small>${zk(wTodayNet(b))}</small></button>`).join('')}</div>`)}
     ${zsec('Today\'s reports', `<span class="zlg">${zdot('ok')}Sent ${zdot('miss')}Missing</span>`, `<div class="zbox">${zMatrix(td)}</div>`)}
     ${zsec('Quick look', '', `<div class="zgrid">${[['wnight', '', 'moon', 'v', 'Last night'], ['wpickgo', 'wcompare', 'chart', 'b', 'Compare'], ['wpickgo', 'wpl', 'pl', 'g', 'P&L'], ['wpickgo', 'wstaff', 'staff', 'p', 'Staff']].map(([a, p, i, t, l]) => `<button data-a="${a}" ${p ? `data-v="All" data-p="${p}"` : ''}>${zi(i, t)}<span>${l}</span></button>`).join('')}</div>`)}
