@@ -3119,12 +3119,12 @@ function accHTML() {
   let n = 1; const line = (t, d, cr, cls, tag) => `<tr class="${cls || ''}"><td class="sn">${n++}</td><td class="pt">${t}${tag ? `<span class="ftag">${tag}</span>` : ''}</td><td></td><td>${d === '' ? '' : fmt(d)}</td><td>${cr === '' ? '' : fmt(cr)}</td><td></td></tr>`;
   const band = (t, d, cr, cls) => `<tr class="${cls}"><td colspan="3" class="pt">${t}</td><td>${d === '' ? '' : fmt(d)}</td><td>${cr}</td><td></td></tr>`;
   const ao = autoOpening(), changed = !blank(c.openTyped) && num(c.openTyped) !== ao, otag = changed ? `changed${ao !== null ? ' from ' + fmt(ao) : ''}` : ao === null ? 'type it' : `cash counted ${dnum(addDays(CD(), -1))} ${monthName(CD()).slice(0, 3)}`,
-    head = `<tr class="ro ${changed ? 'chg' : ''}"><td class="sn">${n++}</td><td class="pt">OPENING CASH<span class="ftag">${otag}</span></td><td></td><td></td><td><input id="opentyped" data-ot="1" class="rt" inputmode="numeric" value="${esc(blank(c.openTyped) ? (ao === null ? '' : ao) : c.openTyped)}" placeholder="₹" aria-label="Opening cash"></td><td></td></tr>` + prodLines(CD()).map(x => line(esc(`${x.s} sold ${x.n} × ${x.q}${x.pay ? ' · paid by ' + x.pay : ''}`.toUpperCase()), '', x.a, 'ro', 'from report')).join('') + exs.map(x => line(esc(String(x.t || 'Expense').toUpperCase()), num(x.a), '', x.y ? 'ro yl' : 'ro', 'expenses')).join('');
+    head = `<tr class="ro ${changed ? 'chg' : ''}"><td class="sn">${n++}</td><td class="pt">OPENING CASH<span class="ftag">${otag}</span></td><td></td><td></td><td><input id="opentyped" data-ot="1" class="rt" inputmode="numeric" value="${esc(cDraft('opentyped') ?? (blank(c.openTyped) ? (ao === null ? '' : ao) : c.openTyped))}" placeholder="₹" aria-label="Opening cash"></td><td></td></tr>` + prodLines(CD()).map(x => line(esc(`${x.s} sold ${x.n} × ${x.q}${x.pay ? ' · paid by ' + x.pay : ''}`.toUpperCase()), '', x.a, 'ro', 'from report')).join('') + exs.map(x => line(esc(String(x.t || 'Expense').toUpperCase()), num(x.a), '', x.y ? 'ro yl' : 'ro', 'expenses')).join('');
   const off = n - 1;
   return `<div class="xs ${ME()} xc"><div class="xsh"><b>${ME().toUpperCase()} ACCOUNTS SHEET ${monthName(CD()).toUpperCase()}-${CD().slice(0, 4)}</b><span>${dShort(CD())}</span></div><div class="xsw"><table class="xt x2 acc2" data-cw="acc"><colgroup><col data-k="sn" style="width:52px"><col data-k="t"><col data-k="s" style="width:110px"><col data-k="d" style="width:96px"><col data-k="c" style="width:104px"><col style="width:34px"></colgroup>
     <thead><tr><th style="width:52px">S.No</th><th>Particulars</th><th style="width:96px">Advance to</th><th style="width:90px">Debit</th><th style="width:96px">Credit</th><th style="width:34px"></th></tr></thead><tbody>${head}</tbody>
     <tbody data-lb="acc" data-off="${off}">${c.acc.map((r, i) => lrow('acc', i, r, off)).join('')}</tbody><tbody>
-    ${band(`TOTAL SALES<span class="ftag">${blank(c.totSales) ? 'from the report' : num(c.totSales) === autoGross() ? 'same as the report' : 'changed · report ' + fmt(autoGross())}</span>`, '', `<input id="totsales" data-ts="1" inputmode="numeric" value="${esc(blank(c.totSales) ? autoGross() : c.totSales)}" aria-label="Total sales">`, 'b-sale')}
+    ${band(`TOTAL SALES<span class="ftag">${blank(c.totSales) ? 'from the report' : num(c.totSales) === autoGross() ? 'same as the report' : 'changed · report ' + fmt(autoGross())}</span>`, '', `<input id="totsales" data-ts="1" inputmode="numeric" value="${esc(cDraft('totsales') ?? (blank(c.totSales) ? autoGross() : c.totSales))}" aria-label="Total sales">`, 'b-sale')}
     ${band('TOTAL EXPENSES', deb, fmt(cred), 'b-exp')}${band('CARD SALES', cdTot(), fmt(a1), 'b-sale')}${band('G-PAY SALES', gpTot(), fmt(a2), 'b-gp')}
     ${band('CLOSING BALANCE', '', fmt(bal), 'b-bal')}${band('CASH IN DENOMINATIONS', '', fmt(denTot()), 'b-den')}
     ${band(ex >= 0 ? 'EXCESS' : 'SHORT', '', `<span style="color:${ex === 0 ? 'var(--ok)' : 'var(--bad)'}">${fmt(Math.abs(ex))}</span>`, 'b-den')}</tbody></table></div></div>
@@ -3707,7 +3707,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 45;
+const APP_VER = 46;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -4361,6 +4361,10 @@ function refreshSheetTotals() {
   { const ib = document.getElementById('repimg'); if (ib && mgrOnly() && S.view === 'live') { const h = repImgBtn(); if (ib.outerHTML !== h) ib.outerHTML = h; } }
   const gl = document.querySelectorAll('.hd .gl b'); if (gl.length === 3 && S.page === 'report') { gl[0].textContent = inr(Cc.G.tgt); gl[1].textContent = inr(Cc.G.svc); gl[2].textContent = inr(Cc.net); }
 }
+/* while a figure that comes from the report is being typed, keep exactly what was typed (even empty);
+   the report's figure comes back only after leaving the box empty */
+const cDraft = id => { const ae = document.activeElement; return S.cdraft && ae && ae.id === id && id in S.cdraft ? S.cdraft[id] : undefined; };
+document.addEventListener('focusout', e => { const id = e.target && e.target.id; if ((id === 'totsales' || id === 'opentyped') && S.cdraft && id in S.cdraft) setTimeout(() => { const ae = document.activeElement; if (ae && ae.id === id) return; delete S.cdraft[id]; if (S.page === 'closing') refreshAccounts(); }, 0); });
 function refreshAccounts() {
   const box = document.getElementById('accbox'); if (box) { const ae = document.activeElement, keep = ae && box.contains(ae) ? ae.id : '', pos = keep ? ae.selectionStart : 0; box.innerHTML = accHTML(); if (keep) { const n = document.getElementById(keep); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } } }
   ['exp', 'gpay', 'card'].forEach(kk => { const el = document.querySelector(`[data-lcnt="${kk}"]`); if (el) el.textContent = nFilled(kk) + ' filled'; });
@@ -4381,10 +4385,10 @@ document.addEventListener('input', e => {
   else if (d.l) { const L = C()[d.l]; L[+d.i][d.k] = t.value; if (L[+d.i].y) { delete L[+d.i].y; const tr = t.closest('tr'); if (tr) tr.classList.remove('yrow'); } markChanged(); if (+d.i >= L.length - 2 && t.value.trim()) { const st = L.length; for (let i = 0; i < 5; i++) L.push(blankL(d.l)); const tb = document.querySelector(`[data-lb="${d.l}"]`); if (tb) tb.insertAdjacentHTML('beforeend', L.slice(st).map((r, i) => lrow(d.l, st + i, r, +(tb.dataset.off || 0))).join('')); } refreshAccounts(); touch(CD(), 'clo'); }
   else if (d.den) { C().den[d.den] = t.value.replace(/[^\d]/g, ''); if (C().denY) { C().denY = false; document.querySelectorAll('[data-den]').forEach(x => x.classList.remove('yv')); } markChanged(); refreshAccounts(); touch(CD(), 'clo'); }
   else if (d.chk) { C()[d.chk] = t.value; markChanged(); refreshAccounts(); touch(CD(), 'clo'); }
-  else if (d.ts) { C().totSales = t.value.trim() === '' || num(t.value) === autoGross() ? '' : t.value; markChanged(); refreshAccounts(); touch(CD(), 'clo'); }
+  else if (d.ts) { S.cdraft = Object.assign(S.cdraft || {}, { totsales: t.value }); C().totSales = t.value.trim() === '' || num(t.value) === autoGross() ? '' : t.value; markChanged(); refreshAccounts(); touch(CD(), 'clo'); }
   else if (d.hd) { const [k2, f] = d.hd.split('|'), c = C(); c.heads = c.heads || {}; c.heads[k2] = c.heads[k2] || {}; c.heads[k2][f] = t.value; markChanged(); touch(CD(), 'clo'); }
   else if (d.ttl) { const c = C(); c.titles = c.titles || {}; c.titles[d.ttl] = t.value; markChanged(); touch(CD(), 'clo'); }
-  else if (d.ot) { C().openTyped = t.value; markChanged(); refreshAccounts(); touch(CD(), 'clo'); }
+  else if (d.ot) { S.cdraft = Object.assign(S.cdraft || {}, { opentyped: t.value }); C().openTyped = t.value; markChanged(); refreshAccounts(); touch(CD(), 'clo'); }
   else if (d.eb) { A()[d.eb] = t.value; touch(S.today, 'att'); }
   else if (d.in) { (A().att[d.in] = A().att[d.in] || { st: 'in' }).in = t.value; touch(S.today, 'att'); }
   else if (d.out) { (A().att[d.out] = A().att[d.out] || { st: 'in' }).out = t.value; touch(S.today, 'att'); }
