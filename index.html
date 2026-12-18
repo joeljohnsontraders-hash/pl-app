@@ -2491,7 +2491,7 @@ html:not(.dark):not(.adm) #app>.shell .glass:not(.g4) .gl small{font-size:8.5px!
 html:not(.dark):not(.adm) #app>.shell .glass:not(.g4) .gl{padding:13px 12px!important}
 /* ===== v49: liquid glass (manager app, light + dark) ===== */
 html.lg{--lgT1:rgba(255,255,255,.34);--lgT2:rgba(255,255,255,.10);--lgRim:rgba(255,255,255,.95);--lgRim2:rgba(255,255,255,.18);--lgIn:rgba(255,255,255,.55);--lgSh:rgba(10,26,43,.22);--lgSpec:rgba(255,255,255,.65);--lga:135deg;--lgx:30%;--lgy:10%}
-html.lg.dark{--lgT1:rgba(56,70,92,.42);--lgT2:rgba(18,26,40,.22);--lgRim:rgba(255,255,255,.55);--lgRim2:rgba(255,255,255,.06);--lgIn:rgba(255,255,255,.14);--lgSh:rgba(0,0,0,.55);--lgSpec:rgba(255,255,255,.22)}
+html.lg.dark{--lgT1:rgba(34,46,64,.74);--lgT2:rgba(12,18,30,.66);--lgRim:rgba(255,255,255,.55);--lgRim2:rgba(255,255,255,.06);--lgIn:rgba(255,255,255,.14);--lgSh:rgba(0,0,0,.55);--lgSpec:rgba(255,255,255,.22)}
 html.lg:not(.adm) #app>.nav .navin,
 html.lg:not(.adm) #app>.shell .hd .gl,
 html.lg:not(.adm) #app>.shell .hd .av,
@@ -2695,6 +2695,13 @@ html.dark #qk .qk-box{background:rgba(18,28,42,.86);box-shadow:inset 0 1px 0 rgb
 #app>.shell>.main.pg-in .page{animation:pgIn .34s cubic-bezier(.2,.8,.2,1) both}
 @keyframes pgIn{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){#app>.shell>.main.pg-in .page{animation:none}}
+/* v55: phone polish — no header band in dark, full KPI labels, calmer glass edges */
+html.dark:not(.adm) body:has(#app>.shell){background:radial-gradient(700px 420px at 90% -140px,rgba(37,184,119,.22),transparent 62%),radial-gradient(600px 380px at 0% -100px,rgba(224,33,122,.10),transparent 60%),#070E18!important;background-attachment:fixed!important}
+html.dark:not(.adm) #app>.shell .hd{background:none!important}
+@media (max-width:979px){
+  html:not(.adm) #app>.shell .glass:not(.g4) .gl small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25;letter-spacing:.03em!important;align-items:flex-start}
+  html:not(.adm) #app>.shell .glass:not(.g4) .gl small::before{margin-top:2px}
+}
 </style>
 </head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
@@ -3979,7 +3986,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 54;
+const APP_VER = 55;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -6440,7 +6447,7 @@ function lgMap(w, h, r) { /* displacement map of a rounded rectangle: near the e
 function lgFilter(w, h, r) {
   const id = `lgf${w}x${h}r${r}`; if (LG.k[id]) return id;
   if (!LG.svg) { LG.svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); LG.svg.setAttribute('width', '0'); LG.svg.setAttribute('height', '0'); LG.svg.setAttribute('aria-hidden', 'true'); LG.svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; document.body.appendChild(LG.svg); }
-  const sc = Math.round(Math.min(42, Math.max(14, Math.min(w, h) * .55)));
+  const sc = Math.round(Math.min(26, Math.max(10, Math.min(w, h) * .38)));
   LG.svg.insertAdjacentHTML('beforeend', `<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
     <feImage href="${lgMap(w, h, r)}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/>
     <feDisplacementMap in="SourceGraphic" in2="m" scale="${sc}" xChannelSelector="R" yChannelSelector="G" result="d"/>
