@@ -2807,6 +2807,41 @@ html.lg .lens-on:not(.sl-drag)>button.on{opacity:0!important}
   html.lg:not(.adm) #app>.shell .pdcard{-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6)}
 }
 @media (prefers-reduced-motion:reduce){html.lg body::before{animation:none!important}}
+/* ===== v61: everything inside the glass is glass too (no dark boxes), and the side menu gets the sliding glass capsule ===== */
+html.lg:not(.adm){--gF:rgba(255,255,255,.46);--gF2:rgba(255,255,255,.62);--gRim:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.55);--gSh:0 6px 16px -10px rgba(25,55,85,.35)}
+html.lg.dark:not(.adm){--gF:rgba(255,255,255,.045);--gF2:rgba(255,255,255,.08);--gRim:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.06);--gSh:0 8px 18px -10px rgba(0,0,0,.7)}
+html.lg:not(.adm) #app>.shell :is(.att3,.amon,.tm-t) :is(th,td){background-color:transparent!important}
+html.lg:not(.adm) #app>.shell :is(.att3,.amon,.tm-t) :is(th:first-child,td:first-child,td.atw,td.anm,th.anm,td.tm-n,th.tm-n){background:var(--gF)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+html.lg:not(.adm) #app>.shell :is(.att3,.tm-t) thead th{background:var(--gF)!important}
+html.lg:not(.adm) #app>.shell :is(.att3,.amon,.tm-t) :is(th,td){border-color:rgba(127,140,160,.16)!important}
+html.lg:not(.adm) #app>.shell .page :is(.btn.gh,.btn.sm.gh,.tm-tg,.ctabs,.tg):not(.on){background:var(--gF)!important;-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);box-shadow:var(--gRim),var(--gSh)!important;border:0!important}
+html.lg:not(.adm) #app>.shell .page .btn.sm:not(.gh):not(.dk):not(.pk){box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px -10px rgba(19,136,79,.7)!important}
+html.lg:not(.adm) #app>.shell .page :is(.tm-tg,.ctabs)>button.on,html.lg:not(.adm) #app>.shell .page .tg>button[aria-pressed=true]{background:var(--gF2)!important;box-shadow:var(--gRim),var(--gSh)!important}
+html.lg:not(.adm) #app>.shell .page .tg>button{background:transparent!important;box-shadow:none!important;border:0!important}
+html.lg:not(.adm) #app>.shell .page .tg>button.in[aria-pressed=true]{background:linear-gradient(150deg,rgba(37,184,119,.95),rgba(19,136,79,.95))!important;color:#fff!important}
+html.lg:not(.adm) #app>.shell .page .tg>button.lv[aria-pressed=true]{background:linear-gradient(150deg,rgba(242,120,107,.95),rgba(200,60,50,.95))!important;color:#fff!important}
+html.lg:not(.adm) #app>.shell .page .tg>button.off[aria-pressed=true]{background:linear-gradient(150deg,rgba(110,140,240,.95),rgba(60,90,200,.95))!important;color:#fff!important}
+html.lg:not(.adm) #app>.shell .page :is(input.tin,.page input[type=time]){background:var(--gF)!important;box-shadow:var(--gRim)!important;border-color:transparent!important}
+html.lg:not(.adm) #app>.shell .page :is(.dc:not(.tdy),.gtile){background:var(--gF)!important;box-shadow:var(--gRim)!important;border:0!important}
+html.lg:not(.adm) #app>.shell .page .ini{box-shadow:var(--gRim)}
+/* side menu: the open page sits in a glass capsule that slides between items */
+@media (min-width:980px){
+  html.lg:not(.adm) #app>.shell>.side>button.it.on{background:transparent!important;box-shadow:none!important}
+  html.lg:not(.adm) #app>.shell>.side>button.it.on::before{display:none!important}
+  html.lg:not(.adm) #app>.shell>.side>.gt-pill{z-index:0;border-radius:15px;transition:box-shadow .3s}
+  html.lg:not(.adm):not(.dark) #app>.shell>.side>.gt-pill{background:radial-gradient(120% 100% at 30% 0%,rgba(255,255,255,.98),rgba(255,255,255,.7) 60%,rgba(255,255,255,.55));box-shadow:inset 0 1px 1px #fff,inset 0 -1px 2px rgba(20,40,60,.08),inset 0 0 0 1px rgba(255,255,255,.8),0 10px 22px -10px rgba(25,55,85,.45),0 1px 2px rgba(20,40,60,.1)}
+  html.lg.dark:not(.adm) #app>.shell>.side>.gt-pill{background:radial-gradient(120% 100% at 30% 0%,rgba(255,255,255,.2),rgba(255,255,255,.08) 60%,rgba(255,255,255,.05));box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.12),0 12px 24px -10px rgba(0,0,0,.7)}
+  html.lg:not(.adm):not(.dark) #app>.shell>.side>button.it.on,html.lg:not(.adm):not(.dark) #app>.shell>.side>button.it.on svg{color:#13884F!important}
+  html.lg.dark:not(.adm) #app>.shell>.side>button.it.on,html.lg.dark:not(.adm) #app>.shell>.side>button.it.on svg{color:#7EE0AE!important}
+  /* stronger colour field in dark so the frosted glass shows it */
+  html.lg.dark:not(.adm) body:has(#app>.shell)::before{background:radial-gradient(38% 34% at 16% 10%,rgba(30,170,105,.42),transparent 70%),radial-gradient(34% 30% at 88% 6%,rgba(80,105,245,.36),transparent 70%),radial-gradient(40% 36% at 74% 86%,rgba(215,40,125,.26),transparent 70%),radial-gradient(32% 30% at 6% 90%,rgba(235,160,50,.18),transparent 70%),radial-gradient(30% 28% at 50% 50%,rgba(40,200,170,.14),transparent 70%)!important}
+}
+html:has(#app>.shell),body:has(#app>.shell){overflow-x:clip}
+html.lg:not(.adm) #app>.shell :is(.att3,.amon,.tm-t) tr.gh5 td{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lg:not(.adm) #app>.shell :is(.att3,.amon,.tm-t) :is(tr,thead,tbody,th,td,th:first-child,td:first-child,td.atw,td.anm,th.anm,td.tm-n,th.tm-n){background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lg:not(.adm) #app>.shell :is(.att3,.tm-t) thead th{border-bottom:1px solid rgba(127,140,160,.2)!important}
+html.lg:not(.adm) #app>.shell :is(.att3,.amon,.tm-t) tr:not(.gh5):hover>td{background:rgba(127,140,160,.07)!important}
+html.lg:not(.adm) #app>.shell .hd{border:0!important;box-shadow:none!important}
 </style>
 </head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
@@ -4091,7 +4126,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 60;
+const APP_VER = 61;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -6009,7 +6044,7 @@ function gtStaffShare() { try { if (!S.staff || S.staff === gtStaffRef) return; 
 window.addEventListener('message', e => { if (e.origin !== location.origin || !e.data || !e.data.gtgo) return; if (typeof bookBox === 'function') bookBox(false); S.page = String(e.data.gtgo); render(); });
 /* the highlighted tab in the menus slides from where it was to the new page instead of jumping */
 const GTP = {};
-function gtPills() { [['.m-navin', ':scope>button'], ['.nav .navin', ':scope>button'], ['.zside nav', ':scope>button']].forEach(([sel, bs]) => { try {
+function gtPills() { try { qkSideBtn(); } catch (e) {} document.querySelectorAll('#app>.shell>.side>.gt-pill').forEach(x => x.remove()); [['.m-navin', ':scope>button'], ['.nav .navin', ':scope>button'], ['.zside nav', ':scope>button'], ['#app>.shell>.side', ':scope>button.it']].forEach(([sel, bs]) => { try {
   const c = document.querySelector(sel); if (!c) return; const L = [...c.querySelectorAll(bs)], a = L.find(b => b.classList.contains('on')); if (!a || getComputedStyle(c).display === 'none') return; c.classList.add('has-pill');
   const vert = L.length > 1 && L[1].offsetTop - L[0].offsetTop > 4, t = { x: a.offsetLeft, y: a.offsetTop, w: a.offsetWidth, h: a.offsetHeight }, k = sel + (vert ? 'v' : 'h');
   c.classList.add('has-pill'); const p = document.createElement('i'); p.className = 'gt-pill' + (vert ? ' v' : ''); c.insertBefore(p, c.firstChild);
@@ -6657,7 +6692,7 @@ function xsClosing() { let c; try { c = C(); } catch (e) { return ''; } if (!c) 
   return `<section class="card xs-card"><div class="ch"><div class="ct"><span class="ib b">${ic('wallet')}</span><span>Closing check<div class="cs" style="margin-top:2px">${dLabel(CD())}</div></span></div><span class="pill ${st[1]}">${esc(st[0])}</span></div>
     <div class="xs-ck">${it.map(([l, v, ok]) => `<div class="xs-ci ${ok ? 'ok' : ''}"><i>${ok ? '✓' : ''}</i><span>${l}</span><b>${ok ? inr(v) : 'Not filled'}</b></div>`).join('')}</div></section>`; }
 function xsPaint() { const w = document.querySelector('#app>.shell .wrap'); if (!w) return; let a = w.querySelector(':scope>.xside');
-  const on = XS.wide() && !S.sed && S.page !== 'today' && S.page !== 'sales' && !!VIEWS[S.page];
+  const on = XS.wide() && !S.sed && S.page !== 'today' && S.page !== 'sales' && S.page !== 'closing' && !!VIEWS[S.page];
   if (!on) { if (a) a.remove(); w.classList.remove('has-x'); return; }
   if (!a) { a = document.createElement('aside'); a.className = 'xside'; w.appendChild(a); } w.classList.add('has-x');
   a.innerHTML = (S.page === 'report' ? xsReport() : S.page === 'closing' ? xsClosing() : '') + gtDayCard(); }
