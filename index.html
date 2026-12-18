@@ -2752,6 +2752,24 @@ html.lg.adm .m-navin button.on svg{color:#C8F25A!important}
 html.lg.adm .m-hd .m-ib,html.lg.adm .m-hd .m-av{-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter:blur(14px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.12),0 10px 24px -12px rgba(0,0,0,.8)!important}
 html.lg.adm .m-hd .m-ib{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05))!important}
 html.lg.adm body>.toast{background:rgba(24,30,40,.72)!important;-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.1),0 20px 40px -16px rgba(0,0,0,.8)!important;color:#F4F7FB!important}
+/* ===== v59: the capsule lens ===== */
+html.lg .gt-pill.has-lens{z-index:5!important;overflow:hidden;-webkit-backdrop-filter:blur(5px) saturate(1.7) brightness(1.04);backdrop-filter:blur(5px) saturate(1.7) brightness(1.04)}
+html.lg .gt-pill .lens-in{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+html.lg .gt-pill .lens-tr{position:absolute;left:0;top:0;will-change:transform}
+html.lg .gt-pill .lens-tr>button{pointer-events:none}
+html.lg .gt-pill .lens-tr .nb,html.lg .gt-pill .lens-tr .m-dot,html.lg .gt-pill .lens-tr .bdg{opacity:.9}
+/* the glass of the capsule itself sits over the magnified icons: a bright rim and a soft top shine */
+html.lg .gt-pill.has-lens::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+  background:radial-gradient(130% 70% at 50% -10%,rgba(255,255,255,.45),rgba(255,255,255,0) 60%),radial-gradient(120% 60% at 50% 120%,rgba(255,255,255,.18),rgba(255,255,255,0) 60%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 1px rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.35)}
+html.lg.dark .gt-pill.has-lens::after,html.lg.adm .gt-pill.has-lens::after{background:radial-gradient(130% 70% at 50% -10%,rgba(255,255,255,.22),rgba(255,255,255,0) 60%),radial-gradient(120% 60% at 50% 120%,rgba(255,255,255,.08),rgba(255,255,255,0) 60%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.15),inset 0 0 0 1px rgba(255,255,255,.14)}
+/* at rest the capsule is clear glass tinted just enough to hide the icon behind it */
+html.lg:not(.adm):not(.dark) #app>.nav .navin>.gt-pill.has-lens{background:rgba(255,255,255,.62)!important}
+html.lg.dark:not(.adm) #app>.nav .navin>.gt-pill.has-lens,html.lg.adm .m-navin>.gt-pill.has-lens{background:rgba(40,52,70,.55)!important}
+html.lg:not(.dark):not(.adm) .sl-drag>.gt-pill.has-lens.sl-lens{background:rgba(255,255,255,.5)!important}
+html.lg.dark .sl-drag>.gt-pill.has-lens.sl-lens,html.lg.adm .sl-drag>.gt-pill.has-lens.sl-lens{background:rgba(40,52,70,.42)!important}
+html.lg .lens-on:not(.sl-drag)>button.on{opacity:0!important}
 </style>
 </head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
@@ -4036,7 +4054,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 58;
+const APP_VER = 59;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -6681,14 +6699,14 @@ const lgScan0 = lgScan; lgScan = function () { lgScan0();
 const SL = { on: null };
 /* a gentler lens for the sliding pill: the icons under it bend a little at the rim, never smear */
 function slLensF(w, h) { w = Math.round(w); h = Math.round(h); const id0 = lgFilter(w, h, Math.round(h / 2)), id = id0 + 's'; if (document.getElementById(id)) return id;
-  const f = document.getElementById(id0); if (!f) return id0; const c = f.cloneNode(true); c.id = id; const d = c.querySelector('feDisplacementMap'); if (d) d.setAttribute('scale', String(Math.max(6, Math.round(h * .16)))); f.parentNode.appendChild(c); return id; }
+  const f = document.getElementById(id0); if (!f) return id0; const c = f.cloneNode(true); c.id = id; const d = c.querySelector('feDisplacementMap'); if (d) d.setAttribute('scale', String(Math.max(6, Math.round(h * .16)))); const gb = c.querySelector('feGaussianBlur'); if (gb) gb.setAttribute('stdDeviation', '0.25'); f.parentNode.appendChild(c); return id; }
 const slBars = () => [['.nav .navin', '.nav .navin>button'], ['.m-navin', '.m-navin>button']];
 function slFind(t) { for (const [bs, btns] of slBars()) { const bar = t.closest && t.closest(bs); if (bar && getComputedStyle(bar).display !== 'none' && bar.offsetWidth > bar.offsetHeight * 2) return { bar, sel: bs, btns: [...document.querySelectorAll(btns)].filter(b => b.offsetParent) }; } return null; }
 document.addEventListener('pointerdown', e => { if (e.button !== 0 && e.pointerType === 'mouse') return; const f = slFind(e.target); if (!f) return; const pill = f.bar.querySelector(':scope>.gt-pill'); if (!pill) return;
   const br = f.bar.getBoundingClientRect(); SL.on = { f, pill, br, x0: e.clientX, y0: e.clientY, dx: 0, drag: false, lx: e.clientX, vx: 0, t: performance.now(), id: e.pointerId, w: pill.offsetWidth, h: pill.offsetHeight, top: pill.offsetTop, hov: null }; }, { passive: true, capture: true });
 document.addEventListener('pointermove', e => { const s = SL.on; if (!s || e.pointerId !== s.id) return;
   const dx = e.clientX - s.x0; if (!s.drag) { if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - s.y0)) return; s.drag = true; s.pill.getAnimations().forEach(a => a.cancel()); s.f.bar.classList.add('sl-drag'); s.pill.classList.add('sl-lens');
-    try { if (LG.refr) s.pill.style.setProperty('backdrop-filter', `url(#${slLensF(s.w, s.h)}) saturate(1.8) brightness(1.06)`, 'important'); } catch (x) {} }
+  }
   const now = performance.now(), dt = Math.max(8, now - s.t); s.vx = s.vx * .6 + (e.clientX - s.lx) / dt * .4; s.lx = e.clientX; s.t = now;
   const cx = Math.max(s.w / 2, Math.min(s.br.width - s.w / 2, e.clientX - s.br.left)); s.cx = cx;
   const st = Math.min(.28, Math.abs(s.vx) * .35);
@@ -6696,7 +6714,7 @@ document.addEventListener('pointermove', e => { const s = SL.on; if (!s || e.poi
   let best = null, bd = 1e9; s.f.btns.forEach(b => { const r = b.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - e.clientX); if (d < bd) { bd = d; best = b; } });
   if (best !== s.hov) { if (s.hov) s.hov.classList.remove('sl-hov'); s.hov = best; if (best) best.classList.add('sl-hov'); try { navigator.vibrate && navigator.vibrate(4); } catch (x) {} } }, { passive: true, capture: true });
 function slEnd(e) { const s = SL.on; if (!s || (e && e.pointerId !== s.id)) return; SL.on = null; if (!s.drag) return;
-  s.f.bar.classList.remove('sl-drag'); s.pill.classList.remove('sl-lens'); s.pill.style.removeProperty('backdrop-filter'); s.pill.style.transform = '';
+  s.f.bar.classList.remove('sl-drag'); s.pill.classList.remove('sl-lens'); s.pill.style.transform = '';
   const tgt = s.hov; s.f.btns.forEach(b => b.classList.remove('sl-hov'));
   /* the lens settles from where the finger left it */
   try { const k = s.f.sel + 'h'; GTP[k] = { from: null, to: { x: Math.round(s.cx - s.w / 2), y: s.top, w: s.w, h: s.h }, t0: performance.now() }; } catch (x) {}
@@ -6705,6 +6723,32 @@ function slEnd(e) { const s = SL.on; if (!s || (e && e.pointerId !== s.id)) retu
     else tgt.click(); } }
 document.addEventListener('pointerup', slEnd, true); document.addEventListener('pointercancel', slEnd, true);
 document.addEventListener('click', e => { if (SL.skip && performance.now() - SL.skip < 60 && e.isTrusted && slFind(e.target)) { e.preventDefault(); e.stopPropagation(); SL.skip = 0; } }, true);
+
+/* ===== v59: the tab-bar capsule is a real lens — it magnifies and bends the bar's own icons under it, at rest and while sliding ===== */
+const LENS = { S0: 1.12, S1: 1.2 };
+const lensBars = () => ['.nav .navin', '.m-navin'].map(s => document.querySelector(s)).filter(b => b && getComputedStyle(b).display !== 'none' && b.offsetWidth > b.offsetHeight * 2);
+function lensBuild() { if (!lgOn()) return; lensBars().forEach(bar => { const pill = bar.querySelector(':scope>.gt-pill'); if (!pill || pill.querySelector('.lens-in')) return;
+  const btns = [...bar.querySelectorAll(':scope>button')].filter(b => b.offsetParent), on = btns.find(b => b.classList.contains('on')); if (!btns.length) return;
+  const tint = on ? getComputedStyle(on).color : '', tintS = on && on.querySelector('svg') ? getComputedStyle(on.querySelector('svg')).color : tint;
+  const li = document.createElement('span'); li.className = 'lens-in'; const tr = document.createElement('span'); tr.className = 'lens-tr';
+  tr.style.width = bar.clientWidth + 'px'; tr.style.height = bar.clientHeight + 'px';
+  btns.forEach(b => { const c = b.cloneNode(true); ['data-a', 'data-v', 'id', 'aria-label'].forEach(a => c.removeAttribute(a)); c.classList.remove('lgp', 'lgj', 'sl-hov'); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1;
+    const cs = getComputedStyle(b); Object.assign(c.style, { position: 'absolute', left: b.offsetLeft + 'px', top: b.offsetTop + 'px', width: b.offsetWidth + 'px', height: b.offsetHeight + 'px', margin: '0', color: tint || cs.color,
+      background: 'none', boxShadow: 'none', transform: 'none', transition: 'none', fontSize: cs.fontSize, fontWeight: cs.fontWeight, padding: cs.padding, display: cs.display, gap: cs.gap, justifyContent: cs.justifyContent, alignItems: cs.alignItems, justifyItems: cs.justifyItems, gridTemplateColumns: cs.gridTemplateColumns, flexDirection: cs.flexDirection });
+    c.querySelectorAll('span').forEach((sp, i) => { const o = b.querySelectorAll('span')[i]; if (o) sp.style.display = getComputedStyle(o).display; }); c.classList.remove('on'); c.style.setProperty('color', tint || cs.color, 'important'); c.querySelectorAll('span').forEach(x => x.style.setProperty('color', tint || cs.color, 'important')); c.querySelectorAll('svg').forEach(x => x.style.setProperty('color', tintS || tint || cs.color, 'important'));
+    tr.appendChild(c); });
+  li.appendChild(tr); pill.appendChild(li); pill.classList.add('has-lens'); bar.classList.add('lens-on'); lensRun(bar, pill, 900); }); }
+function lensSync(bar, pill, S) { const tr = pill.querySelector('.lens-tr'), li = pill.querySelector('.lens-in'); if (!tr) return;
+  const L = pill.offsetLeft, T = pill.offsetTop, w = pill.offsetWidth, h = pill.offsetHeight;
+  tr.style.left = -L + 'px'; tr.style.top = -T + 'px'; tr.style.transformOrigin = (L + w / 2) + 'px ' + (T + h / 2) + 'px'; tr.style.transform = 'scale(' + S + ')';
+  try { if (LG.refr && w > 8 && h > 8) { const k = w + 'x' + h; if (li.dataset.k !== k) { li.style.filter = `url(#${slLensF(w, h)})`; li.dataset.k = k; } } } catch (e) {} }
+function lensRun(bar, pill, ms, S) { const t0 = performance.now(); const f = t => { if (!pill.isConnected) return; lensSync(bar, pill, S || (pill.closest('.sl-drag') ? LENS.S1 : LENS.S0)); if (t - t0 < ms || pill.closest('.sl-drag')) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+const v59R0 = render; render = function () { const r = v59R0.apply(this, arguments); try { requestAnimationFrame(() => { try { lensBuild(); } catch (e) {} }); } catch (e) {} return r; };
+addEventListener('resize', () => { document.querySelectorAll('.gt-pill .lens-in').forEach(x => x.remove()); try { lensBuild(); } catch (e) {} });
+/* while sliding: keep the lens content following the finger */
+document.addEventListener('pointermove', () => { const s = SL.on; if (s && s.drag) lensSync(s.f.bar, s.pill, LENS.S1); }, { passive: true });
+document.addEventListener('pointerdown', e => { setTimeout(() => { const s = SL.on; if (s) lensRun(s.f.bar, s.pill, 60000); }, 0); }, { passive: true, capture: true });
+document.addEventListener('pointerup', () => { document.querySelectorAll('.gt-pill.has-lens').forEach(p => { const bar = p.parentNode; if (bar) lensRun(bar, p, 900, LENS.S0); }); }, true);
 
 if ('serviceWorker' in navigator && !EMBED) navigator.serviceWorker.register('/sw.js').catch(() => {});
 boot();
