@@ -2715,6 +2715,43 @@ tr.xs-hit td{animation:xsHit 1.4s ease}
 #app>.shell .page .empty.em2:not(.is-load)::before{content:"";width:30px;height:30px;flex:none;border-radius:10px;background:radial-gradient(circle at 50% 50%,rgba(37,184,119,.9) 0 3px,transparent 3.5px),linear-gradient(145deg,rgba(37,184,119,.16),rgba(37,184,119,.06));box-shadow:inset 0 0 0 1px rgba(37,184,119,.2)}
 #app>.shell .page .empty.is-load{position:relative;color:transparent!important;height:54px;border-radius:14px;overflow:hidden;background:linear-gradient(90deg,var(--soft) 0%,var(--line) 50%,var(--soft) 100%) 0 0/200% 100%;animation:skel 1.2s linear infinite}
 @keyframes skel{from{background-position:100% 0}to{background-position:-100% 0}}
+/* ===== v58: the tab-bar lens (managers and admin) ===== */
+html.lg:not(.adm) #app>.nav .navin>.gt-pill,html.lg .m-navin>.gt-pill{transition:transform .38s cubic-bezier(.3,1.5,.4,1),box-shadow .3s,background .3s}
+html.lg:not(.adm):not(.dark) #app>.nav .navin>.gt-pill{background:radial-gradient(120% 100% at 30% 0%,rgba(255,255,255,.95),rgba(255,255,255,.55) 55%,rgba(255,255,255,.35))!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -1px 2px rgba(10,26,43,.08),inset 0 0 0 1px rgba(255,255,255,.7),0 8px 20px -8px rgba(10,26,43,.35),0 1px 2px rgba(10,26,43,.12)!important}
+html.lg.dark:not(.adm) #app>.nav .navin>.gt-pill{background:radial-gradient(120% 100% at 30% 0%,rgba(255,255,255,.26),rgba(255,255,255,.10) 60%,rgba(255,255,255,.06))!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.12),0 10px 22px -8px rgba(0,0,0,.6)!important}
+html.lg:not(.adm):not(.dark) #app>.nav .navin>button.on,html.lg:not(.adm):not(.dark) #app>.nav .navin>button.on svg{color:#13884F!important}
+html.lg.dark:not(.adm) #app>.nav .navin>button.on,html.lg.dark:not(.adm) #app>.nav .navin>button.on svg{color:#7EE0AE!important}
+/* while sliding: the lens floats above the icons, grows and bends what is under it */
+html.lg .sl-drag>.gt-pill.sl-lens{z-index:6!important;transition:transform .12s ease-out!important;pointer-events:none}
+html.lg:not(.dark):not(.adm) .sl-drag>.gt-pill.sl-lens{background:radial-gradient(120% 90% at 30% 0%,rgba(255,255,255,.42),rgba(255,255,255,.06) 55%,rgba(255,255,255,0))!important;
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,1),inset 0 -2px 4px rgba(10,26,43,.10),inset 0 0 0 1px rgba(255,255,255,.8),0 16px 34px -10px rgba(10,26,43,.45)!important}
+html.lg.dark .sl-drag>.gt-pill.sl-lens,html.lg.adm .sl-drag>.gt-pill.sl-lens{background:radial-gradient(120% 100% at 30% 0%,rgba(255,255,255,.22),rgba(255,255,255,.06) 60%,rgba(255,255,255,.03))!important;
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.6),inset 0 0 0 1px rgba(255,255,255,.18),0 16px 34px -10px rgba(0,0,0,.7)!important}
+html.lg .sl-drag>button{transition:color .15s,transform .2s}
+html.lg .sl-drag>button.sl-hov{transform:scale(1.08)}
+html.lg:not(.dark):not(.adm) .sl-drag>button.sl-hov,html.lg:not(.dark):not(.adm) .sl-drag>button.sl-hov svg{color:#13884F!important}
+html.lg.dark .sl-drag>button.sl-hov,html.lg.dark .sl-drag>button.sl-hov svg{color:#C8F25A!important}
+.nav .navin,.m-navin{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+
+/* ===== v58: admin liquid glass ===== */
+html.lg.adm body{background:radial-gradient(1000px 700px at -5% -10%,rgba(88,101,242,.30),transparent 60%),radial-gradient(900px 640px at 105% 5%,rgba(94,230,196,.13),transparent 62%),radial-gradient(1100px 800px at 70% 120%,rgba(236,72,153,.15),transparent 60%),#090D13!important;background-attachment:fixed!important}
+html.lg.adm #app,html.lg.adm #app>.shell,html.lg.adm #app>.shell>.main{background:transparent!important}
+html.lg.adm .m-card,html.lg.adm .m-bx:not(.hot),html.lg.adm .m-bc{background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.022) 55%,rgba(255,255,255,.035))!important;border:0!important;
+  -webkit-backdrop-filter:blur(28px) saturate(1.8);backdrop-filter:blur(28px) saturate(1.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.17),inset 1px 0 0 rgba(255,255,255,.05),inset 0 0 0 1px rgba(255,255,255,.07),inset 0 -24px 36px -30px rgba(255,255,255,.10),0 26px 54px -28px rgba(0,0,0,.9)!important}
+html.lg.adm .m-mesh,html.lg.adm .m-bx.hot{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.12),0 30px 60px -30px rgba(0,0,0,.9)!important}
+html.lg.adm .m-navin{background:linear-gradient(170deg,rgba(40,48,62,.52),rgba(16,20,28,.46))!important;border:0!important;-webkit-backdrop-filter:blur(22px) saturate(1.9);backdrop-filter:blur(22px) saturate(1.9);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.08),inset 0 -1px 1px rgba(255,255,255,.05),0 24px 50px -18px rgba(0,0,0,.85)!important}
+@media (min-width:1100px){html.lg.adm .m2 .m-navin{background:linear-gradient(170deg,rgba(36,44,58,.66),rgba(14,18,26,.62))!important}}
+html.lg.adm .m-navin>.gt-pill{background:radial-gradient(120% 100% at 30% 0%,rgba(255,255,255,.24),rgba(255,255,255,.08) 60%,rgba(255,255,255,.05))!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.14),0 10px 24px -10px rgba(0,0,0,.7)!important}
+html.lg.adm .m-navin button.on{background:transparent!important;box-shadow:none!important;color:#F4F7FB!important}
+html.lg.adm .m-navin button.on svg{color:#C8F25A!important}
+html.lg.adm .m-hd .m-ib,html.lg.adm .m-hd .m-av{-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter:blur(14px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.12),0 10px 24px -12px rgba(0,0,0,.8)!important}
+html.lg.adm .m-hd .m-ib{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05))!important}
+html.lg.adm body>.toast{background:rgba(24,30,40,.72)!important;-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.1),0 20px 40px -16px rgba(0,0,0,.8)!important;color:#F4F7FB!important}
 </style>
 </head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
@@ -3999,7 +4036,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 57;
+const APP_VER = 58;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -5926,7 +5963,7 @@ function gtPills() { [['.m-navin', ':scope>button'], ['.nav .navin', ':scope>but
   if (st && !same(st.to)) from = st.to; else if (st && st.from && now - st.t0 < 440) { from = st.from; t0 = st.t0; }
   GTP[k] = { from, to: t, t0 }; put(t);
   if (from && p.animate) { const f = r => vert ? { top: r.y + 'px', height: r.h + 'px' } : { left: r.x + 'px', width: r.w + 'px', top: r.y + 'px', height: r.h + 'px' };
-    let an; if (!vert && sel === '.nav .navin' && document.documentElement.classList.contains('lg')) { /* liquid drop: stretches across, then settles with a wobble */
+    let an; if (!vert && (sel === '.nav .navin' || sel === '.m-navin') && document.documentElement.classList.contains('lg')) { /* liquid drop: stretches across, then settles with a wobble */
       const L0 = Math.min(from.x, t.x), R0 = Math.max(from.x + from.w, t.x + t.w), mid = { left: L0 + 'px', width: (R0 - L0) + 'px', top: (t.y + 4) + 'px', height: (t.h - 8) + 'px', offset: .42 };
       an = p.animate([f(from), mid, { left: (t.x - 3) + 'px', width: (t.w + 6) + 'px', top: (t.y - 2) + 'px', height: (t.h + 4) + 'px', offset: .72 }, f(t)], { duration: 560, easing: 'cubic-bezier(.3,.9,.35,1)' });
     } else an = p.animate([f(from), f(t)], { duration: 440, easing: 'cubic-bezier(.34,1.3,.42,1)' }); an.currentTime = Math.max(0, now - t0); }
@@ -6629,6 +6666,45 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 function emPaint() { document.querySelectorAll('#app>.shell .page .empty').forEach(el => { const t = el.textContent.trim(); el.classList.toggle('is-load', /^Loading/i.test(t)); el.classList.add('em2'); }); }
 const v57R0 = render; render = function () { const r = v57R0.apply(this, arguments); try { emPaint(); } catch (e) {} return r; };
 new MutationObserver(() => { try { emPaint(); } catch (e) {} }).observe(document.getElementById('app'), { childList: true, subtree: true });
+
+/* ===== v58: liquid glass for the admin screens too, and a tab bar you can slide like iOS ===== */
+(() => { /* admin gets the glass as well (it was manager-only) */
+  const ua0 = uiApply; uiApply = function () { const r = ua0.apply(this, arguments); try { document.documentElement.classList.add('lg'); } catch (e) {} return r; };
+  document.documentElement.classList.add('lg'); })();
+const lgScan0 = lgScan; lgScan = function () { lgScan0();
+  if (!lgOn() || !LG.refr) return;
+  document.querySelectorAll('#app .m-navin, #app .m-hd .m-ib, #app .m-hd .m-av').forEach(e => { const w = Math.round(e.offsetWidth), h = Math.round(e.offsetHeight); if (w < 8 || h < 8 || (e.classList.contains('m-navin') && w < h * 2)) return;
+    const r = Math.round(parseFloat(getComputedStyle(e).borderTopLeftRadius) || 0), k = `${w}x${h}r${r}`; if (e.dataset.lgk === k) return;
+    e.style.setProperty('backdrop-filter', `url(#${lgFilter(w, h, r)}) blur(3px) saturate(1.8) brightness(.98)`, 'important'); e.dataset.lgk = k; }); };
+
+/* ---------- slide the tab bar: press, drag the glass lens across, let go on a tab ---------- */
+const SL = { on: null };
+/* a gentler lens for the sliding pill: the icons under it bend a little at the rim, never smear */
+function slLensF(w, h) { w = Math.round(w); h = Math.round(h); const id0 = lgFilter(w, h, Math.round(h / 2)), id = id0 + 's'; if (document.getElementById(id)) return id;
+  const f = document.getElementById(id0); if (!f) return id0; const c = f.cloneNode(true); c.id = id; const d = c.querySelector('feDisplacementMap'); if (d) d.setAttribute('scale', String(Math.max(6, Math.round(h * .16)))); f.parentNode.appendChild(c); return id; }
+const slBars = () => [['.nav .navin', '.nav .navin>button'], ['.m-navin', '.m-navin>button']];
+function slFind(t) { for (const [bs, btns] of slBars()) { const bar = t.closest && t.closest(bs); if (bar && getComputedStyle(bar).display !== 'none' && bar.offsetWidth > bar.offsetHeight * 2) return { bar, sel: bs, btns: [...document.querySelectorAll(btns)].filter(b => b.offsetParent) }; } return null; }
+document.addEventListener('pointerdown', e => { if (e.button !== 0 && e.pointerType === 'mouse') return; const f = slFind(e.target); if (!f) return; const pill = f.bar.querySelector(':scope>.gt-pill'); if (!pill) return;
+  const br = f.bar.getBoundingClientRect(); SL.on = { f, pill, br, x0: e.clientX, y0: e.clientY, dx: 0, drag: false, lx: e.clientX, vx: 0, t: performance.now(), id: e.pointerId, w: pill.offsetWidth, h: pill.offsetHeight, top: pill.offsetTop, hov: null }; }, { passive: true, capture: true });
+document.addEventListener('pointermove', e => { const s = SL.on; if (!s || e.pointerId !== s.id) return;
+  const dx = e.clientX - s.x0; if (!s.drag) { if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - s.y0)) return; s.drag = true; s.pill.getAnimations().forEach(a => a.cancel()); s.f.bar.classList.add('sl-drag'); s.pill.classList.add('sl-lens');
+    try { if (LG.refr) s.pill.style.setProperty('backdrop-filter', `url(#${slLensF(s.w, s.h)}) saturate(1.8) brightness(1.06)`, 'important'); } catch (x) {} }
+  const now = performance.now(), dt = Math.max(8, now - s.t); s.vx = s.vx * .6 + (e.clientX - s.lx) / dt * .4; s.lx = e.clientX; s.t = now;
+  const cx = Math.max(s.w / 2, Math.min(s.br.width - s.w / 2, e.clientX - s.br.left)); s.cx = cx;
+  const st = Math.min(.28, Math.abs(s.vx) * .35);
+  s.pill.style.left = (cx - s.w / 2) + 'px'; s.pill.style.width = s.w + 'px'; s.pill.style.transform = `scale(${(1.12 + st).toFixed(3)},${(1.12 - st * .55).toFixed(3)})`;
+  let best = null, bd = 1e9; s.f.btns.forEach(b => { const r = b.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - e.clientX); if (d < bd) { bd = d; best = b; } });
+  if (best !== s.hov) { if (s.hov) s.hov.classList.remove('sl-hov'); s.hov = best; if (best) best.classList.add('sl-hov'); try { navigator.vibrate && navigator.vibrate(4); } catch (x) {} } }, { passive: true, capture: true });
+function slEnd(e) { const s = SL.on; if (!s || (e && e.pointerId !== s.id)) return; SL.on = null; if (!s.drag) return;
+  s.f.bar.classList.remove('sl-drag'); s.pill.classList.remove('sl-lens'); s.pill.style.removeProperty('backdrop-filter'); s.pill.style.transform = '';
+  const tgt = s.hov; s.f.btns.forEach(b => b.classList.remove('sl-hov'));
+  /* the lens settles from where the finger left it */
+  try { const k = s.f.sel + 'h'; GTP[k] = { from: null, to: { x: Math.round(s.cx - s.w / 2), y: s.top, w: s.w, h: s.h }, t0: performance.now() }; } catch (x) {}
+  SL.skip = performance.now(); if (tgt) { if (tgt.classList.contains('on')) { const L0 = Math.round(s.cx - s.w / 2), L1 = tgt.offsetLeft, W1 = tgt.offsetWidth;
+      s.pill.style.left = L1 + 'px'; s.pill.style.width = W1 + 'px'; try { s.pill.animate([{ left: L0 + 'px', width: s.w + 'px' }, { left: L1 + 'px', width: W1 + 'px' }], { duration: 420, easing: 'cubic-bezier(.3,1.4,.4,1)' }); } catch (x) {} }
+    else tgt.click(); } }
+document.addEventListener('pointerup', slEnd, true); document.addEventListener('pointercancel', slEnd, true);
+document.addEventListener('click', e => { if (SL.skip && performance.now() - SL.skip < 60 && e.isTrusted && slFind(e.target)) { e.preventDefault(); e.stopPropagation(); SL.skip = 0; } }, true);
 
 if ('serviceWorker' in navigator && !EMBED) navigator.serviceWorker.register('/sw.js').catch(() => {});
 boot();
