@@ -2422,6 +2422,18 @@ html.adm .nav .navin>.gt-pill{background:#252F3D}
 .wains{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:14px;background:rgba(127,127,127,.06);border:1px solid rgba(127,127,127,.15);font-weight:650;font-size:14px}
 a#wago{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .wains input{width:90px;height:38px;border-radius:10px;border:1px solid rgba(127,127,127,.3);background:transparent;color:inherit;text-align:center;font:700 16px inherit}
+/* v47: filling a missed day */
+.pdsw{display:flex;gap:8px;margin:0 0 12px;overflow-x:auto;scrollbar-width:none}.pdsw::-webkit-scrollbar{display:none}
+.pdsw button{flex:0 0 auto;display:grid;gap:1px;text-align:left;padding:9px 14px;border-radius:14px;border:1px solid var(--line,#E2E8F0);background:var(--card,#fff);color:inherit;font:inherit;cursor:pointer;min-width:118px}
+.pdsw button b{font-size:14px;font-weight:750}.pdsw button small{font-size:11.5px;color:var(--muted,#7A8797);font-weight:600}
+.pdsw button.on{background:#0A1A2B;border-color:#0A1A2B;color:#fff}.pdsw button.on small{color:#B9C6D6}
+.pdsw button.miss:not(.on){border-color:#F1B44C;background:rgba(241,180,76,.12)}.pdsw button.miss small{color:#B7791F}
+html.adm .pdsw button.on{background:#C8F25A;border-color:#C8F25A;color:#0B0F15}html.adm .pdsw button.on small{color:#2B3A12}
+.pdnote,.pdban{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 0 12px;border-radius:16px;background:rgba(241,180,76,.13);border:1px solid rgba(241,180,76,.45)}
+.pdnote>span,.pdban>span{width:36px;height:36px;flex:none;border-radius:12px;display:grid;place-items:center;background:rgba(241,180,76,.22);color:#B7791F}
+.pdnote>div,.pdban>div{flex:1;min-width:0;display:grid;gap:2px}.pdnote b,.pdban b{font-size:14px}.pdnote small,.pdban small{font-size:12.5px;color:var(--muted,#6A7585);line-height:1.35}
+.pdnote .btn,.pdban .btn{flex:none}
+@media (max-width:520px){.pdnote,.pdban{flex-wrap:wrap}.pdnote .btn,.pdban .btn{width:100%}}
 /* ===== admin end */
 </style>
 </head><body>
@@ -2613,7 +2625,7 @@ const repDef = () => ({ rows: {}, mcAmt: '', snaps: {}, list: [], _v: 0 });
 const cloDef = () => ({ acc: [], exp: [], gpay: [], card: [], den: {}, bp: '', slip: '', photos: [], totSales: '', noCard: false, init: {}, status: 'open', sentAt: '', note: '', waived: false, openTyped: '', carried: false, denY: false, issues: [], _v: 0 });
 let S = { tok: ls('gt_tok') || '', me: null, page: ls('gt_page') || 'today', today: '', yday: '', settings: {}, staff: [], stock: [], month: [], days: {}, used: {}, moves: null, cdate: '', view: 'live', offline: false, photos: {}, booted: false };
 const day = d => { if (!S.days[d]) S.days[d] = {}; const o = S.days[d]; o.att = Object.assign(attDef(), o.att || {}); o.rep = Object.assign(repDef(), o.rep || {}); o.clo = Object.assign(cloDef(), o.clo || {}); return o; };
-const A = () => S.days[S.today].att, R = () => S.days[S.today].rep;
+const WD = () => (S.pday && S.days[S.pday] ? S.pday : S.today), A = () => S.days[WD()].att, R = () => S.days[WD()].rep;
 const CD = () => S.cdate || S.today;
 const C = () => S.days[CD()].clo;
 const ME = () => S.asBranch || S.me.branch;
@@ -2702,7 +2714,7 @@ async function boot() {
   }
 }
 /* staff that another branch marked as working there today: shown as "Other branch" here when not marked yet */
-function applyAway() { const a = A(); let ch = 0; Object.entries(S.away || {}).forEach(([n, host]) => { if (people().some(p => p.n === n) && !(a.att[n] || {}).st) { a.att[n] = { st: 'ob', at: host, in: '', out: '' }; ch = 1; } }); if (ch) touch(S.today, 'att'); }
+function applyAway() { const a = A(); let ch = 0; Object.entries(S.away || {}).forEach(([n, host]) => { if (people().some(p => p.n === n) && !(a.att[n] || {}).st) { a.att[n] = { st: 'ob', at: host, in: '', out: '' }; ch = 1; } }); if (ch) touch(WD(), 'att'); }
 /* staff photos: small pictures kept on this device, fetched only when changed */
 S.pics = (() => { try { return JSON.parse(ls('gt_pics') || '{}'); } catch (e) { return {}; } })();
 async function loadPics() { const need = (S.staff || []).filter(x => x.pv && (!S.pics[x.id] || S.pics[x.id].v !== x.pv)).map(x => x.id); if (!need.length || loadPics.busy) return; loadPics.busy = 1;
@@ -2715,8 +2727,8 @@ function prepDays() {
   const a = A(), ya = S.days[S.yday].att;
   if (blank(a.ebY) && !blank(ya.ebEnd)) a.ebY = ya.ebEnd;
   /* yesterday's closing EB reading is today's opening reading (still editable) */
-  if (S.me && (S.me.role === 'manager' || S.asBranch) && blank(a.ebStart) && !blank(ya.ebEnd)) { a.ebStart = ya.ebEnd; touch(S.today, 'att'); }
-  if (!S.cdate || (S.cdate !== S.today && S.cdate !== S.yday && !(S.asBranch && S.days[S.cdate]))) S.cdate = S.today;
+  if (S.me && (S.me.role === 'manager' || S.asBranch) && blank(a.ebStart) && !blank(ya.ebEnd)) { a.ebStart = ya.ebEnd; touch(WD(), 'att'); }
+  if (!S.cdate || (S.cdate !== S.today && S.cdate !== S.yday && S.cdate !== S.pday && !(S.asBranch && S.days[S.cdate]))) S.cdate = S.today;
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.me && S.me.role === 'manager' && S.today && istToday() !== S.today) { S.cdate = ''; boot(); } });
 
@@ -2768,7 +2780,7 @@ const strictAtt = () => !!((S.settings.strictAtt || {})[ME()]);
 function noAttTell() { const r = R(); if (A().attDone || r.noAtt || S.asBranch) return; r.noAtt = 1; call('appTell', S.tok, ME(), 'noatt', { date: S.today }).catch(() => { r.noAtt = 0; }); }
 const slotTimes = () => (S.settings.slots || ['12:00', '14:00', '17:00', '19:00']);
 const slotName = key => { const i = SLOTS.findIndex(s => s[0] === key); return i < 0 ? '' : i < 4 ? slotLabel(slotTimes()[i] || '') : 'Closing'; };
-const skipped = k => !!((R().skip || {})[k]);
+const skipped = k => !!((R().skip || {})[k]) || !!(S.pday && k !== 'cl');
 const due = () => { const s = SLOTS.find(([key]) => !R().snaps[key] && !skipped(key)); return s ? s[0] : null; };
 /* a timed report opens 15 minutes before its time (2 pm opens at 1:45 pm); '' when it is open */
 const slotWait = k => { const i = SLOTS.findIndex(x => x[0] === k); if (i < 0 || i > 3 || !mgrOnly()) return ''; const t = slotTimes()[i]; if (!t) return ''; const [h, m] = t.split(':').map(Number), o = h * 60 + m - 15;
@@ -2776,7 +2788,7 @@ const slotWait = k => { const i = SLOTS.findIndex(x => x[0] === k); if (i < 0 ||
 const mcRate = () => num(S.settings.mcRate) || 95;
 const liveCalc = () => { const r = R(); omMerge(r); const L = present(); L.forEach(p => { if (!r.rows[p.n]) r.rows[p.n] = blankRow(); }); r.list = L; r.mcAmt = String(sum(L.map(p => num((r.rows[p.n] || {}).mc))) * mcRate()); return sheetCalc(r.list, r.rows, r.mcAmt); };
 const repOf = d => (S.days[d] || {}).rep || repDef();
-const calcOf = d => { if (d === S.today) return liveCalc(); const r = repOf(d), sn = r.snaps && r.snaps.cl; const list = (sn && sn.list && sn.list.length) ? sn.list : (r.list || []); return sheetCalc(list, sn ? sn.data : r.rows, sn ? sn.mcAmt : r.mcAmt); };
+const calcOf = d => { if (d === WD()) return liveCalc(); const r = repOf(d), sn = r.snaps && r.snaps.cl; const list = (sn && sn.list && sn.list.length) ? sn.list : (r.list || []); return sheetCalc(list, sn ? sn.data : r.rows, sn ? sn.mcAmt : r.mcAmt); };
 const markChanged = () => { const c = C(); if (S.asBranch) return; /* the admin's own edits change nothing and tell no one */ if (['sent', 'approved'].includes(c.status)) c.status = 'changed'; };
 const ST = { open: ['Day open', 'p-mu'], sent: ['Closing sent', 'p-info'], approved: ['✓ Approved', 'p-ok'], back: ['↩ Sent back', 'p-bad'], changed: ['✎ Changed, send again', 'p-warn'] };
 const statusPill = c => { const s = ST[c.status] || ST.open; return c.status === 'sent' ? ['⏳ Closing sent ' + (c.sentAt || ''), s[1]] : s; };
@@ -2786,7 +2798,7 @@ const denTot = () => sum(DENOM.map(d => d * num(C().den[d])));
 const autoGross = () => calcOf(CD()).paidGross;
 const totalSales = () => blank(C().totSales) ? autoGross() : num(C().totSales);
 /* every product sold that day, from the report: who sold what, how many, paid how */
-const prodLines = d => { const r = repOf(d), sn = r.snaps && r.snaps.cl, data = d === S.today ? R().rows : (sn ? sn.data : r.rows) || {}, out = [];
+const prodLines = d => { const r = repOf(d), sn = r.snaps && r.snaps.cl, data = d === WD() ? R().rows : (sn ? sn.data : r.rows) || {}, out = [];
   Object.entries(data || {}).forEach(([n, v]) => (Array.isArray(v && v.prod) ? v.prod : []).forEach(x => out.push({ s: n, n: x.n, q: num(x.q), a: num(x.q) * num(x.p), pay: x.pay || '' }))); return out; };
 const isToday = () => CD() === S.today;
 const ydUsed = () => !!S.used[S.yday] || S.days[S.yday].clo.status !== 'open' || S.days[S.yday].clo.exp.some(filled);
@@ -2804,11 +2816,11 @@ function render() {
   if (!S.booted || !S.today) { app.innerHTML = `<div class="login"><div class="lcard"><img class="lgo big" src="${LOGO}" alt="Green Trends"><div class="spin"></div></div></div>`; return; }
   if (!NAV.some(n => n[0] === S.page)) S.page = 'today';
   ls('gt_page', S.page);
-  if (S.page !== 'closing' || !S.cdate) S.cdate = S.today;
+  if (S.page !== 'closing' || !S.cdate) S.cdate = S.pday || S.today;
   const still = lastPage === S.page || SEEN.has(S.page); lastPage = S.page; SEEN.add(S.page); beatCheck();
   if (S.page !== 'inbox') S.inboxVisit = false;
   const pzf = !!(document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('pzone'));
-  const y = window.scrollY, V = VIEWS[S.page](), cst = statusPill(S.days[S.today].clo);
+  const y = window.scrollY, V = VIEWS[S.page](), cst = statusPill(S.days[WD()].clo);
   app.innerHTML = `<div class="shell ${still ? 'still' : ''}">
     <aside class="side"><div class="lg2"><img class="lgo" src="${LOGO}" alt="Green Trends"><small>${esc(ME())}</small></div>
       <div class="sl2">Daily work</div>${NAV.slice(0, 5).map(navBtn).join('')}<div class="sl2">Your branch</div>${NAV.slice(5).map(navBtn).join('')}
@@ -2830,7 +2842,7 @@ const loginView = () => `<div class="login"><div class="lcard"><img class="lgo b
 const ring = (pct, label, sub) => { const r = 44, c = 2 * Math.PI * r, off = c * (1 - Math.min(1, pct));
   return `<div class="ring"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="${r}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"/><circle class="v" cx="52" cy="52" r="${r}" fill="none" stroke="#7EE0AE" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" style="--c:${c.toFixed(1)}"/></svg><div class="rv"><b>${label}</b><small>${sub}</small></div></div>`; };
 const greet = () => { const h = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: 'numeric', hourCycle: 'h23' }).format(nowD()); return (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + ', ' + (S.me.name || '').split(' ')[0]; };
-const ebDate = () => `${DOW[dowOf(S.today)]} · ${dnum(S.today)} ${monthName(S.today).slice(0, 3)}`;
+const ebDate = () => `${DOW[dowOf(WD())]} · ${dnum(WD())} ${monthName(WD()).slice(0, 3)}`;
 
 
 /* ---------- closing sheet as a white canvas (laptop / desktop): every table can be dragged anywhere and widened; the layout is kept per branch ---------- */
@@ -2924,7 +2936,7 @@ const ydAtt = n => { const y = S.days[S.yday].att, a = (y.att || {})[n] || {}, y
 /* yesterday's out time can always be typed, even when yesterday's attendance was not marked in the app */
 const ydOut = n => { const a = ydAtt(n); return a.st ? a : { st: 'in', out: (A().yout || {})[n] || '', unk: 1 }; };
 const monthAtt = d => { const m = S.month.find(x => x.date === d); return m ? m.att || {} : {}; };
-const attOf = (n, d) => d === S.today ? (A().att[n] || {}) : d === S.yday ? ydAtt(n) : d < S.today ? (((S.days[d] || {}).att || {}).att || monthAtt(d))[n] || {} : {};
+const attOf = (n, d) => d === WD() ? (A().att[n] || {}) : d === S.today ? (((S.days[S.today] || {}).att || {}).att || {})[n] || {} : d === S.yday ? ydAtt(n) : d < S.today ? (((S.days[d] || {}).att || {}).att || monthAtt(d))[n] || {} : {};
 const youtCell = p => { const y = ydOut(p.n); if (!y.st) return '<span class="cs">–</span>';
   if (y.st !== 'in') return `<span class="pill ${y.st === 'off' ? 'p-info' : 'p-bad'}">${y.st === 'off' ? 'Week off' : 'Leave'}</span>${(A().ydst || {})[p.n] ? `<button class="xb" data-a="ydst" data-n="${esc(p.n)}" data-v="" aria-label="Undo" title="Undo">↺</button>` : ''}`;
   return `<span class="yo2"><input type="time" class="tin tt ${y.out ? '' : 'need'}" id="yo_${esc(p.n)}" data-yout="${esc(p.n)}" value="${esc(y.out || '')}" aria-label="${esc(p.n)} yesterday out time">${y.unk ? `<button class="ydq" data-a="ydask" data-n="${esc(p.n)}" title="Not working yesterday?">Was off?</button>` : ''}</span>`; };
@@ -2944,9 +2956,9 @@ function attImgHTML() {
     return `<tr class="sec"><td>${SN[g]}</td><td>IN</td><td>OUT</td></tr>` + L.map(p => `<tr><td>${esc(p.n)}</td>${cells(a.att[p.n] || {})}</tr>`).join(''); };
   const ext = a.extra.length ? `<tr class="sec"><td>From other branch</td><td>IN</td><td>OUT</td></tr>` + a.extra.map(x => `<tr><td>${esc(x.n)} (${esc(x.from)})</td><td>${x.in ? t12(x.in) : '–'}</td><td>${x.out ? t12(x.out) : '–'}</td></tr>`).join('') : '';
   const units = !blank(a.ebStart) && !blank(a.ebEnd) ? (num(a.ebEnd) - num(a.ebStart)).toFixed(1) : '';
-  const eb = `<tr class="sec"><td>EB meter</td><td>STARTING</td><td>CLOSING</td></tr><tr><td>${dDash(S.today)}</td><td>${esc(a.ebStart || '–')}</td><td>${esc(a.ebEnd || '–')}</td></tr>${units ? `<tr><td>Units used</td><td colspan="2">${units}</td></tr>` : ''}`;
+  const eb = `<tr class="sec"><td>EB meter</td><td>STARTING</td><td>CLOSING</td></tr><tr><td>${dDash(WD())}</td><td>${esc(a.ebStart || '–')}</td><td>${esc(a.ebEnd || '–')}</td></tr>${units ? `<tr><td>Units used</td><td colspan="2">${units}</td></tr>` : ''}`;
   const th0 = athOf(ME());
-  return `<div class="ai a3" style="--ab:${th0.bg};--abd:${th0.bd};--asec:${th0.sec}"><table><tr><td colspan="3" class="tt">${esc(ME())} Attendance · ${dDash(S.today)}</td></tr>${['G', 'L', 'O', 'H'].map(grp).join('')}${ext}${eb}</table></div>`;
+  return `<div class="ai a3" style="--ab:${th0.bg};--abd:${th0.bd};--asec:${th0.sec}"><table><tr><td colspan="3" class="tt">${esc(ME())} Attendance · ${dDash(WD())}</td></tr>${['G', 'L', 'O', 'H'].map(grp).join('')}${ext}${eb}</table></div>`;
 }
 function monthImgHTML() {
   /* one picture: the day-by-day grid on top and the month totals below (present, week off, leave, total = present + week off) */
@@ -3036,7 +3048,7 @@ function sheetHTML(branch, list, data, mcAmt, opt) {
     <td>${ed ? inp(p.n, 'rev', v.rev) : (num(v.rev) ? fmt(v.rev) : '')}</td></tr>`;
   const tot = (lab, t, cls) => `<tr class="${cls}"><td class="sn"></td><td class="nmc">${lab}</td>${sheetVals(t, ed).map(x => `<td>${x}</td>`).join('')}</tr>`;
   const ft = (lab, f, v) => `<tr class="ft"><td class="sn"></td><td class="nmc">${lab}</td><td colspan="${nc - 2}" data-ft="${f}">${fmt(v)}</td></tr>`;
-  return `<div class="xs ${branch}"><div class="xsh"><b>★ GT-${branch.toUpperCase()} ★</b><span>${dLong(opt.date || S.today)}${opt.at ? ' · ' + opt.at : ''}</span></div><div class="xsw"><table class="xt xr ${ed ? 'xre' : ''}" data-cw="rep">
+  return `<div class="xs ${branch}"><div class="xsh"><b>★ GT-${branch.toUpperCase()} ★</b><span>${dLong(opt.date || WD())}${opt.at ? ' · ' + opt.at : ''}</span></div><div class="xsw"><table class="xt xr ${ed ? 'xre' : ''}" data-cw="rep">
     <colgroup><col data-k="sn" style="width:48px"><col data-k="name"><col data-k="tgt" style="width:90px"><col data-k="svc" style="width:106px">${ed ? '<col data-k="man" style="width:94px">' : ''}<col data-k="bills" style="width:64px"><col data-k="abv" style="width:76px"><col data-k="kids" style="width:66px"><col data-k="prod" style="width:104px"><col data-k="mc" style="width:74px"><col data-k="rev" style="width:84px"></colgroup>
     <thead><tr><th class="sn">S.No</th><th style="text-align:left;padding-left:10px">SSP name</th><th>Day target</th><th>Service sale</th>${ed ? '<th class="man" title="Free service: no money taken, counts toward the target. Joins the service sale in the image.">Manual</th>' : ''}<th>Bills</th><th>ABV</th><th>Kids cut</th><th>Product</th><th>Mem card</th><th>Google reviews</th></tr></thead><tbody>
     ${Cc.groups.map(gr => gr.rows.map(row).join('') + (gr.g === 'O' ? '' : tot(GN[gr.g] + ' total', gr.t, 'sub'))).join('')}
@@ -3078,14 +3090,14 @@ VIEWS.report = () => {
   const live = S.view === 'live', snap = live ? null : r.snaps[S.view], Cc = liveCalc();
   const last = SLOTS.map(s => s[0]).filter(key => r.snaps[key]).pop();
   const chips = `<div class="slots"><button class="sl ${live ? 'on' : ''} ${d ? 'due' : ''}" data-a="view" data-v="live"><b>Live sheet</b><small>${d ? (d === 'cl' ? 'Closing next' : slotName(d) + ' next') : 'All sent'}</small></button>${SLOTS.map(([id]) => { const s = r.snaps[id], t = slotName(id);
-    return s ? `<button class="sl sent ${S.view === id ? 'on' : ''}" data-a="view" data-v="${id}"><b>${t}</b><small>✓ ${s.at}</small></button>` : skipped(id) ? `<div class="sl skp"><b>${t}</b><small>Skipped</small></div>` : `<div class="sl" style="opacity:.55"><b>${t}</b><small>${id === d ? (slotWait(id) ? 'Opens ' + slotWait(id) : 'Next') : 'Later'}</small></div>`; }).join('')}</div>${live ? `<div class="skrow"><span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn sm" data-a="billopen">${ic('sheet')}Fill from billing</button>${phone() ? `<button class="btn sm gh" data-a="repsheet">${ic('sheet')}${S.repSheet ? 'Easy view' : 'Sheet view'}</button>` : `<button class="btn sm gh ${S.bref ? 'on' : ''}" data-a="brefshow">${S.bref ? 'Hide billing' : 'Show billing beside the report'}</button>`}</span>${d && d !== 'cl' && !slotWait(d) ? `<button class="btn sm gh" data-a="skipask" data-v="${d}">Skip the ${slotName(d)} report</button>` : ''}</div>` : ''}`;
+    return s ? `<button class="sl sent ${S.view === id ? 'on' : ''}" data-a="view" data-v="${id}"><b>${t}</b><small>✓ ${s.at}</small></button>` : skipped(id) ? `<div class="sl skp"><b>${t}</b><small>${S.pday && !((R().skip || {})[id]) ? 'Not sent' : 'Skipped'}</small></div>` : `<div class="sl" style="opacity:.55"><b>${t}</b><small>${id === d ? (slotWait(id) ? 'Opens ' + slotWait(id) : 'Next') : 'Later'}</small></div>`; }).join('')}</div>${live ? `<div class="skrow"><span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn sm" data-a="billopen">${ic('sheet')}Fill from billing</button>${phone() ? `<button class="btn sm gh" data-a="repsheet">${ic('sheet')}${S.repSheet ? 'Easy view' : 'Sheet view'}</button>` : `<button class="btn sm gh ${S.bref ? 'on' : ''}" data-a="brefshow">${S.bref ? 'Hide billing' : 'Show billing beside the report'}</button>`}</span>${d && d !== 'cl' && !slotWait(d) ? `<button class="btn sm gh" data-a="skipask" data-v="${d}">Skip the ${slotName(d)} report</button>` : ''}</div>` : ''}`;
   const hx = `<div class="glass" style="margin-top:18px"><div class="gl"><small>Target</small><b>${inr(Cc.G.tgt)}</b></div><div class="gl"><small>Service sale</small><b>${inr(Cc.G.svc)}</b></div><div class="gl"><small>Net sale</small><b>${inr(Cc.net)}</b></div></div>`;
-  if (!a.attDone && strictAtt()) return { eb: 'Day target sheet', title: 'Report', sub: dLabel(S.today) + ' · ' + esc(ME()), hx, body: `<section class="card"><div class="ct">Mark attendance first</div><div class="empty" style="margin:6px 0 12px">Staff who are In become the rows of the sheet.</div><button class="btn" data-a="go" data-v="att">Go to attendance</button></section>` };
+  if (!a.attDone && strictAtt()) return { eb: 'Day target sheet', title: 'Report', sub: dLabel(WD()) + ' · ' + esc(ME()), hx, body: `<section class="card"><div class="ct">Mark attendance first</div><div class="empty" style="margin:6px 0 12px">Staff who are In become the rows of the sheet.</div><button class="btn" data-a="go" data-v="att">Go to attendance</button></section>` };
   const body = `<section class="card">${chips}</section>
     ${live && phoneRep() ? repPhoneHTML() : live ? `<div class="rsplit ${S.bref ? 'on' : ''}"><div class="rmain">${sheetHTML(ME(), present(), r.rows, r.mcAmt, { edit: true, prev: last ? r.snaps[last].data : null })}</div>${S.bref ? brefHTML() : ''}</div>` : S.sed && S.sed.id === S.view ? sheetHTML(ME(), snap.list || [], S.sed.rows, sedMc(), { edit: true, at: 'editing · sent ' + snap.at }) : sheetHTML(ME(), snap.list || [], snap.data || {}, snap.mcAmt, { edit: false, at: 'sent ' + snap.at + (snap.edited ? ' · edited ' + snap.edited : '') })}
     <section class="card"><div class="xbar" style="margin:0">${live ? `<span class="saved" id="savedmark">Saved as you type</span>` : S.sed && S.sed.id === S.view ? `<span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="cs" style="color:var(--warn)">Editing the ${slotName(S.view)} report</span><button class="btn sm gh" data-a="sedcancel">Cancel</button><button class="btn sm" data-a="sedsave">${ic('send')}Send updated report</button></span><span id="sederr" class="err"></span>` : `<span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="cs">The ${slotName(S.view)} report as it was sent${snap.edited ? ' · edited ' + esc(snap.edited) : ''}.</span>${slotEditable(S.view) ? `<button class="btn sm" data-a="sedopen" data-v="${S.view}">${ic('sheet')}Edit this report</button>` : ''}</span>`}
       <div style="display:flex;gap:8px;flex-wrap:wrap">${live ? `<button class="btn sm gh" data-a="addother">${ic('plus')}Staff from another branch</button>` : ''}${live && mgrOnly() ? repImgBtn() : S.sed && S.sed.id === S.view ? '' : `<button class="btn sm gh" data-a="img">${ic('img')}Image for WhatsApp</button>`}${S.sed && S.sed.id === S.view ? '' : `<button class="btn sm gh" data-a="watext">${ic('chat')}Copy text</button>`}${live && d && d !== 'cl' ? (slotWait(d) ? `<button class="btn sm off" disabled>${ic('clock')}${slotName(d)} report opens at ${slotWait(d)}</button>` : `<button class="btn sm" data-a="sendslot">${ic('send')}Send ${slotName(d)} report</button>`) : ''}${live && d === 'cl' ? `<button class="btn sm" data-a="go" data-v="closing">Closing report</button>` : ''}</div></div><div id="gwarn"></div></section>`;
-  return { eb: 'Day target sheet', title: 'Report', sub: dLabel(S.today) + ' · ' + esc(ME()), hx, body };
+  return { eb: 'Day target sheet', title: 'Report', sub: dLabel(WD()) + ' · ' + esc(ME()), hx, body };
 };
 
 /* ---------------- CLOSING ---------------- */
@@ -3142,7 +3154,7 @@ VIEWS.closing = () => {
   const bpExtra = '';
   const cdExtra = `<label class="cs" style="display:flex;gap:6px;align-items:center;margin-top:10px"><input type="checkbox" data-nocard="1" ${c.noCard ? 'checked' : ''}> No card sales this day</label>`;
   const dpill = d => { const o = S.days[d].clo; if (o.waived && o.status === 'open') return ['', 'p-mu']; return ({ open: ['Not sent', 'p-warn'], sent: ['Sent', 'p-info'], approved: ['Approved', 'p-ok'], back: ['Sent back', 'p-bad'], changed: ['Changed', 'p-warn'] })[o.status] || ['Not sent', 'p-warn']; };
-  const admB = !!(S.asBranch && S.me && S.me.role === 'controller'), cdays = [S.yday, S.today].concat(admB && CD() !== S.yday && CD() !== S.today ? [CD()] : []).sort();
+  const admB = !!(S.asBranch && S.me && S.me.role === 'controller'), cdays = [S.yday, S.today].concat((admB || S.pday) && CD() !== S.yday && CD() !== S.today ? [CD()] : []).sort();
   const picker = `<section class="card"><div class="slots">${cdays.map(d => { const pl = dpill(d); return `<button class="sl ${CD() === d ? 'on' : ''}" data-a="cdate" data-v="${d}"><b>${dLabel(d)}</b><small>${d === S.today ? 'Today' : d === S.yday ? 'Yesterday' : 'Picked day'}${pl[0] ? ' · ' + pl[0] : ''}</small></button>`; }).join('')}${admB ? `<label class="sl slpick"><b>${ic('cal', 15)} Any day</b><small>Open another day</small><input type="date" data-cdpick="1" max="${S.today}" value="${CD()}" aria-label="Open the closing of another day"></label>` : ''}</div></section>`;
   const photos = c.photos || [];
   const upCard = `<section class="card"><div class="ch"><div class="ct"><span class="ib b">${ic('camera')}</span>Upload</div><span class="cs">${photos.length} photo${photos.length === 1 ? '' : 's'}</span></div>
@@ -3648,8 +3660,8 @@ function mvAdd() {
   const t = now(), m = { id: Date.now().toString(36), from: f.from, fromBills: fb, lines, at: t, by: S.me.name || '' };
   if (S.mvDirect) { m.applied = true; mvApply(m, 1); }
   dayMoves().push(m);
-  if (S.mvDirect) { S.mvForm = null; S.mvDirect = false; noAttTell(); touch(S.today, 'rep'); closeSheet(); render(); toast('Moved · ' + moveLine(m)); return; }
-  S.mvForm = null; touch(S.today, 'rep'); billOpen(true);
+  if (S.mvDirect) { S.mvForm = null; S.mvDirect = false; noAttTell(); touch(WD(), 'rep'); closeSheet(); render(); toast('Moved · ' + moveLine(m)); return; }
+  S.mvForm = null; touch(WD(), 'rep'); billOpen(true);
 }
 function billFill() {
   const B = S.bill; if (!B) return; const rows = B.rows.filter(x => !x.total && x.pick), p = B.pick, er = document.getElementById('serr');
@@ -3664,7 +3676,7 @@ function billFill() {
   const C2 = {}; ['svc', 'bills', 'mc'].forEach(k => { if (p[k] >= 0) C2[k] = B.cols[p[k]].label; });
   try { ls(billKey(), JSON.stringify(M)); ls(billColKey(), JSON.stringify(C2)); } catch (x) {}
   dayMoves().forEach(m => { m.applied = true; });
-  noAttTell(); touch(S.today, 'rep'); S.bill = null; closeSheet(); render(); toast(Object.keys(F).length + ' staff filled from billing' + (dayMoves().length ? ' · ' + pl(dayMoves().length, 'move') + ' applied' : ''));
+  noAttTell(); touch(WD(), 'rep'); S.bill = null; closeSheet(); render(); toast(Object.keys(F).length + ' staff filled from billing' + (dayMoves().length ? ' · ' + pl(dayMoves().length, 'move') + ' applied' : ''));
 }
 
 /* ---------------- billing kept next to the report: one paste per report time, corrected for moves ---------------- */
@@ -3707,7 +3719,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 46;
+const APP_VER = 47;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -4121,7 +4133,7 @@ function imgSheetHTML(branch, list, data, mcAmt, opt) {
   const tot = (lab, t, bg, fg) => `<tr style="background:${bg};color:${fg}">${td('', `border-color:${bg}`)}${td(lab, 'text-align:left;padding-left:12px;font-weight:800')}${sheetVals(t, false).map(x => td(x, 'font-weight:800')).join('')}</tr>`;
   const ft = (lab, v) => `<tr style="background:${B};color:${BT}"><td colspan="3" style="border:1px solid ${LN};height:38px;padding:0 12px;text-align:left;font-size:14px;font-weight:800;white-space:nowrap">${lab}</td><td colspan="7" style="border:1px solid ${LN};padding:0 12px;text-align:center;font-size:15px;font-weight:800">${fmt(v)}</td></tr>`;
   return `<div style="width:${W}px;background:#fff;color:#0A1A2B;${F}">
-    <div style="background:${B};color:${BT};text-align:center;padding:13px 10px 11px"><div style="font-size:20px;font-weight:800;letter-spacing:.04em">★ GT-${esc(branch.toUpperCase())} ★</div><div style="font-size:13px;font-weight:600;opacity:.9;margin-top:2px">${dLong(opt.date || S.today)}${opt.at ? ' · ' + esc(opt.at) : ''}</div></div>
+    <div style="background:${B};color:${BT};text-align:center;padding:13px 10px 11px"><div style="font-size:20px;font-weight:800;letter-spacing:.04em">★ GT-${esc(branch.toUpperCase())} ★</div><div style="font-size:13px;font-weight:600;opacity:.9;margin-top:2px">${dLong(opt.date || WD())}${opt.at ? ' · ' + esc(opt.at) : ''}</div></div>
     <table style="width:${W}px;border-collapse:collapse;table-layout:fixed;${F}"><colgroup>${C.map(c => `<col style="width:${c[1]}px">`).join('')}</colgroup>
     <thead><tr>${C.map((c, i) => `<th style="background:${B};color:${BT};font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;line-height:1.25;height:44px;padding:4px 6px;border:1px solid rgba(0,0,0,.14);text-align:${i === 1 ? 'left;padding-left:12px' : 'center'};vertical-align:middle">${c[0]}</th>`).join('')}</tr></thead><tbody>
     ${Cc.groups.map(gr => gr.rows.map(row).join('') + (gr.g === 'O' ? '' : tot(GN[gr.g] + ' total', gr.t, SUB, SUBT))).join('')}
@@ -4160,12 +4172,12 @@ const SAVE = {
   async prod() { const n = val('pn'), isNew = val('pp') === '__new', p = isNew ? String(val('pnn') || '').trim().replace(/\s+/g, ' ') : val('pp'), q = num(val('pq')), it = S.stock.find(x => x.branch === ME() && x.n.toLowerCase() === String(p).toLowerCase());
     if (isNew && !p) throw 'Write the new product name.'; if (!p || (!it && !isNew)) throw 'Pick the product.'; const pr = num(val('pr')); if (!pr || pr < 0) throw 'Type the price.'; if (!q || q % 1 || q < 0) throw 'Pieces must be a whole number.';
     S.stock = mergeStock(await call('appStockOp', S.tok, ME(), 'sale', { n: it ? it.n : p, q, p: pr, staff: n, pay: val('pm'), isNew: !it }));
-    const r = R(); r.rows[n] = r.rows[n] || blankRow(); r.rows[n].prod = Array.isArray(r.rows[n].prod) ? r.rows[n].prod : []; r.rows[n].prod.push({ n: p, q, p: pr, pay: val('pm') }); touch(S.today, 'rep'); S.moves = null;
+    const r = R(); r.rows[n] = r.rows[n] || blankRow(); r.rows[n].prod = Array.isArray(r.rows[n].prod) ? r.rows[n].prod : []; r.rows[n].prod.push({ n: p, q, p: pr, pay: val('pm') }); touch(WD(), 'rep'); S.moves = null;
     toast(it ? `${p} added` : `${p} added · the admin is told`); if (it && it.pid && S.stk && S.stk.opening) { openSheet(pconfHTML(n, it.pid)); return 'keep'; } if (!it) { const r2 = R().rows[n]; openSheet(SHEETS.prod(n)); } return 'stay'; },
   async rmstaff() { const id = val('rm_p'), r = val('rm_r'); if (!r) throw 'Pick a reason.'; if (r === 'Other' && !val('rm_n').trim()) throw 'Write the reason in the note.';
-    const p = people().find(x => x.id === id); S.staff = await call('appStaffOp', S.tok, ME(), 'remove', { id, reason: r, note: val('rm_n').trim() }); if (p) { delete A().att[p.n]; touch(S.today, 'att'); } persist(); toast((p ? p.n : 'Staff') + ' removed · admin told'); return true; },
+    const p = people().find(x => x.id === id); S.staff = await call('appStaffOp', S.tok, ME(), 'remove', { id, reason: r, note: val('rm_n').trim() }); if (p) { delete A().att[p.n]; touch(WD(), 'att'); } persist(); toast((p ? p.n : 'Staff') + ' removed · admin told'); return true; },
   async newprod() { const n = val('n_p').trim(); if (!n) throw 'Write the product name.'; await call('appStockOp', S.tok, ME(), 'ask', { n, note: val('n_note').trim() }); toast('Sent to the admin'); return true; },
-  async other() { const v = val('o_s'); if (!v) throw 'Pick the staff.'; const [b, n, g] = v.split('|'); if (A().extra.some(x => x.n === n)) throw n + ' is already added.'; A().extra.push({ n, g, from: b, in: val('o_in') || '', out: '' }); touch(S.today, 'att'); toast(n + ' added for today'); return true; },
+  async other() { const v = val('o_s'); if (!v) throw 'Pick the staff.'; const [b, n, g] = v.split('|'); if (A().extra.some(x => x.n === n)) throw n + ' is already added.'; A().extra.push({ n, g, from: b, in: val('o_in') || '', out: '' }); touch(WD(), 'att'); toast(n + ' added for today'); return true; },
   async newstaff() { const n = val('s_n').trim(); if (!n) throw 'Write the name.'; const el = document.getElementById('s_n');
     const sim = people().find(p => p.n.toLowerCase().replace(/\s/g, '').slice(0, 4) === n.toLowerCase().replace(/\s/g, '').slice(0, 4)); if (sim && el.dataset.ok !== n) { el.dataset.ok = n; throw `Is this ${sim.n}? Press Add again if it's someone new.`; }
     S.staff = await call('appStaffOp', S.tok, ME(), 'add', { name: n, g: val('s_g'), des: val('s_d') }); persist(); toast(n + ' added · admin told'); return true; },
@@ -4342,7 +4354,7 @@ document.addEventListener('input', e => { const t = e.target, d = t.dataset;
 document.addEventListener('change', async e => { const t = e.target, d = t.dataset; if (!mgrUI()) return;
   if (d.cdpick) { const v = t.value; if (!v || v > S.today) return; if (!S.days[v]) { toast('Opening ' + dLabel(v) + '…'); delete loading[v]; await loadDay(v); } if (!S.days[v]) { toast('Could not open that day'); return; } day(v); S.cdate = v; render(); return; }
   if (d.dco) { const [dd, ex, n] = d.dco.split('|'), a = S.days[dd] && S.days[dd].att; if (!a || !t.value) return; if (+ex >= 0) { if (a.extra[+ex]) a.extra[+ex].out = t.value; } else { (a.att[n] = a.att[n] || { st: 'in' }).out = t.value; } touch(dd, 'att'); render(); if (document.querySelector('#layer .sh')) sheetUpdate(closeSheetHTML(dd)); }
-  else if (d.dceb) { const a = S.days[d.dceb] && S.days[d.dceb].att; if (!a || !t.value.trim()) return; a.ebEnd = t.value.trim(); touch(d.dceb, 'att'); if (d.dceb === S.yday && S.days[S.today] && blank(S.days[S.today].att.ebStart)) { S.days[S.today].att.ebStart = a.ebEnd; touch(S.today, 'att'); } render(); if (document.querySelector('#layer .sh')) sheetUpdate(closeSheetHTML(d.dceb)); }
+  else if (d.dceb) { const a = S.days[d.dceb] && S.days[d.dceb].att; if (!a || !t.value.trim()) return; a.ebEnd = t.value.trim(); touch(d.dceb, 'att'); if (d.dceb === S.yday && S.days[S.today] && blank(S.days[S.today].att.ebStart)) { S.days[S.today].att.ebStart = a.ebEnd; touch(WD(), 'att'); } render(); if (document.querySelector('#layer .sh')) sheetUpdate(closeSheetHTML(d.dceb)); }
   else if (d.up === 'ast' && t.files && t.files.length) { const files = [...t.files]; t.value = ''; S.acPh = S.acPh || []; toast('Uploading ' + files.length + ' photo' + (files.length > 1 ? 's' : '') + '…');
     for (const f of files) { try { const data = await shrink(f, 1400, .7), r = await call('appPhoto', S.tok, ME(), 'asset-' + ((S.assets || {}).week || S.today), 'add', data); S.photos[r.id] = data; S.acPh.push(r.id); } catch (er) { toast(er instanceof NetErr ? 'No internet. Upload again when online.' : 'A photo could not be uploaded.'); } }
     sheetUpdate(SHEETS.assetcheck()); }
@@ -4380,8 +4392,8 @@ document.addEventListener('input', e => {
   if (t.id === 'sfind') { const q = t.value.trim().toLowerCase(); document.querySelectorAll('#slist .row').forEach(r => r.style.display = !q || r.dataset.sn.includes(q) ? '' : 'none'); return; }
   if (!mgrUI()) return;
   if (d.x && S.sed && S.view === S.sed.id) { const E = S.sed.rows; E[d.x] = Object.assign(blankRow(), E[d.x] || {}); E[d.x][d.f] = t.value.replace(/[^\d.]/g, ''); sedTotals(); }
-  else if (d.x) { const r = R(); r.rows[d.x] = r.rows[d.x] || blankRow(); r.rows[d.x][d.f] = t.value.replace(/[^\d.]/g, ''); noAttTell(); refreshSheetTotals(); brefDots(); if (phone()) phoneRepRefresh(d.x); touch(S.today, 'rep'); }
-  else if (d.mc) { R().mcAmt = t.value.replace(/[^\d.]/g, ''); refreshSheetTotals(); touch(S.today, 'rep'); }
+  else if (d.x) { const r = R(); r.rows[d.x] = r.rows[d.x] || blankRow(); r.rows[d.x][d.f] = t.value.replace(/[^\d.]/g, ''); noAttTell(); refreshSheetTotals(); brefDots(); if (phone()) phoneRepRefresh(d.x); touch(WD(), 'rep'); }
+  else if (d.mc) { R().mcAmt = t.value.replace(/[^\d.]/g, ''); refreshSheetTotals(); touch(WD(), 'rep'); }
   else if (d.l) { const L = C()[d.l]; L[+d.i][d.k] = t.value; if (L[+d.i].y) { delete L[+d.i].y; const tr = t.closest('tr'); if (tr) tr.classList.remove('yrow'); } markChanged(); if (+d.i >= L.length - 2 && t.value.trim()) { const st = L.length; for (let i = 0; i < 5; i++) L.push(blankL(d.l)); const tb = document.querySelector(`[data-lb="${d.l}"]`); if (tb) tb.insertAdjacentHTML('beforeend', L.slice(st).map((r, i) => lrow(d.l, st + i, r, +(tb.dataset.off || 0))).join('')); } refreshAccounts(); touch(CD(), 'clo'); }
   else if (d.den) { C().den[d.den] = t.value.replace(/[^\d]/g, ''); if (C().denY) { C().denY = false; document.querySelectorAll('[data-den]').forEach(x => x.classList.remove('yv')); } markChanged(); refreshAccounts(); touch(CD(), 'clo'); }
   else if (d.chk) { C()[d.chk] = t.value; markChanged(); refreshAccounts(); touch(CD(), 'clo'); }
@@ -4389,12 +4401,12 @@ document.addEventListener('input', e => {
   else if (d.hd) { const [k2, f] = d.hd.split('|'), c = C(); c.heads = c.heads || {}; c.heads[k2] = c.heads[k2] || {}; c.heads[k2][f] = t.value; markChanged(); touch(CD(), 'clo'); }
   else if (d.ttl) { const c = C(); c.titles = c.titles || {}; c.titles[d.ttl] = t.value; markChanged(); touch(CD(), 'clo'); }
   else if (d.ot) { S.cdraft = Object.assign(S.cdraft || {}, { opentyped: t.value }); C().openTyped = t.value; markChanged(); refreshAccounts(); touch(CD(), 'clo'); }
-  else if (d.eb) { A()[d.eb] = t.value; touch(S.today, 'att'); }
-  else if (d.in) { (A().att[d.in] = A().att[d.in] || { st: 'in' }).in = t.value; touch(S.today, 'att'); }
-  else if (d.out) { (A().att[d.out] = A().att[d.out] || { st: 'in' }).out = t.value; touch(S.today, 'att'); }
-  else if (d.xin !== undefined) { const x = A().extra[+d.xin]; if (x) { x.in = t.value; t.classList.toggle('need', !t.value); touch(S.today, 'att'); } }
-  else if (d.xout !== undefined) { const x = A().extra[+d.xout]; if (x) { x.out = t.value; touch(S.today, 'att'); } }
-  else if (d.yout) { A().yout = A().yout || {}; A().yout[d.yout] = t.value; t.classList.toggle('need', !t.value); touch(S.today, 'att'); }
+  else if (d.eb) { A()[d.eb] = t.value; touch(WD(), 'att'); }
+  else if (d.in) { (A().att[d.in] = A().att[d.in] || { st: 'in' }).in = t.value; touch(WD(), 'att'); }
+  else if (d.out) { (A().att[d.out] = A().att[d.out] || { st: 'in' }).out = t.value; touch(WD(), 'att'); }
+  else if (d.xin !== undefined) { const x = A().extra[+d.xin]; if (x) { x.in = t.value; t.classList.toggle('need', !t.value); touch(WD(), 'att'); } }
+  else if (d.xout !== undefined) { const x = A().extra[+d.xout]; if (x) { x.out = t.value; touch(WD(), 'att'); } }
+  else if (d.yout) { A().yout = A().yout || {}; A().yout[d.yout] = t.value; t.classList.toggle('need', !t.value); touch(WD(), 'att'); }
 });
 document.addEventListener('change', async e => {
   const t = e.target; if (!mgrUI()) return;
@@ -4476,7 +4488,7 @@ function sedTotals() { const sn = sedSnap(), t = document.querySelector('.xt'); 
 async function sedSave() { const E = S.sed, r = R(), sn = r.snaps[E && E.id]; if (!E || !sn) return; const er = document.getElementById('sederr'), btn = document.querySelector('[data-a=sedsave]');
   if (!(await flushNow())) { if (er) er.textContent = 'No internet. Try again when online.'; return; }
   if (btn) btn.disabled = true;
-  try { const x = await call('appEditSlot', S.tok, ME(), S.today, E.id, E.rows);
+  try { const x = await call('appEditSlot', S.tok, ME(), WD(), E.id, E.rows);
     if (x.same) { S.sed = null; render(); toast('Nothing changed'); return; }
     const old = sn.data || {}; Object.keys(x.data || {}).forEach(n => { const o = old[n] || {}, nw = x.data[n], live = r.rows[n]; if (!live) return; SEF.forEach(([f]) => { if (String(live[f] || '') === String(o[f] || '') && String(nw[f] || '') !== String(o[f] || '')) live[f] = nw[f]; }); });
     sn.data = x.data; sn.mcAmt = x.mcAmt; sn.edited = x.edited; r._v = x._v; S.sed = null; persist(); render(); doneShow(slotName(E.id) + ' report updated', 'Sent again at ' + x.edited); }
@@ -4487,8 +4499,8 @@ async function sendSlot() {
   const last = SLOTS.map(s => s[0]).filter(kk => r.snaps[kk]).pop(), prev = last ? r.snaps[last].data : null;
   const lower = prev ? present().filter(p => prev[p.n] && ['svc', 'bills'].some(f => num((r.rows[p.n] || {})[f]) < num(prev[p.n][f]))).map(p => p.n) : [];
   if (lower.length && w.dataset.ok !== d) { w.dataset.ok = d; w.innerHTML = `<div class="note n-warn" style="margin-top:12px"><b>Lower than the ${slotName(last)} report:</b> ${lower.map(esc).join(', ')}. Press Send again if it's right.</div>`; return; }
-  touch(S.today, 'rep'); if (!(await flushNow())) { toast('No internet. Send again when online.'); return; }
-  try { const x = await call('appSendSlot', S.tok, ME(), S.today, d); r.snaps[d] = { at: x.at, data: clone(r.rows), mcAmt: r.mcAmt, list: clone(r.list) }; r._v = x._v; persist(); render(); doneShow(slotName(d) + ' report sent', 'Sent at ' + x.at); }
+  touch(WD(), 'rep'); if (!(await flushNow())) { toast('No internet. Send again when online.'); return; }
+  try { const x = await call('appSendSlot', S.tok, ME(), WD(), d); r.snaps[d] = { at: x.at, data: clone(r.rows), mcAmt: r.mcAmt, list: clone(r.list) }; r._v = x._v; persist(); render(); doneShow(slotName(d) + ' report sent', 'Sent at ' + x.at); }
   catch (e) { toast(e instanceof NetErr ? 'No internet. Send again when online.' : e.message); }
 }
 async function submitClosing() {
@@ -4569,22 +4581,22 @@ document.addEventListener('click', async e => {
     case 'uitheme': uiSet('theme', v); render(); break;
     case 'appcheck': el.disabled = true; el.textContent = 'Checking…'; await inboxLoad(); if (outdated()) render(); else { toast('You have the latest version'); render(); } break;
     case 'att': { const n = el.dataset.n, cur = A().att[n] || {}; if (cur.later) delete cur.later;
-      if (v === 'ob' && cur.st !== 'ob') { const host = (S.away || {})[n]; if (host) { A().att[n] = { st: 'ob', at: host, in: '', out: '' }; touch(S.today, 'att'); render(); break; }
+      if (v === 'ob' && cur.st !== 'ob') { const host = (S.away || {})[n]; if (host) { A().att[n] = { st: 'ob', at: host, in: '', out: '' }; touch(WD(), 'att'); render(); break; }
         openSheet(`<h3>${esc(n)} is working at</h3><div class="sub">Their sales go to their own name there</div><div class="chips">${BR.filter(b => b !== ME()).map(b => `<button class="btn gh" data-a="attob" data-n="${esc(n)}" data-v="${b}">${b}</button>`).join('')}</div><div class="sha"><button class="btn gh" data-a="close">Cancel</button></div>`); break; }
-      if (cur.st === v) { A().att[n] = { st: '', in: cur.in || '', out: cur.out || '' }; touch(S.today, 'att'); render(); break; } /* tapping the chosen option again clears it */
-      A().att[n] = { st: v, in: v === 'in' ? (cur.in || '') : '', out: v === 'in' ? (cur.out || '') : '' }; touch(S.today, 'att'); render(); const t = document.getElementById('in_' + n); if (t && v === 'in' && !t.value) t.focus(); break; }
-    case 'attdone': case 'attlater': { const L = people().filter(p => { const x = A().att[p.n] || {}; return (!x.st && !x.later) || (x.st === 'in' && !x.in); });
-      if (L.length && a !== 'attlater') { openSheet(`<h3>Not here yet?</h3><div class="sub">${L.map(p => esc(p.n)).join(', ')} ${L.length > 1 ? 'have' : 'has'} no In time. Save now and type it when they come.</div><div class="sha"><button class="btn gh" data-a="close">Go back</button><button class="btn" data-a="attlater">Save · ${L.length > 1 ? 'they come' : 'comes'} later</button></div>`); break; }
+      if (cur.st === v) { A().att[n] = { st: '', in: cur.in || '', out: cur.out || '' }; touch(WD(), 'att'); render(); break; } /* tapping the chosen option again clears it */
+      A().att[n] = { st: v, in: v === 'in' ? (cur.in || '') : '', out: v === 'in' ? (cur.out || '') : '' }; touch(WD(), 'att'); render(); const t = document.getElementById('in_' + n); if (t && v === 'in' && !t.value && !S.pday) t.focus(); break; }
+    case 'attdone': case 'attlater': { const L = people().filter(p => { const x = A().att[p.n] || {}; return (!x.st && !x.later) || (!S.pday && x.st === 'in' && !x.in); });
+      if (L.length && a !== 'attlater') { if (S.pday) { toast('Mark ' + L.map(p => p.n).join(', ') + ' — in, leave or week off'); break; } openSheet(`<h3>Not here yet?</h3><div class="sub">${L.map(p => esc(p.n)).join(', ')} ${L.length > 1 ? 'have' : 'has'} no In time. Save now and type it when they come.</div><div class="sha"><button class="btn gh" data-a="close">Go back</button><button class="btn" data-a="attlater">Save · ${L.length > 1 ? 'they come' : 'comes'} later</button></div>`); break; }
       if (a === 'attlater') { L.forEach(p => { A().att[p.n] = { later: true }; }); closeSheet(); }
-      const noX = A().extra.filter(x => !x.in); if (noX.length) { toast('Type the In time for ' + noX.map(x => x.n).join(', ')); break; }
-      A().attDone = true; touch(S.today, 'att'); render(); toast('Attendance saved'); break; }
-    case 'ydst': { const a = A(); a.ydst = a.ydst || {}; if (v) a.ydst[el.dataset.n] = v; else delete a.ydst[el.dataset.n]; touch(S.today, 'att'); closeSheet(); render(); break; }
+      const noX = A().extra.filter(x => !x.in && !S.pday); if (noX.length) { toast('Type the In time for ' + noX.map(x => x.n).join(', ')); break; }
+      A().attDone = true; touch(WD(), 'att'); render(); toast('Attendance saved'); break; }
+    case 'ydst': { const a = A(); a.ydst = a.ydst || {}; if (v) a.ydst[el.dataset.n] = v; else delete a.ydst[el.dataset.n]; touch(WD(), 'att'); closeSheet(); render(); break; }
     case 'ydask': { const n = el.dataset.n; openSheet(`<h3>${esc(n)} yesterday</h3><div class="sha"><button class="btn gh" data-a="close">Cancel</button><button class="btn gh" data-a="ydst" data-n="${esc(n)}" data-v="lv">Leave</button><button class="btn" data-a="ydst" data-n="${esc(n)}" data-v="off">Week off</button></div>`); break; }
     case 'attedit2': S.attEdit = !S.attEdit; render(); break;
-    case 'attob': A().att[el.dataset.n] = { st: 'ob', at: v, in: '', out: '' }; touch(S.today, 'att'); closeSheet(); render(); toast(el.dataset.n + ' · working at ' + v + ' today'); break;
-    case 'allin': { people().forEach(p => { if (!(A().att[p.n] || {}).st) A().att[p.n] = { st: 'in', in: '', out: '' }; }); touch(S.today, 'att'); render(); const f = document.querySelector('input[data-in].need'); if (f) f.focus(); break; }
-    case 'attedit': A().attDone = false; touch(S.today, 'att'); render(); break;
-    case 'rmextra': A().extra.splice(+v, 1); touch(S.today, 'att'); render(); break;
+    case 'attob': A().att[el.dataset.n] = { st: 'ob', at: v, in: '', out: '' }; touch(WD(), 'att'); closeSheet(); render(); toast(el.dataset.n + ' · working at ' + v + ' today'); break;
+    case 'allin': { people().forEach(p => { if (!(A().att[p.n] || {}).st) A().att[p.n] = { st: 'in', in: '', out: '' }; }); touch(WD(), 'att'); render(); const f = document.querySelector('input[data-in].need'); if (f) f.focus(); break; }
+    case 'attedit': A().attDone = false; touch(WD(), 'att'); render(); break;
+    case 'rmextra': A().extra.splice(+v, 1); touch(WD(), 'att'); render(); break;
     case 'addother': openSheet(SHEETS.other()); break;
     case 'addnew': openSheet(SHEETS.newstaff()); break;
     case 'rmstaff': openSheet(SHEETS.rmstaff(v)); break;
@@ -4592,9 +4604,9 @@ document.addEventListener('click', async e => {
     case 'view': if (S.sed && S.sed.id !== v) S.sed = null; S.view = v; render(); break;
     case 'prod': if (S.sed && S.view === S.sed.id) { toast('Products are changed in the live sheet'); break; } openSheet(SHEETS.prod(v)); break;
     case 'delprod': { const n = el.dataset.n, r = R().rows[n], x = r.prod[+v]; el.disabled = true;
-      try { S.stock = mergeStock(await call('appStockOp', S.tok, ME(), 'unsale', { n: x.n, q: x.q })); r.prod.splice(+v, 1); touch(S.today, 'rep'); S.moves = null; openSheet(SHEETS.prod(n)); render(); } catch (er) { toast(er instanceof NetErr ? 'No internet.' : er.message); el.disabled = false; } break; }
+      try { S.stock = mergeStock(await call('appStockOp', S.tok, ME(), 'unsale', { n: x.n, q: x.q })); r.prod.splice(+v, 1); touch(WD(), 'rep'); S.moves = null; openSheet(SHEETS.prod(n)); render(); } catch (er) { toast(er instanceof NetErr ? 'No internet.' : er.message); el.disabled = false; } break; }
     case 'skipask': openSheet(`<h3>Skip the ${slotName(v)} report?</h3><div class="sha"><button class="btn gh" data-a="close">Cancel</button><button class="btn" data-a="skipok" data-v="${v}">Skip it</button></div>`); break;
-    case 'skipok': { el.disabled = true; try { const x = await call('appSkipSlot', S.tok, ME(), S.today, v); const r = R(); r.skip = x.skip; r._v = x._v; persist(); closeSheet(); toast(slotName(v) + ' report skipped'); render(); } catch (e) { el.disabled = false; toast(e instanceof NetErr ? 'No internet. Try again.' : e.message); } break; }
+    case 'skipok': { el.disabled = true; try { const x = await call('appSkipSlot', S.tok, ME(), WD(), v); const r = R(); r.skip = x.skip; r._v = x._v; persist(); closeSheet(); toast(slotName(v) + ' report skipped'); render(); } catch (e) { el.disabled = false; toast(e instanceof NetErr ? 'No internet. Try again.' : e.message); } break; }
     case 'sedopen': { const sn = R().snaps[v]; if (!sn || !slotEditable(v)) { toast('This report can no longer be edited.'); break; } S.sed = { id: v, rows: clone(sn.data || {}) }; render(); const f = document.querySelector('.xt input[data-f=svc]'); if (f && !phone()) f.focus(); break; }
     case 'sedcancel': S.sed = null; render(); break;
     case 'sedsave': await sedSave(); break;
@@ -4624,7 +4636,7 @@ document.addEventListener('click', async e => {
     case 'mvrmline': { mvCapture(); S.mvForm.lines.splice(+v, 1); if (S.mvDirect) sheetUpdate(mvSheet()); else billOpen(true); break; }
     case 'mvcancel': S.mvForm = null; if (S.mvDirect) { S.mvDirect = false; closeSheet(); } else billOpen(true); break;
     case 'mvadd': mvAdd(); break;
-    case 'mvdel': { const L = dayMoves(), i = L.findIndex(m => m.id === v); if (i >= 0) { const m = L[i]; if (m.applied) mvApply(m, -1); L.splice(i, 1); touch(S.today, 'rep'); }
+    case 'mvdel': { const L = dayMoves(), i = L.findIndex(m => m.id === v); if (i >= 0) { const m = L[i]; if (m.applied) mvApply(m, -1); L.splice(i, 1); touch(WD(), 'rep'); }
       if (S.bill) billOpen(true); else { render(); toast('Move removed · report put back'); } break; }
     case 'brefshow': S.bref = !S.bref; ls('gt_bref', S.bref ? '1' : '0'); render(); if (S.bref) { const z = document.getElementById('brefzone'); if (z) z.focus({ preventScroll: true }); } break;
     case 'brefmode': S.brefAll = v === 'all'; S.brefRaw = v === 'raw'; render(); break;
@@ -5637,7 +5649,7 @@ function waReport() { const r = R(), live = S.view === 'live' || !r.snaps[S.view
   const list = live ? present() : sn.list || [], data = live ? r.rows || {} : sn.data || {}, mc = live ? r.mcAmt : sn.mcAmt, c = sheetCalc(list, data, mc);
   const grp = g => (c.groups.find(x => x.g === g) || { t: { svc: 0, bills: 0 } }).t, G = grp('G'), L = grp('L');
   let pb = 0; Object.keys(data).forEach(n => { const v = data[n] || {}; if (Array.isArray(v.prod)) pb += sum(v.prod.map(x => num(x.q) || 0)); else if (num(v.prod)) pb += 1; });
-  const sb = c.G.bills, gl = G.svc + L.svc, ab = (s2, b) => b ? Math.round(s2 / b) : 0, d = S.today, key = 'gt_insta|' + ME() + '|' + d;
+  const sb = c.G.bills, gl = G.svc + L.svc, ab = (s2, b) => b ? Math.round(s2 / b) : 0, d = WD(), key = 'gt_insta|' + ME() + '|' + d;
   let ins = 0; try { ins = +localStorage.getItem(key) || 0; } catch (e) {}
   const txt = `*GT-${ME()}*✨ \n\nDate ${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}(${monthName(d).slice(0, 3)})\n       \nService Net Sale:${Math.round(c.net)}\nTotal bill :${sb + pb}\nTotal salon abv:${ab(gl, sb)}\nProduct sale:${Math.round(c.G.prod)}\n\n\nGents Sales:${Math.round(G.svc)}\nTotal Bill :${waP2(G.bills)}\nGents ABV:${ab(G.svc, G.bills)}\n\nLadies sales :${Math.round(L.svc)}\nTotal Bill :${waP2(L.bills)}\nLadies ABV :${ab(L.svc, L.bills)}\n\nKid's Bill:${c.G.kids}\n\nProduct bill:${pb}\n\nGoogle Review-${waP2(c.G.rev)}\n\nM.Card.${waP2(c.G.mc)}\n\nInsta follow:${ins}`;
   return { txt, key, ins, label: live ? 'Live sheet (not sent yet)' : slotName(S.view) + ' report · sent ' + sn.at }; }
@@ -6087,6 +6099,25 @@ document.addEventListener('change', async e => { const t = e.target; if (!t || !
   if (t.dataset.wday) { W.rd = t.value === O.all.today ? '' : t.value; W.rs = null; render(); }
   if (t.dataset.wmon) { const ym = t.value; try { const r = await call('appAll', S.tok, ym); r.people = O.all.people; O.all = r; W.mv = null; render(); } catch (x) { toast(x.message); } } });
 document.addEventListener('input', e => { if (e.target && e.target.id === 'wq') { W.q = e.target.value; const p = e.target.selectionStart; render(); const n = document.getElementById('wq'); if (n) { n.focus(); n.setSelectionRange(p, p); } } });
+
+/* ---------- a missed day: when no reports went out on a recent day (manager on leave, no one to cover),
+   the manager opens that day's attendance and report here, then sends its closing. Only the last 2 days, and
+   only until the admin approves the day. The server checks the same. ---------- */
+const PDAYS = () => [S.yday, addDays(S.today, -2)].filter(Boolean);
+const pdOk = d => { const x = S.days[d]; return !!x && (x.clo || {}).status !== 'approved'; };
+const pdMissed = d => { const x = S.days[d]; if (!x || !pdOk(d)) return false; const sn = (x.rep || {}).snaps || {}; return !Object.keys(sn).length && ['open', 'back', ''].includes((x.clo || {}).status || 'open'); };
+function pdSwitch() { const L = [S.today].concat(PDAYS().filter(pdOk)); if (L.length < 2) return '';
+  return `<div class="pdsw">${L.map(d => `<button class="${WD() === d ? 'on' : ''} ${d !== S.today && pdMissed(d) ? 'miss' : ''}" data-a="pday" data-v="${d}"><b>${d === S.today ? 'Today' : d === S.yday ? 'Yesterday' : DOW[dowOf(d)].slice(0, 3) + ' ' + dnum(d)}</b><small>${d === S.today ? dnum(d) + ' ' + monthName(d).slice(0, 3) : pdMissed(d) ? 'Not filled' : (S.days[d].clo.status === 'open' ? 'Closing not sent' : 'Open to fix')}</small></button>`).join('')}</div>`; }
+function pdNote() { if (!S.pday) return ''; const d = S.pday, cs = S.days[d].clo.status;
+  return `<div class="pdnote"><span>${ic('clock', 18)}</span><div><b>Filling ${esc(dLabel(d))}</b><small>${S.page === 'att' ? 'Mark who worked that day, then fill the report.' : 'Type each person\'s sales for the whole day. When it is done, send that day\'s closing — the closing takes the total from this sheet.'}</small></div>${S.page === 'report' ? `<button class="btn sm" data-a="pdclose">${cs === 'open' ? 'Closing for this day' : 'Open its closing'}</button>` : `<button class="btn sm" data-a="go" data-v="report">Report for this day</button>`}</div>`; }
+{ const wrapV = k => { const f = VIEWS[k]; VIEWS[k] = () => { const v = f(); if (mgrUI()) { v.body = pdSwitch() + pdNote() + v.body; if (S.pday) v.eb = 'Filling a missed day'; } return v; }; }; wrapV('att'); wrapV('report'); }
+{ const _t2 = VIEWS.today; VIEWS.today = () => { const v = _t2(); try { const M = PDAYS().filter(pdMissed); if (M.length && mgrUI()) v.body = `<div class="pdban"><span>${ic('flag', 18)}</span><div><b>${M.map(d => DOW[dowOf(d)].slice(0, 3) + ' ' + dnum(d) + ' ' + monthName(d).slice(0, 3)).join(' and ')} — no reports were sent</b><small>Fill that day's attendance and report, then send its closing.</small></div><button class="btn sm" data-a="pday" data-v="${M[M.length - 1]}" data-p="att">Fill it now</button></div>` + v.body; } catch (e) {} return v; }; }
+const pdRender0 = render;
+render = function () { if (S.pday && (!['att', 'report', 'closing'].includes(S.page) || !S.days[S.pday] || S.pday === S.today)) S.pday = ''; return pdRender0.apply(this, arguments); };
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-a=pday],[data-a=pdclose]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+  if (b.dataset.a === 'pdclose') { S.cdate = S.pday; S.page = 'closing'; closeSheet(); render(); return; }
+  const d = b.dataset.v; if (d !== S.today) { day(d); if (!pdOk(d)) { toast('That day is already approved. Ask the admin to change it.'); return; } }
+  S.pday = d === S.today ? '' : d; S.view = 'live'; S.sed = null; if (b.dataset.p) S.page = b.dataset.p; if (!['att', 'report', 'closing'].includes(S.page)) S.page = 'att'; if (S.page === 'closing') S.cdate = S.pday || S.today; closeSheet(); render(); window.scrollTo(0, 0); }, true);
 
 if ('serviceWorker' in navigator && !EMBED) navigator.serviceWorker.register('/sw.js').catch(() => {});
 boot();
