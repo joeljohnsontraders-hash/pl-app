@@ -2842,6 +2842,16 @@ html.lg:not(.adm) #app>.shell :is(.att3,.amon,.tm-t) :is(tr,thead,tbody,th,td,th
 html.lg:not(.adm) #app>.shell :is(.att3,.tm-t) thead th{border-bottom:1px solid rgba(127,140,160,.2)!important}
 html.lg:not(.adm) #app>.shell :is(.att3,.amon,.tm-t) tr:not(.gh5):hover>td{background:rgba(127,140,160,.07)!important}
 html.lg:not(.adm) #app>.shell .hd{border:0!important;box-shadow:none!important}
+/* v62: full-width pages on computers — the closed side menu only takes its own strip; it opens over the page */
+@media (min-width:980px){
+  html:not(.adm) #app>.shell>.main{margin-left:100px!important}
+  html:not(.adm) #app>.shell .wrap,html:not(.adm) #app>.shell .hdin{max-width:none!important;margin-left:0!important;margin-right:0!important}
+  html:not(.adm) #app>.shell .wrap{padding-left:8px!important;padding-right:24px!important}
+  html:not(.adm) #app>.shell .hd{padding-left:8px!important;padding-right:24px!important}
+  html:not(.adm) #app>.shell .hdin{padding-left:0!important;padding-right:0!important}
+  html:not(.adm) #app>.shell>.side:hover,html:not(.adm) #app>.shell>.side:focus-within{z-index:60!important}
+}
+#app>.shell>.side.has-pill{position:fixed!important}
 </style>
 </head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
@@ -4126,7 +4136,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 61;
+const APP_VER = 62;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -6821,6 +6831,16 @@ addEventListener('resize', () => { document.querySelectorAll('.gt-pill .lens-in'
 document.addEventListener('pointermove', () => { const s = SL.on; if (s && s.drag) lensSync(s.f.bar, s.pill, LENS.S1); }, { passive: true });
 document.addEventListener('pointerdown', e => { setTimeout(() => { const s = SL.on; if (s) lensRun(s.f.bar, s.pill, 60000); }, 0); }, { passive: true, capture: true });
 document.addEventListener('pointerup', () => { document.querySelectorAll('.gt-pill.has-lens').forEach(p => { const bar = p.parentNode; if (bar) lensRun(bar, p, 900, LENS.S0); }); }, true);
+
+
+/* v62: the side menu's glass capsule follows its item while the menu opens and closes */
+(() => { let ro = null, el = null;
+  const place = () => { const sd = document.querySelector('#app>.shell>.side'); if (!sd) return; const p = sd.querySelector(':scope>.gt-pill'), a = sd.querySelector(':scope>button.it.on'); if (!p || !a) return;
+    p.getAnimations().forEach(x => x.cancel()); p.style.top = a.offsetTop + 'px'; p.style.height = a.offsetHeight + 'px'; p.style.left = a.offsetLeft + 'px'; p.style.right = Math.max(0, sd.clientWidth - a.offsetLeft - a.offsetWidth) + 'px'; p.style.width = ''; };
+  const watch = () => { const sd = document.querySelector('#app>.shell>.side'); if (!sd || sd === el) return; el = sd; if (ro) ro.disconnect(); if (window.ResizeObserver) { ro = new ResizeObserver(() => requestAnimationFrame(place)); ro.observe(sd); } sd.addEventListener('transitionend', place); };
+  const r0 = render; render = function () { const r = r0.apply(this, arguments); try { watch(); } catch (e) {} return r; };
+  addEventListener('mouseover', e => { if (e.target.closest && e.target.closest('#app>.shell>.side')) requestAnimationFrame(place); }, { passive: true });
+})();
 
 if ('serviceWorker' in navigator && !EMBED) navigator.serviceWorker.register('/sw.js').catch(() => {});
 boot();
