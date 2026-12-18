@@ -449,7 +449,9 @@ const API = {
         const back = Math.round((Date.parse(istDay()) - Date.parse(d)) / 864e5);
         const cl = (await getDay(b, d, tx)).clo || {};
         if (cl.status === "approved") err("This day is already approved. Ask the admin to change it.");
-        if (part === "rep" && back > 2) err("Only the last 2 days can be filled in. Ask the admin for an older day.");
+        const po = (await settings()).pastOpen || {}, opened = ((po.open || {})[b] || []).indexOf(d) >= 0;
+        const missed = !(cur && cur.snaps && Object.keys(cur.snaps).length) && !(cl.status && cl.status !== "open" && cl.status !== "back");
+        if (part === "rep" && !opened && !(back <= 2 && (!missed || po.auto !== false))) err("This day is closed. Ask the admin to open it for your branch.");
         if (part === "rep" && !(cur && cur.late) && !((cur && cur.snaps && Object.keys(cur.snaps).length))) obj.late = { by: u.name || u.id, on: istDay() };
         else if (cur && cur.late) obj.late = cur.late;
       }
@@ -909,7 +911,8 @@ const API = {
   },
   async appAlertDone(tok, id) { ctrl(await who(tok)); await sql`update app_alerts set done = true where id = ${String(id)}`; return { ok: true }; },
   async appSetting(tok, k, v) {
-    ctrl(await who(tok)); const ok = ["slots", "gst", "woPer", "woMax", "remindMin", "lateMin", "closingAlert", "catRules", "mcRate", "strictAtt"]; if (ok.indexOf(k) < 0) err("Unknown setting.");
+    ctrl(await who(tok)); const ok = ["slots", "gst", "woPer", "woMax", "remindMin", "lateMin", "closingAlert", "catRules", "mcRate", "strictAtt", "pastOpen"]; if (ok.indexOf(k) < 0) err("Unknown setting.");
+    if (k === "pastOpen") { const o = v || {}, op = {}; Object.keys(o.open || {}).forEach((b) => { if (BR.indexOf(b) >= 0) op[b] = (o.open[b] || []).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).slice(-40); }); v = { auto: o.auto !== false, open: op }; }
     if (k === "slots" && (!Array.isArray(v) || v.length !== 4 || v.some((t) => !/^\d{2}:\d{2}$/.test(t)))) err("Four times like 12:00.");
     await setSetting(sql, k, v); return settings();
   },
