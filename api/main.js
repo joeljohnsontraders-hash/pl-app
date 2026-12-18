@@ -444,6 +444,15 @@ const API = {
       const cur = (await getDay(b, d, tx))[part], cv = cur && cur._v || 0;
       if ((obj._v || 0) !== cv) return { conflict: true, part, data: cur };
       if (role(u) === "manager" && part === "clo" && cur && cur.status === "approved") err("This day is already approved. Ask the admin to change it.");
+      /* a missed day: a manager may fill the report and attendance of the last 2 days, until the day is approved */
+      if (role(u) === "manager" && (part === "rep" || part === "att") && d < istDay()) {
+        const back = Math.round((Date.parse(istDay()) - Date.parse(d)) / 864e5);
+        const cl = (await getDay(b, d, tx)).clo || {};
+        if (cl.status === "approved") err("This day is already approved. Ask the admin to change it.");
+        if (part === "rep" && back > 2) err("Only the last 2 days can be filled in. Ask the admin for an older day.");
+        if (part === "rep" && !(cur && cur.late) && !((cur && cur.snaps && Object.keys(cur.snaps).length))) obj.late = { by: u.name || u.id, on: istDay() };
+        else if (cur && cur.late) obj.late = cur.late;
+      }
       obj._v = cv + 1;
       if (role(u) === "manager" && part === "clo" && cur && (cur.status === "sent" || cur.status === "approved")) obj.status = "changed";
       await putPart(tx, b, d, part, obj, u.name || u.id);
@@ -501,10 +510,10 @@ const API = {
       const day = await getDay(b, d, tx), clo = day.clo || {}, rep = day.rep || {};
       if (clo.status === "approved") err("This day is already approved.");
       clo.status = "sent"; clo.issues = (issues || []).slice(0, 30).map(String); clo.late = d !== istDay();
-      clo.sentAt = istTime() + (clo.late ? ", next day" : ""); clo._v = (clo._v || 0) + 1;
+      clo.sentAt = istTime() + (clo.late ? ((day.rep || {}).late ? ", day filled late " + istDay().slice(8) + "/" + istDay().slice(5, 7) : ", next day") : ""); clo._v = (clo._v || 0) + 1;
       rep.snaps = rep.snaps || {}; rep.snaps.cl = { at: istTime(), data: rep.rows || {}, mcAmt: rep.mcAmt || "", list: rep.list || [] }; rep._v = (rep._v || 0) + 1;
       await putPart(tx, b, d, "clo", clo, u.name || u.id); await putPart(tx, b, d, "rep", rep, u.name || u.id);
-      await alert(tx, b, "closing", b + " sent the " + d + " closing" + (clo.late ? " late" : "") + (clo.issues.length ? " · " + clo.issues.length + " to check" : ""), "clo|" + b + "|" + d);
+      await alert(tx, b, "closing", b + " sent the " + d + " closing" + (clo.late ? ((day.rep || {}).late ? " late · the whole day was filled in afterwards" : " late") : "") + (clo.issues.length ? " · " + clo.issues.length + " to check" : ""), "clo|" + b + "|" + d);
       return { ok: true, sentAt: clo.sentAt, _v: clo._v };
     });
   },
