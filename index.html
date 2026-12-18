@@ -2625,6 +2625,20 @@ html.lg .lgj{animation:lgJelly .62s cubic-bezier(.2,.8,.2,1)!important}
 html.dark .bt{box-shadow:0 0 0 1px rgba(255,255,255,.055),0 16px 36px -14px rgba(0,0,0,.6)}
 html.dark .tp:first-child .tpr{color:#2A1A00}
 html:not(.dark):not(.adm) #app>.shell .pdbar .btn.gh,html.dark #app>.shell .pdbar .btn.gh{background:rgba(255,255,255,.18)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)!important}
+/* v52: manager side menu floats like the admin and owner menus */
+@media (min-width:980px){
+  html:not(.adm) #app>.shell>.side{left:16px!important;top:16px!important;bottom:16px!important;height:auto!important;width:76px!important;padding:22px 14px!important;border-radius:26px!important;border:0!important;
+    transition:width .28s cubic-bezier(.2,.8,.2,1) .2s,box-shadow .28s .2s!important}
+  html:not(.adm) #app>.shell>.side:hover,html:not(.adm) #app>.shell>.side:focus-within{width:244px!important;transition-delay:.08s!important}
+  html:not(.adm) #app>.shell>.side::before{left:26px!important}
+  html:not(.adm) #app>.shell>.side button.it.on::before{left:-14px!important}
+  html:not(.adm):not(.dark) #app>.shell>.side{background:rgba(255,255,255,.72)!important;-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.6),0 0 0 1px rgba(10,26,43,.06),0 24px 50px -24px rgba(10,26,43,.35)!important}
+  html:not(.adm):not(.dark) #app>.shell>.side:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(10,26,43,.06),30px 0 60px -30px rgba(10,26,43,.45)!important}
+  html.dark:not(.adm) #app>.shell>.side{background:linear-gradient(170deg,rgba(22,34,50,.94),rgba(10,18,30,.94))!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(255,255,255,.06),0 24px 50px -20px rgba(0,0,0,.7)!important}
+  html:not(.adm) #app>.shell>.main{margin-left:108px!important}
+}
 </style>
 </head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
@@ -3909,7 +3923,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 51;
+const APP_VER = 52;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
