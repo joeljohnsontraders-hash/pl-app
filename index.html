@@ -3817,7 +3817,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 49;
+const APP_VER = 50;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -4093,12 +4093,12 @@ const darkMQ = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : 
 /* the admin screens always use their own slate theme */
 const admOn = () => { try { return !!(S.tok && S.me && S.me.role === 'controller' && !S.asBranch && !O.mirror && O.wsp !== 'owner'); } catch (e) { return false; } };
 function uiApply() { const p = uiP(), adm = admOn(), dk = adm || p.theme === 'dark' || (p.theme === 'auto' && darkMQ.matches), de = document.documentElement;
-  de.classList.toggle('dark', dk); de.classList.toggle('adm', adm); de.classList.toggle('lg', !adm && p.glass !== false); try { wspDock(); } catch (e) {}
+  de.classList.toggle('dark', dk); de.classList.toggle('adm', adm); de.classList.toggle('lg', !adm); try { wspDock(); } catch (e) {}
   const mt = document.querySelector('meta[name=theme-color]'); if (mt && adm) mt.setAttribute('content', '#151C26'); }
 try { darkMQ.addEventListener('change', uiApply); } catch (e) {}
 uiApply();
 const uiSet = (k, v) => { const p = uiP(); p[k] = v; ls('gt_ui', JSON.stringify(p)); uiApply(); };
-const uiRows = () => `<div class="uiset"><div><b>Theme</b><small>Only on this phone or computer</small></div>${tmTg('uitheme', uiP().theme, [['light', 'Light'], ['dark', 'Dark'], ['auto', 'Same as phone']])}</div><div class="uiset"><div><b>Liquid glass</b><small>Glass that bends light and moves with your phone. Turn off on a slow phone</small></div>${tmTg('uiglass', uiP().glass === false ? 'off' : 'on', [['on', 'On'], ['off', 'Off']])}</div>`;
+const uiRows = () => `<div class="uiset"><div><b>Theme</b><small>Only on this phone or computer</small></div>${tmTg('uitheme', uiP().theme, [['light', 'Light'], ['dark', 'Dark'], ['auto', 'Same as phone']])}</div>`;
 
 /* ---------------- settings page: look, the branch rules the admin set, app version, account ---------------- */
 VIEWS.settings = () => {
@@ -4677,7 +4677,6 @@ document.addEventListener('click', async e => {
     case 'go': if (v === 'team') S.tmSel = null; S.page = v; closeSheet(); render(); break;
     case 'me': openSheet(SHEETS.me()); break;
     case 'uitheme': uiSet('theme', v); render(); break;
-    case 'uiglass': uiSet('glass', v === 'on'); render(); try { lgScan(); } catch (e) {} break;
     case 'appcheck': el.disabled = true; el.textContent = 'Checking…'; await inboxLoad(); if (outdated()) render(); else { toast('You have the latest version'); render(); } break;
     case 'att': { const n = el.dataset.n, cur = A().att[n] || {}; if (cur.later) delete cur.later;
       if (v === 'ob' && cur.st !== 'ob') { const host = (S.away || {})[n]; if (host) { A().att[n] = { st: 'ob', at: host, in: '', out: '' }; touch(WD(), 'att'); render(); break; }
