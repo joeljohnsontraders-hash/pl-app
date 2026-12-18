@@ -2770,6 +2770,43 @@ html.lg.dark:not(.adm) #app>.nav .navin>.gt-pill.has-lens,html.lg.adm .m-navin>.
 html.lg:not(.dark):not(.adm) .sl-drag>.gt-pill.has-lens.sl-lens{background:rgba(255,255,255,.5)!important}
 html.lg.dark .sl-drag>.gt-pill.has-lens.sl-lens,html.lg.adm .sl-drag>.gt-pill.has-lens.sl-lens{background:rgba(40,52,70,.42)!important}
 html.lg .lens-on:not(.sl-drag)>button.on{opacity:0!important}
+/* ===== v60: computer glass done properly — a living colour field behind, and one thick, clear glass material for every surface ===== */
+@media (min-width:980px){
+  html.lg:not(.adm) body:has(#app>.shell){background:#EDF1F5!important}
+  html.lg.dark:not(.adm) body:has(#app>.shell){background:#060B13!important}
+  html.lg:not(.adm) #app:has(>.shell){background:transparent!important}
+  html.lg:not(.adm) body:has(#app>.shell)::before{content:"";position:fixed;inset:-18%;z-index:-1;pointer-events:none;will-change:transform;
+    background:radial-gradient(38% 34% at 18% 14%,rgba(37,184,119,.30),transparent 70%),radial-gradient(34% 30% at 86% 8%,rgba(96,140,255,.24),transparent 70%),radial-gradient(40% 36% at 72% 82%,rgba(224,33,122,.16),transparent 70%),radial-gradient(32% 30% at 8% 86%,rgba(255,186,73,.20),transparent 70%),radial-gradient(30% 28% at 48% 48%,rgba(94,230,196,.16),transparent 70%);
+    animation:gtAur 46s ease-in-out infinite alternate}
+  html.lg.dark:not(.adm) body:has(#app>.shell)::before{background:radial-gradient(38% 34% at 16% 10%,rgba(30,158,99,.34),transparent 70%),radial-gradient(34% 30% at 88% 6%,rgba(70,96,230,.28),transparent 70%),radial-gradient(40% 36% at 74% 86%,rgba(200,30,110,.18),transparent 70%),radial-gradient(32% 30% at 6% 90%,rgba(230,150,40,.12),transparent 70%),radial-gradient(30% 28% at 50% 50%,rgba(40,190,160,.10),transparent 70%)}
+  @keyframes gtAur{0%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}50%{transform:translate3d(-3%,2%,0) rotate(5deg) scale(1.05)}100%{transform:translate3d(3%,-2%,0) rotate(-4deg) scale(1.02)}}
+  /* the old dotted grid and outline rings made the glass look flat — gone */
+  html.lg:not(.adm) #app>.shell .hd .hdin::before,html.lg:not(.adm) #app>.shell .hd::before,html.lg:not(.adm) #app>.shell .hd::after{display:none!important}
+  /* one material, light */
+  html.lg:not(.adm):not(.dark) #app>.shell .card,html.lg:not(.adm):not(.dark) #app>.shell .bt,html.lg:not(.adm):not(.dark) #app>.shell .hd .gl,html.lg:not(.adm):not(.dark) #app>.shell>.side,html.lg:not(.adm):not(.dark) #app>.shell .dstrip{
+    background:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,255,255,.50))!important;border:0!important;
+    -webkit-backdrop-filter:blur(28px) saturate(1.9)!important;backdrop-filter:blur(28px) saturate(1.9)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 0 0 1px rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.35),0 1px 2px rgba(20,40,60,.05),0 22px 44px -24px rgba(25,55,85,.32)!important}
+  /* one material, dark */
+  html.lg.dark:not(.adm) #app>.shell .card,html.lg.dark:not(.adm) #app>.shell .bt,html.lg.dark:not(.adm) #app>.shell .hd .gl,html.lg.dark:not(.adm) #app>.shell>.side,html.lg.dark:not(.adm) #app>.shell .dstrip{
+    background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.03))!important;border:0!important;
+    -webkit-backdrop-filter:blur(28px) saturate(1.7)!important;backdrop-filter:blur(28px) saturate(1.7)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.065),inset 0 -1px 0 rgba(255,255,255,.03),0 26px 54px -28px rgba(0,0,0,.85)!important}
+  /* no harsh rim streaks on the top tiles; a soft sheen that follows the mouse instead */
+  html.lg:not(.adm) #app>.shell .hd .gl::before{display:none!important}
+  html.lg:not(.adm) #app>.shell .hd .gl::after{background:radial-gradient(260px circle at var(--lgx) var(--lgy),rgba(255,255,255,.55),transparent 65%) fixed!important;mix-blend-mode:soft-light;opacity:.7}
+  html.lg.dark:not(.adm) #app>.shell .hd .gl::after{background:radial-gradient(260px circle at var(--lgx) var(--lgy),rgba(255,255,255,.18),transparent 65%) fixed!important;mix-blend-mode:screen;opacity:.6}
+  html.lg:not(.adm) #app>.shell .hd .gl{border-radius:24px!important}
+  /* header pills and round buttons: small clear glass */
+  html.lg:not(.adm):not(.dark) #app>.shell .hd .pill.p-mu,html.lg:not(.adm):not(.dark) #app>.shell .hd .av,html.lg:not(.adm):not(.dark) #app>.shell .hd .hback{background:rgba(255,255,255,.6)!important;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.6),0 8px 20px -12px rgba(25,55,85,.35)!important}
+  html.lg.dark:not(.adm) #app>.shell .hd .pill.p-mu,html.lg.dark:not(.adm) #app>.shell .hd .av,html.lg.dark:not(.adm) #app>.shell .hd .hback{background:rgba(255,255,255,.07)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.07),0 10px 22px -12px rgba(0,0,0,.7)!important}
+  html.lg:not(.adm) #app>.shell .hd .pill.p-mu::before,html.lg:not(.adm) #app>.shell .hd .av::before,html.lg:not(.adm) #app>.shell .hd .hback::before{display:none!important}
+  /* inner surfaces inside glass cards: lighter tints so the glass reads as one sheet */
+  html.lg:not(.adm):not(.dark) #app>.shell .card .tg,html.lg:not(.adm):not(.dark) #app>.shell .sl:not(.on),html.lg:not(.adm):not(.dark) #app>.shell .bt-ch span,html.lg:not(.adm):not(.dark) #app>.shell .xs-ci,html.lg:not(.adm):not(.dark) #app>.shell .ds{background:rgba(255,255,255,.55)!important}
+  html.lg.dark:not(.adm) #app>.shell .card .tg,html.lg.dark:not(.adm) #app>.shell .sl:not(.on),html.lg.dark:not(.adm) #app>.shell .bt-ch span,html.lg.dark:not(.adm) #app>.shell .xs-ci,html.lg.dark:not(.adm) #app>.shell .ds{background:rgba(255,255,255,.05)!important}
+  html.lg:not(.adm) #app>.shell .pdcard{-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6)}
+}
+@media (prefers-reduced-motion:reduce){html.lg body::before{animation:none!important}}
 </style>
 </head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
@@ -4054,7 +4091,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 59;
+const APP_VER = 60;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
