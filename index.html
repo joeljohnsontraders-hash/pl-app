@@ -2533,6 +2533,98 @@ html.lg .lgp{transform:scale(.94,.9)!important;transition:transform .14s cubic-b
 html.lg .lgj{animation:lgJelly .62s cubic-bezier(.2,.8,.2,1)!important}
 @keyframes lgJelly{0%{transform:scale(.94,.9)}30%{transform:scale(1.06,1.04)}52%{transform:scale(.98,1.015)}72%{transform:scale(1.015,.995)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){html.lg .lgj{animation:none!important}html.lg .lgp{transform:scale(.97)!important}}
+/* ===== v51: Today tiles + Your day ===== */
+.tdb{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.tdb-main{display:grid;gap:16px;min-width:0}
+.tdb-side{min-width:0}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bt-next{grid-column:1/-1;display:grid;gap:12px}
+.bt-next>.next{margin:0}
+.bt-sales{grid-column:1/-1}
+.bt{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--card);color:var(--ink);border-radius:24px;padding:16px;min-width:0;font:inherit;cursor:pointer;
+  box-shadow:0 1px 2px rgba(10,26,43,.04),0 18px 40px -22px rgba(10,26,43,.22);transition:transform .18s,box-shadow .18s}
+.bt:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(10,26,43,.05),0 24px 48px -22px rgba(10,26,43,.3)}
+.bt-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bt-k{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.bt-k svg{width:15px;height:15px;color:var(--gt)}
+.bt-pc{font-size:12px;font-weight:800;color:var(--gt);background:var(--gts);padding:4px 9px;border-radius:99px}
+.bt-big{font-family:var(--fd);font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bt-big small{font-family:var(--fb);font-size:12.5px;font-weight:600;letter-spacing:0;color:var(--muted)}
+.bt-pb{height:7px;border-radius:99px;background:var(--soft);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.bt-pb i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#25B877,#13884F)}
+.sbc{position:relative;display:flex;gap:10px;align-items:stretch;height:136px;margin-top:6px}
+.sbk{flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.sbt{flex:1;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.sbt i{display:block;width:100%;max-width:56px;border-radius:9px 9px 6px 6px;background:#25B877;opacity:.5}
+.sbk.n .sbt i{opacity:1;background:linear-gradient(180deg,#25B877,#13884F);box-shadow:0 10px 20px -10px rgba(19,136,79,.8)}
+.sbk.f .sbt i{opacity:1;background:none;border-top:2px dashed var(--line)}
+.b-v{font-size:11px;font-weight:800;color:var(--ink);margin-bottom:4px;font-variant-numeric:tabular-nums}
+.b-l{font-size:10.5px;font-weight:700;color:var(--muted);text-align:center;white-space:nowrap;height:16px;line-height:16px}
+.sbc .tg-l{position:absolute;left:0;right:0;height:0;border-top:1.5px dashed rgba(224,33,122,.55);pointer-events:none;z-index:1}
+.sbc .tg-l span{position:absolute;right:0;bottom:3px;font-size:10px;font-weight:800;color:#E0217A;background:var(--card);padding:0 0 0 6px}
+.bt-more{margin-top:auto;font-size:12px;font-weight:800;color:var(--gt);padding-top:6px}
+.bt-ch{display:flex;flex-wrap:wrap;gap:6px}
+.bt-ch span{font-size:11.5px;font-weight:600;color:var(--muted);background:var(--soft);padding:5px 9px;border-radius:99px;white-space:nowrap}
+.bt-ch span b{color:var(--ink);font-weight:800;margin-left:2px}
+.bt-ch span.warn{background:var(--bads);color:var(--bad)}.bt-ch span.warn b{color:var(--bad)}
+.tavs{display:flex;flex-wrap:wrap;gap:4px}
+.tav{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:800;box-shadow:0 0 0 2px var(--card)}
+.tav.s-in{background:linear-gradient(150deg,#25B877,#13884F);color:#fff}
+.tav.s-off{background:var(--infos);color:var(--info)}.tav.s-lv{background:var(--bads);color:var(--bad)}.tav.s-ob{background:#D8EEF5;color:#0E6A86}
+.tav.s-none,.tav.s-more{background:var(--soft);color:var(--muted);box-shadow:0 0 0 2px var(--card),inset 0 0 0 1.5px var(--line)}
+.tops{display:grid;gap:9px}
+.tp{display:flex;align-items:center;gap:8px;min-width:0}
+.tpr{width:20px;height:20px;border-radius:7px;background:var(--gts);color:var(--gt);font-size:11px;font-weight:900;display:grid;place-items:center;flex:none}
+.tp:first-child .tpr{background:linear-gradient(150deg,#F4C04F,#E39A17);color:#fff}
+.tpn{flex:1;min-width:0;display:grid;gap:3px}.tpn b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tpb{height:4px;border-radius:99px;background:var(--soft);overflow:hidden}.tpb i{display:block;height:100%;background:#25B877;border-radius:inherit}
+.tpv{font-family:var(--fd);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bt-empty{font-size:12.5px;color:var(--muted);font-weight:500;line-height:1.4}
+/* Your day */
+.dtl .ch{margin-bottom:10px!important}
+.dtl-pc{font-family:var(--fd);font-size:20px;font-weight:600;color:var(--gt)}
+.dtl-bar{height:6px;border-radius:99px;background:var(--soft);overflow:hidden;margin-bottom:12px}
+.dtl-bar i{display:block;height:100%;background:linear-gradient(90deg,#25B877,#13884F);border-radius:inherit;transition:width .5s}
+.dtl-l{list-style:none;margin:0;padding:0;display:grid;position:relative}
+.dtl-l li{position:relative}
+.dtl-l li:not(:last-child)::before{content:"";position:absolute;left:17px;top:34px;bottom:-6px;width:2px;border-radius:2px;background:var(--line)}
+.dtl-l li.dt-done:not(:last-child)::before,.dtl-l li.dt-skip:not(:last-child)::before{background:#25B877}
+.dtl-l button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 6px 8px 4px;border-radius:14px;background:none;color:inherit;font:inherit;cursor:pointer}
+.dtl-l button:hover:not(:disabled){background:var(--soft)}
+.dtl-l button:disabled{cursor:default}
+.dtl-l .dot{width:28px;height:28px;margin-left:3px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:900;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);color:var(--muted);position:relative;z-index:1}
+.dt-done .dot{background:linear-gradient(150deg,#25B877,#13884F);color:#fff;box-shadow:none}
+.dt-skip .dot{box-shadow:inset 0 0 0 2px #25B877;color:#25B877}
+.dt-late .dot{background:var(--bad);color:#fff;box-shadow:none}
+.dt-soon .dot{box-shadow:inset 0 0 0 2px #E8A33D;background:var(--warns)}
+.dt-now .dot,.cur .dot{box-shadow:inset 0 0 0 2px #25B877,0 0 0 5px rgba(37,184,119,.16)}
+.cur:not(.dt-late) .dot::after{content:"";width:9px;height:9px;border-radius:50%;background:#25B877;animation:dtp 1.6s ease-in-out infinite}
+@keyframes dtp{0%,100%{transform:scale(.8);opacity:1}50%{transform:scale(1.15);opacity:.6}}
+.dtl-l .tx{flex:1;min-width:0;display:grid;gap:1px}
+.dtl-l .tx b{font-size:13.5px;font-weight:700}
+.dtl-l .tx small{font-size:11.5px;color:var(--muted);font-weight:600}
+.dt-late .tx small{color:var(--bad)}.dt-soon .tx small{color:var(--warn)}.dt-done .tx small{color:var(--gt)}
+.dt-later .tx b,.dt-skip .tx b{color:var(--muted)}
+.cur{}.cur button{background:var(--gts)}
+.dtl-l em{font-style:normal;color:var(--muted);font-size:18px;padding-right:4px}
+@media (max-width:1099px){.tdb-main{display:contents}.bento{order:1}.tdb-side{order:2}#reqs{order:3}}
+@media (min-width:760px){
+  .bento{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bt-next{grid-column:1/3}
+  .bt-team{grid-column:3;grid-row:1}
+  .bt-sales{grid-column:1/3}
+  .bt-top{grid-column:3}
+}
+@media (min-width:1100px){
+  .tdb{grid-template-columns:minmax(0,1fr) 330px;align-items:start;gap:20px}
+  .tdb-side{position:sticky;top:20px}
+  .bt{padding:20px}
+  .bt-big{font-size:36px}
+  .sbc{height:160px}
+}
+html.dark .bt{box-shadow:0 0 0 1px rgba(255,255,255,.055),0 16px 36px -14px rgba(0,0,0,.6)}
+html.dark .tp:first-child .tpr{color:#2A1A00}
+html:not(.dark):not(.adm) #app>.shell .pdbar .btn.gh,html.dark #app>.shell .pdbar .btn.gh{background:rgba(255,255,255,.18)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)!important}
 </style>
 </head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
@@ -3026,7 +3118,7 @@ VIEWS.today = () => {
   const yb = !S.pday && ydUsed() && ['open', 'back', 'changed'].includes(yc.status) && !yc.waived ? `<div class="next ywait"><span class="ib" style="background:rgba(255,255,255,.22);color:#fff">${ic('wallet')}</span><div class="tx"><small>${yc.status === 'back' ? 'Sent back' : 'Not sent yet'}</small><b>${dLabel(S.yday)} closing</b></div><button class="btn sm" data-a="ycl">Open</button></div>` : '';
   const tl = `<section class="card"><div class="ch"><div class="ct"><span class="ib n">${ic('clock')}</span>${S.pday ? 'Reports · ' + dnum(WD()) + ' ' + monthName(WD()).slice(0, 3) : 'Reports today'}</div><span class="pill p-mu">${SLOTS.filter(s => r.snaps[s[0]]).length} of 5 sent</span></div><div class="tl">${SLOTS.map(([id]) => { const s = r.snaps[id], nm = slotName(id);
     return `<button class="tli ${s ? 'sent' : id === d ? 'due' : ''}" data-a="openslot" data-v="${id}"><b>${nm}</b><small>${s ? '✓ ' + s.at : id === d ? 'Next' : S.pday ? 'Not sent' : 'Later'}</small></button>`; }).join('')}</div></section>`;
-  return { eb: ebDate(), title: esc(ME()), sub: S.pday ? 'Finishing ' + dLabel(WD()) : greet(), hx, body: (S.pday ? '' : dayStrip()) + notice + `<div class="duo ${yb ? '' : 'one'}">${next}${yb}</div>` + tl + reqCard() };
+  return { eb: ebDate(), title: esc(ME()), sub: S.pday ? 'Finishing ' + dLabel(WD()) : greet(), hx, body: notice + gtBento({ next, yb, Cc, a, r }) };
 };
 
 /* ---------------- ATTENDANCE ---------------- */
@@ -3817,7 +3909,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 50;
+const APP_VER = 51;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -6301,6 +6393,59 @@ addEventListener('pointerdown', e => { if (!lgOn()) return; const b = e.target.c
 const lgR0 = render; render = function () { const r = lgR0.apply(this, arguments); try { requestAnimationFrame(lgScan); } catch (e) {} return r; };
 addEventListener('resize', () => { try { requestAnimationFrame(lgScan); } catch (e) {} });
 try { document.fonts && document.fonts.ready.then(() => lgScan()); } catch (e) {}
+
+/* ===== v51: Today page as tiles (bento) + "Your day" timeline ===== */
+function gtSlotSales(r) { return SLOTS.map(([k]) => { const sn = (r.snaps || {})[k]; if (!sn) return null; const L = (sn.list && sn.list.length) ? sn.list : (r.list || []); try { return sheetCalc(L, sn.data || {}, sn.mcAmt).G.svc; } catch (e) { return null; } }); }
+function gtDayItems() {
+  const a = A(), r = R(), w = WD(), c = S.days[w].clo || {}, nowM = istMin(), times = slotTimes(), d = due(), it = [];
+  it.push({ n: 'Attendance', st: a.attDone ? 'done' : 'now', sub: a.attDone ? 'Marked' : 'Mark who is in today', a: 'go', v: 'att' });
+  SLOTS.forEach(([k], i) => { if (k === 'cl') return; const nm = slotName(k) + ' report', sn = (r.snaps || {})[k];
+    if (sn) { it.push({ n: nm, st: 'done', sub: 'Sent ' + sn.at, a: 'openslot', v: k }); return; }
+    if (skipped(k)) { it.push({ n: nm, st: 'skip', sub: S.pday ? 'Not needed for an earlier day' : 'Skipped', a: 'openslot', v: k }); return; }
+    const [h, m] = String(times[i] || '0:0').split(':').map(Number), dif = h * 60 + m - nowM;
+    it.push({ n: nm, st: dif > 60 ? 'later' : dif > 0 ? 'soon' : 'late', sub: dif > 60 ? 'At ' + t12(times[i]) : dif > 0 ? 'Due in ' + fmtMin(dif) : 'Due ' + fmtMin(-dif) + ' ago', a: 'openslot', v: k }); });
+  const cs = c.status || 'open', sent = cs === 'sent' || cs === 'approved', closed = dayClosed(w);
+  it.push({ n: 'Closing report', st: sent ? 'done' : cs === 'back' || cs === 'changed' ? 'late' : d === 'cl' ? 'now' : 'later',
+    sub: sent ? (cs === 'approved' ? 'Approved' : 'Sent') : cs === 'back' ? 'Sent back, fix and send' : cs === 'changed' ? 'Changed, send again' : d === 'cl' ? 'Fill it and send' : 'After the last report', a: 'go', v: 'closing' });
+  it.push({ n: 'Close the day', st: closed ? 'done' : sent ? 'now' : 'later', sub: closed ? 'Closed' : sent ? 'Lock today' : 'Last step', a: closed ? '' : 'closesheet', v: w });
+  const cur = it.find(x => x.st !== 'done' && x.st !== 'skip'); if (cur) cur.cur = 1;
+  return it;
+}
+function gtDayCard() {
+  const it = gtDayItems(), dn = it.filter(x => x.st === 'done' || x.st === 'skip').length, pct = Math.round(dn / it.length * 100);
+  const dot = x => x.st === 'done' ? '✓' : x.st === 'late' ? '!' : x.st === 'skip' ? '–' : '';
+  return `<section class="card dtl"><div class="ch"><div class="ct"><span class="ib g">${ic('clock')}</span><span>${S.pday ? dLabel(WD()) : 'Your day'}<div class="cs" style="margin-top:2px">${dn} of ${it.length} done</div></span></div><span class="dtl-pc">${pct}%</span></div>
+    <div class="dtl-bar"><i style="width:${pct}%"></i></div>
+    <ol class="dtl-l">${it.map(x => `<li class="dt-${x.st}${x.cur ? ' cur' : ''}"><button ${x.a ? `data-a="${x.a}" data-v="${esc(x.v)}"` : 'disabled'}><i class="dot">${dot(x)}</i><span class="tx"><b>${esc(x.n)}</b><small>${esc(x.sub)}</small></span>${x.a ? '<em>›</em>' : ''}</button></li>`).join('')}</ol></section>`;
+}
+function gtSalesTile(Cc, r) {
+  const tgt = Cc.G.tgt, now = Cc.G.svc, pct = tgt ? now / tgt : 0, ss = gtSlotSales(r), lab = SLOTS.map(([k]) => k === 'cl' ? 'Close' : slotName(k));
+  const bars = SLOTS.slice(0, 4).map(([k], i) => ({ l: lab[i], v: ss[i], f: ss[i] == null })); bars.push({ l: 'Now', v: now, now: 1 });
+  const mx = Math.max(tgt || 0, ...bars.map(b => b.v || 0), 1) * 1.18, pc = v => Math.max(3, v / mx * 100).toFixed(1);
+  const svg = `<div class="sbc">${tgt ? `<div class="tg-l" style="bottom:calc(22px + (100% - 22px) * ${(tgt / mx).toFixed(4)})"><span>Target ${k(tgt)}</span></div>` : ''}${bars.map(b => `<div class="sbk${b.f ? ' f' : b.now ? ' n' : ''}"><div class="sbt">${!b.f && b.v ? `<span class="b-v">${k(b.v)}</span>` : ''}<i style="height:${b.f ? 3 : pc(b.v || 0)}%"></i></div><span class="b-l">${esc(b.l)}</span></div>`).join('')}</div>`;
+  return `<button class="bt bt-sales" data-a="go" data-v="report"><div class="bt-h"><span class="bt-k">${ic('chart')}Sales today</span><span class="bt-pc">${Math.round(pct * 100)}%</span></div>
+    <div class="bt-big">${inr(now)}<small>of ${tgt ? inr(tgt) : '–'}</small></div>
+    <div class="bt-pb"><i style="width:${Math.min(100, pct * 100).toFixed(1)}%"></i></div>${svg}
+    <div class="bt-ch"><span>Bills <b>${fmt(Cc.G.bills)}</b></span><span>ABV <b>${Cc.G.bills ? inr(Cc.G.svc / Cc.G.bills) : '–'}</b></span><span>Products <b>${fmt(Cc.G.prod)}</b></span><span>Mem cards <b>${fmt(Cc.G.mc)}</b></span></div></button>`;
+}
+function gtTeamTile(a) {
+  const ppl = people().filter(p => p.g !== 'H'), st = p => (a.att[p.n] || {}).st || '', cnt = s => ppl.filter(p => st(p) === s).length;
+  const inn = cnt('in'), off = cnt('off'), lv = cnt('lv'), ob = cnt('ob'), un = ppl.length - inn - off - lv - ob;
+  const av = ppl.slice(0, 8).map(p => `<span class="tav s-${st(p) || 'none'}" title="${esc(p.n)}">${esc(p.n[0] || '?')}</span>`).join('') + (ppl.length > 8 ? `<span class="tav s-more">+${ppl.length - 8}</span>` : '');
+  return `<button class="bt bt-team" data-a="go" data-v="att"><div class="bt-h"><span class="bt-k">${ic('staff')}Team</span></div>
+    <div class="bt-big">${inn}<small>${a.attDone ? 'in today' : 'marked in'}</small></div><div class="tavs">${av}</div>
+    <div class="bt-ch">${off ? `<span>Week off <b>${off}</b></span>` : ''}${lv ? `<span>Leave <b>${lv}</b></span>` : ''}${ob ? `<span>Other branch <b>${ob}</b></span>` : ''}${un && !a.attDone ? `<span class="warn">Not marked <b>${un}</b></span>` : ''}${!off && !lv && !ob && (a.attDone || !un) ? '<span>Everyone is in</span>' : ''}</div></button>`;
+}
+function gtTopTile(Cc) {
+  const rows = []; Cc.groups.forEach(g => g.rows.forEach(r => rows.push({ n: r.p.n, v: sv(r.v), t: tgtOf(r) })));
+  const top = rows.filter(x => x.v > 0).sort((x, y) => y.v - x.v).slice(0, 3);
+  return `<button class="bt bt-top" data-a="go" data-v="team"><div class="bt-h"><span class="bt-k">${ic('spark')}Top staff today</span></div>
+    ${top.length ? `<div class="tops">${top.map((x, i) => `<div class="tp"><span class="tpr">${i + 1}</span><span class="tpn"><b>${esc(x.n)}</b><span class="tpb"><i style="width:${x.t ? Math.min(100, x.v / x.t * 100).toFixed(0) : 0}%"></i></span></span><b class="tpv">${inr(x.v)}</b></div>`).join('')}</div>`
+      : '<div class="bt-empty">Sales show here once the report has numbers.</div>'}<span class="bt-more">All staff ›</span></button>`;
+}
+function gtBento(o) {
+  return `<div class="tdb"><div class="tdb-main"><div class="bento"><div class="bt-next">${o.next}${o.yb}</div>${gtSalesTile(o.Cc, o.r)}${gtTeamTile(o.a)}${gtTopTile(o.Cc)}</div>${reqCard()}</div><aside class="tdb-side">${gtDayCard()}</aside></div>`;
+}
 
 if ('serviceWorker' in navigator && !EMBED) navigator.serviceWorker.register('/sw.js').catch(() => {});
 boot();
