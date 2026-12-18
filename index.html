@@ -2422,18 +2422,30 @@ html.adm .nav .navin>.gt-pill{background:#252F3D}
 .wains{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:14px;background:rgba(127,127,127,.06);border:1px solid rgba(127,127,127,.15);font-weight:650;font-size:14px}
 a#wago{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .wains input{width:90px;height:38px;border-radius:10px;border:1px solid rgba(127,127,127,.3);background:transparent;color:inherit;text-align:center;font:700 16px inherit}
-/* v47: filling a missed day */
-.pdsw{display:flex;gap:8px;margin:0 0 12px;overflow-x:auto;scrollbar-width:none}.pdsw::-webkit-scrollbar{display:none}
-.pdsw button{flex:0 0 auto;display:grid;gap:1px;text-align:left;padding:9px 14px;border-radius:14px;border:1px solid var(--line,#E2E8F0);background:var(--card,#fff);color:inherit;font:inherit;cursor:pointer;min-width:118px}
-.pdsw button b{font-size:14px;font-weight:750}.pdsw button small{font-size:11.5px;color:var(--muted,#7A8797);font-weight:600}
-.pdsw button.on{background:#0A1A2B;border-color:#0A1A2B;color:#fff}.pdsw button.on small{color:#B9C6D6}
-.pdsw button.miss:not(.on){border-color:#F1B44C;background:rgba(241,180,76,.12)}.pdsw button.miss small{color:#B7791F}
-html.adm .pdsw button.on{background:#C8F25A;border-color:#C8F25A;color:#0B0F15}html.adm .pdsw button.on small{color:#2B3A12}
-.pdnote,.pdban{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 0 12px;border-radius:16px;background:rgba(241,180,76,.13);border:1px solid rgba(241,180,76,.45)}
-.pdnote>span,.pdban>span{width:36px;height:36px;flex:none;border-radius:12px;display:grid;place-items:center;background:rgba(241,180,76,.22);color:#B7791F}
-.pdnote>div,.pdban>div{flex:1;min-width:0;display:grid;gap:2px}.pdnote b,.pdban b{font-size:14px}.pdnote small,.pdban small{font-size:12.5px;color:var(--muted,#6A7585);line-height:1.35}
-.pdnote .btn,.pdban .btn{flex:none}
-@media (max-width:520px){.pdnote,.pdban{flex-wrap:wrap}.pdnote .btn,.pdban .btn{width:100%}}
+/* v48: finishing an earlier day */
+.pdcard{margin:0 0 14px;padding:14px;border-radius:20px;background:linear-gradient(160deg,rgba(241,180,76,.16),rgba(241,180,76,.06));border:1px solid rgba(241,180,76,.45)}
+.pdh{display:flex;gap:12px;align-items:flex-start}.pdh>span{width:36px;height:36px;flex:none;border-radius:12px;display:grid;place-items:center;background:rgba(241,180,76,.25);color:#B7791F}
+.pdh b{display:block;font-size:15px}.pdh small{display:block;font-size:12.5px;color:var(--muted,#6A7585);margin-top:2px;line-height:1.35}
+.pdl{display:grid;gap:8px;margin-top:12px}
+.pdl button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:14px;background:var(--card,#fff);border:1px solid var(--line,#E2E8F0);color:inherit;font:inherit;cursor:pointer}
+.pdd{width:46px;height:46px;flex:none;border-radius:13px;display:grid;place-items:center;align-content:center;background:#0A1A2B;color:#fff;line-height:1}.pdd b{font-size:18px}.pdd small{font-size:10px;opacity:.8;margin-top:2px}
+.pdx{flex:1;min-width:0;display:grid;gap:2px}.pdx b{font-size:14px}.pdx small{font-size:12px;color:var(--muted,#6A7585)}
+.pdgo{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:750;color:#1E9E63;white-space:nowrap}
+.pdbar{position:sticky;top:0;z-index:25;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;margin:0 0 6px;background:linear-gradient(90deg,#B7791F,#D99A2B);color:#fff;box-shadow:0 8px 20px -12px rgba(0,0,0,.5)}
+.pdbi{width:30px;height:30px;flex:none;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.2)}
+.pdbt{flex:1;min-width:150px;display:grid}.pdbt b{font-size:14px}.pdbt small{font-size:12px;opacity:.9}
+.pdbar .btn{background:#fff;color:#7A4E0E;border:0}.pdbar .btn.gh{background:rgba(255,255,255,.18);color:#fff}
+.pdnote{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 0 12px;border-radius:16px;background:rgba(241,180,76,.13);border:1px solid rgba(241,180,76,.45)}
+.pdnote>span{width:36px;height:36px;flex:none;border-radius:12px;display:grid;place-items:center;background:rgba(241,180,76,.22);color:#B7791F}
+.pdnote>div{flex:1;min-width:0;display:grid;gap:2px}.pdnote b{font-size:14px}.pdnote small{font-size:12.5px;color:var(--muted,#6A7585);line-height:1.35}.pdnote .btn{flex:none}
+@media (max-width:520px){.pdnote{flex-wrap:wrap}.pdnote .btn{width:100%}.pdgo{font-size:0}.pdgo svg{width:18px;height:18px}}
+.pdadm .pdtog{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:6px 0 12px;border-bottom:1px solid rgba(127,127,127,.15)}
+.pdtog b,.pdopen>b{display:block;font-size:14px}.pdtog small,.pdopen>small{display:block;font-size:12.5px;opacity:.7;margin-top:2px}
+.pdsw2{width:48px;height:28px;flex:none;border-radius:99px;background:rgba(127,127,127,.35);border:0;position:relative;cursor:pointer;transition:background .2s}.pdsw2 i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s}
+.pdsw2.on{background:#3DD68C}.pdsw2.on i{left:23px}
+.pdopen{padding-top:12px}.pdrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.pdrow select,.pdrow input{height:40px;border-radius:12px;border:1px solid rgba(127,127,127,.3);background:transparent;color:inherit;padding:0 10px;font:inherit}
+.pdrow select option{color:#111}
+.pdlist{display:grid;gap:6px;margin-top:12px}.pdli{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(127,127,127,.08)}.pdli i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
 /* ===== admin end */
 </style>
 </head><body>
@@ -2626,7 +2638,7 @@ const cloDef = () => ({ acc: [], exp: [], gpay: [], card: [], den: {}, bp: '', s
 let S = { tok: ls('gt_tok') || '', me: null, page: ls('gt_page') || 'today', today: '', yday: '', settings: {}, staff: [], stock: [], month: [], days: {}, used: {}, moves: null, cdate: '', view: 'live', offline: false, photos: {}, booted: false };
 const day = d => { if (!S.days[d]) S.days[d] = {}; const o = S.days[d]; o.att = Object.assign(attDef(), o.att || {}); o.rep = Object.assign(repDef(), o.rep || {}); o.clo = Object.assign(cloDef(), o.clo || {}); return o; };
 const WD = () => (S.pday && S.days[S.pday] ? S.pday : S.today), A = () => S.days[WD()].att, R = () => S.days[WD()].rep;
-const CD = () => S.cdate || S.today;
+const CD = () => (S.pday && S.days[S.pday] ? S.pday : '') || S.cdate || S.today;
 const C = () => S.days[CD()].clo;
 const ME = () => S.asBranch || S.me.branch;
 function persist() { try { ls('gt_cache', JSON.stringify({ me: S.me, today: S.today, yday: S.yday, settings: S.settings, staff: S.staff, stock: S.stock, month: S.month, days: S.days, used: S.used })); ls('gt_q', JSON.stringify([...dirty])); } catch (e) {} }
@@ -2915,20 +2927,20 @@ window.addEventListener('resize', () => { if (S.me && S.page === 'closing' && cv
 /* ---------------- TODAY ---------------- */
 const VIEWS = {};
 VIEWS.today = () => {
-  const a = A(), r = R(), c = S.days[S.today].clo, Cc = liveCalc(), pct = Cc.G.tgt ? Cc.G.svc / Cc.G.tgt : 0, d = due();
+  const a = A(), r = R(), c = S.days[WD()].clo, Cc = liveCalc(), pct = Cc.G.tgt ? Cc.G.svc / Cc.G.tgt : 0, d = due();
   const hx = `<div class="hero">${ring(pct, Math.round(pct * 100) + '%', 'of target')}<div class="glass g4"><div class="gl"><small>Service sale</small><b>${inr(Cc.G.svc)}</b></div><div class="gl"><small>Bills</small><b>${Cc.G.bills}</b></div><div class="gl"><small>ABV</small><b>${Cc.G.bills ? inr(Cc.G.svc / Cc.G.bills) : '–'}</b></div><div class="gl"><small>Day target</small><b>${Cc.G.tgt ? inr(Cc.G.tgt) : '–'}</b></div></div></div>`;
   const notice = c.status === 'back' ? `<div class="note n-bad"><b>Sent back:</b> ${esc(c.note)}</div>` : c.status === 'approved' ? `<div class="note n-ok"><b>Approved.</b></div>` : '';
   const big = (small, title, btn, page, icon) => `<div class="next"><span class="ib" style="background:rgba(255,255,255,.18);color:#fff">${ic(icon)}</span><div class="tx"><small>${small}</small><b>${title}</b></div><button class="btn sm" data-a="go" data-v="${page}">${btn}</button></div>`;
   const next = !a.attDone ? big('Start of day', 'Mark attendance', 'Open', 'att', 'staff')
     : d && d !== 'cl' ? big('Next up', slotName(d) + ' report', 'Open sheet', 'report', 'sheet')
     : ['open', 'changed', 'back'].includes(c.status) ? big('End of day', 'Closing report', 'Open', 'closing', 'wallet')
-    : !dayClosed(S.today) ? `<div class="next"><span class="ib" style="background:rgba(255,255,255,.18);color:#fff">${ic('lock')}</span><div class="tx"><small>End of day</small><b>Close the day</b></div><button class="btn sm" data-a="closesheet" data-v="${S.today}">Close</button></div>`
+    : !dayClosed(WD()) ? `<div class="next"><span class="ib" style="background:rgba(255,255,255,.18);color:#fff">${ic('lock')}</span><div class="tx"><small>End of day</small><b>Close the day</b></div><button class="btn sm" data-a="closesheet" data-v="${WD()}">Close</button></div>`
     : `<div class="next done"><span class="ib" style="background:rgba(255,255,255,.1);color:#7EE0AE">✓</span><div class="tx"><small>All done</small><b>Day closed${c.status === 'approved' ? ' · approved' : ''}</b></div></div>`;
   const yc = S.days[S.yday].clo;
-  const yb = ydUsed() && ['open', 'back', 'changed'].includes(yc.status) && !yc.waived ? `<div class="next ywait"><span class="ib" style="background:rgba(255,255,255,.22);color:#fff">${ic('wallet')}</span><div class="tx"><small>${yc.status === 'back' ? 'Sent back' : 'Not sent yet'}</small><b>${dLabel(S.yday)} closing</b></div><button class="btn sm" data-a="ycl">Open</button></div>` : '';
-  const tl = `<section class="card"><div class="ch"><div class="ct"><span class="ib n">${ic('clock')}</span>Reports today</div><span class="pill p-mu">${SLOTS.filter(s => r.snaps[s[0]]).length} of 5 sent</span></div><div class="tl">${SLOTS.map(([id]) => { const s = r.snaps[id], nm = slotName(id);
-    return `<button class="tli ${s ? 'sent' : id === d ? 'due' : ''}" data-a="openslot" data-v="${id}"><b>${nm}</b><small>${s ? '✓ ' + s.at : id === d ? 'Next' : 'Later'}</small></button>`; }).join('')}</div></section>`;
-  return { eb: ebDate(), title: esc(ME()), sub: greet(), hx, body: dayStrip() + notice + `<div class="duo ${yb ? '' : 'one'}">${next}${yb}</div>` + tl + reqCard() };
+  const yb = !S.pday && ydUsed() && ['open', 'back', 'changed'].includes(yc.status) && !yc.waived ? `<div class="next ywait"><span class="ib" style="background:rgba(255,255,255,.22);color:#fff">${ic('wallet')}</span><div class="tx"><small>${yc.status === 'back' ? 'Sent back' : 'Not sent yet'}</small><b>${dLabel(S.yday)} closing</b></div><button class="btn sm" data-a="ycl">Open</button></div>` : '';
+  const tl = `<section class="card"><div class="ch"><div class="ct"><span class="ib n">${ic('clock')}</span>${S.pday ? 'Reports · ' + dnum(WD()) + ' ' + monthName(WD()).slice(0, 3) : 'Reports today'}</div><span class="pill p-mu">${SLOTS.filter(s => r.snaps[s[0]]).length} of 5 sent</span></div><div class="tl">${SLOTS.map(([id]) => { const s = r.snaps[id], nm = slotName(id);
+    return `<button class="tli ${s ? 'sent' : id === d ? 'due' : ''}" data-a="openslot" data-v="${id}"><b>${nm}</b><small>${s ? '✓ ' + s.at : id === d ? 'Next' : S.pday ? 'Not sent' : 'Later'}</small></button>`; }).join('')}</div></section>`;
+  return { eb: ebDate(), title: esc(ME()), sub: S.pday ? 'Finishing ' + dLabel(WD()) : greet(), hx, body: (S.pday ? '' : dayStrip()) + notice + `<div class="duo ${yb ? '' : 'one'}">${next}${yb}</div>` + tl + reqCard() };
 };
 
 /* ---------------- ATTENDANCE ---------------- */
@@ -3719,7 +3731,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 47;
+const APP_VER = 48;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -3727,7 +3739,7 @@ const outdated = () => num((S.inbox.ver || {}).v) > APP_VER;
 const istMin = () => { const [h, m] = istHM(); return h * 60 + m; };
 function todos() {
   if (S.asBranch || !S.today || !S.days[S.today] || !S.days[S.yday]) return [];
-  const t = [], a = A(), c = S.days[S.today].clo, yc = S.days[S.yday].clo, d = due();
+  const t = [], a = A(), c = S.days[WD()].clo, yc = S.days[S.yday].clo, d = due();
   if (ydUsed() && ['open', 'back', 'changed'].includes(yc.status) && !yc.waived) t.push({ i: 'wallet', t: dLabel(S.yday) + ' closing ' + (yc.status === 'back' ? 'was sent back' : 'is not sent yet'), s: yc.status === 'back' ? yc.note : '', a: 'ycl', v: '', b: 'Open closing' });
   if (c.status === 'back') t.push({ i: 'wallet', t: "Today's closing was sent back", s: c.note, a: 'go', v: 'closing', b: 'Open closing' });
   if (!a.attDone) t.push({ i: 'staff', t: "Mark today's attendance", s: '', a: 'go', v: 'att', b: 'Open' });
@@ -6100,24 +6112,54 @@ document.addEventListener('change', async e => { const t = e.target; if (!t || !
   if (t.dataset.wmon) { const ym = t.value; try { const r = await call('appAll', S.tok, ym); r.people = O.all.people; O.all = r; W.mv = null; render(); } catch (x) { toast(x.message); } } });
 document.addEventListener('input', e => { if (e.target && e.target.id === 'wq') { W.q = e.target.value; const p = e.target.selectionStart; render(); const n = document.getElementById('wq'); if (n) { n.focus(); n.setSelectionRange(p, p); } } });
 
-/* ---------- a missed day: when no reports went out on a recent day (manager on leave, no one to cover),
-   the manager opens that day's attendance and report here, then sends its closing. Only the last 2 days, and
-   only until the admin approves the day. The server checks the same. ---------- */
-const PDAYS = () => [S.yday, addDays(S.today, -2)].filter(Boolean);
-const pdOk = d => { const x = S.days[d]; return !!x && (x.clo || {}).status !== 'approved'; };
-const pdMissed = d => { const x = S.days[d]; if (!x || !pdOk(d)) return false; const sn = (x.rep || {}).snaps || {}; return !Object.keys(sn).length && ['open', 'back', ''].includes((x.clo || {}).status || 'open'); };
-function pdSwitch() { const L = [S.today].concat(PDAYS().filter(pdOk)); if (L.length < 2) return '';
-  return `<div class="pdsw">${L.map(d => `<button class="${WD() === d ? 'on' : ''} ${d !== S.today && pdMissed(d) ? 'miss' : ''}" data-a="pday" data-v="${d}"><b>${d === S.today ? 'Today' : d === S.yday ? 'Yesterday' : DOW[dowOf(d)].slice(0, 3) + ' ' + dnum(d)}</b><small>${d === S.today ? dnum(d) + ' ' + monthName(d).slice(0, 3) : pdMissed(d) ? 'Not filled' : (S.days[d].clo.status === 'open' ? 'Closing not sent' : 'Open to fix')}</small></button>`).join('')}</div>`; }
-function pdNote() { if (!S.pday) return ''; const d = S.pday, cs = S.days[d].clo.status;
-  return `<div class="pdnote"><span>${ic('clock', 18)}</span><div><b>Filling ${esc(dLabel(d))}</b><small>${S.page === 'att' ? 'Mark who worked that day, then fill the report.' : 'Type each person\'s sales for the whole day. When it is done, send that day\'s closing — the closing takes the total from this sheet.'}</small></div>${S.page === 'report' ? `<button class="btn sm" data-a="pdclose">${cs === 'open' ? 'Closing for this day' : 'Open its closing'}</button>` : `<button class="btn sm" data-a="go" data-v="report">Report for this day</button>`}</div>`; }
-{ const wrapV = k => { const f = VIEWS[k]; VIEWS[k] = () => { const v = f(); if (mgrUI()) { v.body = pdSwitch() + pdNote() + v.body; if (S.pday) v.eb = 'Filling a missed day'; } return v; }; }; wrapV('att'); wrapV('report'); }
-{ const _t2 = VIEWS.today; VIEWS.today = () => { const v = _t2(); try { const M = PDAYS().filter(pdMissed); if (M.length && mgrUI()) v.body = `<div class="pdban"><span>${ic('flag', 18)}</span><div><b>${M.map(d => DOW[dowOf(d)].slice(0, 3) + ' ' + dnum(d) + ' ' + monthName(d).slice(0, 3)).join(' and ')} — no reports were sent</b><small>Fill that day's attendance and report, then send its closing.</small></div><button class="btn sm" data-a="pday" data-v="${M[M.length - 1]}" data-p="att">Fill it now</button></div>` + v.body; } catch (e) {} return v; }; }
+/* ---------- finishing an earlier day. The app can be taken back to that day: Today, Attendance, Report and
+   Closing all work on it, the manager does what was left undone, then comes back to today.
+   Which days: missed days of the last 2 days open by themselves (the admin can turn this off), and any day the
+   admin opens for the branch. Never once the day is approved. The server checks the same. ---------- */
+const PO = () => (S.settings && S.settings.pastOpen) || {};
+const pdOpened = d => (((PO().open || {})[ME()]) || []).includes(d);
+const pdOk = d => { const x = S.days[d]; return !x || (x.clo || {}).status !== 'approved'; };
+const pdMissed = d => { const x = S.days[d]; if (!x) return false; const sn = (x.rep || {}).snaps || {}; return !Object.keys(sn).length && ['open', 'back', ''].includes((x.clo || {}).status || 'open'); };
+function pdDays() { if (!S.today) return []; const L = new Set();
+  if (PO().auto !== false) [S.yday, addDays(S.today, -2)].forEach(d => { if (d && pdMissed(d) && pdOk(d)) L.add(d); });
+  (((PO().open || {})[ME()]) || []).forEach(d => { if (d < S.today && pdOk(d)) L.add(d); });
+  return [...L].sort(); }
+async function pdGo(d) { if (!d || d === S.today) { S.pday = ''; S.cdate = S.today; S.view = 'live'; S.sed = null; S.page = 'today'; closeSheet(); render(); window.scrollTo(0, 0); return; }
+  if (!S.days[d] || !S.days[d].att) { toast('Opening ' + dLabel(d) + '…'); try { const x = await call('appDay', S.tok, ME(), d); S.days[d] = { att: x.att, rep: x.rep, clo: x.clo }; } catch (e) { toast(e.message); return; } }
+  day(d); if (!pdOk(d)) { toast('That day is already approved. Ask the admin to change it.'); return; }
+  S.pday = d; S.cdate = d; S.view = 'live'; S.sed = null; S.page = 'today'; closeSheet(); render(); window.scrollTo(0, 0); }
+const pdShort = d => DOW[dowOf(d)].slice(0, 3) + ' ' + dnum(d) + ' ' + monthName(d).slice(0, 3);
+/* on today's page: the earlier days still to finish */
+function pdCard() { const L = pdDays(); if (!L.length) return '';
+  return `<section class="pdcard"><div class="pdh"><span>${ic('flag', 18)}</span><div><b>${L.length === 1 ? 'One earlier day to finish' : L.length + ' earlier days to finish'}</b><small>Go to that day, do what was not done — attendance, report, closing — then come back to today.</small></div></div>
+    <div class="pdl">${L.map(d => { const x = S.days[d] || {}, st = (x.clo || {}).status || 'open', sn = Object.keys(((x.rep || {}).snaps) || {}).length; return `<button data-a="pdgo" data-v="${d}"><span class="pdd"><b>${dnum(d)}</b><small>${monthName(d).slice(0, 3)}</small></span><span class="pdx"><b>${DOW[dowOf(d)]}</b><small>${!sn && st === 'open' ? 'No reports sent' : st === 'open' ? 'Closing not sent' : st === 'back' ? 'Sent back' : 'Open to change'}${pdOpened(d) ? ' · opened by the admin' : ''}</small></span><span class="pdgo">Go to ${dnum(d)} ${monthName(d).slice(0, 3)}${ic('chev', 15)}</span></button>`; }).join('')}</div></section>`; }
+function pdNote() { if (!S.pday || !['att', 'report'].includes(S.page)) return ''; const d = S.pday, cs = S.days[d].clo.status;
+  return `<div class="pdnote"><span>${ic('clock', 18)}</span><div><b>${esc(dLabel(d))}</b><small>${S.page === 'att' ? 'Mark who worked that day. In-times are not needed.' : 'Type each person\'s sales for the whole day. Then send that day\'s closing — it takes the total from this sheet.'}</small></div>${S.page === 'report' ? `<button class="btn sm" data-a="go" data-v="closing">${cs === 'open' ? 'Closing for this day' : 'Open its closing'}</button>` : `<button class="btn sm" data-a="go" data-v="report">Report for this day</button>`}</div>`; }
+{ const wrapV = k => { const f = VIEWS[k]; VIEWS[k] = () => { const v = f(); if (mgrUI() && S.pday) { v.body = pdNote() + v.body; v.eb = 'Finishing ' + pdShort(S.pday); } return v; }; }; wrapV('att'); wrapV('report'); }
+{ const _t2 = VIEWS.today; VIEWS.today = () => { const v = _t2(); try { if (mgrUI() && !S.pday) v.body = pdCard() + v.body; } catch (e) {} return v; }; }
+/* while on an earlier day, a bar on every page says so and brings the manager back */
+function pdBar() { const m = document.querySelector('#app .main'); if (!m || !S.pday || !mgrUI()) return; const d = S.pday, st = S.days[d].clo.status, done = ['sent', 'changed', 'approved'].includes(st) && st !== 'changed', L = pdDays().filter(x => x !== d), nx = L.find(x => x > d) || L[0];
+  const b = document.createElement('div'); b.className = 'pdbar'; b.innerHTML = `<span class="pdbi">${ic('cal', 16)}</span><span class="pdbt"><b>You are on ${esc(dLabel(d))}</b><small>${done ? 'This day is done.' : 'Everything you do now is saved for this day.'}</small></span>${done && nx ? `<button class="btn sm gh" data-a="pdgo" data-v="${nx}">Next: ${pdShort(nx)}</button>` : ''}<button class="btn sm" data-a="pdgo" data-v="${S.today}">Back to today</button>`;
+  m.insertBefore(b, m.firstChild); }
 const pdRender0 = render;
-render = function () { if (S.pday && (!['att', 'report', 'closing'].includes(S.page) || !S.days[S.pday] || S.pday === S.today)) S.pday = ''; return pdRender0.apply(this, arguments); };
-document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-a=pday],[data-a=pdclose]'); if (!b) return; e.preventDefault(); e.stopPropagation();
-  if (b.dataset.a === 'pdclose') { S.cdate = S.pday; S.page = 'closing'; closeSheet(); render(); return; }
-  const d = b.dataset.v; if (d !== S.today) { day(d); if (!pdOk(d)) { toast('That day is already approved. Ask the admin to change it.'); return; } }
-  S.pday = d === S.today ? '' : d; S.view = 'live'; S.sed = null; if (b.dataset.p) S.page = b.dataset.p; if (!['att', 'report', 'closing'].includes(S.page)) S.page = 'att'; if (S.page === 'closing') S.cdate = S.pday || S.today; closeSheet(); render(); window.scrollTo(0, 0); }, true);
+render = function () { if (S.pday && (!S.days[S.pday] || S.pday === S.today || !mgrUI())) S.pday = ''; const r = pdRender0.apply(this, arguments); try { pdBar(); } catch (e) {} return r; };
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-a=pdgo]'); if (!b) return; e.preventDefault(); e.stopPropagation(); pdGo(b.dataset.v); }, true);
+
+/* ---------- admin: earlier days the managers may open ---------- */
+function pdAdminCard() { const po = PO(), op = po.open || {}, rows = [];
+  BR.forEach(b => (op[b] || []).slice().sort().forEach(d => rows.push([b, d])));
+  return `<section class="card pdadm"><div class="ch"><div class="ct"><span class="ib y">${ic('cal')}</span>Earlier days for managers</div></div>
+    <label class="pdtog"><span><b>Open missed days by themselves</b><small>If yesterday or the day before had no reports, the branch can go back and fill that day.</small></span><button class="pdsw2 ${po.auto !== false ? 'on' : ''}" data-a="pdauto" aria-label="Open missed days by themselves"><i></i></button></label>
+    <div class="pdopen"><b>Open a day for a branch</b><small>The manager sees it on the Today page and can fill or change that day until you approve it.</small>
+      <div class="pdrow"><select id="pdb">${BR.map(b => `<option>${b}</option>`).join('')}</select><input type="date" id="pdd" max="${addDays(O.all && O.all.today || S.today, -1)}"><button class="btn sm" data-a="pdopen">Open</button></div></div>
+    ${rows.length ? `<div class="pdlist">${rows.map(([b, d]) => `<div class="pdli"><span><i style="background:${BCOL[b] || '#888'}"></i><b>${b}</b> · ${esc(dLabel(d))}</span><button class="btn sm gh" data-a="pdshut" data-b="${b}" data-v="${d}">Close</button></div>`).join('')}</div>` : '<div class="cs" style="margin-top:10px">No day opened by hand.</div>'}</section>`; }
+async function pdSave(po) { try { S.settings = await call('appSetting', S.tok, 'pastOpen', po); if (O.all) O.all.settings = S.settings; render(); } catch (e) { toast(e.message); } }
+{ const _ost = OVIEWS.settings; OVIEWS.settings = () => { const v = _ost(); v.body = pdAdminCard() + v.body; return v; }; }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-a=pdauto],[data-a=pdopen],[data-a=pdshut]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+  const po = JSON.parse(JSON.stringify(PO())); po.open = po.open || {};
+  if (b.dataset.a === 'pdauto') { po.auto = po.auto === false; pdSave(po); toast(po.auto ? 'Missed days open by themselves' : 'Missed days stay closed unless you open them'); }
+  else if (b.dataset.a === 'pdopen') { const br = (document.getElementById('pdb') || {}).value, d = (document.getElementById('pdd') || {}).value; if (!d) { toast('Pick the date'); return; } const L = po.open[br] = po.open[br] || []; if (!L.includes(d)) L.push(d); pdSave(po); toast(dLabel(d) + ' opened for ' + br); }
+  else { const L = po.open[b.dataset.b] || []; po.open[b.dataset.b] = L.filter(x => x !== b.dataset.v); pdSave(po); } }, true);
 
 if ('serviceWorker' in navigator && !EMBED) navigator.serviceWorker.register('/sw.js').catch(() => {});
 boot();
