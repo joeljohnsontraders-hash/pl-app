@@ -2702,6 +2702,19 @@ html.dark:not(.adm) #app>.shell .hd{background:none!important}
   html:not(.adm) #app>.shell .glass:not(.g4) .gl small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25;letter-spacing:.03em!important;align-items:flex-start}
   html:not(.adm) #app>.shell .glass:not(.g4) .gl small::before{margin-top:2px}
 }
+/* v57: staff list in the report panel, empty and loading states */
+.xs-st{display:grid;gap:4px;margin:8px 0 4px;border-top:1px solid var(--line);padding-top:8px;max-height:260px;overflow:auto;scrollbar-width:thin}
+.xs-p{display:flex;align-items:center;gap:9px;width:100%;padding:6px 6px;border-radius:12px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .15s}
+.xs-p:hover{background:var(--soft)}
+.xs-p .ini{width:26px;height:26px;font-size:11px;flex:none}
+.xs-pn{flex:1;min-width:0;display:grid;gap:3px}.xs-pn b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xs-pv{font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.xs-hit td{animation:xsHit 1.4s ease}
+@keyframes xsHit{0%,40%{background-color:rgba(37,184,119,.28)}}
+#app>.shell .page .empty.em2:not(.is-load){display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font-weight:600;font-size:13px}
+#app>.shell .page .empty.em2:not(.is-load)::before{content:"";width:30px;height:30px;flex:none;border-radius:10px;background:radial-gradient(circle at 50% 50%,rgba(37,184,119,.9) 0 3px,transparent 3.5px),linear-gradient(145deg,rgba(37,184,119,.16),rgba(37,184,119,.06));box-shadow:inset 0 0 0 1px rgba(37,184,119,.2)}
+#app>.shell .page .empty.is-load{position:relative;color:transparent!important;height:54px;border-radius:14px;overflow:hidden;background:linear-gradient(90deg,var(--soft) 0%,var(--line) 50%,var(--soft) 100%) 0 0/200% 100%;animation:skel 1.2s linear infinite}
+@keyframes skel{from{background-position:100% 0}to{background-position:-100% 0}}
 </style>
 </head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
@@ -3986,7 +3999,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 56;
+const APP_VER = 57;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -6544,7 +6557,7 @@ function xsReport() { let Cc; try { Cc = liveCalc(); } catch (e) { return ''; }
   const GN2 = { G: 'Gents', L: 'Ladies', O: 'OM' }, row = (l, v, s2) => `<div class="xs-r"><span>${l}</span><b>${v}</b>${s2 ? `<small>${s2}</small>` : ''}</div>`;
   const grp = Cc.groups.map(g => { const p = g.t.tgt ? Math.min(100, g.t.svc / g.t.tgt * 100) : 0; return `<div class="xs-g"><div class="xs-gh"><span>${GN2[g.g] || g.g}</span><b>${inr(g.t.svc)}</b></div><div class="bt-pb"><i style="width:${p.toFixed(1)}%"></i></div><small>${g.t.tgt ? 'of ' + inr(g.t.tgt) + ' · ' + Math.round(p) + '%' : 'No target'} · ${fmt(g.t.bills)} bills</small></div>`; }).join('');
   return `<section class="card xs-card"><div class="ch"><div class="ct"><span class="ib g">${ic('chart')}</span><span>This report<div class="cs" style="margin-top:2px">Updates as you type</div></span></div></div>
-    ${grp}<div class="xs-l">${row('Service sale', inr(Cc.G.svc))}${row('Bills', fmt(Cc.G.bills))}${row('ABV', Cc.G.bills ? inr(Cc.G.svc / Cc.G.bills) : '–')}${row('Products', inr(Cc.G.prod))}${row('Mem cards', fmt(Cc.G.mc))}${row('Net sale', inr(Cc.net))}${row('Gross sale', inr(Cc.gross))}</div></section>`; }
+    ${grp}<div class="xs-st">${Cc.groups.map(g => g.rows).flat().map(r => { const v = sv(r.v), t = tgtOf(r), p = t ? Math.min(100, v / t * 100) : 0; return `<button class="xs-p" data-xsp="${esc(r.p.n)}"><span class="ini ${r.p.g}">${esc((r.p.n || '?')[0])}</span><span class="xs-pn"><b>${esc(r.p.n)}</b><span class="tpb"><i style="width:${p.toFixed(0)}%"></i></span></span><b class="xs-pv">${v ? inr(v) : '–'}</b></button>`; }).join('')}</div><div class="xs-l">${row('Service sale', inr(Cc.G.svc))}${row('Bills', fmt(Cc.G.bills))}${row('ABV', Cc.G.bills ? inr(Cc.G.svc / Cc.G.bills) : '–')}${row('Products', inr(Cc.G.prod))}${row('Mem cards', fmt(Cc.G.mc))}${row('Net sale', inr(Cc.net))}${row('Gross sale', inr(Cc.gross))}</div></section>`; }
 function xsClosing() { let c; try { c = C(); } catch (e) { return ''; } if (!c) return '';
   const den = sum(DENOM.map(d => d * num((c.den || {})[d]))), tot = String(c.totSales || '').trim() !== '' ? num(c.totSales) : num(c.grossAuto);
   const it = [['Total sales', tot, tot > 0], ['G-Pay', gpTot(), (c.gpay || []).some(x => num(x.a))], ['Card', cdTot(), (c.card || []).some(x => num(x.a))], ['Expenses', exTot(), (c.exp || []).some(x => num(x.a))], ['Cash counted', den, den > 0]];
@@ -6552,11 +6565,11 @@ function xsClosing() { let c; try { c = C(); } catch (e) { return ''; } if (!c) 
   return `<section class="card xs-card"><div class="ch"><div class="ct"><span class="ib b">${ic('wallet')}</span><span>Closing check<div class="cs" style="margin-top:2px">${dLabel(CD())}</div></span></div><span class="pill ${st[1]}">${esc(st[0])}</span></div>
     <div class="xs-ck">${it.map(([l, v, ok]) => `<div class="xs-ci ${ok ? 'ok' : ''}"><i>${ok ? '✓' : ''}</i><span>${l}</span><b>${ok ? inr(v) : 'Not filled'}</b></div>`).join('')}</div></section>`; }
 function xsPaint() { const w = document.querySelector('#app>.shell .wrap'); if (!w) return; let a = w.querySelector(':scope>.xside');
-  const on = XS.wide() && (S.page === 'report' || S.page === 'closing') && !S.sed;
+  const on = XS.wide() && !S.sed && S.page !== 'today' && S.page !== 'sales' && !!VIEWS[S.page];
   if (!on) { if (a) a.remove(); w.classList.remove('has-x'); return; }
   if (!a) { a = document.createElement('aside'); a.className = 'xside'; w.appendChild(a); } w.classList.add('has-x');
-  a.innerHTML = (S.page === 'report' ? xsReport() : xsClosing()) + gtDayCard(); }
-let xsT = 0; document.addEventListener('input', () => { if (!XS.wide()) return; clearTimeout(xsT); xsT = setTimeout(() => { try { const a = document.querySelector('.xside'); if (a) a.innerHTML = (S.page === 'report' ? xsReport() : xsClosing()) + gtDayCard(); } catch (e) {} }, 400); }, true);
+  a.innerHTML = (S.page === 'report' ? xsReport() : S.page === 'closing' ? xsClosing() : '') + gtDayCard(); }
+let xsT = 0; document.addEventListener('input', () => { if (!XS.wide()) return; clearTimeout(xsT); xsT = setTimeout(() => { try { const a = document.querySelector('.xside'); if (a && (S.page === 'report' || S.page === 'closing')) a.innerHTML = (S.page === 'report' ? xsReport() : xsClosing()) + gtDayCard(); } catch (e) {} }, 400); }, true);
 addEventListener('resize', () => { try { xsPaint(); } catch (e) {} });
 
 /* ---------- Ctrl+K: type to jump to a page, a staff member or an earlier day ---------- */
@@ -6607,6 +6620,15 @@ const v54R0 = render; render = function () { const r = v54R0.apply(this, argumen
     if (fresh) { const m = document.querySelector('#app>.shell>.main'); if (m) { m.classList.remove('pg-in'); void m.offsetWidth; m.classList.add('pg-in'); } }
     xsPaint(); qkSideBtn(); mvCount(fresh); } catch (e) {}
   return r; };
+
+
+/* ===== v57: jump to a staff row from the panel, friendlier empty and loading states ===== */
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-xsp]'); if (!b) return; e.preventDefault();
+  const n = b.dataset.xsp, el = document.getElementById('x_' + n + '_svc'); if (!el) return; el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  const tr = el.closest('tr'); if (tr) { tr.classList.remove('xs-hit'); void tr.offsetWidth; tr.classList.add('xs-hit'); } setTimeout(() => { try { el.focus({ preventScroll: true }); } catch (x) {} }, 350); }, true);
+function emPaint() { document.querySelectorAll('#app>.shell .page .empty').forEach(el => { const t = el.textContent.trim(); el.classList.toggle('is-load', /^Loading/i.test(t)); el.classList.add('em2'); }); }
+const v57R0 = render; render = function () { const r = v57R0.apply(this, arguments); try { emPaint(); } catch (e) {} return r; };
+new MutationObserver(() => { try { emPaint(); } catch (e) {} }).observe(document.getElementById('app'), { childList: true, subtree: true });
 
 if ('serviceWorker' in navigator && !EMBED) navigator.serviceWorker.register('/sw.js').catch(() => {});
 boot();
