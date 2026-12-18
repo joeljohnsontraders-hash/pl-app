@@ -2447,6 +2447,92 @@ a#wago{text-decoration:none;display:inline-flex;align-items:center;justify-conte
 .pdrow select option{color:#111}
 .pdlist{display:grid;gap:6px;margin-top:12px}.pdli{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(127,127,127,.08)}.pdli i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
 /* ===== admin end */
+/* v49: manager modern look (option A) */
+html:not(.dark):not(.adm) body:has(#app>.shell){background:radial-gradient(700px 360px at 0% -60px,rgba(37,184,119,.10),transparent 70%),radial-gradient(600px 320px at 100% -40px,rgba(214,51,132,.06),transparent 70%),#F3F5F8!important;background-attachment:fixed!important}
+html:not(.dark):not(.adm) #app>.shell .hd{background:none!important}
+html:not(.dark):not(.adm) #app>.shell .hd .eb{display:inline-flex!important;align-items:center;gap:6px;background:rgba(30,158,99,.10);color:#13884F!important;padding:5px 10px;border-radius:99px;font-size:10px!important;letter-spacing:.12em!important}
+html:not(.dark):not(.adm) #app>.shell .hd .eb::before{content:"";width:6px;height:6px;border-radius:50%;background:#1E9E63;box-shadow:0 0 0 3px rgba(30,158,99,.18)}
+html:not(.dark):not(.adm) #app>.shell .hd .br{font-size:36px!important;letter-spacing:-.035em!important;font-weight:700!important;margin-top:10px!important;text-shadow:none!important}
+html:not(.dark):not(.adm) #app>.shell .hd .dt{color:#6B7A8C!important;font-weight:500!important}
+html:not(.dark):not(.adm) #app>.shell .hd .av,html:not(.dark):not(.adm) #app>.shell .hd .pill.p-mu{background:rgba(255,255,255,.75)!important;backdrop-filter:blur(10px);box-shadow:0 1px 2px rgba(10,26,43,.06),0 6px 16px -8px rgba(10,26,43,.18)!important;border:0!important}
+html:not(.dark):not(.adm) #app>.shell .gl{background:rgba(255,255,255,.82)!important;backdrop-filter:blur(14px);border:0!important;border-radius:22px!important;padding:14px 16px!important;box-shadow:0 1px 1px rgba(10,26,43,.03),0 10px 28px -14px rgba(10,26,43,.22)!important;position:relative;overflow:hidden}
+html:not(.dark):not(.adm) #app>.shell .gl small{display:flex!important;align-items:center;gap:6px;font-size:9.5px!important;color:#7C8A9B!important;letter-spacing:.1em!important}
+html:not(.dark):not(.adm) #app>.shell .gl small::before{content:"";width:7px;height:7px;border-radius:3px;background:#1E9E63;flex:none}
+html:not(.dark):not(.adm) #app>.shell .gl:nth-child(2) small::before{background:#3B82F6}
+html:not(.dark):not(.adm) #app>.shell .gl:nth-child(3) small::before{background:#D63384}
+html:not(.dark):not(.adm) #app>.shell .gl:nth-child(4) small::before{background:#F1B44C}
+html:not(.dark):not(.adm) #app>.shell .gl b{font-size:24px!important;letter-spacing:-.03em!important;margin-top:6px!important;font-weight:600!important}
+html:not(.dark):not(.adm) #app>.shell .glass{gap:10px!important}
+html:not(.dark):not(.adm) #app>.shell .card{border-radius:28px!important;box-shadow:0 1px 2px rgba(10,26,43,.04),0 20px 44px -24px rgba(10,26,43,.22)!important;padding:20px!important}
+html:not(.dark):not(.adm) #app>.shell .ct{font-size:19px!important;letter-spacing:-.02em!important}
+html:not(.dark):not(.adm) #app>.shell .ib{border-radius:14px!important;width:38px!important;height:38px!important}
+html:not(.dark):not(.adm) #app>.shell .btn{border-radius:99px!important}
+html:not(.dark):not(.adm) #app>.shell .btn.gh{box-shadow:inset 0 0 0 1px rgba(10,26,43,.08)!important;background:#fff!important}
+html:not(.dark):not(.adm) #app>.shell .next{border-radius:28px!important}
+html:not(.dark):not(.adm) #app>.shell .tg{background:#EEF1F5!important;border-radius:16px!important;padding:4px!important;gap:2px!important;box-shadow:inset 0 1px 2px rgba(10,26,43,.06)!important;border:0!important}
+html:not(.dark):not(.adm) #app>.shell .tg button{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:12px!important;color:#5B6B7D!important;font-weight:700!important}
+html:not(.dark):not(.adm) #app>.shell .tg button[aria-pressed=true]{background:#fff!important;color:#0A1A2B!important;box-shadow:0 1px 2px rgba(10,26,43,.08),0 4px 12px -4px rgba(10,26,43,.2)!important}
+html:not(.dark):not(.adm) #app>.shell .tg button.in[aria-pressed=true]{color:#13884F!important}
+html:not(.dark):not(.adm) #app>.shell .ini{border-radius:14px!important}
+html:not(.dark):not(.adm) #app>.shell .prr{border-top-color:rgba(10,26,43,.06)!important;border-radius:16px}
+html:not(.dark):not(.adm) #app>.shell .sl{border-radius:18px!important;box-shadow:none!important;background:#F1F4F7!important}
+html:not(.dark):not(.adm) #app>.shell .sl.on{background:linear-gradient(150deg,#22B072,#13884F)!important;color:#fff!important;box-shadow:0 10px 22px -10px rgba(19,136,79,.7)!important}
+html:not(.dark):not(.adm) #app>.shell .sl.on small{color:#D6F5E5!important}
+html:not(.dark):not(.adm) #app>.shell .tli{border-radius:20px!important}
+html:not(.dark):not(.adm) #app>.shell .tli.due{background:linear-gradient(150deg,#22B072,#13884F)!important;box-shadow:0 10px 22px -10px rgba(19,136,79,.7)!important}
+html:not(.dark):not(.adm) #app>.shell .tli.due small{color:#D6F5E5!important}
+html:not(.dark):not(.adm) #app>.nav .navin{background:rgba(255,255,255,.78)!important;backdrop-filter:blur(20px) saturate(1.6)!important;border-radius:30px!important;box-shadow:0 0 0 1px rgba(10,26,43,.05),0 24px 48px -16px rgba(10,26,43,.35)!important;padding:7px!important}
+html:not(.dark):not(.adm) #app>.nav .navin>.gt-pill{background:linear-gradient(150deg,#22B072,#13884F)!important;border-radius:22px!important;box-shadow:0 8px 18px -8px rgba(19,136,79,.8)}
+html:not(.dark):not(.adm) #app>.nav .navin button.on,html:not(.dark):not(.adm) #app>.nav .navin button.on svg{color:#fff!important;background:none!important;box-shadow:none!important}
+html:not(.dark):not(.adm) #app>.nav .navin button{color:#7C8A9B!important}
+html:not(.dark):not(.adm) #app>.shell .pdcard{border-radius:28px!important}
+html:not(.dark):not(.adm) #app>.shell .pdl button{border-radius:20px!important}
+html:not(.dark):not(.adm) #app>.shell .glass:not(.g4) .gl small{font-size:8.5px!important;letter-spacing:.05em!important;gap:5px}
+html:not(.dark):not(.adm) #app>.shell .glass:not(.g4) .gl{padding:13px 12px!important}
+/* ===== v49: liquid glass (manager app, light + dark) ===== */
+html.lg{--lgT1:rgba(255,255,255,.34);--lgT2:rgba(255,255,255,.10);--lgRim:rgba(255,255,255,.95);--lgRim2:rgba(255,255,255,.18);--lgIn:rgba(255,255,255,.55);--lgSh:rgba(10,26,43,.22);--lgSpec:rgba(255,255,255,.65);--lga:135deg;--lgx:30%;--lgy:10%}
+html.lg.dark{--lgT1:rgba(56,70,92,.42);--lgT2:rgba(18,26,40,.22);--lgRim:rgba(255,255,255,.55);--lgRim2:rgba(255,255,255,.06);--lgIn:rgba(255,255,255,.14);--lgSh:rgba(0,0,0,.55);--lgSpec:rgba(255,255,255,.22)}
+html.lg:not(.adm) #app>.nav .navin,
+html.lg:not(.adm) #app>.shell .hd .gl,
+html.lg:not(.adm) #app>.shell .hd .av,
+html.lg:not(.adm) #app>.shell .hd .pill.p-mu,
+html.lg:not(.adm) #app>.shell .hd .hback,
+html.lg:not(.adm) body>.toast{
+  background:linear-gradient(var(--lga),var(--lgT1),var(--lgT2))!important;
+  border:0!important;
+  -webkit-backdrop-filter:blur(10px) saturate(1.9) brightness(1.04)!important;backdrop-filter:blur(10px) saturate(1.9) brightness(1.04)!important;
+  box-shadow:inset 0 1px 0 var(--lgIn),inset 0 -1px 1px var(--lgRim2),0 1px 2px rgba(10,26,43,.06),0 14px 34px -14px var(--lgSh)!important;
+  position:relative;isolation:isolate}
+html.lg:not(.adm) body>.toast{position:fixed;color:var(--ink)!important}
+html.lg.dark:not(.adm) body>.toast{color:#fff!important}
+/* rim light: a thin edge that is brightest where the light comes from */
+html.lg:not(.adm) #app>.nav .navin::before,
+html.lg:not(.adm) #app>.shell .hd .gl::before,
+html.lg:not(.adm) #app>.shell .hd .av::before,
+html.lg:not(.adm) #app>.shell .hd .pill.p-mu::before,
+html.lg:not(.adm) #app>.shell .hd .hback::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;z-index:3;
+  background:conic-gradient(from var(--lga),var(--lgRim),var(--lgRim2) 22%,rgba(255,255,255,.08) 38%,var(--lgRim2) 50%,var(--lgRim) 58%,var(--lgRim2) 78%,var(--lgRim));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* moving shine: follows the mouse on a computer, the tilt on a phone */
+html.lg:not(.adm) #app>.nav .navin::after,
+html.lg:not(.adm) #app>.shell .hd .gl::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+  background:radial-gradient(220px circle at var(--lgx) var(--lgy),var(--lgSpec),transparent 62%) fixed;mix-blend-mode:soft-light;opacity:.9}
+html.lg:not(.adm) #app>.shell .hd .gl>*{position:relative;z-index:4}
+html.lg:not(.adm) #app>.nav .navin>button{z-index:4}
+html.lg:not(.dark):not(.adm) #app>.nav .navin>button:not(.on){color:#3E4F62!important}
+html.lg:not(.dark):not(.adm) #app>.shell .hd .gl small{color:#56677A!important}
+/* the sliding tab: a glass drop */
+html.lg:not(.adm) #app>.nav .navin>.gt-pill{z-index:1!important;border-radius:22px!important;
+  background:radial-gradient(120% 90% at 30% 0%,rgba(255,255,255,.45),transparent 55%),linear-gradient(160deg,rgba(37,184,119,.92),rgba(19,136,79,.92))!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -2px 3px rgba(0,60,30,.25),0 10px 22px -8px rgba(19,136,79,.75)!important}
+html.lg:not(.adm) #app>.nav .navin>button.on,html.lg:not(.adm) #app>.nav .navin>button.on svg{color:#fff!important}
+/* liquid press: squish, then spring back like a drop */
+html.lg .lgp{transform:scale(.94,.9)!important;transition:transform .14s cubic-bezier(.3,.7,.4,1)!important}
+html.lg .lgj{animation:lgJelly .62s cubic-bezier(.2,.8,.2,1)!important}
+@keyframes lgJelly{0%{transform:scale(.94,.9)}30%{transform:scale(1.06,1.04)}52%{transform:scale(.98,1.015)}72%{transform:scale(1.015,.995)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){html.lg .lgj{animation:none!important}html.lg .lgp{transform:scale(.97)!important}}
 </style>
 </head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
@@ -3731,7 +3817,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 48;
+const APP_VER = 49;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -4007,12 +4093,12 @@ const darkMQ = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : 
 /* the admin screens always use their own slate theme */
 const admOn = () => { try { return !!(S.tok && S.me && S.me.role === 'controller' && !S.asBranch && !O.mirror && O.wsp !== 'owner'); } catch (e) { return false; } };
 function uiApply() { const p = uiP(), adm = admOn(), dk = adm || p.theme === 'dark' || (p.theme === 'auto' && darkMQ.matches), de = document.documentElement;
-  de.classList.toggle('dark', dk); de.classList.toggle('adm', adm); try { wspDock(); } catch (e) {}
+  de.classList.toggle('dark', dk); de.classList.toggle('adm', adm); de.classList.toggle('lg', !adm && p.glass !== false); try { wspDock(); } catch (e) {}
   const mt = document.querySelector('meta[name=theme-color]'); if (mt && adm) mt.setAttribute('content', '#151C26'); }
 try { darkMQ.addEventListener('change', uiApply); } catch (e) {}
 uiApply();
 const uiSet = (k, v) => { const p = uiP(); p[k] = v; ls('gt_ui', JSON.stringify(p)); uiApply(); };
-const uiRows = () => `<div class="uiset"><div><b>Theme</b><small>Only on this phone or computer</small></div>${tmTg('uitheme', uiP().theme, [['light', 'Light'], ['dark', 'Dark'], ['auto', 'Same as phone']])}</div>`;
+const uiRows = () => `<div class="uiset"><div><b>Theme</b><small>Only on this phone or computer</small></div>${tmTg('uitheme', uiP().theme, [['light', 'Light'], ['dark', 'Dark'], ['auto', 'Same as phone']])}</div><div class="uiset"><div><b>Liquid glass</b><small>Glass that bends light and moves with your phone. Turn off on a slow phone</small></div>${tmTg('uiglass', uiP().glass === false ? 'off' : 'on', [['on', 'On'], ['off', 'Off']])}</div>`;
 
 /* ---------------- settings page: look, the branch rules the admin set, app version, account ---------------- */
 VIEWS.settings = () => {
@@ -4591,6 +4677,7 @@ document.addEventListener('click', async e => {
     case 'go': if (v === 'team') S.tmSel = null; S.page = v; closeSheet(); render(); break;
     case 'me': openSheet(SHEETS.me()); break;
     case 'uitheme': uiSet('theme', v); render(); break;
+    case 'uiglass': uiSet('glass', v === 'on'); render(); try { lgScan(); } catch (e) {} break;
     case 'appcheck': el.disabled = true; el.textContent = 'Checking…'; await inboxLoad(); if (outdated()) render(); else { toast('You have the latest version'); render(); } break;
     case 'att': { const n = el.dataset.n, cur = A().att[n] || {}; if (cur.later) delete cur.later;
       if (v === 'ob' && cur.st !== 'ob') { const host = (S.away || {})[n]; if (host) { A().att[n] = { st: 'ob', at: host, in: '', out: '' }; touch(WD(), 'att'); render(); break; }
@@ -5652,7 +5739,10 @@ function gtPills() { [['.m-navin', ':scope>button'], ['.nav .navin', ':scope>but
   if (st && !same(st.to)) from = st.to; else if (st && st.from && now - st.t0 < 440) { from = st.from; t0 = st.t0; }
   GTP[k] = { from, to: t, t0 }; put(t);
   if (from && p.animate) { const f = r => vert ? { top: r.y + 'px', height: r.h + 'px' } : { left: r.x + 'px', width: r.w + 'px', top: r.y + 'px', height: r.h + 'px' };
-    const an = p.animate([f(from), f(t)], { duration: 440, easing: 'cubic-bezier(.34,1.3,.42,1)' }); an.currentTime = Math.max(0, now - t0); }
+    let an; if (!vert && sel === '.nav .navin' && document.documentElement.classList.contains('lg')) { /* liquid drop: stretches across, then settles with a wobble */
+      const L0 = Math.min(from.x, t.x), R0 = Math.max(from.x + from.w, t.x + t.w), mid = { left: L0 + 'px', width: (R0 - L0) + 'px', top: (t.y + 4) + 'px', height: (t.h - 8) + 'px', offset: .42 };
+      an = p.animate([f(from), mid, { left: (t.x - 3) + 'px', width: (t.w + 6) + 'px', top: (t.y - 2) + 'px', height: (t.h + 4) + 'px', offset: .72 }, f(t)], { duration: 560, easing: 'cubic-bezier(.3,.9,.35,1)' });
+    } else an = p.animate([f(from), f(t)], { duration: 440, easing: 'cubic-bezier(.34,1.3,.42,1)' }); an.currentTime = Math.max(0, now - t0); }
 } catch (e) {} }); }
 /* ---------- the report as text for the WhatsApp group (the same lines the managers type today) ----------
    one product piece sold counts as one bill */
@@ -6160,6 +6250,58 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   if (b.dataset.a === 'pdauto') { po.auto = po.auto === false; pdSave(po); toast(po.auto ? 'Missed days open by themselves' : 'Missed days stay closed unless you open them'); }
   else if (b.dataset.a === 'pdopen') { const br = (document.getElementById('pdb') || {}).value, d = (document.getElementById('pdd') || {}).value; if (!d) { toast('Pick the date'); return; } const L = po.open[br] = po.open[br] || []; if (!L.includes(d)) L.push(d); pdSave(po); toast(dLabel(d) + ' opened for ' + br); }
   else { const L = po.open[b.dataset.b] || []; po.open[b.dataset.b] = L.filter(x => x !== b.dataset.v); pdSave(po); } }, true);
+
+/* ===== v49: liquid glass =====
+   Chrome / Edge on Android, Windows and Mac: the glass really bends what is behind it (an SVG lens map per size).
+   iPhone (Safari engine) and Firefox: frosted glass with the same rim light, shine and liquid press. */
+const LG = { k: {}, svg: null, raf: 0, lx: 30, ly: 10, la: 135,
+  refr: (() => { try { const u = navigator.userAgent; return /Chrome\/|Edg\//.test(u) && !/iPhone|iPad|iPod|CriOS|FxiOS|EdgiOS|Firefox/.test(u); } catch (e) { return false; } })() };
+const lgOn = () => document.documentElement.classList.contains('lg');
+function lgMap(w, h, r) { /* displacement map of a rounded rectangle: near the edge, pixels are pulled in from further inside, like a thick lens */
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), d = x.createImageData(w, h), D = d.data;
+  const band = Math.max(6, Math.min(26, Math.min(w, h) * .42)), hw = w / 2, hh = h / 2; r = Math.min(r, hw, hh);
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const px = i + .5 - hw, py = j + .5 - hh, qx = Math.abs(px) - (hw - r), qy = Math.abs(py) - (hh - r);
+    let nx, ny, sd;
+    if (qx > 0 && qy > 0) { const l = Math.hypot(qx, qy) || 1; nx = Math.sign(px) * qx / l; ny = Math.sign(py) * qy / l; sd = l - r; }
+    else if (qx > qy) { nx = Math.sign(px); ny = 0; sd = qx - r; } else { nx = 0; ny = Math.sign(py); sd = qy - r; }
+    const dist = -sd, t = dist < band ? 1 - Math.max(0, dist) / band : 0, s = t * t * (3 - 2 * t), o = (j * w + i) * 4;
+    D[o] = 128 - nx * s * 127; D[o + 1] = 128 - ny * s * 127; D[o + 2] = 128; D[o + 3] = 255;
+  }
+  x.putImageData(d, 0, 0); return c.toDataURL();
+}
+function lgFilter(w, h, r) {
+  const id = `lgf${w}x${h}r${r}`; if (LG.k[id]) return id;
+  if (!LG.svg) { LG.svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); LG.svg.setAttribute('width', '0'); LG.svg.setAttribute('height', '0'); LG.svg.setAttribute('aria-hidden', 'true'); LG.svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; document.body.appendChild(LG.svg); }
+  const sc = Math.round(Math.min(42, Math.max(14, Math.min(w, h) * .55)));
+  LG.svg.insertAdjacentHTML('beforeend', `<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+    <feImage href="${lgMap(w, h, r)}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/>
+    <feDisplacementMap in="SourceGraphic" in2="m" scale="${sc}" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="0.6"/></filter>`);
+  LG.k[id] = 1; return id;
+}
+const LGSEL = '#app>.nav .navin, #app>.shell .hd .gl, #app>.shell .hd .av, #app>.shell .hd .pill.p-mu, #app>.shell .hd .hback';
+function lgScan() {
+  if (!lgOn()) { document.querySelectorAll('[data-lgk]').forEach(e => { e.style.removeProperty('backdrop-filter'); e.style.removeProperty('-webkit-backdrop-filter'); delete e.dataset.lgk; }); return; }
+  if (!LG.refr) return;
+  document.querySelectorAll(LGSEL).forEach(e => { const w = Math.round(e.offsetWidth), h = Math.round(e.offsetHeight); if (w < 8 || h < 8 || w * h > 260000) return;
+    const r = Math.round(parseFloat(getComputedStyle(e).borderTopLeftRadius) || 0), k = `${w}x${h}r${r}`; if (e.dataset.lgk === k) return;
+    const id = lgFilter(w, h, r), bl = document.documentElement.classList.contains('dark') ? 'blur(3px) saturate(1.7) brightness(.96)' : 'blur(2.5px) saturate(1.9) brightness(1.05)';
+    e.style.setProperty('backdrop-filter', `url(#${id}) ${bl}`, 'important'); e.dataset.lgk = k; });
+}
+/* light direction: mouse on a computer, tilt on a phone */
+function lgLight(x, y, a) { LG.lx = x; LG.ly = y; LG.la = a; if (LG.raf) return; LG.raf = requestAnimationFrame(() => { LG.raf = 0; const s = document.documentElement.style; s.setProperty('--lgx', LG.lx.toFixed(1) + '%'); s.setProperty('--lgy', LG.ly.toFixed(1) + '%'); s.setProperty('--lga', LG.la.toFixed(1) + 'deg'); }); }
+addEventListener('pointermove', e => { if (!lgOn() || e.pointerType === 'touch') return; const x = e.clientX / innerWidth * 100, y = e.clientY / innerHeight * 100; lgLight(x, y, Math.atan2(e.clientY - innerHeight / 2, e.clientX - innerWidth / 2) * 180 / Math.PI + 90); }, { passive: true });
+addEventListener('deviceorientation', e => { if (!lgOn() || e.gamma == null) return; const g = Math.max(-45, Math.min(45, e.gamma)), b = Math.max(-10, Math.min(90, e.beta || 45)) - 45;
+  lgLight(50 + g * 1.1, 30 + b * .9, 135 + g * 2.2 - b); }, { passive: true });
+/* liquid press */
+const LGP = '.btn, #app>.nav .navin>button, .hd .av, .hd .hback, .tg button, .sl, .tli, .ds, .pdl button, .seg button, .tm-tg button';
+addEventListener('pointerdown', e => { if (!lgOn()) return; const b = e.target.closest && e.target.closest(LGP); if (!b || b.disabled) return; b.classList.remove('lgj'); b.classList.add('lgp');
+  const up = () => { removeEventListener('pointerup', up, true); removeEventListener('pointercancel', up, true); b.classList.remove('lgp'); void b.offsetWidth; b.classList.add('lgj'); setTimeout(() => b.classList.remove('lgj'), 650); };
+  addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true); }, { passive: true, capture: true });
+const lgR0 = render; render = function () { const r = lgR0.apply(this, arguments); try { requestAnimationFrame(lgScan); } catch (e) {} return r; };
+addEventListener('resize', () => { try { requestAnimationFrame(lgScan); } catch (e) {} });
+try { document.fonts && document.fonts.ready.then(() => lgScan()); } catch (e) {}
 
 if ('serviceWorker' in navigator && !EMBED) navigator.serviceWorker.register('/sw.js').catch(() => {});
 boot();
