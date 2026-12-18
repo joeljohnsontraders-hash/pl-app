@@ -2639,6 +2639,62 @@ html:not(.dark):not(.adm) #app>.shell .pdbar .btn.gh,html.dark #app>.shell .pdba
     box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(255,255,255,.06),0 24px 50px -20px rgba(0,0,0,.7)!important}
   html:not(.adm) #app>.shell>.main{margin-left:108px!important}
 }
+/* v53: no box behind the dark header; the closed side menu shows only the round avatar; month report sums */
+@media (min-width:980px){
+  html.dark:not(.adm) body:has(#app>.shell){background:radial-gradient(1100px 560px at 88% -160px,rgba(37,184,119,.20),transparent 62%),radial-gradient(900px 480px at 8% -120px,rgba(224,33,122,.09),transparent 60%),#070E18!important;background-attachment:fixed!important}
+  html.dark:not(.adm) #app>.shell .hd{background:none!important}
+  html:not(.adm) #app>.shell>.side:not(:hover):not(:focus-within) .who{background:none!important;box-shadow:none!important}
+}
+html.dark:not(.adm) body:has(#app>.shell){background-color:#070E18}
+.mrep td.mr-auto{cursor:default}
+/* ===== v54: pinned panel, quick search, motion ===== */
+@media (min-width:1400px){
+  html:not(.adm) #app>.shell .wrap.has-x{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+  html:not(.adm) #app>.shell .wrap.has-x>.page{min-width:0}
+  html:not(.adm) #app>.shell .wrap.has-x>.xside{position:sticky;top:20px;display:grid;gap:16px;margin-top:0;max-height:calc(100vh - 40px);overflow:auto;scrollbar-width:none;z-index:2}
+}
+.xs-card .ch{margin-bottom:12px!important}
+.xs-g{display:grid;gap:5px;padding:10px 0;border-top:1px solid var(--line)}
+.xs-g:first-of-type{border-top:0;padding-top:0}
+.xs-gh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.xs-gh span{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.xs-gh b{font-family:var(--fd);font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.xs-g small{font-size:11.5px;color:var(--muted);font-weight:600}
+.xs-l{display:grid;margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
+.xs-r{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:13px}
+.xs-r span{color:var(--muted);font-weight:600}.xs-r b{font-variant-numeric:tabular-nums}
+.xs-ck{display:grid;gap:6px}
+.xs-ci{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;background:var(--soft);font-size:13px}
+.xs-ci i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:900;box-shadow:inset 0 0 0 2px var(--line);flex:none}
+.xs-ci.ok i{background:linear-gradient(150deg,#25B877,#13884F);color:#fff;box-shadow:none}
+.xs-ci span{flex:1;font-weight:700}.xs-ci b{font-variant-numeric:tabular-nums;font-size:12.5px}
+.xs-ci:not(.ok) b{color:var(--muted);font-weight:600}
+/* quick search */
+#qk{position:fixed;inset:0;z-index:200;display:grid;place-items:start center;padding-top:12vh;animation:qkf .16s ease}
+#qk.out{opacity:0;transition:opacity .15s}
+#qk .qk-bg{position:absolute;inset:0;background:rgba(6,12,20,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#qk .qk-box{position:relative;width:min(620px,calc(100vw - 32px));border-radius:24px;overflow:hidden;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(10,26,43,.08),0 40px 80px -30px rgba(6,12,20,.55);animation:qkb .26s cubic-bezier(.2,.9,.3,1.2)}
+html.dark #qk .qk-box{background:rgba(18,28,42,.86);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(255,255,255,.08),0 40px 80px -30px rgba(0,0,0,.8);color:#E9EFF7}
+#qk .qk-h{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid rgba(127,140,160,.18)}
+#qk .qk-h svg{width:20px;height:20px;color:#1E9E63;flex:none}
+#qk input{flex:1;border:0;outline:0;background:none;font:600 16px var(--fb);color:inherit}
+#qk kbd,.xsrch kbd{font:700 10.5px var(--fb);padding:3px 7px;border-radius:7px;background:rgba(127,140,160,.16);color:#7C8A9B}
+#qk .qk-l{max-height:min(420px,60vh);overflow:auto;padding:8px}
+#qk .qk-it{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:14px;text-align:left;background:none;color:inherit;font:inherit;cursor:pointer}
+#qk .qk-it.on,#qk .qk-it:hover{background:linear-gradient(90deg,rgba(37,184,119,.16),rgba(37,184,119,.05))}
+#qk .qk-it kbd{opacity:0}#qk .qk-it.on kbd{opacity:1}
+#qk .qk-ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(127,140,160,.12);flex:none}
+#qk .qk-ic svg{width:17px;height:17px}
+#qk .qk-t{flex:1;display:grid}#qk .qk-t b{font-size:14px}#qk .qk-t small{font-size:11.5px;color:#7C8A9B;font-weight:600}
+#qk .qk-none{padding:22px;text-align:center;color:#7C8A9B;font-weight:600}
+@keyframes qkf{from{opacity:0}}@keyframes qkb{from{opacity:0;transform:translateY(-10px) scale(.97)}}
+.side .xsrch kbd{margin-left:auto}
+.side:not(:hover):not(:focus-within) .xsrch kbd{display:none}
+/* page change: soft slide */
+#app>.shell>.main.pg-in .page{animation:pgIn .34s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){#app>.shell>.main.pg-in .page{animation:none}}
 </style>
 </head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
@@ -3923,7 +3979,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 52;
+const APP_VER = 54;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -4237,6 +4293,7 @@ VIEWS.settings = () => {
 const mtKey = () => 'mtgt|' + ME() + '|' + S.today.slice(0, 7), meKey = () => 'medit|' + ME() + '|' + mrId();
 const dmy = d => d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4);
 const MRC = ['ts', 'svc', 'bills', 'abv', 'pend', 'tp', 'prod', 'ppend', 'rev', 'mc'];
+let M_CLEAN = 0;
 function monthRep() {
   const RG = mrRange(), days = mrDays(), withToday = RG.from <= S.today && RG.to >= S.today, rows = withToday ? (mgrOnly() ? ((mySnap() || {}).data || {}) : (R().rows || {})) : {}, T = mrCustom() ? {} : (S.settings[mtKey()] || {}), E = S.settings[meKey()] || {};
   liveCalc(); const A = {}, add = (n, k, v) => { v = num(v); if (!n || !v) return; (A[n] = A[n] || { svc: 0, bills: 0, prod: 0, mc: 0, rev: 0 })[k] += v; };
@@ -4249,20 +4306,25 @@ function monthRep() {
     o.abv = ov(key + '|abv', o.bills ? Math.round(o.svc / o.bills) : 0); o.pend = ov(key + '|pend', o.ts - o.svc); o.ppend = ov(key + '|ppend', o.tp - o.prod); return o; };
   const grp = g => [...inReport].filter(n => secOf(n) === g).sort((a, b) => (order.indexOf(a) + 1 || 999) - (order.indexOf(b) + 1 || 999))
     .map(n => mk(n, Object.assign({ n, ts: tgt(n).s, tp: tgt(n).p }, A[n] || {})));
+  if (!M_CLEAN && S.me && S.me.role !== 'owner') { const auto = {}; [...inReport].forEach(n => { const a = A[n] || {}; ['svc', 'bills', 'prod', 'mc', 'rev'].forEach(c => { auto[n + '|' + c] = Math.round(num(a[c])); }); });
+    const drop = Object.keys(E).filter(k => auto[k] !== undefined && E[k] !== '' && Math.round(num(E[k])) === auto[k]).concat(Object.keys(E).filter(k => /^_(G|L|T)\|(?!name)|^_F\|(prod|net|gross)$/.test(k)));
+    if (drop.length) { const E2 = Object.assign({}, E); drop.forEach(k => delete E2[k]); S.settings[meKey()] = E2; M_CLEAN = 1; try { persist(); meSave(); } catch (e) {} return monthRep(); } }
+  M_CLEAN = 0;
   const G = grp('G'), L = grp('L'), inGL = new Set(G.concat(L).map(x => x.n)), oth = { n: '', svc: 0, bills: 0, prod: 0, mc: 0, rev: 0 };
   Object.keys(A).filter(n => !inGL.has(n)).forEach(n => ['svc', 'bills', 'prod', 'mc', 'rev'].forEach(k => { oth[k] += A[n][k]; }));
   const O = mk('_O', oth); O.abv = ov('_O|abv', 0); O.pend = ov('_O|pend', 0); O.ppend = ov('_O|ppend', 0);
-  const sumOf = (key, list) => { const b = { n: '' }; ['ts', 'svc', 'bills', 'tp', 'prod', 'rev', 'mc'].forEach(c => { b[c] = list.reduce((t, x) => t + x[c], 0); }); return mk(key, b); };
+  const sumOf = (key, list) => { const o = { key, n: '' }; ['ts', 'svc', 'bills', 'tp', 'prod', 'rev', 'mc'].forEach(c => { o[c] = list.reduce((t, x) => t + x[c], 0); });
+    o.abv = o.bills ? Math.round(o.svc / o.bills) : 0; o.pend = o.ts - o.svc; o.ppend = o.tp - o.prod; o.sum = 1; return o; };
   const tG = sumOf('_G', G), tL = sumOf('_L', L), all = sumOf('_T', [tG, tL, O]);
-  const mcAmt = ov('_F|mc', all.mc * mcRate()), prodT = ov('_F|prod', all.prod), net = ov('_F|net', all.svc + mcAmt), gross = ov('_F|gross', Math.round(net * gstF()));
+  const mcAmt = ov('_F|mc', all.mc * mcRate()), prodT = all.prod, net = all.svc + mcAmt, gross = Math.round(net * gstF());
   return { from: RG.from, to: RG.to, G, L, O, tG, tL, all, mcAmt, prodT, net, gross, E, isOv, hasO: O.svc || O.prod || O.bills || O.mc || O.rev };
 }
 function monthRepHTML(edit) {
   const M = monthRep(), R0 = v => v ? String(Math.round(v)) : '', stars = n => !n ? '' : n <= 5 ? '<span class="mr-st">' + '★'.repeat(n) + '</span>' : `<span class="mr-st">★</span> ${n}`;
-  const cell = (k, shown, cls) => edit ? `<td contenteditable="true" spellcheck="false" data-mk="${esc(k)}" class="${cls || ''} ${M.isOv(k) ? 'mr-ov' : ''}">${shown}</td>` : `<td class="${cls || ''}">${shown}</td>`;
+  const cell = (k, shown, cls) => edit ? `<td contenteditable="true" spellcheck="false" data-mk="${esc(k)}" class="${cls || ''} ${M.isOv(k) ? 'mr-ov' : ''}">${shown}</td>` : `<td class="${cls || ''}">${shown}</td>`, cell0 = cell;
   const txt = (k, auto, cls) => { const v = M.E[k] !== undefined && M.E[k] !== '' ? M.E[k] : auto; return cell(k, esc(v), cls); };
-  const row = (x, label, cls) => `<tr class="${cls || ''}">${txt(x.key + '|name', label, 'mr-nm')}${cell(x.key + '|ts', R0(x.ts))}${cell(x.key + '|svc', R0(x.svc))}${cell(x.key + '|bills', R0(x.bills))}${cell(x.key + '|abv', R0(x.abv))}${cell(x.key + '|pend', (x.key !== '_O' && (x.ts || x.svc)) || M.isOv(x.key + '|pend') ? String(Math.round(x.pend)) : '')}${cell(x.key + '|tp', R0(x.tp))}${cell(x.key + '|prod', R0(x.prod))}${cell(x.key + '|ppend', (x.key !== '_O' && (x.tp || x.prod)) || M.isOv(x.key + '|ppend') ? String(Math.round(x.ppend)) : '')}${cell(x.key + '|rev', edit ? R0(x.rev) : (cls ? R0(x.rev) : stars(Math.round(x.rev))))}${cell(x.key + '|mc', R0(x.mc))}</tr>`;
-  const ft = (k, lab, v) => `<tr class="mr-ft">${txt(k + '|name', lab, 'mr-nm')}${cell(k, v, '').replace('<td ', '<td colspan="10" ')}</tr>`;
+  const row = (x, label, cls) => { const cell = x.sum ? (k, shown, c2) => `<td class="${c2 || ''} mr-auto">${shown}</td>` : cell0; return `<tr class="${cls || ''}">${txt(x.key + '|name', label, 'mr-nm')}${cell(x.key + '|ts', R0(x.ts))}${cell(x.key + '|svc', R0(x.svc))}${cell(x.key + '|bills', R0(x.bills))}${cell(x.key + '|abv', R0(x.abv))}${cell(x.key + '|pend', (x.key !== '_O' && (x.ts || x.svc)) || M.isOv(x.key + '|pend') ? String(Math.round(x.pend)) : '')}${cell(x.key + '|tp', R0(x.tp))}${cell(x.key + '|prod', R0(x.prod))}${cell(x.key + '|ppend', (x.key !== '_O' && (x.tp || x.prod)) || M.isOv(x.key + '|ppend') ? String(Math.round(x.ppend)) : '')}${cell(x.key + '|rev', edit ? R0(x.rev) : (cls ? R0(x.rev) : stars(Math.round(x.rev))))}${cell(x.key + '|mc', R0(x.mc))}</tr>`; };
+  const ft = (k, lab, v) => `<tr class="mr-ft">${txt(k + '|name', lab, 'mr-nm')}${(k === '_F|mc' ? cell(k, v, '') : `<td class="mr-auto">${v}</td>`).replace('<td ', '<td colspan="10" ')}</tr>`;
   return `<div class="mrep ${edit ? 'mr-edit' : ''}"><table${edit ? '' : ' style="table-layout:fixed;width:1126px"'}>${edit ? '' : `<colgroup><col style="width:146px">${'<col style="width:98px">'.repeat(10)}</colgroup>`}
     <tr>${txt('_H|h1', '🔥 GT-' + ME().toUpperCase() + ' 🔥', 'mr-h1').replace('<td ', '<td colspan="11" ')}</tr>
     <tr>${txt('_H|h2', monthName(M.from) + (mrWhole() ? ' Month Report ' : ' Report ') + dmy(M.from) + ' to ' + dmy(M.to), 'mr-h2').replace('<td ', '<td colspan="11" ')}</tr>
@@ -6460,6 +6522,84 @@ function gtTopTile(Cc) {
 function gtBento(o) {
   return `<div class="tdb"><div class="tdb-main"><div class="bento"><div class="bt-next">${o.next}${o.yb}</div>${gtSalesTile(o.Cc, o.r)}${gtTeamTile(o.a)}${gtTopTile(o.Cc)}</div>${reqCard()}</div><aside class="tdb-side">${gtDayCard()}</aside></div>`;
 }
+
+
+/* ===== v53: the month numbers come back fresh from the server when Insights opens, and after finishing an earlier day ===== */
+const MR = { at: 0, busy: 0 };
+function mrRefresh(force) { if (!S.tok || !S.me || MR.busy || (!force && Date.now() - MR.at < 45000)) return; MR.busy = 1;
+  call('appMonthApi', S.tok, ME(), S.today.slice(0, 7)).then(m => { if (Array.isArray(m)) { S.month = m; MR.at = Date.now(); if (S.page === 'sales' && !typing()) render(); } }).catch(() => {}).finally(() => { MR.busy = 0; }); }
+const mrR0 = render; let mrLastPage = ''; render = function () { const r = mrR0.apply(this, arguments); try { if (S.page === 'sales' && mrLastPage !== 'sales') mrRefresh(false); mrLastPage = S.page; if (S.pday) MR.at = 0; } catch (e) {} return r; };
+
+try { if (!I.search) I.search = '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'; } catch (e) {}
+/* ===== v54: computer two-pane Report and Closing (a pinned panel on the right), Ctrl+K quick search, page motion and counting numbers ===== */
+const XS = { wide: () => innerWidth >= 1400 && !document.documentElement.classList.contains('adm') };
+function xsReport() { let Cc; try { Cc = liveCalc(); } catch (e) { return ''; }
+  const GN2 = { G: 'Gents', L: 'Ladies', O: 'OM' }, row = (l, v, s2) => `<div class="xs-r"><span>${l}</span><b>${v}</b>${s2 ? `<small>${s2}</small>` : ''}</div>`;
+  const grp = Cc.groups.map(g => { const p = g.t.tgt ? Math.min(100, g.t.svc / g.t.tgt * 100) : 0; return `<div class="xs-g"><div class="xs-gh"><span>${GN2[g.g] || g.g}</span><b>${inr(g.t.svc)}</b></div><div class="bt-pb"><i style="width:${p.toFixed(1)}%"></i></div><small>${g.t.tgt ? 'of ' + inr(g.t.tgt) + ' · ' + Math.round(p) + '%' : 'No target'} · ${fmt(g.t.bills)} bills</small></div>`; }).join('');
+  return `<section class="card xs-card"><div class="ch"><div class="ct"><span class="ib g">${ic('chart')}</span><span>This report<div class="cs" style="margin-top:2px">Updates as you type</div></span></div></div>
+    ${grp}<div class="xs-l">${row('Service sale', inr(Cc.G.svc))}${row('Bills', fmt(Cc.G.bills))}${row('ABV', Cc.G.bills ? inr(Cc.G.svc / Cc.G.bills) : '–')}${row('Products', inr(Cc.G.prod))}${row('Mem cards', fmt(Cc.G.mc))}${row('Net sale', inr(Cc.net))}${row('Gross sale', inr(Cc.gross))}</div></section>`; }
+function xsClosing() { let c; try { c = C(); } catch (e) { return ''; } if (!c) return '';
+  const den = sum(DENOM.map(d => d * num((c.den || {})[d]))), tot = String(c.totSales || '').trim() !== '' ? num(c.totSales) : num(c.grossAuto);
+  const it = [['Total sales', tot, tot > 0], ['G-Pay', gpTot(), (c.gpay || []).some(x => num(x.a))], ['Card', cdTot(), (c.card || []).some(x => num(x.a))], ['Expenses', exTot(), (c.exp || []).some(x => num(x.a))], ['Cash counted', den, den > 0]];
+  const st = statusPill(c);
+  return `<section class="card xs-card"><div class="ch"><div class="ct"><span class="ib b">${ic('wallet')}</span><span>Closing check<div class="cs" style="margin-top:2px">${dLabel(CD())}</div></span></div><span class="pill ${st[1]}">${esc(st[0])}</span></div>
+    <div class="xs-ck">${it.map(([l, v, ok]) => `<div class="xs-ci ${ok ? 'ok' : ''}"><i>${ok ? '✓' : ''}</i><span>${l}</span><b>${ok ? inr(v) : 'Not filled'}</b></div>`).join('')}</div></section>`; }
+function xsPaint() { const w = document.querySelector('#app>.shell .wrap'); if (!w) return; let a = w.querySelector(':scope>.xside');
+  const on = XS.wide() && (S.page === 'report' || S.page === 'closing') && !S.sed;
+  if (!on) { if (a) a.remove(); w.classList.remove('has-x'); return; }
+  if (!a) { a = document.createElement('aside'); a.className = 'xside'; w.appendChild(a); } w.classList.add('has-x');
+  a.innerHTML = (S.page === 'report' ? xsReport() : xsClosing()) + gtDayCard(); }
+let xsT = 0; document.addEventListener('input', () => { if (!XS.wide()) return; clearTimeout(xsT); xsT = setTimeout(() => { try { const a = document.querySelector('.xside'); if (a) a.innerHTML = (S.page === 'report' ? xsReport() : xsClosing()) + gtDayCard(); } catch (e) {} }, 400); }, true);
+addEventListener('resize', () => { try { xsPaint(); } catch (e) {} });
+
+/* ---------- Ctrl+K: type to jump to a page, a staff member or an earlier day ---------- */
+const QK = { open: false, sel: 0, list: [] };
+function qkItems(q) { q = String(q || '').trim().toLowerCase(); const out = [];
+  const pages = [['today', 'Today', 'cal'], ['att', 'Attendance', 'staff'], ['report', 'Report', 'sheet'], ['closing', 'Closing', 'wallet'], ['stock', 'Stock', 'box'], ['team', 'Staff', 'user'], ['sales', 'Insights', 'chart'], ['inbox', 'Inbox', 'bell'], ['settings', 'Settings', 'spark']];
+  pages.forEach(([v, n, i]) => out.push({ k: 'page', v, n, s: 'Page', i }));
+  try { people().forEach(p => out.push({ k: 'staff', v: p.n, n: p.n, s: 'Staff · ' + (SN[p.g] || ''), i: 'user' })); } catch (e) {}
+  try { pdDays().forEach(d => out.push({ k: 'day', v: d, n: pdShort(d), s: 'Earlier day to finish', i: 'cal' })); } catch (e) {}
+  try { const th = uiP().theme; out.push({ k: 'theme', v: th === 'dark' ? 'light' : 'dark', n: th === 'dark' ? 'Light look' : 'Dark look', s: 'Look', i: 'spark' }); } catch (e) {}
+  if (!q) return out.filter(x => x.k !== 'staff').slice(0, 12);
+  return out.map(x => { const n = x.n.toLowerCase(), sc = n.startsWith(q) ? 3 : n.includes(q) ? 2 : (x.s.toLowerCase().includes(q) ? 1 : 0); return [sc, x]; }).filter(x => x[0]).sort((a, b) => b[0] - a[0]).map(x => x[1]).slice(0, 12); }
+function qkDraw() { const box = document.querySelector('#qk .qk-l'); if (!box) return; const q = document.getElementById('qki').value; QK.list = qkItems(q); QK.sel = Math.min(QK.sel, Math.max(0, QK.list.length - 1));
+  box.innerHTML = QK.list.length ? QK.list.map((x, i) => `<button class="qk-it ${i === QK.sel ? 'on' : ''}" data-qk="${i}"><span class="qk-ic">${ic(x.i)}</span><span class="qk-t"><b>${esc(x.n)}</b><small>${esc(x.s)}</small></span><kbd>↵</kbd></button>`).join('') : '<div class="qk-none">Nothing found</div>'; }
+function qkOpen() { if (QK.open || !S.me || document.documentElement.classList.contains('adm')) return; QK.open = true; QK.sel = 0;
+  const o = document.createElement('div'); o.id = 'qk'; o.innerHTML = `<div class="qk-bg"></div><div class="qk-box" role="dialog" aria-label="Search"><div class="qk-h">${ic('search')}<input id="qki" placeholder="Go to a page, a staff member or a day…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div><div class="qk-l"></div></div>`;
+  document.body.appendChild(o); qkDraw(); setTimeout(() => { const i = document.getElementById('qki'); if (i) i.focus(); }, 0); }
+function qkClose() { QK.open = false; const o = document.getElementById('qk'); if (o) { o.classList.add('out'); setTimeout(() => o.remove(), 160); } }
+function qkGo(x) { qkClose(); if (!x) return; closeSheet();
+  if (x.k === 'page') { if (x.v === 'team') S.tmSel = null; S.page = x.v; render(); }
+  else if (x.k === 'staff') { S.page = 'team'; S.tmSel = x.v; render(); }
+  else if (x.k === 'day') pdGo(x.v);
+  else if (x.k === 'theme') { uiSet('theme', x.v); render(); }
+  window.scrollTo(0, 0); }
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); QK.open ? qkClose() : qkOpen(); return; }
+  if (!QK.open) return; if (e.key === 'Escape') { e.preventDefault(); qkClose(); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); QK.sel = Math.min(QK.list.length - 1, QK.sel + 1); qkDraw(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); QK.sel = Math.max(0, QK.sel - 1); qkDraw(); }
+  else if (e.key === 'Enter') { e.preventDefault(); qkGo(QK.list[QK.sel]); } }, true);
+document.addEventListener('input', e => { if (e.target && e.target.id === 'qki') { QK.sel = 0; qkDraw(); } }, true);
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-qk]'); if (b) { e.preventDefault(); qkGo(QK.list[+b.dataset.qk]); return; }
+  if (e.target.closest && e.target.closest('.qk-bg')) qkClose();
+  if (e.target.closest && e.target.closest('.xsrch')) { e.preventDefault(); qkOpen(); } }, true);
+function qkSideBtn() { const sd = document.querySelector('#app>.shell>.side'); if (!sd || sd.querySelector('.xsrch')) return; const first = sd.querySelector('button.it'); if (!first) return;
+  const b = document.createElement('button'); b.className = 'it xsrch'; b.type = 'button'; b.innerHTML = `${ic('search')}Search<kbd>Ctrl K</kbd>`; first.parentNode.insertBefore(b, first); }
+
+/* ---------- motion: a soft slide when the page changes, numbers count up ---------- */
+const MV = { page: '', vals: {} };
+function mvCount(fresh) { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('#app .hd .gl b, #app .bt-big, #app .dtl-pc, #app .bt-pc').forEach((el, i) => { const tn = [...el.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()); if (!tn) return;
+    const m = tn.textContent.trim().match(/^(₹?)(-?[\d,]+)(%?)$/); if (!m) return; const to = +m[2].replace(/,/g, ''), key = S.page + '|' + i, was = MV.vals[key]; MV.vals[key] = to;
+    const from = fresh ? 0 : was; if (from === undefined || from === to || !isFinite(to)) return;
+    const t0 = performance.now(), dur = 650, f = v => m[1] + Math.round(v).toLocaleString('en-IN') + m[3];
+    const step = t => { if (!tn.isConnected) return; const k = Math.min(1, (t - t0) / dur), e2 = 1 - Math.pow(1 - k, 3); tn.textContent = f(from + (to - from) * e2); if (k < 1) requestAnimationFrame(step); };
+    tn.textContent = f(from); requestAnimationFrame(step); }); }
+const v54R0 = render; render = function () { const r = v54R0.apply(this, arguments);
+  try { const fresh = MV.page !== S.page + '|' + (S.pday || ''); MV.page = S.page + '|' + (S.pday || '');
+    if (fresh) { const m = document.querySelector('#app>.shell>.main'); if (m) { m.classList.remove('pg-in'); void m.offsetWidth; m.classList.add('pg-in'); } }
+    xsPaint(); qkSideBtn(); mvCount(fresh); } catch (e) {}
+  return r; };
 
 if ('serviceWorker' in navigator && !EMBED) navigator.serviceWorker.register('/sw.js').catch(() => {});
 boot();
