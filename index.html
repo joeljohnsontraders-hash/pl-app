@@ -64,7 +64,7 @@ html:has(#gti:not(.out))::-webkit-scrollbar{display:none}
 <link rel="icon" href="/icon-96.png">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 /* Layout: deep navy shell with a glowing branded header; white sheets below; reports keep each branch's Excel colours */
 :root{
@@ -2852,6 +2852,140 @@ html.lg:not(.adm) #app>.shell .hd{border:0!important;box-shadow:none!important}
   html:not(.adm) #app>.shell>.side:hover,html:not(.adm) #app>.shell>.side:focus-within{z-index:60!important}
 }
 #app>.shell>.side.has-pill{position:fixed!important}
+
+/* ===== v63 ===== */
+html:not(.adm){--fd:'Geist','Outfit',ui-sans-serif,system-ui,sans-serif}
+html:not(.adm) #app .bt-big,html:not(.adm) #app .hd .gl b,html:not(.adm) #app .tpv,html:not(.adm) #app .dtl-pc,html:not(.adm) #app .bt-ch b{font-family:var(--fd);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+html:not(.adm) #app .bt-big{font-weight:650;letter-spacing:-.04em}
+html:not(.adm) #app .hd h1,html:not(.adm) #app .hd .gl b,html:not(.adm) #app .ct{letter-spacing:-.02em}
+html:not(.adm) #app td input,html:not(.adm) #app .num{font-variant-numeric:tabular-nums}
+
+/* tips */
+.bt-tips{cursor:default;gap:2px;padding:8px!important}
+.tip{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:16px;min-width:0}
+.tip+.tip{box-shadow:0 -1px 0 0 var(--line)}
+.tip-i{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--gts);color:var(--gt)}
+.t-warn .tip-i{background:var(--warns);color:var(--warn)}
+.t-ok .tip-i{background:var(--oks);color:var(--ok)}
+.tip-x{display:grid;gap:1px;min-width:0}
+.tip-x b{font-size:14px;font-weight:750;letter-spacing:-.01em}
+.tip-x small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g3f{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:800;background:linear-gradient(150deg,#25B877,#13884F);color:#fff;overflow:hidden}
+.g3f img,.tav img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.g3f.hp,.tav.hp{background:var(--soft)}
+.t-warn .g3f{box-shadow:0 0 0 2px var(--card),0 0 0 4px rgba(230,167,62,.75)}
+.t-ok .g3f{box-shadow:0 0 0 2px var(--card),0 0 0 4px rgba(61,190,134,.8)}
+.t-go .g3f{box-shadow:0 0 0 2px var(--card),0 0 0 4px rgba(30,158,99,.45)}
+
+/* sales tile: ring + live chart */
+.bt-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bt-ring{position:relative;width:58px;height:58px;flex:none;display:grid;place-items:center}
+.bt-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.bt-ring circle{fill:none;stroke-width:4.2;stroke-linecap:round}
+.rg-b{stroke:var(--soft)}
+.rg-f{stroke:var(--gt);filter:drop-shadow(0 0 4px rgba(30,158,99,.55));transition:stroke-dasharray .9s cubic-bezier(.16,1,.3,1)}
+.bt-sales.hit .rg-f{stroke:url(#none);stroke:#F4B63F;filter:drop-shadow(0 0 6px rgba(244,182,63,.75))}
+.bt-ring .bt-pc{position:relative;background:none!important;padding:0!important;font-size:13px;font-weight:800;color:var(--ink);font-family:var(--fd);font-variant-numeric:tabular-nums}
+.bt-hitb{font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:99px;color:#5A3A00;background:linear-gradient(135deg,#FFE29A,#F4B63F);box-shadow:0 4px 14px -4px rgba(244,182,63,.7)}
+.sc{position:relative;height:150px;margin:6px 4px 20px}
+.sc-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sc-s0{stop-color:var(--gt);stop-opacity:.32}.sc-s1{stop-color:var(--gt);stop-opacity:0}
+.sc-line{fill:none;stroke:var(--gt);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 6px rgba(30,158,99,.35))}
+.sc-pace{stroke:var(--muted);stroke-opacity:.55;stroke-width:1.4;stroke-dasharray:4 5}
+.sc-tg{position:absolute;left:0;right:0;height:0;border-top:1.5px dashed rgba(224,33,122,.5)}
+.sc-tg span{position:absolute;right:0;top:-20px;font-size:10.5px;font-weight:800;color:var(--pink);background:var(--card);padding:1px 7px;border-radius:99px}
+.sc-dot{font-style:normal;position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--card);box-shadow:0 0 0 2.5px var(--gt)}
+.sc-dot span{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:750;color:var(--muted);white-space:nowrap;font-family:var(--fd)}
+.sc-dot.now{width:12px;height:12px;margin:-6px 0 0 -6px;background:var(--gt);box-shadow:0 0 0 3px var(--card),0 0 0 5px rgba(30,158,99,.35)}
+.sc-dot.now::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--gt);animation:g3ping 2.2s ease-out infinite;opacity:0}
+.sc-dot.now span{color:var(--ink);font-size:11.5px}
+@keyframes g3ping{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.2);opacity:0}}
+.sc-x{position:absolute;left:0;right:0;bottom:-19px;height:14px}
+.sc-x span{position:absolute;transform:translateX(-50%);font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.sc-x span.s{transform:none}.sc-x span.e{transform:translateX(-100%)}
+.sc-lg{position:absolute;left:0;top:-2px;display:flex;gap:12px;font-size:10.5px;font-weight:700;color:var(--muted)}
+.sc-lg span{display:inline-flex;align-items:center;gap:5px}
+.sc-lg .l1::before{content:"";width:14px;height:3px;border-radius:3px;background:var(--gt)}
+.sc-lg .l2::before{content:"";width:14px;border-top:1.5px dashed var(--muted)}
+@media (min-width:1100px){.sc{height:170px}}
+
+/* team + top faces */
+.tav{overflow:hidden;font-size:10.5px}
+.tav.hp.s-in{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px #25B877}
+.tav.hp.s-lv{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--bad);filter:grayscale(.6)}
+.tav.hp.s-off,.tav.hp.s-none{filter:grayscale(.7);opacity:.75}
+.tpw{position:relative;flex:none}
+.tpf{width:32px;height:32px;font-size:11px}
+.tpw .tpr{position:absolute;right:-5px;bottom:-4px;width:17px;height:17px;border-radius:6px;font-size:10px;box-shadow:0 0 0 2px var(--card)}
+.tp:nth-child(2) .tpw .tpr{background:linear-gradient(150deg,#D9DEE6,#A9B3C1)}
+.tp:nth-child(3) .tpw .tpr{background:linear-gradient(150deg,#E8B488,#C27A45)}
+.tpb i{transform-origin:left center}
+
+/* draw-in on opening the page */
+.tdb.fx .sc-svg .sc-line,.tdb.fx .sc-svg .sc-area{animation:g3draw 1.3s cubic-bezier(.65,0,.35,1) both}
+.tdb.fx .sc-area{animation-duration:1.6s!important}
+@keyframes g3draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.tdb.fx .sc-pace,.tdb.fx .sc-tg{animation:g3fade .8s .2s both}
+.tdb.fx .sc-dot{animation:g3pop .45s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(200ms + var(--i) * 210ms)}
+.tdb.fx .rg-f{animation:g3ring 1.2s .15s cubic-bezier(.16,1,.3,1) both}
+@keyframes g3ring{from{stroke-dasharray:0 100}}
+.tdb.fx .tpb i{animation:g3grow .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(350ms + var(--i,0) * 140ms)}
+.tdb.fx .tp:nth-child(1) .tpb i{--i:0}.tdb.fx .tp:nth-child(2) .tpb i{--i:1}.tdb.fx .tp:nth-child(3) .tpb i{--i:2}
+@keyframes g3grow{from{transform:scaleX(0)}}
+.tdb.fx .tav,.tdb.fx .tip{animation:g3pop .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(120ms + var(--i,0) * 60ms)}
+.tdb.fx .tip{animation-name:g3up;animation-delay:calc(150ms + var(--i,0) * 110ms)}
+.tdb.fx .dtl-bar i{animation:g3grow 1s .2s cubic-bezier(.16,1,.3,1) both;transform-origin:left}
+@keyframes g3pop{from{transform:scale(.3);opacity:0}}
+@keyframes g3up{from{transform:translateY(10px);opacity:0}}
+@keyframes g3fade{from{opacity:0}}
+
+/* rolling digits */
+.odo{display:inline-flex;align-items:flex-start;font-variant-numeric:tabular-nums;white-space:nowrap}
+.od,.odk{display:inline-block;height:1.12em;line-height:1.12em}
+.od{overflow:hidden}
+.odc{display:flex;flex-direction:column;transition:transform 1.25s cubic-bezier(.16,1,.3,1);will-change:transform}
+.odc i{font-style:normal;height:1.12em;line-height:1.12em;display:block}
+.g3cf{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:90}
+
+/* tiles opening into their page */
+::view-transition-group(gthero){animation-duration:.52s;animation-timing-function:cubic-bezier(.2,.85,.2,1);border-radius:24px;overflow:clip}
+::view-transition-image-pair(gthero){overflow:clip;border-radius:24px}
+::view-transition-old(gthero),::view-transition-new(gthero){height:100%;width:100%;object-fit:cover;object-position:top left;animation-duration:.42s}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+
+/* tilt + magnet */
+@media (min-width:980px) and (hover:hover) and (pointer:fine){
+  #app .bento>.bt,#app .tdb-side>.card{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .3s;transform-style:preserve-3d;will-change:transform}
+  #app .bento>.bt.g3t,#app .tdb-side>.card.g3t{transition:transform .12s linear,box-shadow .3s}
+  #app .bento>.bt.g3t{box-shadow:0 1px 2px rgba(10,26,43,.05),0 30px 60px -28px rgba(10,26,43,.35)}
+  #app .bento>.bt,#app .tdb-side>.card{background-image:radial-gradient(420px circle at var(--tx,50%) var(--ty,0%),rgba(255,255,255,.0),transparent 60%)}
+  #app .bento>.bt.g3t,#app .tdb-side>.card.g3t{background-image:radial-gradient(420px circle at var(--tx,50%) var(--ty,0%),rgba(255,255,255,.38),transparent 60%),var(--g3bg,none)}
+  html.dark #app .bento>.bt.g3t,html.dark #app .tdb-side>.card.g3t{background-image:radial-gradient(420px circle at var(--tx,50%) var(--ty,0%),rgba(255,255,255,.10),transparent 60%)}
+  #app .btn,#gtFab{transition:translate .35s cubic-bezier(.2,.8,.2,1),transform .18s,background .2s,box-shadow .2s}
+  #app .btn.g3m,#gtFab.g3m{transition:translate .08s linear,transform .18s,background .2s,box-shadow .2s}
+}
+
+/* next-step button */
+#gtFab{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(var(--fabB,24px) + env(safe-area-inset-bottom,0px) * 0);z-index:30;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:99px;
+  color:#fff;font:inherit;text-align:left;cursor:pointer;background:linear-gradient(135deg,rgba(37,184,119,.92),rgba(17,120,74,.92));
+  -webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.12),0 14px 34px -10px rgba(17,120,74,.6),0 2px 6px rgba(10,26,43,.15);
+  opacity:0;transform:translateY(16px) scale(.92);pointer-events:none;transition:opacity .3s,transform .45s cubic-bezier(.34,1.56,.64,1),translate .35s}
+#gtFab.on{opacity:1;transform:none;pointer-events:auto}
+#gtFab:active{transform:scale(.95)}
+#gtFab.late{background:linear-gradient(135deg,rgba(232,96,60,.94),rgba(190,52,40,.94));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 14px 34px -10px rgba(190,52,40,.6)}
+#gtFab .fb-i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+#gtFab .fb-t{display:grid;line-height:1.15}
+#gtFab b{font-size:14px;font-weight:750;letter-spacing:-.01em}
+#gtFab small{font-size:11.5px;opacity:.85}
+@media (max-width:979px){#gtFab{right:14px;bottom:var(--fabB,18px);padding:6px 15px 6px 6px}#gtFab .fb-i{width:34px;height:34px}}
+html.adm #gtFab{display:none}
+@media print{#gtFab{display:none}}
+
+/* active segment stays readable on glass (dark mode showed it greyed out) */
+html.lg:not(.adm) #app>.shell .page :is(.tm-tg,.ctabs)>button.on{color:var(--ink)!important;font-weight:800}
+html.lg:not(.adm) #app>.shell .page :is(.tm-tg,.ctabs)>button.on svg{color:var(--gt)}
+html.lg.dark:not(.adm) #app>.shell .page :is(.tm-tg,.ctabs)>button.on{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.07))!important}
 </style>
 </head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
@@ -4136,7 +4270,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 62;
+const APP_VER = 63;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -6694,7 +6828,7 @@ function xsReport() { let Cc; try { Cc = liveCalc(); } catch (e) { return ''; }
   const GN2 = { G: 'Gents', L: 'Ladies', O: 'OM' }, row = (l, v, s2) => `<div class="xs-r"><span>${l}</span><b>${v}</b>${s2 ? `<small>${s2}</small>` : ''}</div>`;
   const grp = Cc.groups.map(g => { const p = g.t.tgt ? Math.min(100, g.t.svc / g.t.tgt * 100) : 0; return `<div class="xs-g"><div class="xs-gh"><span>${GN2[g.g] || g.g}</span><b>${inr(g.t.svc)}</b></div><div class="bt-pb"><i style="width:${p.toFixed(1)}%"></i></div><small>${g.t.tgt ? 'of ' + inr(g.t.tgt) + ' · ' + Math.round(p) + '%' : 'No target'} · ${fmt(g.t.bills)} bills</small></div>`; }).join('');
   return `<section class="card xs-card"><div class="ch"><div class="ct"><span class="ib g">${ic('chart')}</span><span>This report<div class="cs" style="margin-top:2px">Updates as you type</div></span></div></div>
-    ${grp}<div class="xs-st">${Cc.groups.map(g => g.rows).flat().map(r => { const v = sv(r.v), t = tgtOf(r), p = t ? Math.min(100, v / t * 100) : 0; return `<button class="xs-p" data-xsp="${esc(r.p.n)}"><span class="ini ${r.p.g}">${esc((r.p.n || '?')[0])}</span><span class="xs-pn"><b>${esc(r.p.n)}</b><span class="tpb"><i style="width:${p.toFixed(0)}%"></i></span></span><b class="xs-pv">${v ? inr(v) : '–'}</b></button>`; }).join('')}</div><div class="xs-l">${row('Service sale', inr(Cc.G.svc))}${row('Bills', fmt(Cc.G.bills))}${row('ABV', Cc.G.bills ? inr(Cc.G.svc / Cc.G.bills) : '–')}${row('Products', inr(Cc.G.prod))}${row('Mem cards', fmt(Cc.G.mc))}${row('Net sale', inr(Cc.net))}${row('Gross sale', inr(Cc.gross))}</div></section>`; }
+    ${grp}<div class="xs-st">${Cc.groups.map(g => g.rows).flat().map(r => { const v = sv(r.v), t = tgtOf(r), p = t ? Math.min(100, v / t * 100) : 0; return `<button class="xs-p" data-xsp="${esc(r.p.n)}">${av(r.p.n || '?', r.p.g)}<span class="xs-pn"><b>${esc(r.p.n)}</b><span class="tpb"><i style="width:${p.toFixed(0)}%"></i></span></span><b class="xs-pv">${v ? inr(v) : '–'}</b></button>`; }).join('')}</div><div class="xs-l">${row('Service sale', inr(Cc.G.svc))}${row('Bills', fmt(Cc.G.bills))}${row('ABV', Cc.G.bills ? inr(Cc.G.svc / Cc.G.bills) : '–')}${row('Products', inr(Cc.G.prod))}${row('Mem cards', fmt(Cc.G.mc))}${row('Net sale', inr(Cc.net))}${row('Gross sale', inr(Cc.gross))}</div></section>`; }
 function xsClosing() { let c; try { c = C(); } catch (e) { return ''; } if (!c) return '';
   const den = sum(DENOM.map(d => d * num((c.den || {})[d]))), tot = String(c.totSales || '').trim() !== '' ? num(c.totSales) : num(c.grossAuto);
   const it = [['Total sales', tot, tot > 0], ['G-Pay', gpTot(), (c.gpay || []).some(x => num(x.a))], ['Card', cdTot(), (c.card || []).some(x => num(x.a))], ['Expenses', exTot(), (c.exp || []).some(x => num(x.a))], ['Cash counted', den, den > 0]];
@@ -6841,6 +6975,211 @@ document.addEventListener('pointerup', () => { document.querySelectorAll('.gt-pi
   const r0 = render; render = function () { const r = r0.apply(this, arguments); try { watch(); } catch (e) {} return r; };
   addEventListener('mouseover', e => { if (e.target.closest && e.target.closest('#app>.shell>.side')) requestAnimationFrame(place); }, { passive: true });
 })();
+
+/* ===== v63: smarter Today, live chart, rolling numbers, faces, tiles that open into pages, tilt, next-step button ===== */
+const V63 = { vt: null };
+const g3Min = s => { const [h, m] = String(s || '0:0').split(':').map(Number); return h * 60 + (m || 0); };
+const g3HM = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+const g3T = m => { const h = Math.floor(m / 60), mm = m % 60; return (h % 12 || 12) + (mm ? ':' + String(mm).padStart(2, '0') : '') + (h >= 12 ? ' pm' : ' am'); };
+function g3Open() { return Math.max(8 * 60, g3Min(slotTimes()[0] || '12:00') - 180); }
+function g3Close() { const t = slotTimes(); return Math.min(22 * 60 + 30, g3Min(t[t.length - 1] || '19:00') + 120); }
+function g3Pic(n) { try { const r = staffRec(n), p = r && S.pics[r.id] && S.pics[r.id].d; return p || ''; } catch (e) { return ''; } }
+function g3Face(n, cls) { const p = g3Pic(n); return `<span class="${cls || 'g3f'}${p ? ' hp' : ''}">${p ? `<img src="${p}" alt="">` : esc(ini(n || '?'))}</span>`; }
+function g3Rows(Cc) { const rows = []; Cc.groups.forEach(g => g.rows.forEach(r => rows.push({ n: r.p.n, g: r.p.g, v: sv(r.v), t: tgtOf(r) }))); return rows; }
+function g3Pace(tgt) { const o = g3Open(), c = g3Close(), f = Math.min(1, Math.max(0, (istMin() - o) / (c - o))); return { f, exp: tgt * f }; }
+
+/* short lines that tell the manager what to do next */
+function gtTips(Cc, a) {
+  if (S.pday || dayClosed(WD())) return [];
+  const out = [], tgt = Cc.G.tgt, now = Cc.G.svc, nm = istMin(), c = g3Close(), rows = g3Rows(Cc);
+  if (tgt) {
+    if (now >= tgt) out.push({ t: 'ok', i: 'spark', h: 'Today\u2019s target is done', s: inr(now - tgt) + ' above it so far' });
+    else {
+      if (nm < c) out.push({ t: 'go', i: 'chart', h: inr(tgt - now) + ' more by ' + g3T(c), s: 'to reach today\u2019s target of ' + inr(tgt) });
+      const p = g3Pace(tgt), d = now - p.exp;
+      if (p.f > .06 && p.f < 1 && Math.abs(d) >= Math.max(200, tgt * .03))
+        out.push(d > 0 ? { t: 'ok', i: 'spark', h: inr(d) + ' ahead of pace', s: 'Expected ' + inr(p.exp) + ' by now' } : { t: 'warn', i: 'clock', h: inr(-d) + ' behind pace', s: 'Expected ' + inr(p.exp) + ' by now' });
+    }
+  }
+  const near = rows.filter(x => x.t && x.v < x.t && x.v / x.t >= .75).sort((p, q) => q.v / q.t - p.v / p.t)[0];
+  if (near) out.push({ t: 'go', n: near.n, h: near.n + ' is at ' + Math.round(near.v / near.t * 100) + '%', s: inr(near.t - near.v) + ' more to reach the target' });
+  const done = rows.filter(x => x.t && x.v >= x.t);
+  if (done.length) out.push({ t: 'ok', n: done[0].n, h: done.length === 1 ? done[0].n + ' reached the target' : done.length + ' staff reached the target', s: done.map(x => x.n).join(', ') });
+  if (Object.keys(R().snaps || {}).length && nm > g3Open() + 120) {
+    const idle = rows.filter(x => !x.v && x.g !== 'H' && ((a.att || {})[x.n] || {}).st === 'in');
+    if (idle.length) out.push({ t: 'warn', n: idle[0].n, h: idle.length === 1 ? idle[0].n + ' has no sales yet' : idle.length + ' staff have no sales yet', s: idle.length === 1 ? 'Present today since ' + (t12(((a.att || {})[idle[0].n] || {}).in || '') || 'morning') : idle.map(x => x.n).join(', ') });
+  }
+  return out.slice(0, 3);
+}
+function gtTipsCard(Cc, a) {
+  const L = gtTips(Cc, a); if (!L.length) return '';
+  return `<div class="bt bt-tips">${L.map((x, i) => `<div class="tip t-${x.t}" style="--i:${i}">${x.n ? g3Face(x.n, 'g3f tip-f') : `<span class="tip-i">${ic(x.i || 'spark', 15)}</span>`}<span class="tip-x"><b>${esc(x.h)}</b><small>${esc(x.s || '')}</small></span></div>`).join('')}</div>`;
+}
+
+/* smooth monotone line through the points */
+function g3Path(P) {
+  const n = P.length; if (n < 2) return ''; const dx = [], dy = [], m = [];
+  for (let i = 0; i < n - 1; i++) { dx[i] = P[i + 1][0] - P[i][0] || 1e-6; dy[i] = P[i + 1][1] - P[i][1]; m[i] = dy[i] / dx[i]; }
+  const t = [m[0]]; for (let i = 1; i < n - 1; i++) t[i] = m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2; t[n - 1] = m[n - 2];
+  for (let i = 0; i < n - 1; i++) { if (!m[i]) { t[i] = 0; t[i + 1] = 0; continue; } const a = t[i] / m[i], b = t[i + 1] / m[i], h = a * a + b * b; if (h > 9) { const s = 3 / Math.sqrt(h); t[i] = s * a * m[i]; t[i + 1] = s * b * m[i]; } }
+  let d = `M${P[0][0].toFixed(2)},${P[0][1].toFixed(2)}`;
+  for (let i = 0; i < n - 1; i++) { const h = dx[i] / 3; d += ` C${(P[i][0] + h).toFixed(2)},${(P[i][1] + t[i] * h).toFixed(2)} ${(P[i + 1][0] - h).toFixed(2)},${(P[i + 1][1] - t[i + 1] * h).toFixed(2)} ${P[i + 1][0].toFixed(2)},${P[i + 1][1].toFixed(2)}`; }
+  return d;
+}
+function gtChart(Cc, r) {
+  const tgt = Cc.G.tgt, now = Cc.G.svc, ss = gtSlotSales(r), tm = slotTimes(), o = g3Open(), c = g3Close(), live = !S.pday && !dayClosed(WD());
+  const pts = [{ m: o, v: 0, z: 1 }]; SLOTS.slice(0, 4).forEach(([k], i) => { if (ss[i] != null) pts.push({ m: g3Min(tm[i]), v: ss[i], l: slotName(k) }); });
+  const last = pts[pts.length - 1], nm = live ? Math.min(c, Math.max(o, istMin())) : c;
+  if (now !== last.v || (live && nm > last.m + 10)) pts.push({ m: Math.max(nm, last.m + 1), v: now, now: 1 });
+  const mx = Math.max(tgt || 0, ...pts.map(p => p.v), 1) * 1.16, X = m => (m - o) / (c - o) * 100, Y = v => 100 - v / mx * 100;
+  const P = pts.map(p => [X(p.m), Y(p.v)]), line = g3Path(P), lp = P[P.length - 1];
+  const area = line ? line + ` L${lp[0].toFixed(2)},100 L0,100 Z` : '', ty = tgt ? Y(tgt) : null;
+  const pace = tgt ? `<line class="sc-pace" x1="0" y1="100" x2="100" y2="${ty.toFixed(2)}" vector-effect="non-scaling-stroke"/>` : '';
+  const dots = pts.map((p, i) => p.z ? '' : `<i class="sc-dot${p.now ? ' now' : ''}" style="left:${X(p.m).toFixed(2)}%;top:${Y(p.v).toFixed(2)}%;--i:${i}"><span>${k(p.v)}</span></i>`).join('');
+  const xl = tm.slice(0, 4).map((t, i) => `<span style="left:${X(g3Min(t)).toFixed(2)}%">${esc(slotName(SLOTS[i][0]))}</span>`).join('') + `<span class="e" style="left:100%">${esc(g3T(c))}</span><span class="s" style="left:0">${esc(g3T(o))}</span>`;
+  return `<div class="sc">${tgt ? `<div class="sc-tg" style="top:${ty.toFixed(2)}%"><span>Target ${k(tgt)}</span></div>` : ''}
+    <svg class="sc-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g3a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sc-s0"/><stop offset="1" class="sc-s1"/></linearGradient></defs>
+    ${pace}<path class="sc-area" d="${area}" fill="url(#g3a)"/><path class="sc-line" d="${line}" vector-effect="non-scaling-stroke"/></svg>${dots}
+    <div class="sc-x">${xl}</div>${tgt ? '<div class="sc-lg"><span class="l1">Sales</span><span class="l2">Pace to target</span></div>' : ''}</div>`;
+}
+gtSalesTile = function (Cc, r) {
+  const tgt = Cc.G.tgt, now = Cc.G.svc, pct = tgt ? now / tgt : 0, hit = tgt && now >= tgt, p = Math.min(100, pct * 100);
+  return `<button class="bt bt-sales${hit ? ' hit' : ''}" data-a="go" data-v="report" data-hero="sales"${hit ? ' data-hit="1"' : ''}><div class="bt-h"><span class="bt-k">${ic('chart')}Sales today</span>${hit ? '<span class="bt-hitb">Target hit</span>' : ''}</div>
+    <div class="bt-row"><div class="bt-big">${inr(now)}<small>of ${tgt ? inr(tgt) : '–'}</small></div>
+    <span class="bt-ring" style="--p:${p.toFixed(1)}"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="rg-b" cx="20" cy="20" r="16.5"/><circle class="rg-f" cx="20" cy="20" r="16.5" pathLength="100" style="stroke-dasharray:${p.toFixed(1)} 100"/></svg><b class="bt-pc">${Math.round(pct * 100)}%</b></span></div>
+    ${gtChart(Cc, r)}
+    <div class="bt-ch"><span>Bills <b>${fmt(Cc.G.bills)}</b></span><span>ABV <b>${Cc.G.bills ? inr(Cc.G.svc / Cc.G.bills) : '–'}</b></span><span>Products <b>${fmt(Cc.G.prod)}</b></span><span>Mem cards <b>${fmt(Cc.G.mc)}</b></span></div></button>`;
+};
+gtTeamTile = function (a) {
+  const ppl = people().filter(p => p.g !== 'H'), st = p => (a.att[p.n] || {}).st || '', cnt = s => ppl.filter(p => st(p) === s).length;
+  const inn = cnt('in'), off = cnt('off'), lv = cnt('lv'), ob = cnt('ob'), un = ppl.length - inn - off - lv - ob;
+  const avs = ppl.slice(0, 8).map((p, i) => { const pic = g3Pic(p.n); return `<span class="tav s-${st(p) || 'none'}${pic ? ' hp' : ''}" style="--i:${i}" title="${esc(p.n)}">${pic ? `<img src="${pic}" alt="">` : esc(ini(p.n || '?'))}</span>`; }).join('') + (ppl.length > 8 ? `<span class="tav s-more">+${ppl.length - 8}</span>` : '');
+  return `<button class="bt bt-team" data-a="go" data-v="att" data-hero="team"><div class="bt-h"><span class="bt-k">${ic('staff')}Team</span></div>
+    <div class="bt-big">${inn}<small>${a.attDone ? 'in today' : 'marked in'}</small></div><div class="tavs">${avs}</div>
+    <div class="bt-ch">${off ? `<span>Week off <b>${off}</b></span>` : ''}${lv ? `<span>Leave <b>${lv}</b></span>` : ''}${ob ? `<span>Other branch <b>${ob}</b></span>` : ''}${un && !a.attDone ? `<span class="warn">Not marked <b>${un}</b></span>` : ''}${!off && !lv && !ob && (a.attDone || !un) ? '<span>Everyone is in</span>' : ''}</div></button>`;
+};
+gtTopTile = function (Cc) {
+  const top = g3Rows(Cc).filter(x => x.v > 0).sort((x, y) => y.v - x.v).slice(0, 3);
+  return `<button class="bt bt-top" data-a="go" data-v="team" data-hero="top"><div class="bt-h"><span class="bt-k">${ic('spark')}Top staff today</span></div>
+    ${top.length ? `<div class="tops">${top.map((x, i) => `<div class="tp" style="--i:${i}"><span class="tpw">${g3Face(x.n, 'g3f tpf')}<span class="tpr">${i + 1}</span></span><span class="tpn"><b>${esc(x.n)}</b><span class="tpb"><i style="width:${x.t ? Math.min(100, x.v / x.t * 100).toFixed(0) : 0}%"></i></span></span><b class="tpv">${inr(x.v)}</b></div>`).join('')}</div>`
+      : '<div class="bt-empty">Sales show here once the report has numbers.</div>'}<span class="bt-more">All staff ›</span></button>`;
+};
+gtBento = function (o) {
+  return `<div class="tdb"><div class="tdb-main"><div class="bento"><div class="bt-next">${o.next}${o.yb}${gtTipsCard(o.Cc, o.a)}</div>${gtSalesTile(o.Cc, o.r)}${gtTeamTile(o.a)}${gtTopTile(o.Cc)}</div>${reqCard()}</div><aside class="tdb-side">${gtDayCard()}</aside></div>`;
+};
+
+/* rolling digits, like a meter */
+function g3Odo(tn, from, to, spin) {
+  const T = to, F = from.padStart(T.length, ' ').slice(-T.length), w = document.createElement('span'); w.className = 'odo'; w.setAttribute('aria-label', T);
+  const cols = []; let di = 0; const nd = (T.match(/\d/g) || []).length;
+  for (let i = 0; i < T.length; i++) { const ch = T[i];
+    if (/\d/.test(ch)) { const fd = /\d/.test(F[i]) ? +F[i] : 0, td = +ch, s = document.createElement('span'); s.className = 'od';
+      s.innerHTML = '<span class="odc">' + '01234567890123456789'.split('').map(d => '<i>' + d + '</i>').join('') + '</span>'; const c = s.firstChild;
+      const end = spin ? td + 10 : td >= fd ? td : td + 10; c.style.transform = `translateY(${-fd * 5}%)`; c.dataset.e = end; c.style.transitionDelay = ((nd - 1 - di) * 45) + 'ms'; di++;
+      if (!spin && end === fd) c.dataset.e = fd; cols.push(c); w.appendChild(s); }
+    else { const s = document.createElement('span'); s.className = 'odk'; s.textContent = ch; w.appendChild(s); } }
+  tn.replaceWith(w); void w.offsetWidth;
+  requestAnimationFrame(() => cols.forEach(c => { c.style.transform = `translateY(${-c.dataset.e * 5}%)`; }));
+  setTimeout(() => { if (w.isConnected) w.replaceWith(document.createTextNode(T)); }, 1700);
+}
+mvCount = function (fresh) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('#app .hd .gl b, #app .bt-big, #app .dtl-pc, #app .bt-pc').forEach((el, i) => {
+    const tn = [...el.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()); if (!tn) return;
+    const txt = tn.textContent.trim(), m = txt.match(/^(₹?)(-?[\d,]+)(%?)$/); if (!m) return;
+    const to = +m[2].replace(/,/g, ''), key = S.page + '|' + i, was = MV.vals[key]; MV.vals[key] = txt;
+    if (fresh) { if (to) g3Odo(tn, '', txt, true); return; }
+    if (was === undefined || was === txt) return; g3Odo(tn, was, txt, false); });
+};
+
+/* a short burst of confetti the first time today's target is reached */
+function g3Confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = document.createElement('canvas'), dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight; cv.className = 'g3cf'; cv.width = W * dpr; cv.height = H * dpr; document.body.appendChild(cv);
+  const x = cv.getContext('2d'); x.scale(dpr, dpr); const col = ['#1E9E63', '#7EE0AE', '#E0217A', '#F4C04F', '#4F86F7', '#ffffff'], P = [];
+  const src = document.querySelector('.bt-sales .bt-ring'), r0 = src ? src.getBoundingClientRect() : { left: W / 2, top: H / 3, width: 0, height: 0 }, ox = r0.left + r0.width / 2, oy = r0.top + r0.height / 2;
+  for (let i = 0; i < 150; i++) { const a = Math.random() * Math.PI * 2, sp = 4 + Math.random() * 9; P.push({ x: ox, y: oy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 6, w: 5 + Math.random() * 6, h: 3 + Math.random() * 5, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: col[i % col.length] }); }
+  const t0 = performance.now(); const f = t => { const k = (t - t0) / 2400; x.clearRect(0, 0, W, H);
+    P.forEach(p => { p.vy += .32; p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; x.save(); x.globalAlpha = Math.max(0, 1 - k * k); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); });
+    if (k < 1) requestAnimationFrame(f); else cv.remove(); }; requestAnimationFrame(f);
+}
+function g3HitCheck() {
+  if (S.page !== 'today' || S.pday) return; const el = document.querySelector('#app .bt-sales[data-hit]'); if (!el) return;
+  const key = 'gt_hit_' + ME() + '_' + S.today; try { if (localStorage.getItem(key)) return; localStorage.setItem(key, '1'); } catch (e) { return; }
+  setTimeout(g3Confetti, 450);
+}
+
+/* the one button that always shows the next job */
+function g3FabItem() {
+  if (S.pday || !S.tok || document.documentElement.classList.contains('adm') || !document.querySelector('#app>.shell')) return null;
+  let it; try { it = gtDayItems().find(x => x.cur); } catch (e) { return null; } if (!it || !it.a) return null;
+  const lab = it.n === 'Attendance' ? 'Mark attendance' : it.a === 'openslot' ? 'Send ' + it.n : it.n === 'Closing report' ? (/back|again/i.test(it.sub) ? 'Fix closing report' : 'Fill closing report') : it.n;
+  const pg = it.a === 'openslot' ? 'report' : it.a === 'go' ? it.v : '';
+  if (S.page === 'today' || (pg && S.page === pg)) return null;
+  return { a: it.a, v: it.v, lab, sub: it.st === 'later' ? '' : it.sub, late: it.st === 'late', icon: pg === 'att' ? 'staff' : pg === 'report' ? 'sheet' : pg === 'closing' ? 'wallet' : 'lock' };
+}
+function g3Fab() {
+  let f = document.getElementById('gtFab'); const it = g3FabItem();
+  if (!it || document.querySelector('#layer .ov')) { if (f) f.classList.remove('on'); return; }
+  if (!f) { f = document.createElement('button'); f.id = 'gtFab'; f.type = 'button'; document.body.appendChild(f); }
+  const html = `<span class="fb-i">${ic(it.icon, 18)}</span><span class="fb-t"><b>${esc(it.lab)}</b>${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</span>`;
+  if (f.dataset.k !== it.a + it.v + it.lab + it.sub) { f.innerHTML = html; f.dataset.k = it.a + it.v + it.lab + it.sub; }
+  f.dataset.a = it.a; f.dataset.v = it.v; f.classList.toggle('late', !!it.late);
+  const nav = document.querySelector('#app .nav'), nb = nav && getComputedStyle(nav).display !== 'none' ? nav.getBoundingClientRect() : null;
+  f.style.setProperty('--fabB', nb && nb.height ? (innerHeight - nb.top + 12) + 'px' : '');
+  requestAnimationFrame(() => f.classList.add('on'));
+}
+
+/* tiles open into their page, and shrink back on the way home */
+function g3VT(fn, hero, back) {
+  const vt = document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!vt) { fn(); return; }
+  const tile = hero ? document.querySelector(`#app .bt[data-hero="${hero}"]`) : null, wrap = document.querySelector('#app>.shell>.main');
+  if (back ? !wrap : !tile) { fn(); return; }
+  (back ? wrap : tile).style.viewTransitionName = 'gthero'; V63.vt = 1; document.documentElement.classList.add('g3vt');
+  const t = document.startViewTransition(() => { document.querySelectorAll('[style*="view-transition-name"]').forEach(x => { x.style.viewTransitionName = ''; }); fn(); const n = back ? document.querySelector(`#app .bt[data-hero="${hero}"]`) : document.querySelector('#app>.shell>.main'); if (n) n.style.viewTransitionName = 'gthero'; });
+  t.finished.finally(() => { V63.vt = null; document.documentElement.classList.remove('g3vt'); document.querySelectorAll('[style*="view-transition-name"]').forEach(e => { e.style.viewTransitionName = ''; }); });
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest && e.target.closest('[data-a="go"]'); if (!el || e.defaultPrevented || document.documentElement.classList.contains('adm')) return;
+  const v = el.dataset.v, tile = el.closest('#app .bento>.bt[data-hero]');
+  if (tile && tile === el && S.page === 'today') { e.stopImmediatePropagation(); V63.from = { hero: el.dataset.hero, page: v };
+    g3VT(() => { if (v === 'team') S.tmSel = null; S.page = v; closeSheet(); render(); }, el.dataset.hero, false); return; }
+  if (v === 'today' && V63.from && S.page === V63.from.page) { e.stopImmediatePropagation(); const h = V63.from.hero; V63.from = null;
+    g3VT(() => { S.page = 'today'; closeSheet(); render(); }, h, true); return; }
+  if (v !== S.page) V63.from = null;
+}, true);
+
+/* tiles tilt toward the mouse on a computer, buttons lean toward the cursor */
+const g3Fine = matchMedia('(hover: hover) and (pointer: fine)');
+let g3Tl = null, g3Mg = null;
+function g3Rest(el) { if (!el) return; el.style.transform = ''; el.classList.remove('g3t'); }
+document.addEventListener('pointermove', e => {
+  if (!g3Fine.matches || e.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches || innerWidth < 980 || document.documentElement.classList.contains('adm')) return;
+  const t = e.target.closest && e.target.closest('#app .bento>.bt, #app .tdb-side>.card');
+  if (t !== g3Tl) { g3Rest(g3Tl); g3Tl = t; }
+  if (t && !t.classList.contains('lgp')) { const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5, k = Math.min(1, 520 / Math.max(r.width, r.height));
+    t.classList.add('g3t'); t.style.transform = `perspective(1000px) rotateX(${(-y * 5 * k).toFixed(2)}deg) rotateY(${(x * 6 * k).toFixed(2)}deg) translateY(-2px)`;
+    t.style.setProperty('--tx', ((x + .5) * 100).toFixed(1) + '%'); t.style.setProperty('--ty', ((y + .5) * 100).toFixed(1) + '%'); }
+  const b = e.target.closest && e.target.closest('#app .btn:not(.gh):not(:disabled), #gtFab');
+  if (b !== g3Mg) { if (g3Mg) { g3Mg.style.translate = ''; g3Mg.classList.remove('g3m'); } g3Mg = b; }
+  if (b) { const r = b.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2); b.classList.add('g3m');
+    b.style.translate = `${Math.max(-6, Math.min(6, dx * .16)).toFixed(1)}px ${Math.max(-4, Math.min(4, dy * .22)).toFixed(1)}px`; }
+}, { passive: true });
+document.addEventListener('pointerleave', () => { g3Rest(g3Tl); g3Tl = null; if (g3Mg) { g3Mg.style.translate = ''; g3Mg = null; } });
+
+/* charts draw in when the page opens */
+const v63R0 = render; render = function () { const fr = MV.page !== S.page + '|' + (S.pday || ''); const r = v63R0.apply(this, arguments);
+  try { if (V63.vt) { const m = document.querySelector('#app>.shell>.main'); if (m) m.classList.remove('pg-in'); }
+    const tb = document.querySelector('#app .tdb'); if (tb && fr && !matchMedia('(prefers-reduced-motion: reduce)').matches) { tb.classList.add('fx'); setTimeout(() => tb.classList.remove('fx'), 2200); }
+    g3Tl = null; g3Mg = null; g3Fab(); g3HitCheck(); } catch (e) {}
+  return r; };
+addEventListener('resize', () => { try { g3Fab(); } catch (e) {} });
+
+/* the side panel starts level with the page, not below it */
+const v63R1 = render; render = function () { const r = v63R1.apply(this, arguments);
+  try { const w = document.querySelector('#app>.shell .wrap.has-x'), pgE = w && w.querySelector(':scope>.page'), x = w && w.querySelector(':scope>.xside'); if (x && pgE) x.style.marginTop = getComputedStyle(pgE).marginTop; } catch (e) {}
+  return r; };
 
 if ('serviceWorker' in navigator && !EMBED) navigator.serviceWorker.register('/sw.js').catch(() => {});
 boot();
