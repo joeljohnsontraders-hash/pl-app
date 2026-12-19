@@ -3030,9 +3030,13 @@ html.dark #app .ox.ox-sc :is(.amon .anm,.tm-t .tm-n,.att3 td.atw,.att3 th:first-
 .amon td.hrc .hrm{color:#C98A1B;font-weight:800}
 
 /* v67: Urapakkam sheets — the filled-in rows (opening cash, expense lines, yesterday's entries) use the same peach as the rest of the sheet, and dark mode no longer turns the peach muddy */
-#app .xs.Urapakkam tr.ro>td,#layer .xs.Urapakkam tr.ro>td{background-color:#FCE3D2!important}
-#app .xs.Urapakkam tr.ro>td input,#layer .xs.Urapakkam tr.ro>td input{background-color:transparent!important}
+.xs.Urapakkam tr.ro>td{background-color:#FCE3D2!important}
+.xs.Urapakkam tr.ro>td input{background-color:transparent!important}
 html.dark #app .xs.Urapakkam,html.dark #layer .xs.Urapakkam{filter:brightness(.94) saturate(1.04)!important}
+
+/* v68: the label under each closing picture stays readable in dark mode */
+.cig figcaption{color:#0A1A2B;background:#fff}
+.cig figcaption .btn.gh{color:#0A1A2B}
 </style>
 </head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
@@ -4323,7 +4327,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 67;
+const APP_VER = 68;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
