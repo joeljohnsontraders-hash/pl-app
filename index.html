@@ -3849,7 +3849,7 @@ const wkEnd = d => { const w = dowOf(d); return w === 0 || w === 6; };
 const staffRec = (n, b) => S.staff.find(x => x.name === n && x.branch === (b || ME())) || S.staff.find(x => x.name === n) || null;
 const desOf = (n, b) => (staffRec(n, b) || {}).des || '';
 function attCard() {
-  const a = A(), ppl = people(), ed = !!S.attEdit, we = wkEnd(S.today), cols = ed ? 5 : 4;
+  const a = A(), ppl = people(), ed = !!S.attEdit, we = wkEnd(WD()), cols = ed ? 5 : 4;
   if (!ppl.length) return `<section class="card"><div class="ct">No staff in the list yet</div><div class="empty" style="margin:6px 0 12px">Add your staff once. They stay for every day.</div><button class="btn" data-a="addnew">${ic('plus')}New staff</button></section>`;
   const opt = x => [['in', 'Present'], we && x.st !== 'off' ? null : ['off', 'Week off'], ['lv', 'Leave'], ['ob', 'Other branch']].filter(Boolean);
   const t3 = (x, n) => `<div class="tg">${opt(x).map(([v, t]) => `<button class="${v} ${x.st === v ? 'on' : ''}" data-a="att" data-n="${esc(n)}" data-v="${v}" aria-pressed="${x.st === v}"${x.st === v ? ' title="Tap again to clear"' : ''}>${t}</button>`).join('')}</div>`;
@@ -4555,7 +4555,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 76;
+const APP_VER = 77;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
