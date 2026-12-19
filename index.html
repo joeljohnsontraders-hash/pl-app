@@ -3231,11 +3231,38 @@ html:not(.adm) #app .page .todo .ib{width:40px;height:40px;border-radius:13px;ba
 
 /* v71: open a range of days; readable dropdown lists in dark screens */
 .pdrow{align-items:flex-end}
-.pdrow .pdd{display:grid;gap:3px}
-.pdrow .pdd small{font-size:11px;font-weight:700;color:var(--muted)}
+.pdrow .pdrd{display:grid;gap:3px}
+.pdrow .pdrd small{font-size:11px;font-weight:700;color:var(--muted)}
 .pdrow select option,select option{background:#fff;color:#111}
 html.adm select option,html.dark select option,html.adm .pdrow select option,html.dark .pdrow select option{background:#1A222D;color:#E8EDF3}
 html.adm select,html.dark select{color-scheme:dark}
+
+.pdrow{display:grid!important;grid-template-columns:minmax(150px,1.1fr) minmax(165px,1fr) minmax(165px,1fr) auto;gap:10px!important;align-items:end}
+.pdrow .pdrd{display:grid;gap:4px;min-width:0}
+.pdrow .pdrd small{white-space:nowrap}
+.pdrow .pdrd input,.pdrow select{width:100%!important;min-width:0;box-sizing:border-box}
+.pdrow>.btn{height:40px;padding:0 18px}
+@media (max-width:620px){.pdrow{grid-template-columns:1fr 1fr!important}.pdrow select{grid-column:1/-1}.pdrow>.btn{grid-column:1/-1}}
+
+/* v72: earlier days as a compact row of day chips */
+#app .pdcard2 .pdh{align-items:center;flex-wrap:wrap}
+#app .pdcard2 .pdh>div{flex:1;min-width:200px}
+#app .pdleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;font-weight:700;color:var(--muted)}
+#app .pdleg span{display:inline-flex;align-items:center;gap:6px}
+#app .pdleg i,#app .pdchip i{width:8px;height:8px;border-radius:50%;background:#E0483D;display:inline-block}
+#app .pdleg i.s-clo,#app .pdchip.s-clo i{background:#E6A73E}
+#app .pdleg i.s-back,#app .pdchip.s-back i{background:#B4362B}
+#app .pdleg i.s-ok,#app .pdchip.s-ok i{background:#3B82F6}
+#app .pdl.pdc{display:flex!important;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+#app .pdl.pdc .pdm{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#B7791F;padding:0 4px 0 2px}
+html #app>.shell .pdl.pdc button.pdchip{position:relative;display:grid!important;place-items:center;align-content:center;gap:0;width:58px!important;height:56px;padding:0!important;border-radius:16px!important;background:var(--card,#fff);border:1px solid var(--line,#E2E8F0);color:inherit;font:inherit;cursor:pointer;text-align:center}
+html.lg:not(.adm) #app>.shell .pdl.pdc button.pdchip{background:var(--gF,rgba(255,255,255,.6))!important;box-shadow:var(--gRim,none)!important;border:0}
+#app .pdchip small{font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);line-height:1.1}
+#app .pdchip b{font-family:var(--fd);font-size:19px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+#app .pdchip i{position:absolute;top:6px;right:6px}
+#app .pdchip.s-un i{display:none}
+#app .pdchip:hover{transform:translateY(-1px);box-shadow:0 10px 22px -12px rgba(183,121,31,.6)!important}
+@media (max-width:480px){html #app>.shell .pdl.pdc button.pdchip{width:calc((100% - 40px) / 6)!important;min-width:44px;height:52px}}
 </style>
 </head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
@@ -4526,7 +4553,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 71;
+const APP_VER = 72;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -6922,7 +6949,7 @@ document.addEventListener('input', e => { if (e.target && e.target.id === 'wq') 
    admin opens for the branch. Never once the day is approved. The server checks the same. ---------- */
 const PO = () => (S.settings && S.settings.pastOpen) || {};
 const pdOpened = d => (((PO().open || {})[ME()]) || []).includes(d);
-const pdOk = d => { const x = S.days[d]; return !x || (x.clo || {}).status !== 'approved'; };
+const pdOk = d => { if (pdOpened(d)) return true; const x = S.days[d]; return !x || (x.clo || {}).status !== 'approved'; };
 const pdMissed = d => { const x = S.days[d]; if (!x) return false; const sn = (x.rep || {}).snaps || {}; return !Object.keys(sn).length && ['open', 'back', ''].includes((x.clo || {}).status || 'open'); };
 function pdDays() { if (!S.today) return []; const L = new Set();
   if (PO().auto !== false) [S.yday, addDays(S.today, -2)].forEach(d => { if (d && pdMissed(d) && pdOk(d)) L.add(d); });
@@ -6935,8 +6962,12 @@ async function pdGo(d) { if (!d || d === S.today) { S.pday = ''; S.cdate = S.tod
 const pdShort = d => DOW[dowOf(d)].slice(0, 3) + ' ' + dnum(d) + ' ' + monthName(d).slice(0, 3);
 /* on today's page: the earlier days still to finish */
 function pdCard() { const L = pdDays(); if (!L.length) return '';
-  return `<section class="pdcard"><div class="pdh"><span>${ic('flag', 18)}</span><div><b>${L.length === 1 ? 'One earlier day to finish' : L.length + ' earlier days to finish'}</b><small>Go to that day, do what was not done — attendance, report, closing — then come back to today.</small></div></div>
-    <div class="pdl">${L.map(d => { const x = S.days[d] || {}, st = (x.clo || {}).status || 'open', sn = Object.keys(((x.rep || {}).snaps) || {}).length; return `<button data-a="pdgo" data-v="${d}"><span class="pdd"><b>${dnum(d)}</b><small>${monthName(d).slice(0, 3)}</small></span><span class="pdx"><b>${DOW[dowOf(d)]}</b><small>${!sn && st === 'open' ? 'No reports sent' : st === 'open' ? 'Closing not sent' : st === 'back' ? 'Sent back' : 'Open to change'}${pdOpened(d) ? ' · opened by the admin' : ''}</small></span><span class="pdgo">Go to ${dnum(d)} ${monthName(d).slice(0, 3)}${ic('chev', 15)}</span></button>`; }).join('')}</div></section>`; }
+  const stOf = d => { if (!S.days[d] || !S.days[d].clo) return ['un', 'Tap to open']; const x = S.days[d] || {}, st = (x.clo || {}).status || 'open', sn = Object.keys(((x.rep || {}).snaps) || {}).length;
+    return !sn && st === 'open' ? ['none', 'No reports sent'] : st === 'open' ? ['clo', 'Closing not sent'] : st === 'back' ? ['back', 'Sent back'] : ['ok', 'Open to change']; };
+  const months = [...new Set(L.map(d => d.slice(0, 7)))], chip = d => { const [k, t] = stOf(d); return `<button class="pdchip s-${k}" data-a="pdgo" data-v="${d}" title="${esc(dLabel(d))} · ${t}${pdOpened(d) ? ' · opened by the admin' : ''}"><small>${DOW[dowOf(d)].slice(0, 3)}</small><b>${dnum(d)}</b><i></i></button>`; };
+  const used = new Set(L.map(d => stOf(d)[0])), leg = [['none', 'No reports'], ['clo', 'Closing not sent'], ['back', 'Sent back'], ['ok', 'Can be changed']].filter(x => used.has(x[0]));
+  return `<section class="pdcard pdcard2"><div class="pdh"><span>${ic('flag', 18)}</span><div><b>${L.length === 1 ? 'One earlier day to finish' : L.length + ' earlier days to finish'}</b><small>Tap a day, finish what is missing, then come back to today.</small></div>${leg.length > 1 ? `<div class="pdleg">${leg.map(([k, t]) => `<span><i class="s-${k}"></i>${t}</span>`).join('')}</div>` : ''}</div>
+    <div class="pdl pdc">${months.map(m => `${months.length > 1 ? `<span class="pdm">${monthName(m + '-01').slice(0, 3)}</span>` : ''}${L.filter(d => d.slice(0, 7) === m).map(chip).join('')}`).join('')}</div></section>`; }
 function pdNote() { if (!S.pday || !['att', 'report'].includes(S.page)) return ''; const d = S.pday, cs = S.days[d].clo.status;
   return `<div class="pdnote"><span>${ic('clock', 18)}</span><div><b>${esc(dLabel(d))}</b><small>${S.page === 'att' ? 'Mark who worked that day. In-times are not needed.' : 'Type each person\'s sales for the whole day. Then send that day\'s closing — it takes the total from this sheet.'}</small></div>${S.page === 'report' ? `<button class="btn sm" data-a="go" data-v="closing">${cs === 'open' ? 'Closing for this day' : 'Open its closing'}</button>` : `<button class="btn sm" data-a="go" data-v="report">Report for this day</button>`}</div>`; }
 { const wrapV = k => { const f = VIEWS[k]; VIEWS[k] = () => { const v = f(); if (mgrUI() && S.pday) { v.body = pdNote() + v.body; v.eb = 'Finishing ' + pdShort(S.pday); } return v; }; }; wrapV('att'); wrapV('report'); }
@@ -6955,7 +6986,7 @@ function pdAdminCard() { const po = PO(), op = po.open || {}, rows = [];
   return `<section class="card pdadm"><div class="ch"><div class="ct"><span class="ib y">${ic('cal')}</span>Earlier days for managers</div></div>
     <label class="pdtog"><span><b>Open missed days by themselves</b><small>If yesterday or the day before had no reports, the branch can go back and fill that day.</small></span><button class="pdsw2 ${po.auto !== false ? 'on' : ''}" data-a="pdauto" aria-label="Open missed days by themselves"><i></i></button></label>
     <div class="pdopen"><b>Open a day for a branch</b><small>The manager sees it on the Today page and can fill or change that day until you approve it.</small>
-      <div class="pdrow"><select id="pdb">${BR.map(b => `<option>${b}</option>`).join('')}</select><label class="pdd"><small>From</small><input type="date" id="pdd" max="${addDays(O.all && O.all.today || S.today, -1)}"></label><label class="pdd"><small>To (for a range)</small><input type="date" id="pdd2" max="${addDays(O.all && O.all.today || S.today, -1)}"></label><button class="btn sm" data-a="pdopen">Open</button></div></div>
+      <div class="pdrow"><select id="pdb">${BR.map(b => `<option>${b}</option>`).join('')}</select><label class="pdrd"><small>From</small><input type="date" id="pdd" max="${addDays(O.all && O.all.today || S.today, -1)}"></label><label class="pdrd"><small>To (for a range)</small><input type="date" id="pdd2" max="${addDays(O.all && O.all.today || S.today, -1)}"></label><button class="btn sm" data-a="pdopen">Open</button></div></div>
     ${rows.length ? `<div class="pdlist">${pdRuns(rows).map(([b, d1, d2]) => `<div class="pdli"><span><i style="background:${BCOL[b] || '#888'}"></i><b>${b}</b> · ${d1 === d2 ? esc(dLabel(d1)) : esc(dLabel(d1)) + ' – ' + esc(dLabel(d2)) + ` <small class="cs">(${Math.round((dt(d2) - dt(d1)) / 864e5) + 1} days)</small>`}</span><button class="btn sm gh" data-a="pdshut" data-b="${b}" data-v="${d1}" data-v2="${d2}">Close</button></div>`).join('')}</div>` : '<div class="cs" style="margin-top:10px">No day opened by hand.</div>'}</section>`; }
 /* days next to each other in the same branch show as one range */
 function pdRuns(rows) { const out = []; rows.forEach(([b, d]) => { const l = out[out.length - 1]; if (l && l[0] === b && addDays(l[2], 1) === d) l[2] = d; else out.push([b, d, d]); }); return out; }
