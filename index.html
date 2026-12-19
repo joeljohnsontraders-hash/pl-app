@@ -3037,6 +3037,63 @@ html.dark #app .xs.Urapakkam,html.dark #layer .xs.Urapakkam{filter:brightness(.9
 /* v68: the label under each closing picture stays readable in dark mode */
 .cig figcaption{color:#0A1A2B;background:#fff}
 .cig figcaption .btn.gh{color:#0A1A2B}
+
+/* ===== v69: staff month card + month target pace ===== */
+.smc{--g:#1E9E63;background:#fff;color:#0A1A2B;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px rgba(10,26,43,.08);font-family:var(--fb);max-width:460px;margin:0 auto}
+.smc-h{display:flex;align-items:center;gap:14px;padding:18px 18px 16px;background:linear-gradient(135deg,#1FA866,#0F7A4B);color:#fff}
+.smc-p{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:22px;font-weight:800;background:rgba(255,255,255,.2);overflow:hidden;box-shadow:0 0 0 3px rgba(255,255,255,.55)}
+.smc-p img{width:100%;height:100%;object-fit:cover;display:block}
+.smc-n{display:grid;gap:2px;min-width:0}
+.smc-n b{font-family:var(--fd);font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.smc-n small{font-size:12px;opacity:.88;font-weight:600}
+.smc-sec{padding:16px 18px 6px}
+.smc-st{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.smc-st small{width:100%;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5A6779}
+.smc-st b{font-family:var(--fd);font-size:30px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.smc-st span{font-size:13px;color:#5A6779;font-weight:600}
+.smc-st strong{color:#0A1A2B}
+.smc-bar{height:8px;border-radius:99px;background:#EEF1F5;overflow:hidden;margin:10px 0 8px}
+.smc-bar i{display:block;height:100%;border-radius:99px}
+.smc-pace{font-size:13px;font-weight:750}
+.smc-pace.ok{color:#13884F}.smc-pace.warn{color:#B4362B}
+.smc-note{font-size:11.5px;color:#5A6779;margin-top:4px}
+.smc-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 18px}
+.smc-k{background:#F5F7FA;border-radius:14px;padding:10px 11px;display:grid;gap:2px;min-width:0}
+.smc-k small{font-size:10.5px;font-weight:800;color:#5A6779;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.smc-k b{font-family:var(--fd);font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.smc-k em{font-style:normal;font-size:11px;color:#5A6779;font-weight:600}
+.smc-k.bad b{color:#B4362B}
+.smc-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding:4px 18px 10px}
+.smc-d{display:grid;place-items:center;height:38px;border-radius:10px;font-size:10.5px;font-weight:800;line-height:1.05;background:#EEF1F5;color:#8A94A3}
+.smc-d b{font-size:9px;font-weight:700;opacity:.8}
+.smc-d.d-in{background:#1FA866;color:#fff}.smc-d.d-off{background:#DDE6FB;color:#2D4E9E}.smc-d.d-lv{background:#FBE1DE;color:#B4362B}.smc-d.d-ob{background:#D8EEF5;color:#0E6A86}
+.smc-d.d-fut{background:#fff;box-shadow:inset 0 0 0 1px #EEF1F5;color:#C2C9D3}
+.smc-lg{display:flex;flex-wrap:wrap;gap:6px 12px;padding:4px 18px 16px;font-size:11px;color:#5A6779;font-weight:600}
+.smc-lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.smc-lg .d-in{background:#1FA866}.smc-lg .d-off{background:#DDE6FB}.smc-lg .d-lv{background:#FBE1DE}.smc-lg .d-ob{background:#D8EEF5}
+.smc-act{margin-top:14px}
+#layer .sh:has(.smc){max-width:520px}
+@media (max-width:420px){.smc-g{gap:6px;padding:12px 14px}.smc-k{padding:9px 9px}.smc-k small{font-size:9.5px;letter-spacing:.02em}.smc-k b{font-size:17px}.smc-d{height:34px}.smc-cal{padding:4px 14px 10px;gap:4px}}
+@media (max-width:340px){.smc-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* pace list on the Staff page */
+.smp-l{display:grid;gap:2px}
+.smp-r{display:flex;align-items:center;gap:12px;width:100%;padding:10px 6px;border-radius:14px;text-align:left;color:inherit;font:inherit}
+.smp-r:hover{background:rgba(127,140,160,.08)}
+.smp-r+.smp-r{box-shadow:0 -1px 0 0 var(--line)}
+.smp-m{flex:1;min-width:0;display:grid;gap:5px}
+.smp-t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.smp-t b{font-weight:750}
+.smp-v{font-family:var(--fd);font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.smp-v small{color:var(--muted);font-weight:600}
+.smp-b{position:relative;height:7px;border-radius:99px;background:rgba(127,140,160,.16);overflow:visible}
+.smp-b i{display:block;height:100%;border-radius:99px;background:#1FA866}
+.smp-b i.warn{background:linear-gradient(90deg,#E8834E,#D64C40)}
+.smp-b i.done{background:linear-gradient(90deg,#F4C04F,#E39A17)}
+.smp-b u{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;border-radius:2px;background:var(--ink);opacity:.55}
+.smp-x{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:650;color:var(--muted)}
+.smp-x .ok{color:var(--ok)}.smp-x .warn{color:var(--bad)}
+.smb-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.smc-w{text-align:center;font-size:10px;font-weight:800;color:#8A94A3;padding-bottom:2px}
 </style>
 </head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
@@ -4327,7 +4384,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 68;
+const APP_VER = 69;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -7373,6 +7430,73 @@ function oxMark(el) { if (el && el.classList && el.classList.contains('ox')) el.
 MX.keep.add('ox-sc');
 document.addEventListener('scroll', e => oxMark(e.target), { capture: true, passive: true });
 const v66R0 = render; render = function () { const r = v66R0.apply(this, arguments); try { document.querySelectorAll('#app .ox').forEach(oxMark); requestAnimationFrame(() => document.querySelectorAll('#app .ox').forEach(oxMark)); } catch (e) {} return r; };
+
+/* ===== v69: staff month card (one screen + a picture for WhatsApp) and month-target pacing for each staff ===== */
+function smTarget(n) { const ym = S.today.slice(0, 7), E = S.settings['medit|' + ME() + '|' + ym] || {}, T = (S.settings['mtgt|' + ME() + '|' + ym] || {})[n] || {};
+  const pick = (k, d) => E[n + '|' + k] !== undefined && E[n + '|' + k] !== '' ? num(E[n + '|' + k]) : num(d);
+  const ts = pick('ts', T.s), tp = pick('tp', T.p);
+  if (ts) return { ts, tp, src: 'month' };
+  const r = staffRec(n), t = r ? num(r.t) : 0, days = dim(S.today) - 4; return { ts: t * days, tp, src: t ? 'daily' : '', daily: t, days }; }
+function smSales(n) { const ym = S.today.slice(0, 7), o = { svc: 0, bills: 0, mc: 0, rev: 0, prod: 0 };
+  (S.month || []).filter(x => x.date.slice(0, 7) === ym && x.date < S.today).forEach(x => { o.svc += num((x.staff || {})[n]); o.bills += num((x.staffB || {})[n]); o.mc += num((x.staffM || {})[n]); o.rev += num((x.staffR || {})[n]);
+    (x.prods || []).forEach(p => { if (p.staff === n) o.prod += num(p.q) * num(p.p); }); });
+  const r = ((((S.days[S.today] || {}).rep) || {}).rows || {})[n]; if (r) { o.svc += sv(r); o.bills += num(r.bills); o.mc += num(r.mc); o.rev += num(r.rev); try { o.prod += prodSum(r); } catch (e) {} }
+  return o; }
+/* how much a day is still needed for the month target */
+function smPace(n) { const T = smTarget(n), s = smSales(n), last = S.today.slice(0, 8) + String(dim(S.today)).padStart(2, '0');
+  const left = Math.max(1, Math.round((dt(last) - dt(S.today)) / 864e5) + (dayClosed(S.today) ? 0 : 1)), gone = dnum(S.today) - (dayClosed(S.today) ? 0 : 1);
+  const need = T.ts - s.svc, exp = T.ts * Math.max(0, gone) / dim(S.today);
+  return { T, s, left, need, perDay: need > 0 ? need / left : 0, pct: T.ts ? s.svc / T.ts * 100 : 0, ahead: s.svc - exp, done: T.ts > 0 && need <= 0 }; }
+const smPaceTxt = P => !P.T.ts ? 'No month target set' : P.done ? 'Target reached · ' + inr(-P.need) + ' above' : inr(P.perDay) + ' a day for the next ' + P.left + ' day' + (P.left === 1 ? '' : 's');
+
+function smCardHTML(n) {
+  const r = staffRec(n) || {}, g = r.g || secOf(n) || 'O', pic = g3Pic(n), s2 = attSummary(n), H = hrsMonth(n), P = smPace(n), s = P.s;
+  const st = (l, v, sub, cls) => `<div class="smc-k ${cls || ''}"><small>${l}</small><b>${v}</b>${sub ? `<em>${sub}</em>` : ''}</div>`;
+  const bar = (v, t, c) => `<div class="smc-bar"><i style="width:${t ? Math.min(100, v / t * 100).toFixed(1) : 0}%;background:${c}"></i></div>`;
+  const cal = monthDays().map(d => { const a = attOf(n, d), k = d > S.today ? 'fut' : a.st || 'none', h = a.st === 'in' ? hrsOf(a) : null;
+    return `<span class="smc-d d-${k}"><b>${dnum(d)}</b>${a.st === 'off' ? 'W' : a.st === 'lv' ? 'L' : a.st === 'ob' ? 'B' : h !== null ? hrsTxt(h) : ''}</span>`; }).join('');
+  const tgtLine = P.T.ts ? `${bar(s.svc, P.T.ts, P.done ? '#F4B63F' : '#1E9E63')}<div class="smc-pace ${P.done ? 'ok' : P.ahead >= 0 ? 'ok' : 'warn'}">${esc(smPaceTxt(P))}${!P.done && P.T.ts ? ` · ${P.ahead >= 0 ? inr(P.ahead) + ' ahead of pace' : inr(-P.ahead) + ' behind pace'}` : ''}</div>${P.T.src === 'daily' ? `<div class="smc-note">Month target taken from the daily target ${inr(P.T.daily)} × ${P.T.days} days</div>` : ''}` : '<div class="smc-note">No target set for this month. Set it in Insights → Month report.</div>';
+  return `<div class="smc" id="smc">
+    <div class="smc-h"><span class="smc-p">${pic ? `<img src="${pic}" alt="">` : esc(ini(n))}</span><span class="smc-n"><b>${esc(n)}</b><small>${esc([GN[g], r.des].filter(Boolean).join(' · '))}</small><small>Green Trends ${esc(ME())} · ${monthName(S.today)} ${S.today.slice(0, 4)} · till ${dnum(S.today)} ${monthName(S.today).slice(0, 3)}</small></span></div>
+    <div class="smc-sec"><div class="smc-st"><small>Service sale</small><b>${inr(s.svc)}</b>${P.T.ts ? `<span>of ${inr(P.T.ts)} · <strong>${Math.round(P.pct)}%</strong></span>` : ''}</div>${tgtLine}</div>
+    <div class="smc-g">${st('Days worked', s2.w)}${st('Week offs', s2.o, 'of ' + s2.allowed + ' earned')}${st('Leave', s2.l, '', s2.l ? 'bad' : '')}${st('Hours', H.n ? hrsTxt(H.t) : '–', H.n ? 'avg ' + hrsTxt(H.t / H.n) + ' a day' : H.miss ? 'Out times missing' : '')}
+      ${st('Bills', fmt(s.bills))}${st('ABV', s.bills ? inr(s.svc / s.bills) : '–')}${st('Product sale', inr(s.prod), P.T.tp ? 'of ' + inr(P.T.tp) + ' · ' + Math.round(s.prod / P.T.tp * 100) + '%' : '')}${st('Mem cards', fmt(s.mc))}${st('Reviews', fmt(s.rev))}</div>
+    <div class="smc-cal">${DOW.map(x => `<span class="smc-w">${x[0]}</span>`).join('')}${'<span></span>'.repeat(dowOf(S.today.slice(0, 8) + '01'))}${cal}</div>
+    <div class="smc-lg"><span><i class="d-in"></i>Worked (hours)</span><span><i class="d-off"></i>W · week off</span><span><i class="d-lv"></i>L · leave</span><span><i class="d-ob"></i>B · other branch</span></div></div>`;
+}
+function smOpen(n) {
+  const phone = matchMedia('(hover: none)').matches;
+  openSheet(`${smCardHTML(n)}<div class="sha smc-act"><button class="btn gh" data-a="close">Close</button>${phone ? `<button class="btn" data-a="smshare" data-v="${esc(n)}">${ic('send')}Share picture</button>` : `<button class="btn gh" data-a="smcopy" data-v="${esc(n)}">${ic('check')}Copy picture</button><button class="btn" data-a="smsave" data-v="${esc(n)}">${ic('img')}Download</button>`}</div>`);
+}
+async function smPic(n, how, btn) {
+  const el = document.getElementById('smc'); if (!el) return;
+  if (typeof html2canvas === 'undefined') { toast('The picture could not be made. Check the internet and try again.'); return; }
+  const lab = btn ? btn.innerHTML : ''; if (btn) { btn.disabled = true; btn.textContent = 'Making…'; }
+  try { const cv = await html2canvas(el, { scale: 2, backgroundColor: '#ffffff' }), blob = await new Promise(r => cv.toBlob(r, 'image/png')), name = `${n} ${monthName(S.today)} ${S.today.slice(0, 4)}.png`;
+    if (how === 'copy') { try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); toast('Picture copied · paste it in WhatsApp'); return; } catch (e) { how = 'save'; } }
+    if (how === 'share') { const f = new File([blob], name, { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: n }); return; } catch (e) { if (e && e.name === 'AbortError') return; } } }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast('Picture saved');
+  } catch (e) { toast('The picture could not be made. Try again.'); }
+  finally { if (btn && btn.isConnected) { btn.disabled = false; btn.innerHTML = lab; } } }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-a="attperson"],[data-a="smcard"],[data-a="smshare"],[data-a="smcopy"],[data-a="smsave"]'); if (!b) return;
+  e.preventDefault(); e.stopImmediatePropagation(); const a = b.dataset.a, n = b.dataset.v;
+  if (a === 'attperson' || a === 'smcard') smOpen(n); else smPic(n, a === 'smshare' ? 'share' : a === 'smcopy' ? 'copy' : 'save', b); }, true);
+
+/* Staff page: month target pace for everyone, and a Month card button on each person */
+function smPaceCard() {
+  const ppl = people().filter(p => p.g === 'G' || p.g === 'L'); if (!ppl.length) return '';
+  const rows = ppl.map(p => ({ p, P: smPace(p.n) })).sort((a, b) => b.P.pct - a.P.pct), anyT = rows.some(x => x.P.T.ts);
+  if (!anyT) return `<section class="card smp"><div class="ch"><div class="ct"><span class="ib g">${ic('chart')}</span><span>Month target<div class="cs" style="margin-top:2px">${monthName(S.today)}</div></span></div></div><div class="empty">No targets set for this month. Set them in Insights → Month report.</div></section>`;
+  return `<section class="card smp"><div class="ch"><div class="ct"><span class="ib g">${ic('chart')}</span><span>Month target<div class="cs" style="margin-top:2px">${monthName(S.today)} · what each person needs a day from now on</div></span></div></div>
+    <div class="smp-l">${rows.map(({ p, P }, i) => `<button class="smp-r" data-a="smcard" data-v="${esc(p.n)}" style="--i:${i}">${av(p.n, p.g)}<span class="smp-m"><span class="smp-t"><b>${esc(p.n)}</b><span class="smp-v">${inr(P.s.svc)}${P.T.ts ? `<small> / ${inr(P.T.ts)}</small>` : ''}</span></span>
+      <span class="smp-b"><i class="${P.done ? 'done' : P.ahead >= 0 ? 'ok' : 'warn'}" style="width:${P.T.ts ? Math.min(100, P.pct).toFixed(1) : 0}%"></i><u style="left:${Math.min(100, (dnum(S.today) - (dayClosed(S.today) ? 0 : 1)) / dim(S.today) * 100).toFixed(1)}%"></u></span>
+      <span class="smp-x"><span class="${P.done ? 'ok' : P.ahead >= 0 ? 'ok' : 'warn'}">${esc(smPaceTxt(P))}</span><span>${P.T.ts ? Math.round(P.pct) + '%' : ''}</span></span></span><span class="tm-go">›</span></button>`).join('')}</div>
+    <div class="cs" style="margin-top:8px">The thin line on each bar is where they should be by today. Tap a name for the month card.</div></section>`;
+}
+const v69T0 = VIEWS.team; VIEWS.team = function () { const V = v69T0.apply(this, arguments);
+  try { if (S.tmSel) { V.hx = V.hx.replace('<button class="tm-back" data-a="tmback">← All staff</button>', `<div class="smb-row"><button class="tm-back" data-a="tmback">← All staff</button><button class="btn sm gh" data-a="smcard" data-v="${esc(S.tmSel)}">${ic('img')}Month card</button></div>`); }
+    else if (!S.tmLoading) V.body = smPaceCard() + V.body; } catch (e) {}
+  return V; };
 
 if ('serviceWorker' in navigator && !EMBED) navigator.serviceWorker.register('/sw.js').catch(() => {});
 boot();
