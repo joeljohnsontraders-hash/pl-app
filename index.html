@@ -3264,6 +3264,7 @@ html.lg:not(.adm) #app>.shell .pdl.pdc button.pdchip{background:var(--gF,rgba(25
 #app .pdchip:hover{transform:translateY(-1px);box-shadow:0 10px 22px -12px rgba(183,121,31,.6)!important}
 @media (max-width:480px){html #app>.shell .pdl.pdc button.pdchip{width:calc((100% - 40px) / 6)!important;min-width:44px;height:52px}}
 html:not(.adm) #app>.shell .wrap.has-x>.xside{max-height:none!important;overflow:visible!important;align-self:start;top:var(--xst,84px)!important}
+#mhd.sc{height:auto!important;margin-top:0!important;margin-bottom:0!important}
 </style>
 </head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
@@ -4554,7 +4555,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 75;
+const APP_VER = 76;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -7757,6 +7758,14 @@ const xsFit = () => { try { const x = document.querySelector('#app>.shell .wrap.
 const xsRO = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(xsFit) : null; let xsObs = null;
 const xsP74 = xsPaint; xsPaint = function () { const r = xsP74.apply(this, arguments); try { const x = document.querySelector('#app>.shell .wrap.has-x>.xside'); if (x && x !== xsObs && xsRO) { if (xsObs) xsRO.unobserve(xsObs); xsRO.observe(x); xsObs = x; } } catch (e) {} xsFit(); return r; };
 addEventListener('resize', xsFit);
+/* v76: admin side menu closes straight after a click, and stays closed until the pointer leaves it */
+const mShut = (() => { const st = document.createElement('style'); st.textContent = `@media (min-width:1100px){.m2 .m-nav{width:76px!important;box-shadow:none!important}
+.m2 .m-nav .m-navin button span,.m2 .m-nav .m-sx small,.m2 .m-nav .m-slogo{opacity:0!important}.m2 .m-nav .m-smark{opacity:1!important}.m2 .m-nav .m-navin .m-dot{position:absolute;top:4px;right:6px}}`;
+  st.disabled = true; let on = false; return v => { if (v === on) return; on = v; if (!st.isConnected) document.head.appendChild(st); st.disabled = !v; }; })();
+const mShutGo = e => { const b = e.target.closest && e.target.closest('.m-nav button'); if (!b) return; mShut(true);
+  requestAnimationFrame(() => { const a = document.activeElement; if (a && a.closest && a.closest('.m-nav')) a.blur(); }); };
+document.addEventListener('pointerup', mShutGo, true); document.addEventListener('click', mShutGo, true);
+document.addEventListener('pointermove', e => { if (!(e.target.closest && e.target.closest('.m-nav'))) mShut(false); }, { passive: true });
 if ('serviceWorker' in navigator && !EMBED) navigator.serviceWorker.register('/sw.js').catch(() => {});
 boot();
 
