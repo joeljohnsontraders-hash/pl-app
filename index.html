@@ -3228,6 +3228,14 @@ html:not(.adm) #app .page .todo .ib{width:40px;height:40px;border-radius:13px;ba
   html:not(.adm) #app>.shell .wrap.has-x>.xside{top:84px!important;max-height:calc(100vh - 100px)!important}
 }
 #app>.shell>.side>button.it:has(.sbc) :is(.nb,.bd,.bdg){display:none}
+
+/* v71: open a range of days; readable dropdown lists in dark screens */
+.pdrow{align-items:flex-end}
+.pdrow .pdd{display:grid;gap:3px}
+.pdrow .pdd small{font-size:11px;font-weight:700;color:var(--muted)}
+.pdrow select option,select option{background:#fff;color:#111}
+html.adm select option,html.dark select option,html.adm .pdrow select option,html.dark .pdrow select option{background:#1A222D;color:#E8EDF3}
+html.adm select,html.dark select{color-scheme:dark}
 </style>
 </head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
@@ -4518,7 +4526,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 70;
+const APP_VER = 71;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -6947,15 +6955,21 @@ function pdAdminCard() { const po = PO(), op = po.open || {}, rows = [];
   return `<section class="card pdadm"><div class="ch"><div class="ct"><span class="ib y">${ic('cal')}</span>Earlier days for managers</div></div>
     <label class="pdtog"><span><b>Open missed days by themselves</b><small>If yesterday or the day before had no reports, the branch can go back and fill that day.</small></span><button class="pdsw2 ${po.auto !== false ? 'on' : ''}" data-a="pdauto" aria-label="Open missed days by themselves"><i></i></button></label>
     <div class="pdopen"><b>Open a day for a branch</b><small>The manager sees it on the Today page and can fill or change that day until you approve it.</small>
-      <div class="pdrow"><select id="pdb">${BR.map(b => `<option>${b}</option>`).join('')}</select><input type="date" id="pdd" max="${addDays(O.all && O.all.today || S.today, -1)}"><button class="btn sm" data-a="pdopen">Open</button></div></div>
-    ${rows.length ? `<div class="pdlist">${rows.map(([b, d]) => `<div class="pdli"><span><i style="background:${BCOL[b] || '#888'}"></i><b>${b}</b> · ${esc(dLabel(d))}</span><button class="btn sm gh" data-a="pdshut" data-b="${b}" data-v="${d}">Close</button></div>`).join('')}</div>` : '<div class="cs" style="margin-top:10px">No day opened by hand.</div>'}</section>`; }
+      <div class="pdrow"><select id="pdb">${BR.map(b => `<option>${b}</option>`).join('')}</select><label class="pdd"><small>From</small><input type="date" id="pdd" max="${addDays(O.all && O.all.today || S.today, -1)}"></label><label class="pdd"><small>To (for a range)</small><input type="date" id="pdd2" max="${addDays(O.all && O.all.today || S.today, -1)}"></label><button class="btn sm" data-a="pdopen">Open</button></div></div>
+    ${rows.length ? `<div class="pdlist">${pdRuns(rows).map(([b, d1, d2]) => `<div class="pdli"><span><i style="background:${BCOL[b] || '#888'}"></i><b>${b}</b> · ${d1 === d2 ? esc(dLabel(d1)) : esc(dLabel(d1)) + ' – ' + esc(dLabel(d2)) + ` <small class="cs">(${Math.round((dt(d2) - dt(d1)) / 864e5) + 1} days)</small>`}</span><button class="btn sm gh" data-a="pdshut" data-b="${b}" data-v="${d1}" data-v2="${d2}">Close</button></div>`).join('')}</div>` : '<div class="cs" style="margin-top:10px">No day opened by hand.</div>'}</section>`; }
+/* days next to each other in the same branch show as one range */
+function pdRuns(rows) { const out = []; rows.forEach(([b, d]) => { const l = out[out.length - 1]; if (l && l[0] === b && addDays(l[2], 1) === d) l[2] = d; else out.push([b, d, d]); }); return out; }
 async function pdSave(po) { try { S.settings = await call('appSetting', S.tok, 'pastOpen', po); if (O.all) O.all.settings = S.settings; render(); } catch (e) { toast(e.message); } }
 { const _ost = OVIEWS.settings; OVIEWS.settings = () => { const v = _ost(); v.body = pdAdminCard() + v.body; return v; }; }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-a=pdauto],[data-a=pdopen],[data-a=pdshut]'); if (!b) return; e.preventDefault(); e.stopPropagation();
   const po = JSON.parse(JSON.stringify(PO())); po.open = po.open || {};
   if (b.dataset.a === 'pdauto') { po.auto = po.auto === false; pdSave(po); toast(po.auto ? 'Missed days open by themselves' : 'Missed days stay closed unless you open them'); }
-  else if (b.dataset.a === 'pdopen') { const br = (document.getElementById('pdb') || {}).value, d = (document.getElementById('pdd') || {}).value; if (!d) { toast('Pick the date'); return; } const L = po.open[br] = po.open[br] || []; if (!L.includes(d)) L.push(d); pdSave(po); toast(dLabel(d) + ' opened for ' + br); }
-  else { const L = po.open[b.dataset.b] || []; po.open[b.dataset.b] = L.filter(x => x !== b.dataset.v); pdSave(po); } }, true);
+  else if (b.dataset.a === 'pdopen') { const br = (document.getElementById('pdb') || {}).value, d = (document.getElementById('pdd') || {}).value, top = addDays(O.all && O.all.today || S.today, -1);
+    let d2 = (document.getElementById('pdd2') || {}).value || d; if (!d) { toast('Pick the date'); return; } if (d2 < d) { toast('The "To" date is before the "From" date'); return; } if (d2 > top) d2 = top; if (d > top) { toast('Pick a day before today'); return; }
+    const n = Math.round((dt(d2) - dt(d)) / 864e5) + 1; if (n > 62) { toast('Pick a range of 62 days or less'); return; }
+    const L = po.open[br] = po.open[br] || []; for (let x = d; x <= d2; x = addDays(x, 1)) if (!L.includes(x)) L.push(x); L.sort(); pdSave(po);
+    toast(n === 1 ? dLabel(d) + ' opened for ' + br : n + ' days opened for ' + br + ' (' + dLabel(d) + ' – ' + dLabel(d2) + ')'); }
+  else { const L = po.open[b.dataset.b] || [], v1 = b.dataset.v, v2 = b.dataset.v2 || v1; po.open[b.dataset.b] = L.filter(x => x < v1 || x > v2); pdSave(po); } }, true);
 
 /* ===== v49: liquid glass =====
    Chrome / Edge on Android, Windows and Mac: the glass really bends what is behind it (an SVG lens map per size).
