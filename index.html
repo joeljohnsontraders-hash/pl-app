@@ -4290,7 +4290,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 64;
+const APP_VER = 65;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -7325,6 +7325,11 @@ function mxSeg() {
 }
 const v64R0 = render; render = function () { const r = v64R0.apply(this, arguments); try { mxSeg(); } catch (e) {} return r; };
 addEventListener('resize', () => { try { document.querySelectorAll('#app .mx-tg').forEach(g => g.classList.remove('tg-r')); mxSeg(); } catch (e) {} });
+
+/* v65: a mouse or finger click in the side menu does not keep it open — it closes as soon as the pointer leaves (keyboard focus still keeps it open) */
+document.addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('#app>.shell>.side button')) e.preventDefault(); }, true);
+document.addEventListener('click', e => { if (!e.detail || !(e.target.closest && e.target.closest('#app>.shell>.side'))) return;
+  requestAnimationFrame(() => { const a = document.activeElement; if (a && a.closest && a.closest('#app>.shell>.side')) a.blur(); }); });
 
 if ('serviceWorker' in navigator && !EMBED) navigator.serviceWorker.register('/sw.js').catch(() => {});
 boot();
