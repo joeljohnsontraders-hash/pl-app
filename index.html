@@ -3019,6 +3019,20 @@ html.dark #app .ox.ox-sc :is(.amon .anm,.tm-t .tm-n,.att3 td.atw,.att3 th:first-
 /* v66: staff photos in the owner/admin lists filled only a third of the circle (a gallery style with the same class name split it into 3 columns) */
 .zini.zph{display:block!important;grid-template-columns:none!important;gap:0!important}
 .zini.zph img{width:100%!important;height:100%!important;object-fit:cover;border-radius:50%}
+
+/* v67: working hours in the month grid */
+.amon .ac2 .hr,.leg .ac2 .hr{font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.leg .ac2 .hr{font-size:7.5px}
+.amon .ac2.a-miss,.leg .ac2.a-miss{box-shadow:inset 0 0 0 1.5px rgba(230,167,62,.95)}
+.amon .ac2.a-miss .hr,.leg .ac2.a-miss .hr{color:#fff;opacity:.9}
+.amon .hrc{white-space:nowrap}
+.amon td.hrc b{font-family:var(--fd)}
+.amon td.hrc .hrm{color:#C98A1B;font-weight:800}
+
+/* v67: Urapakkam sheets — the filled-in rows (opening cash, expense lines, yesterday's entries) use the same peach as the rest of the sheet, and dark mode no longer turns the peach muddy */
+#app .xs.Urapakkam tr.ro>td,#layer .xs.Urapakkam tr.ro>td{background-color:#FCE3D2!important}
+#app .xs.Urapakkam tr.ro>td input,#layer .xs.Urapakkam tr.ro>td input{background-color:transparent!important}
+html.dark #app .xs.Urapakkam,html.dark #layer .xs.Urapakkam{filter:brightness(.94) saturate(1.04)!important}
 </style>
 </head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
@@ -3578,16 +3592,22 @@ function monthImgHTML() {
         <tr style="background:${athOf(ME()).sec}"><td style="${th};width:60px">S.No</td><td style="${th};text-align:left">Name</td><td style="${th}">Present</td><td style="${th}">Off</td><td style="${th}">Leave</td><td style="${th}">Total</td></tr>${sum}</table>
       <div style="font-size:12px;color:#7A8797;font-weight:600;margin-top:10px">Present includes days at another branch. Total = present + week offs. Week offs beyond the allowed number are counted as leave.</div></div></div>`;
 }
+
+/* working hours from the In and Out times ("09:40" → "19:55"); null when a time is missing */
+function hrsOf(a) { const m = v => { const x = /^(\d{1,2}):(\d{2})/.exec(v || ''); return x ? +x[1] * 60 + +x[2] : null; }; const i = m(a.in), o = m(a.out); if (i === null || o === null) return null; let d = o - i; if (d < 0) d += 1440; return d > 0 && d <= 960 ? d / 60 : null; }
+const hrsTxt = h => { const r = Math.round(h * 10) / 10; return String(r % 1 ? r.toFixed(1) : r); };
+function hrsMonth(n) { let t = 0, c = 0, miss = 0; monthDays().filter(d => d <= S.today).forEach(d => { const a = attOf(n, d); if (a.st !== 'in') return; const h = hrsOf(a); if (h !== null) { t += h; c++; } else if (a.in && d < S.today) miss++; }); return { t, n: c, miss }; }
 function monthCard() {
   const ppl = people(), days = monthDays();
-  const head = `<tr><th class="anm">Staff</th>${days.map(d => `<th class="${d === S.today ? 'td' : ''}"><button data-a="attday" data-v="${d}" ${d > S.today ? 'disabled' : ''}>${DOW[dowOf(d)][0]}<b>${dnum(d)}</b></button></th>`).join('')}<th class="sm2">In</th><th class="sm2">W/O</th><th class="sm2">Leave</th></tr>`;
+  const head = `<tr><th class="anm">Staff</th>${days.map(d => `<th class="${d === S.today ? 'td' : ''}"><button data-a="attday" data-v="${d}" ${d > S.today ? 'disabled' : ''}>${DOW[dowOf(d)][0]}<b>${dnum(d)}</b></button></th>`).join('')}<th class="sm2">In</th><th class="sm2">W/O</th><th class="sm2">Leave</th><th class="sm2 hrc">Hours</th><th class="sm2 hrc">Avg/day</th></tr>`;
   const rows = ppl.map(p => { const s2 = attSummary(p.n);
     return `<tr><td class="anm"><button data-a="attperson" data-v="${esc(p.n)}">${av(p.n, p.g)}${esc(p.n)}</button></td>${days.map(d => { const a = attOf(p.n, d), k2 = AST[a.st];
-      return `<td><span class="ac2 ${d > S.today ? 'a-fut' : k2 ? k2[1] : 'a-none'}" title="${dnum(d)} · ${k2 ? k2[0] : d > S.today ? '' : 'Not marked'}${a.in ? ' · in ' + t12(a.in) : ''}">${a.st === 'off' ? 'W' : a.st === 'lv' ? 'L' : a.st === 'ob' ? 'B' : ''}</span></td>`; }).join('')}
-      <td class="sm2"><b>${s2.w}</b></td><td class="sm2">${s2.o}<small>/${s2.allowed}</small></td><td class="sm2 ${s2.l ? 'bad' : ''}">${s2.l}</td></tr>`; }).join('');
-  return `<section class="card"><div class="ch"><div class="ct"><span class="ib b">${ic('cal')}</span>${monthName(S.today)}</div><button class="btn sm gh" data-a="attimg" data-v="month">${ic('img')}Month image</button><div class="leg" style="width:100%"><span><i class="ac2 a-in"></i>In</span><span><i class="ac2 a-off">W</i>Week off</span><span><i class="ac2 a-lv">L</i>Leave</span><span><i class="ac2 a-ob">B</i>Other branch</span><span><i class="ac2 a-none"></i>Not marked</span></div></div>
+      const hm = a.st === 'in' ? hrsOf(a) : null, miss = a.st === 'in' && hm === null && a.in && d < S.today;
+      return `<td><span class="ac2 ${d > S.today ? 'a-fut' : k2 ? k2[1] : 'a-none'}${miss ? ' a-miss' : ''}" title="${dnum(d)} · ${k2 ? k2[0] : d > S.today ? '' : 'Not marked'}${a.in ? ' · in ' + t12(a.in) : ''}${a.out ? ' · out ' + t12(a.out) : ''}${hm !== null ? ' · ' + hrsTxt(hm) + ' h' : miss ? ' · Out time missing' : ''}">${a.st === 'off' ? 'W' : a.st === 'lv' ? 'L' : a.st === 'ob' ? 'B' : hm !== null ? `<i class="hr">${hrsTxt(hm)}</i>` : miss ? '<i class="hr">?</i>' : ''}</span></td>`; }).join('')}
+      <td class="sm2"><b>${s2.w}</b></td><td class="sm2">${s2.o}<small>/${s2.allowed}</small></td><td class="sm2 ${s2.l ? 'bad' : ''}">${s2.l}</td>${(() => { const h = hrsMonth(p.n); return `<td class="sm2 hrc"><b>${h.n ? hrsTxt(h.t) : '–'}</b>${h.miss ? `<small class="hrm" title="Days with no Out time are not counted"> +${h.miss}?</small>` : ''}</td><td class="sm2 hrc">${h.n ? hrsTxt(h.t / h.n) : '–'}</td>`; })()}</tr>`; }).join('');
+  return `<section class="card"><div class="ch"><div class="ct"><span class="ib b">${ic('cal')}</span>${monthName(S.today)}</div><button class="btn sm gh" data-a="attimg" data-v="month">${ic('img')}Month image</button><div class="leg" style="width:100%"><span><i class="ac2 a-in"></i>In</span><span><i class="ac2 a-off">W</i>Week off</span><span><i class="ac2 a-lv">L</i>Leave</span><span><i class="ac2 a-ob">B</i>Other branch</span><span><i class="ac2 a-none"></i>Not marked</span><span><i class="ac2 a-in"><i class="hr">9.5</i></i>Hours worked</span><span><i class="ac2 a-in a-miss"><i class="hr">?</i></i>Out time missing</span></div></div>
     <div class="ox"><table class="amon"><thead>${head}</thead><tbody>${rows}</tbody></table></div>
-    <div class="cs" style="margin-top:10px">W/O: week offs used / earned.</div></section>`;
+    <div class="cs" style="margin-top:10px">W/O: week offs used / earned. Hours come from the In and Out times; days with no Out time are not counted.</div></section>`;
 }
 VIEWS.att = () => { const a = A(), ppl = people(), cnt = st => ppl.filter(p => (a.att[p.n] || {}).st === st).length;
   return { eb: ebDate(), title: 'Attendance', sub: esc(ME()), right: '', hx: `<div class="glass" style="margin-top:18px"><div class="gl"><small>In</small><b>${cnt('in') + a.extra.length}</b></div><div class="gl"><small>Week off</small><b>${cnt('off')}</b></div><div class="gl"><small>Leave</small><b>${cnt('lv')}</b></div></div>`, body: attCard() + monthCard() }; };
@@ -4303,7 +4323,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 66;
+const APP_VER = 67;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
