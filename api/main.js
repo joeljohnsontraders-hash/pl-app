@@ -197,20 +197,33 @@ const weekOf = (d) => { const x = new Date(d + "T00:00:00Z"), k = (x.getUTCDay()
 /* the small summary of a branch-day (kept with every save) */
 function daySum(att, rep, clo) {
   const sn = rep && rep.snaps && rep.snaps.cl, rws = (sn ? sn.data : rep && rep.rows) || {}, mc = N(sn ? sn.mcAmt : rep && rep.mcAmt);
-  let svc = 0, bills = 0, prod = 0; const st = {}, stB = {}, stM = {}, stR = {}, prods = [];
+  let svc = 0, bills = 0, prod = 0; const st = {}, stB = {}, stM = {}, stR = {}, prods = [], late = [];
   Object.keys(rws).forEach((n) => { const v = rws[n] || {}, s = N(v.svc) + N(v.man), bl = N(v.bills); svc += s; bills += bl; if (s) st[n] = s; if (bl) stB[n] = bl; if (N(v.mc)) stM[n] = N(v.mc); if (N(v.rev)) stR[n] = N(v.rev);
-    (Array.isArray(v.prod) ? v.prod : []).forEach((p) => { prod += N(p.q) * N(p.p); prods.push({ n: p.n, q: p.q, p: p.p, staff: n, pay: p.pay }); }); });
-  const o = { svc, mc, net: svc + mc, bills, prod, prods, staff: st, staffB: stB, staffM: stM, staffR: stR, att: att && att.att || {}, status: clo && clo.status || "open", waived: !!(clo && clo.waived), sent: !!(clo && clo.sentAt), slots: Object.keys(rep && rep.snaps || {}) };
+    (Array.isArray(v.prod) ? v.prod : []).forEach((p) => { if (p && p.od) { late.push({ d: String(p.od), n, p: { n: p.n, q: p.q, p: p.p, pay: p.pay } }); return; } prod += N(p.q) * N(p.p); prods.push({ n: p.n, q: p.q, p: p.p, staff: n, pay: p.pay }); }); });
+  (Array.isArray(rep && rep.late) ? rep.late : []).forEach((x) => { if (x && x.d && x.n && (N(x.svc) || N(x.bills))) late.push({ d: String(x.d), n: String(x.n), a: N(x.svc), b: N(x.bills) }); });
+  ((clo && clo.acc) || []).forEach((r) => { const k = String(r && r.k || ""); if (k.indexOf("late:") === 0 && (N(r.c) || N(r.d))) late.push({ d: k.slice(5), a: N(r.c) - N(r.d), acc: 1, t: String(r.t || "").trim() }); });
+  const o = { svc, mc, net: svc + mc, bills, prod, prods, staff: st, staffB: stB, staffM: stM, staffR: stR, att: att && att.att || {}, status: clo && clo.status || "open", late, lateNet: late.reduce((t, x) => t + (x.p ? 0 : N(x.a)), 0), lateProd: late.reduce((t, x) => t + (x.p ? N(x.p.q) * N(x.p.p) : 0), 0), lateBills: late.reduce((t, x) => t + N(x.b), 0), waived: !!(clo && clo.waived), sent: !!(clo && clo.sentAt), slots: Object.keys(rep && rep.snaps || {}) };
   if (clo) { const sumL = (a, f) => (a || []).reduce((t, r) => t + N(r[f]), 0);
     Object.assign(o, { hasClo: true, den: DEN.reduce((t, d) => t + d * N((clo.den || {})[d]), 0), openTyped: String(clo.openTyped || "").trim(), tot: String(clo.totSales || "").trim() !== "" ? N(clo.totSales) : N(clo.grossAuto),
       exp: sumL(clo.exp, "a"), gp: sumL(clo.gpay, "a"), cd: sumL(clo.card, "a"), accC: sumL(clo.acc, "c"), accD: sumL(clo.acc, "d"),
-      adv: (clo.acc || []).filter((r) => r.s && N(r.d)).map((r) => ({ n: r.s, a: N(r.d), t: r.t || "" })), expL: (clo.exp || []).filter((r) => N(r.a)).map((r) => ({ t: String(r.t || "").trim(), a: N(r.a) })), accL: (clo.acc || []).filter((r) => N(r.d) || N(r.c)).map((r) => ({ t: String(r.t || "").trim(), d: N(r.d), c: N(r.c), s: r.s || "" })), issues: clo.issues || [], note: clo.note || "", sentAt: clo.sentAt || "", closed: clo.closedAt || "" }); }
+      adv: (clo.acc || []).filter((r) => r.s && N(r.d)).map((r) => ({ n: r.s, a: N(r.d), t: r.t || "" })), expL: (clo.exp || []).filter((r) => N(r.a)).map((r) => ({ t: String(r.t || "").trim(), a: N(r.a) })), accL: (clo.acc || []).filter((r) => N(r.d) || N(r.c)).map((r) => ({ t: String(r.t || "").trim(), d: N(r.d), c: N(r.c), s: r.s || "", k: String(r.k || "") })), issues: clo.issues || [], note: clo.note || "", sentAt: clo.sentAt || "", closed: clo.closedAt || "" }); }
   return o;
 }
 async function sums(ym, b, q = sql) {
   const rows = b ? await q`select branch, date, sum from app_days where branch = ${b} and date like ${ym + "%"}`
     : await q`select branch, date, sum from app_days where date like ${ym + "%"} or sum->>'status' in ('sent', 'changed')`;
-  return rows.map((r) => Object.assign({}, r.sum || {}, { branch: r.branch, date: r.date }));
+  return lateApply(rows.map((r) => Object.assign({}, r.sum || {}, { branch: r.branch, date: r.date })));
+}
+/* sales typed later for an earlier day (a product sold earlier, an earlier day's service, an earlier day's bill in the accounts sheet) are added to that day */
+function lateApply(list) {
+  const at = {}; list.forEach((x) => { at[x.branch + "|" + x.date] = x; });
+  list.forEach((x) => { (Array.isArray(x.late) ? x.late : []).forEach((it) => { const y = at[x.branch + "|" + it.d]; if (!y || y === x) return;
+    y.staff = Object.assign({}, y.staff || {}); y.staffB = Object.assign({}, y.staffB || {}); y.prods = (y.prods || []).slice(); y.lateL = (y.lateL || []).slice();
+    if (it.p) { const v = N(it.p.q) * N(it.p.p); y.prod = N(y.prod) + v; y.prods.push({ n: it.p.n, q: it.p.q, p: it.p.p, staff: it.n, pay: it.p.pay, late: x.date }); y.lateIn = N(y.lateIn) + v; y.lateL.push({ from: x.date, kind: "prod", n: it.n, t: it.p.n, a: v }); return; }
+    const a = N(it.a), b = N(it.b); y.svc = N(y.svc) + a; y.net = N(y.net) + a; y.bills = N(y.bills) + b; y.lateIn = N(y.lateIn) + a;
+    if (it.n) { y.staff[it.n] = N(y.staff[it.n]) + a; if (b) y.staffB[it.n] = N(y.staffB[it.n]) + b; }
+    y.lateL.push({ from: x.date, kind: it.acc ? "bill" : "svc", n: it.n || "", t: it.t || "", a, b }); }); });
+  return list;
 }
 function monthSums(list0, b, ym, full) {
   const list = list0.filter((x) => x.branch === b && String(x.date).slice(0, 7) === ym).sort((p, q) => p.date < q.date ? -1 : 1); let prev = null;
@@ -360,7 +373,7 @@ const API = {
   /* owner + admin: sales month by month (last 12 months) */
   async appMonths(tok) {
     const u = await who(tok); if (role(u) === "manager") err("No access.");
-    const rows = await sql`select branch, left(date, 7) as ym, count(*)::int as days, sum(coalesce((sum->>'net')::numeric, 0))::float as net, sum(coalesce((sum->>'prod')::numeric, 0))::float as prod, sum(coalesce((sum->>'bills')::numeric, 0))::int as bills, sum(coalesce((sum->>'exp')::numeric, 0))::float as exp
+    const rows = await sql`select branch, left(date, 7) as ym, count(*)::int as days, sum(coalesce((sum->>'net')::numeric, 0) + coalesce((sum->>'lateNet')::numeric, 0))::float as net, sum(coalesce((sum->>'prod')::numeric, 0) + coalesce((sum->>'lateProd')::numeric, 0))::float as prod, sum(coalesce((sum->>'bills')::numeric, 0) + coalesce((sum->>'lateBills')::numeric, 0))::int as bills, sum(coalesce((sum->>'exp')::numeric, 0))::float as exp
       from app_days where date >= to_char(now() - interval '12 months', 'YYYY-MM') group by branch, left(date, 7) order by 2`;
     return rows.map((r) => ({ b: r.branch, ym: r.ym, days: r.days, net: r.net, prod: r.prod, bills: r.bills, exp: r.exp }));
   },
