@@ -2943,7 +2943,7 @@ html:not(.adm) #app td input,html:not(.adm) #app .num{font-variant-numeric:tabul
 .odo{display:inline-flex;align-items:flex-start;font-variant-numeric:tabular-nums;white-space:nowrap}
 .od,.odk{display:inline-block;height:1.12em;line-height:1.12em}
 .od{overflow:hidden}
-.odc{display:flex;flex-direction:column;transition:transform 1.25s cubic-bezier(.16,1,.3,1);will-change:transform}
+.odc{display:flex;flex-direction:column;will-change:transform}
 .odc i{font-style:normal;height:1.12em;line-height:1.12em;display:block}
 .g3cf{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:90}
 
@@ -2986,6 +2986,26 @@ html.adm #gtFab{display:none}
 html.lg:not(.adm) #app>.shell .page :is(.tm-tg,.ctabs)>button.on{color:var(--ink)!important;font-weight:800}
 html.lg:not(.adm) #app>.shell .page :is(.tm-tg,.ctabs)>button.on svg{color:var(--gt)}
 html.lg.dark:not(.adm) #app>.shell .page :is(.tm-tg,.ctabs)>button.on{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.07))!important}
+
+/* ===== v64: smooth taps ===== */
+:where(#app) :where(button,.btn,a.btn,.tli,.dc){transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s,opacity .2s,transform .16s cubic-bezier(.2,.8,.2,1)}
+@media (hover:none){:where(#app) :where(button,.btn):not(:disabled):active{transform:scale(.965)}}
+@media (hover:hover){:where(#app .page) :where(button,.btn):not(:disabled):active{transform:scale(.975)}}
+#app .page .mx-tg{position:relative;isolation:isolate}
+#app .page .mx-tg>button{position:relative;z-index:1}
+#app .page .mx-tg::before{content:"";position:absolute;left:0;top:0;width:var(--sw,0px);height:var(--sh,0px);transform:translate3d(var(--sx,0px),var(--sy,0px),0);border-radius:10px;opacity:var(--so,0);z-index:0;pointer-events:none;
+  background-color:#1FA866;background-image:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%,rgba(0,0,0,.10));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px -8px rgba(10,26,43,.45)}
+#app .page .mx-tg.tg-r::before{transition:transform .44s cubic-bezier(.34,1.28,.5,1),width .44s cubic-bezier(.34,1.28,.5,1),height .3s,opacity .22s,background-color .32s}
+#app .page .tg.mx-tg[data-sv=lv]::before{background-color:#D64C40}
+#app .page .tg.mx-tg[data-sv=off]::before{background-color:#4F6FE0}
+#app .page .tg.mx-tg[data-sv=ob]::before{background-color:#2E86C1}
+#app .page :is(.ctabs,.tm-tg).mx-tg::before{background:var(--gF2,#fff);box-shadow:var(--gRim,0 0 0 1px var(--line)),var(--gSh,0 2px 6px rgba(0,0,0,.08));border-radius:12px}
+html.dark #app .page :is(.ctabs,.tm-tg).mx-tg::before{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.07))}
+html.lg:not(.adm) #app>.shell .page :is(.tg,.ctabs,.tm-tg).mx-tg>button:is(.on,[aria-pressed=true]),html:not(.adm) #app>.shell .page :is(.tg,.ctabs,.tm-tg).mx-tg>button:is(.on,[aria-pressed=true]){background:transparent!important;box-shadow:none!important}
+html.lg:not(.adm) #app>.shell .page .tg.mx-tg>button[aria-pressed=true],html:not(.adm) #app>.shell .page .tg.mx-tg>button[aria-pressed=true]{color:#fff!important}
+#app .page .mx-tg>button{transition:color .3s,background-color .2s,transform .16s}
+@media (prefers-reduced-motion:reduce){#app .page .mx-tg.tg-r::before{transition:none}}
+html:has(#app>.shell),html:has(#app>.shell) body{overflow-anchor:none}
 </style>
 </head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
@@ -3372,14 +3392,14 @@ function render() {
   if (S.page !== 'inbox') S.inboxVisit = false;
   const pzf = !!(document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('pzone'));
   const y = window.scrollY, V = VIEWS[S.page](), cst = statusPill(S.days[WD()].clo);
-  app.innerHTML = `<div class="shell ${still ? 'still' : ''}">
+  mxSet(app, `<div class="shell ${still ? 'still' : ''}">
     <aside class="side"><div class="lg2"><img class="lgo" src="${LOGO}" alt="Green Trends"><small>${esc(ME())}</small></div>
       <div class="sl2">Daily work</div>${NAV.slice(0, 5).map(navBtn).join('')}<div class="sl2">Your branch</div>${NAV.slice(5).map(navBtn).join('')}
       <div class="who"><span class="wav">${esc(ini(S.me.name || 'M'))}</span><span><b>${esc(S.me.name)}</b>Manager · ${esc(ME())}</span></div>
       ${canSwitch() ? `<button class="it" data-a="lswitch">${ic('user')}Switch login</button>` : ''}<button class="it" data-a="logout">${ic('out')}Sign out</button></aside>
     <main class="main">${S.asBranch ? `<div class="asbar"><span>${ic('eye', 15)} ${esc(S.asBranch)} manager app · your changes save into their app</span><span style="display:flex;gap:10px;align-items:center"><label class="cs" style="color:#fff;display:flex;gap:6px;align-items:center"><input type="checkbox" data-follow="1" ${S.follow ? 'checked' : ''}>Follow their page</label><button class="btn sm" data-a="asexit">Back</button></span></div>` : ''}<header class="hd"><div class="hdin"><div class="hrow"><div class="hti">${S.page !== 'today' ? `<button class="hback" data-a="navback" data-v="today" aria-label="Back">${ic('chev', 20)}</button>` : ''}<div style="min-width:0;flex:1"><div class="eb">${V.eb || ''}</div><div class="br">${V.title}</div><div class="dt">${V.sub}</div></div></div><div class="rt">${V.right !== undefined ? V.right : `<span class="pill ${cst[1]}">${cst[0]}</span>`}<span id="conn" class="pill p-mu">● Saved</span>${S.asBranch ? '' : `<button class="av hbell" data-a="go" data-v="inbox" aria-label="Inbox">${ic('bell')}${inboxCount() ? `<span class="bdg">${inboxCount()}</span>` : ''}</button>`}<button class="av" data-a="go" data-v="settings" aria-label="Settings">${esc(ini(S.me.name || 'M'))}</button></div></div>${V.hx || ''}</div></header>
       <div class="wrap"><div class="page">${S.page === 'inbox' ? '' : upBar()}${V.body}</div></div></main></div>
-    <nav class="nav"><div class="navin">${NAV.filter(n => n[0] !== 'inbox' && n[0] !== 'settings').map(([id, t, i]) => `<button class="${S.page === id ? 'on' : ''}" data-a="go" data-v="${id}">${ic(i)}<span class="nlb">${id === 'att' ? 'Attend' : t}</span>${id === 'closing' && S.days[S.today].clo.status === 'back' ? '<span class="bd"></span>' : ''}</button>`).join('')}</div></nav>`;
+    <nav class="nav"><div class="navin">${NAV.filter(n => n[0] !== 'inbox' && n[0] !== 'settings').map(([id, t, i]) => `<button class="${S.page === id ? 'on' : ''}" data-a="go" data-v="${id}">${ic(i)}<span class="nlb">${id === 'att' ? 'Attend' : t}</span>${id === 'closing' && S.days[S.today].clo.status === 'back' ? '<span class="bd"></span>' : ''}</button>`).join('')}</div></nav>`);
   setSaved(dirty.size ? 'saving' : 'saved');
   if (S.page === 'closing' && cvOn()) { cvPlace(false); cvWatch(); }
   if (S.page === 'report') brefDots();
@@ -4270,7 +4290,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 63;
+const APP_VER = 64;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -5141,7 +5161,7 @@ document.addEventListener('click', async e => {
       if (v === 'ob' && cur.st !== 'ob') { const host = (S.away || {})[n]; if (host) { A().att[n] = { st: 'ob', at: host, in: '', out: '' }; touch(WD(), 'att'); render(); break; }
         openSheet(`<h3>${esc(n)} is working at</h3><div class="sub">Their sales go to their own name there</div><div class="chips">${BR.filter(b => b !== ME()).map(b => `<button class="btn gh" data-a="attob" data-n="${esc(n)}" data-v="${b}">${b}</button>`).join('')}</div><div class="sha"><button class="btn gh" data-a="close">Cancel</button></div>`); break; }
       if (cur.st === v) { A().att[n] = { st: '', in: cur.in || '', out: cur.out || '' }; touch(WD(), 'att'); render(); break; } /* tapping the chosen option again clears it */
-      A().att[n] = { st: v, in: v === 'in' ? (cur.in || '') : '', out: v === 'in' ? (cur.out || '') : '' }; touch(WD(), 'att'); render(); const t = document.getElementById('in_' + n); if (t && v === 'in' && !t.value && !S.pday) t.focus(); break; }
+      A().att[n] = { st: v, in: v === 'in' ? (cur.in || '') : '', out: v === 'in' ? (cur.out || '') : '' }; touch(WD(), 'att'); render(); const t = document.getElementById('in_' + n); if (t && v === 'in' && !t.value && !S.pday) { t.focus({ preventScroll: true }); setTimeout(() => { const r = t.getBoundingClientRect(); if (r.bottom > innerHeight - 110 || r.top < 70) t.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 300); } break; }
     case 'attdone': case 'attlater': { const L = people().filter(p => { const x = A().att[p.n] || {}; return (!x.st && !x.later) || (!S.pday && x.st === 'in' && !x.in); });
       if (L.length && a !== 'attlater') { if (S.pday) { toast('Mark ' + L.map(p => p.n).join(', ') + ' — in, leave or week off'); break; } openSheet(`<h3>Not here yet?</h3><div class="sub">${L.map(p => esc(p.n)).join(', ')} ${L.length > 1 ? 'have' : 'has'} no In time. Save now and type it when they come.</div><div class="sha"><button class="btn gh" data-a="close">Go back</button><button class="btn" data-a="attlater">Save · ${L.length > 1 ? 'they come' : 'comes'} later</button></div>`); break; }
       if (a === 'attlater') { L.forEach(p => { A().att[p.n] = { later: true }; }); closeSheet(); }
@@ -6970,7 +6990,7 @@ document.addEventListener('pointerup', () => { document.querySelectorAll('.gt-pi
 /* v62: the side menu's glass capsule follows its item while the menu opens and closes */
 (() => { let ro = null, el = null;
   const place = () => { const sd = document.querySelector('#app>.shell>.side'); if (!sd) return; const p = sd.querySelector(':scope>.gt-pill'), a = sd.querySelector(':scope>button.it.on'); if (!p || !a) return;
-    p.getAnimations().forEach(x => x.cancel()); p.style.top = a.offsetTop + 'px'; p.style.height = a.offsetHeight + 'px'; p.style.left = a.offsetLeft + 'px'; p.style.right = Math.max(0, sd.clientWidth - a.offsetLeft - a.offsetWidth) + 'px'; p.style.width = ''; };
+    p.style.top = a.offsetTop + 'px'; p.style.height = a.offsetHeight + 'px'; p.style.left = a.offsetLeft + 'px'; p.style.right = Math.max(0, sd.clientWidth - a.offsetLeft - a.offsetWidth) + 'px'; p.style.width = ''; };
   const watch = () => { const sd = document.querySelector('#app>.shell>.side'); if (!sd || sd === el) return; el = sd; if (ro) ro.disconnect(); if (window.ResizeObserver) { ro = new ResizeObserver(() => requestAnimationFrame(place)); ro.observe(sd); } sd.addEventListener('transitionend', place); };
   const r0 = render; render = function () { const r = r0.apply(this, arguments); try { watch(); } catch (e) {} return r; };
   addEventListener('mouseover', e => { if (e.target.closest && e.target.closest('#app>.shell>.side')) requestAnimationFrame(place); }, { passive: true });
@@ -7075,11 +7095,11 @@ function g3Odo(tn, from, to, spin) {
   for (let i = 0; i < T.length; i++) { const ch = T[i];
     if (/\d/.test(ch)) { const fd = /\d/.test(F[i]) ? +F[i] : 0, td = +ch, s = document.createElement('span'); s.className = 'od';
       s.innerHTML = '<span class="odc">' + '01234567890123456789'.split('').map(d => '<i>' + d + '</i>').join('') + '</span>'; const c = s.firstChild;
-      const end = spin ? td + 10 : td >= fd ? td : td + 10; c.style.transform = `translateY(${-fd * 5}%)`; c.dataset.e = end; c.style.transitionDelay = ((nd - 1 - di) * 45) + 'ms'; di++;
-      if (!spin && end === fd) c.dataset.e = fd; cols.push(c); w.appendChild(s); }
+      const end = spin ? td + 10 : td >= fd ? td : td + 10; c.style.transform = `translateY(${-end * 5}%)`; c.dataset.f = fd; c.dataset.e = end; c.dataset.d = (nd - 1 - di) * 45; di++;
+      cols.push(c); w.appendChild(s); }
     else { const s = document.createElement('span'); s.className = 'odk'; s.textContent = ch; w.appendChild(s); } }
-  tn.replaceWith(w); void w.offsetWidth;
-  requestAnimationFrame(() => cols.forEach(c => { c.style.transform = `translateY(${-c.dataset.e * 5}%)`; }));
+  tn.replaceWith(w);
+  cols.forEach(c => { if (+c.dataset.f !== +c.dataset.e) mxPlay(c.animate([{ transform: `translateY(${-c.dataset.f * 5}%)` }, { transform: `translateY(${-c.dataset.e * 5}%)` }], { duration: 1250, delay: +c.dataset.d, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' })); });
   setTimeout(() => { if (w.isConnected) w.replaceWith(document.createTextNode(T)); }, 1700);
 }
 mvCount = function (fresh) {
@@ -7180,6 +7200,131 @@ addEventListener('resize', () => { try { g3Fab(); } catch (e) {} });
 const v63R1 = render; render = function () { const r = v63R1.apply(this, arguments);
   try { const w = document.querySelector('#app>.shell .wrap.has-x'), pgE = w && w.querySelector(':scope>.page'), x = w && w.querySelector(':scope>.xside'); if (x && pgE) x.style.marginTop = getComputedStyle(pgE).marginTop; } catch (e) {}
   return r; };
+
+/* ===== v64: smooth updates — the screen is patched in place, not rebuilt, so taps animate instead of jumping ===== */
+const MX = { page: '', keep: new Set(['has-pill', 'lens-on', 'pg-in', 'fx', 'g3t', 'g3m', 'lgp', 'lgj', 'sl-drag', 'sl-hov', 'is-load', 'em2', 'xs-hit', 'has-x', 'tg-r', 'mx-tg']),
+  own: /(^|\s)(gt-pill|xsrch|xside|g3cf)(\s|$)/, inEl: null, inT: 0 };
+const mxRM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* animations start on the next frame, so a slow screen update never makes them skip ahead */
+function mxPlay(an) { try { an.pause(); MX.q = MX.q || []; MX.q.push(an); if (!MX.qr) MX.qr = requestAnimationFrame(() => { MX.qr = 0; const q = MX.q; MX.q = []; q.forEach(a => { try { a.play(); } catch (e) {} }); }); } catch (e) {} return an; }
+const mxOwn = n => n.nodeType === 1 && MX.own.test(n.getAttribute('class') || '');
+const mxCls = n => (n.getAttribute('class') || '').split(/\s+/).filter(c => c && !MX.keep.has(c)).join(' ');
+function mxKey(n) { if (n.nodeType !== 1) return null; const id = n.getAttribute('id'); if (id) return '#' + id;
+  const a = n.getAttribute('data-a'), v = n.getAttribute('data-v'), nn = n.getAttribute('data-n'), x = n.getAttribute('data-xsp');
+  return a || v || nn || x ? (a || '') + '|' + (v || '') + '|' + (nn || '') + '|' + (x || '') : null; }
+document.addEventListener('input', e => { MX.inEl = e.target; MX.inT = performance.now(); }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Enter') MX.inT = 0; }, true);
+function mxMark(root) { if (root.nodeType !== 1 && root.nodeType !== 11) return; if (root.nodeType === 1 && root.hasAttribute('style')) root.__ts = 1; root.querySelectorAll && root.querySelectorAll('[style]').forEach(e => { e.__ts = 1; }); }
+/* step 1 only compares (no changes), step 2 measures once, step 3 applies every change — the browser lays out the page once, not once per change */
+function mxKids(op, np, cx) {
+  const OL = [...op.childNodes], NL = [...np.childNodes], plan = [], gone = []; let oi = 0;
+  const sg = c => c.nodeName + '.' + mxCls(c);
+  for (let ni = 0; ni < NL.length; ni++) { const nc = NL[ni]; while (oi < OL.length && mxOwn(OL[oi])) oi++; let mi = -1;
+    if (oi < OL.length) { const o = OL[oi], k = mxKey(nc);
+      if (k !== null) { for (let j = oi; j < OL.length && j < oi + 30; j++) { const c = OL[j]; if (c.nodeType === 1 && c.nodeName === nc.nodeName && mxKey(c) === k) { mi = j; break; } } }
+      else if (nc.nodeType !== 1) { if (o.nodeType === nc.nodeType) mi = oi; }
+      else { const s0 = sg(nc);
+        for (let j = oi; j < OL.length && j < oi + 8; j++) { const c = OL[j]; if (c.nodeType === 1 && !mxOwn(c) && mxKey(c) === null && sg(c) === s0) { mi = j; break; } }
+        if (mi < 0 && o.nodeType === 1 && o.nodeName === nc.nodeName && mxKey(o) === null) { let nn = null; for (let q = ni + 1; q < NL.length; q++) if (NL[q].nodeType === 1) { nn = NL[q]; break; }
+          if (!(nn && sg(nn) === sg(o))) mi = oi; } } }
+    if (mi >= 0) { for (let j = oi; j < mi; j++) if (!mxOwn(OL[j])) gone.push(OL[j]); plan.push([OL[mi], nc]); oi = mi + 1; }
+    else plan.push([null, nc]); }
+  for (let j = oi; j < OL.length; j++) if (!mxOwn(OL[j])) gone.push(OL[j]);
+  const nIns = plan.filter(p => !p[0]).length;
+  if (gone.length || nIns) { cx.rec.push(op);
+    cx.ops.push(() => { gone.forEach(g => { if (g.parentNode === op) op.removeChild(g); });
+      let cur = op.firstChild; const adv = () => { while (cur && mxOwn(cur)) cur = cur.nextSibling; };
+      plan.forEach(([o, n]) => { adv(); if (o) { cur = o.nextSibling; } else { op.insertBefore(n, cur); mxMark(n); cx.ins.push(n); } }); }); }
+  plan.forEach(([o, n]) => { if (o) mxNode(o, n, cx); });
+}
+function mxNode(o, n, cx) {
+  if (o.nodeType !== 1) { if (o.nodeValue !== n.nodeValue) cx.ops.push(() => { o.nodeValue = n.nodeValue; }); return; }
+  const set = [], del = [];
+  for (const at of n.attributes) { const nm = at.name, cur = o.getAttribute(nm);
+    if (nm === 'class') { const kp = (cur || '').split(/\s+/).filter(c => MX.keep.has(c) && !(' ' + at.value + ' ').includes(' ' + c + ' ')), v = kp.length ? at.value + ' ' + kp.join(' ') : at.value; if (cur !== v) set.push(['class', v]); continue; }
+    if (cur !== at.value) set.push([nm, at.value]); }
+  for (const at of o.attributes) { const nm = at.name; if (n.hasAttribute(nm)) continue;
+    if (nm === 'class') { const kp = at.value.split(/\s+/).filter(c => MX.keep.has(c)).join(' '); if (kp) { if (kp !== at.value) set.push(['class', kp]); } else del.push('class'); continue; }
+    if (nm === 'style') { if (o.__ts) del.push('style'); continue; }
+    if (nm === 'data-lgk' || nm === 'data-k' || nm === 'data-sv') continue; del.push(nm); }
+  if (set.length || del.length) cx.ops.push(() => { set.forEach(([k, v]) => { o.setAttribute(k, v); if (k === 'style') { o.__ts = 1; if (o.dataset.lgk) delete o.dataset.lgk; } });
+    del.forEach(k => { o.removeAttribute(k); if (k === 'style') { o.__ts = 0; if (o.dataset.lgk) delete o.dataset.lgk; } }); });
+  const tg = o.nodeName, act = document.activeElement === o && o === MX.inEl && performance.now() - MX.inT < 1500;
+  if (tg === 'INPUT') { if (!act) { if (o.type === 'checkbox' || o.type === 'radio') { if (o.checked !== n.checked) cx.ops.push(() => { o.checked = n.checked; }); } else if (o.value !== n.value) { const v = n.value; cx.ops.push(() => { o.value = v; }); } } return; }
+  if (tg === 'TEXTAREA') { if (!act && o.value !== n.value) { const v = n.value; cx.ops.push(() => { o.value = v; }); } return; }
+  if (cx.fresh && o.classList.contains('page')) { cx.ops.push(() => { o.replaceChildren(...n.childNodes); mxMark(o); }); return; }
+  mxKids(o, n, cx);
+  if (tg === 'SELECT' && document.activeElement !== o) { const v = n.value; cx.ops.push(() => { if (o.value !== v) o.value = v; }); }
+}
+function mxRun(root, frag, cx) { mxKids(root, frag, cx);
+  if (!cx.fresh && !mxRM()) cx.rec.forEach(op => { for (let e = op, i = 0; e && e.nodeType === 1 && i < 4; e = e.parentElement, i++) if (!cx.h.has(e)) cx.h.set(e, e.getBoundingClientRect().height); });
+  cx.ops.forEach(f => f()); }
+function mxAnim(cx) {
+  if (mxRM()) return; const E = 'cubic-bezier(.2,.8,.2,1)', inPage = e => e.isConnected && e.closest && e.closest('#app .page, #app .xside, #app .hd');
+  const P = [...cx.h.entries()].filter(([e]) => inPage(e)), sz = [];
+  P.forEach(([e, h0]) => { const d = getComputedStyle(e).display; if (/table|inline|contents|none/.test(d)) return; const h1 = e.getBoundingClientRect().height; if (Math.abs(h1 - h0) > 1.5 && h0 < 1400 && h1 < 1400) sz.push([e, h0, h1]); });
+  sz.filter(([e]) => !sz.some(([f]) => f !== e && e.contains(f))).forEach(([e, h0, h1]) => {
+    mxPlay(e.animate([{ height: h0 + 'px', overflow: 'hidden' }, { height: h1 + 'px', overflow: 'hidden' }], { duration: 260, easing: E })); });
+  cx.ins.forEach(e => { if (e.nodeType !== 1 || !inPage(e)) return; const d = getComputedStyle(e).display; if (d === 'none' || d === 'contents') return;
+    mxPlay(e.animate([{ opacity: 0, transform: 'translateY(-4px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: E })); });
+}
+function mxSet(app, html) {
+  const key = S.page + '|' + (S.pday || '') + '|' + (S.asBranch || ''), fresh = MX.page !== key; MX.page = key;
+  if (!app.querySelector(':scope>.shell')) { app.innerHTML = html; mxMark(app); return; }
+  try { const t = document.createElement('template'); t.innerHTML = html; const cx = { ins: [], h: new Map(), fresh, ops: [], rec: [] };
+    mxRun(app, t.content, cx); if (!fresh) mxAnim(cx); }
+  catch (e) { app.innerHTML = html; mxMark(app); }
+}
+/* the right-hand panel is patched too, so it does not flash when it updates */
+xsPaint = function () { const w = document.querySelector('#app>.shell .wrap'); if (!w) return; let a = w.querySelector(':scope>.xside');
+  const on = XS.wide() && !S.sed && S.page !== 'today' && S.page !== 'sales' && S.page !== 'closing' && !!VIEWS[S.page];
+  if (!on) { if (a) a.remove(); w.classList.remove('has-x'); return; }
+  const html = (S.page === 'report' ? xsReport() : S.page === 'closing' ? xsClosing() : '') + gtDayCard();
+  if (!a) { a = document.createElement('aside'); a.className = 'xside'; a.innerHTML = html; w.appendChild(a); w.classList.add('has-x'); return; }
+  w.classList.add('has-x'); try { const t = document.createElement('template'); t.innerHTML = html; const cx = { ins: [], h: new Map(), fresh: false, ops: [], rec: [] }; mxRun(a, t.content, cx); mxAnim(cx); } catch (e) { a.innerHTML = html; } };
+
+/* the glass capsule glides from where it is now; the side capsule moves on the GPU (transform), so it stays smooth */
+gtPills = function () { try { qkSideBtn(); } catch (e) {}
+  [['.m-navin', ':scope>button'], ['.nav .navin', ':scope>button'], ['.zside nav', ':scope>button'], ['#app>.shell>.side', ':scope>button.it']].forEach(([sel, bs]) => { try {
+    const c = document.querySelector(sel); if (!c) return; const L = [...c.querySelectorAll(bs)], a = L.find(b => b.classList.contains('on'));
+    let p = c.querySelector(':scope>.gt-pill'); if (!a || getComputedStyle(c).display === 'none') { if (p) p.remove(); return; }
+    c.classList.add('has-pill'); const vert = L.length > 1 && L[1].offsetTop - L[0].offsetTop > 4, k = sel + (vert ? 'v' : 'h');
+    const t = { x: a.offsetLeft, y: a.offsetTop, w: a.offsetWidth, h: a.offsetHeight }; let from = null;
+    if (p && p.offsetWidth) { const pr = p.getBoundingClientRect(), cr = c.getBoundingClientRect(); from = { x: pr.left - cr.left - c.clientLeft + c.scrollLeft, y: pr.top - cr.top - c.clientTop + c.scrollTop, w: pr.width, h: pr.height }; }
+    else { if (!p) { p = document.createElement('i'); p.className = 'gt-pill'; c.insertBefore(p, c.firstChild); } const st = GTP[k]; if (st && st.to) from = st.to; }
+    p.classList.toggle('v', vert); const pt = GTP[k] && GTP[k].to, same = pt && Math.abs(pt.x - t.x) < 1 && Math.abs(pt.y - t.y) < 1 && Math.abs(pt.w - t.w) < 1 && Math.abs(pt.h - t.h) < 1;
+    if (same && p.getAnimations().some(x => x.playState !== 'finished')) return; GTP[k] = { to: t };
+    const sig = c.textContent + '|' + document.documentElement.className; if (p.dataset.sig !== sig) { p.dataset.sig = sig; p.querySelectorAll('.lens-in').forEach(x => x.remove()); }
+    p.getAnimations().forEach(x => x.cancel());
+    p.style.top = t.y + 'px'; p.style.height = t.h + 'px'; p.style.left = t.x + 'px';
+    if (vert) { p.style.right = Math.max(0, c.clientWidth - t.x - t.w) + 'px'; p.style.width = ''; } else { p.style.width = t.w + 'px'; p.style.right = ''; }
+    if (!from || mxRM() || !p.animate || (Math.abs(from.x - t.x) < 1 && Math.abs(from.y - t.y) < 1 && Math.abs(from.w - t.w) < 1)) return;
+    if (vert) { const tf = r => `translate3d(0,${(r.y - t.y).toFixed(1)}px,0) scaleY(${(r.h / t.h).toFixed(4)})`, dir = from.y < t.y ? 1 : -1;
+      p.style.transformOrigin = '50% 50%';
+      mxPlay(p.animate([{ transform: tf(from) }, { transform: `translate3d(0,${(dir * -t.h * .12).toFixed(1)}px,0) scaleY(1.14)`, offset: .62 }, { transform: 'translate3d(0,0,0) scaleY(1)' }],
+        { duration: Math.min(560, 340 + Math.abs(from.y - t.y) * .35), easing: 'cubic-bezier(.32,.72,.3,1)' })); return; }
+    const f = r => ({ left: r.x + 'px', width: r.w + 'px', top: r.y + 'px', height: r.h + 'px' });
+    if ((sel === '.nav .navin' || sel === '.m-navin') && document.documentElement.classList.contains('lg')) {
+      const L0 = Math.min(from.x, t.x), R0 = Math.max(from.x + from.w, t.x + t.w);
+      mxPlay(p.animate([f(from), { left: L0 + 'px', width: (R0 - L0) + 'px', top: (t.y + 4) + 'px', height: (t.h - 8) + 'px', offset: .42 }, { left: (t.x - 3) + 'px', width: (t.w + 6) + 'px', top: (t.y - 2) + 'px', height: (t.h + 4) + 'px', offset: .72 }, f(t)], { duration: 560, easing: 'cubic-bezier(.3,.9,.35,1)' }));
+    } else mxPlay(p.animate([f(from), f(t)], { duration: 420, easing: 'cubic-bezier(.34,1.25,.42,1)' }));
+  } catch (e) {} }); };
+
+/* segmented switches (Present / Week off / Leave, the tabs on Stock and Staff): one colour pill slides between the choices */
+function mxSeg() {
+  document.querySelectorAll('#app .page :is(.tg, .ctabs, .tm-tg)').forEach(g => { const b = g.querySelector(':scope>button.on, :scope>button[aria-pressed="true"]');
+    g.classList.add('mx-tg');
+    if (!b) { g.style.setProperty('--so', '0'); return; }
+    const v = b.classList.contains('in') ? 'in' : b.classList.contains('lv') ? 'lv' : b.classList.contains('off') ? 'off' : b.classList.contains('ob') ? 'ob' : 'x';
+    const st = g.style, x = b.offsetLeft, y = b.offsetTop, w = b.offsetWidth, h = b.offsetHeight;
+    if (st.getPropertyValue('--sx') === x + 'px' && st.getPropertyValue('--sw') === w + 'px' && st.getPropertyValue('--sy') === y + 'px' && g.dataset.sv === v && st.getPropertyValue('--so') === '1') return;
+    const first = !g.classList.contains('tg-r') || st.getPropertyValue('--so') !== '1';
+    if (first) g.classList.remove('tg-r');
+    st.setProperty('--sx', x + 'px'); st.setProperty('--sy', y + 'px'); st.setProperty('--sw', w + 'px'); st.setProperty('--sh', h + 'px'); st.setProperty('--so', '1'); g.dataset.sv = v;
+    if (first) { void g.offsetWidth; g.classList.add('tg-r'); } });
+}
+const v64R0 = render; render = function () { const r = v64R0.apply(this, arguments); try { mxSeg(); } catch (e) {} return r; };
+addEventListener('resize', () => { try { document.querySelectorAll('#app .mx-tg').forEach(g => g.classList.remove('tg-r')); mxSeg(); } catch (e) {} });
 
 if ('serviceWorker' in navigator && !EMBED) navigator.serviceWorker.register('/sw.js').catch(() => {});
 boot();
