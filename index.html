@@ -3006,6 +3006,19 @@ html.lg:not(.adm) #app>.shell .page .tg.mx-tg>button[aria-pressed=true],html:not
 #app .page .mx-tg>button{transition:color .3s,background-color .2s,transform .16s}
 @media (prefers-reduced-motion:reduce){#app .page .mx-tg.tg-r::before{transition:none}}
 html:has(#app>.shell),html:has(#app>.shell) body{overflow-anchor:none}
+
+/* v66: side menu closes quicker once the pointer leaves */
+html:not(.adm) #app>.shell>.side{transition:width .2s cubic-bezier(.4,0,.2,1) .04s,box-shadow .2s ease .04s!important}
+html:not(.adm) #app>.shell>.side :is(.lg2,.sl2,.who>span:last-child,.it .nb){transition:opacity .12s ease 0s!important}
+html:not(.adm) #app>.shell>.side:is(:hover,:focus-within) :is(.lg2,.sl2,.who>span:last-child,.it .nb){transition:opacity .15s ease .12s!important}
+/* v66: month attendance grid — the name column stays solid once the days are scrolled under it */
+#app .ox.ox-sc :is(.amon .anm,.tm-t .tm-n,.att3 td.atw,.att3 th:first-child){background:#F7F9FC!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:10px 0 14px -10px rgba(10,26,43,.35)}
+html.dark #app .ox.ox-sc :is(.amon .anm,.tm-t .tm-n,.att3 td.atw,.att3 th:first-child){background:#111A27!important;box-shadow:10px 0 16px -10px rgba(0,0,0,.7)}
+#app .amon .anm{z-index:2}
+
+/* v66: staff photos in the owner/admin lists filled only a third of the circle (a gallery style with the same class name split it into 3 columns) */
+.zini.zph{display:block!important;grid-template-columns:none!important;gap:0!important}
+.zini.zph img{width:100%!important;height:100%!important;object-fit:cover;border-radius:50%}
 </style>
 </head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
@@ -4290,7 +4303,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 65;
+const APP_VER = 66;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -7330,6 +7343,12 @@ addEventListener('resize', () => { try { document.querySelectorAll('#app .mx-tg'
 document.addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('#app>.shell>.side button')) e.preventDefault(); }, true);
 document.addEventListener('click', e => { if (!e.detail || !(e.target.closest && e.target.closest('#app>.shell>.side'))) return;
   requestAnimationFrame(() => { const a = document.activeElement; if (a && a.closest && a.closest('#app>.shell>.side')) a.blur(); }); });
+
+/* v66: mark side-scrolled tables so their sticky name column gets a solid backing */
+function oxMark(el) { if (el && el.classList && el.classList.contains('ox')) el.classList.toggle('ox-sc', el.scrollLeft > 2); }
+MX.keep.add('ox-sc');
+document.addEventListener('scroll', e => oxMark(e.target), { capture: true, passive: true });
+const v66R0 = render; render = function () { const r = v66R0.apply(this, arguments); try { document.querySelectorAll('#app .ox').forEach(oxMark); requestAnimationFrame(() => document.querySelectorAll('#app .ox').forEach(oxMark)); } catch (e) {} return r; };
 
 if ('serviceWorker' in navigator && !EMBED) navigator.serviceWorker.register('/sw.js').catch(() => {});
 boot();
