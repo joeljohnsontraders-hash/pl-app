@@ -3263,6 +3263,7 @@ html.lg:not(.adm) #app>.shell .pdl.pdc button.pdchip{background:var(--gF,rgba(25
 #app .pdchip.s-un i{display:none}
 #app .pdchip:hover{transform:translateY(-1px);box-shadow:0 10px 22px -12px rgba(183,121,31,.6)!important}
 @media (max-width:480px){html #app>.shell .pdl.pdc button.pdchip{width:calc((100% - 40px) / 6)!important;min-width:44px;height:52px}}
+html:not(.adm) #app>.shell .wrap.has-x>.xside{max-height:none!important;overflow:visible!important;align-self:start;top:var(--xst,84px)!important}
 </style>
 </head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
@@ -4553,7 +4554,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 73;
+const APP_VER = 74;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -7751,6 +7752,11 @@ addEventListener('resize', () => { try { v70Top(); v70Tot(); } catch (e) {} });
 const lgScan72 = lgScan;
 lgScan = function () { try { document.querySelectorAll('[data-lgk]').forEach(e => { if (!e.matches(LGSEL)) { e.style.removeProperty('backdrop-filter'); e.style.removeProperty('-webkit-backdrop-filter'); delete e.dataset.lgk; } }); } catch (e) {} return lgScan72(); };
 let lgT73 = 0; const lgR73 = render; render = function () { const r = lgR73.apply(this, arguments); clearTimeout(lgT73); lgT73 = setTimeout(() => { try { lgScan(); } catch (e) {} }, 700); return r; };
+/* v74: the right-hand panel is never cut off. If it is taller than the window it scrolls with the page and sticks once its bottom is in view */
+const xsFit = () => { try { const x = document.querySelector('#app>.shell .wrap.has-x>.xside'); if (!x) return; const t = Math.min(84, innerHeight - x.offsetHeight - 24); x.style.setProperty('--xst', t + 'px'); } catch (e) {} };
+const xsRO = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(xsFit) : null; let xsObs = null;
+const xsP74 = xsPaint; xsPaint = function () { const r = xsP74.apply(this, arguments); try { const x = document.querySelector('#app>.shell .wrap.has-x>.xside'); if (x && x !== xsObs && xsRO) { if (xsObs) xsRO.unobserve(xsObs); xsRO.observe(x); xsObs = x; } } catch (e) {} xsFit(); return r; };
+addEventListener('resize', xsFit);
 if ('serviceWorker' in navigator && !EMBED) navigator.serviceWorker.register('/sw.js').catch(() => {});
 boot();
 
