@@ -3160,16 +3160,16 @@ html.dark #app>.shell>.side .sbc{box-shadow:0 0 0 2px #142030}
 
 /* inner pages: cards side by side on a computer */
 @media (min-width:1280px){
-  html:not(.adm)[data-pg="inbox"] #app .page,html:not(.adm)[data-pg="settings"] #app .page{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
-  html:not(.adm)[data-pg="inbox"] #app .page>*,html:not(.adm)[data-pg="settings"] #app .page>*{margin:0!important;min-width:0}
-  html:not(.adm)[data-pg="stock"] #app .page:has(#slist){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
-  html:not(.adm)[data-pg="stock"] #app .page:has(#slist)>*{grid-column:1/-1;margin:0!important;min-width:0}
-  html:not(.adm)[data-pg="stock"] #app .page:has(#slist)>.ctabs{order:0}
-  html:not(.adm)[data-pg="stock"] #app .page:has(#slist)>.stb{grid-column:auto;order:1;height:100%}
-  html:not(.adm)[data-pg="stock"] #app .page:has(#slist)>section:has(>.stact){grid-column:auto;order:2;height:100%;display:flex;align-items:center}
-  html:not(.adm)[data-pg="stock"] #app .page:has(#slist)>#assets{grid-column:auto;order:3}
-  html:not(.adm)[data-pg="stock"] #app .page:has(#slist)>section.card:last-child{grid-column:auto;order:4}
-  html:not(.adm)[data-pg="stock"] #app .page:has(#slist)>section:has(#slist){order:5}
+  html:not(.adm)[data-pg="inbox"] #app .page {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+  html:not(.adm)[data-pg="inbox"] #app .page>* {margin:0!important;min-width:0}
+  
+  
+  
+  
+  
+  
+  
+  
 }
 /* Inbox to-dos as tidy cards */
 html:not(.adm) #app .page .todo{border-radius:16px;padding:12px 12px!important;transition:background .2s}
@@ -4554,7 +4554,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 74;
+const APP_VER = 75;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
