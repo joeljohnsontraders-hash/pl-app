@@ -443,12 +443,15 @@ const API = {
     return lock(b + "|" + d, async (tx) => {
       const cur = (await getDay(b, d, tx))[part], cv = cur && cur._v || 0;
       if ((obj._v || 0) !== cv) return { conflict: true, part, data: cur };
-      if (role(u) === "manager" && part === "clo" && cur && cur.status === "approved") err("This day is already approved. Ask the admin to change it.");
+      /* a day the admin opened by hand can be changed even after approval; it then needs approving again */
+      const po0 = (await settings(tx)).pastOpen || {}, byHand = role(u) === "manager" && d < istDay() && ((po0.open || {})[b] || []).indexOf(d) >= 0;
+      if (role(u) === "manager" && part === "clo" && cur && cur.status === "approved" && !byHand) err("This day is already approved. Ask the admin to change it.");
       /* a missed day: a manager may fill the report and attendance of the last 2 days, until the day is approved */
       if (role(u) === "manager" && (part === "rep" || part === "att") && d < istDay()) {
         const back = Math.round((Date.parse(istDay()) - Date.parse(d)) / 864e5);
         const cl = (await getDay(b, d, tx)).clo || {};
-        if (cl.status === "approved") err("This day is already approved. Ask the admin to change it.");
+        if (cl.status === "approved" && !byHand) err("This day is already approved. Ask the admin to change it.");
+        if (cl.status === "approved" && byHand) { cl.status = "changed"; cl._v = (cl._v || 0) + 1; await putPart(tx, b, d, "clo", cl, u.name || u.id); }
         const po = (await settings()).pastOpen || {}, opened = ((po.open || {})[b] || []).indexOf(d) >= 0;
         const missed = !(cur && cur.snaps && Object.keys(cur.snaps).length) && !(cl.status && cl.status !== "open" && cl.status !== "back");
         if (part === "rep" && !opened && !(back <= 2 && (!missed || po.auto !== false))) err("This day is closed. Ask the admin to open it for your branch.");
@@ -510,7 +513,8 @@ const API = {
     const u = await who(tok); can(u, b, true);
     return lock(b + "|" + d, async (tx) => {
       const day = await getDay(b, d, tx), clo = day.clo || {}, rep = day.rep || {};
-      if (clo.status === "approved") err("This day is already approved.");
+      const po1 = (await settings(tx)).pastOpen || {}, byHand1 = role(u) === "manager" && d < istDay() && ((po1.open || {})[b] || []).indexOf(d) >= 0;
+      if (clo.status === "approved" && !byHand1) err("This day is already approved.");
       clo.status = "sent"; clo.issues = (issues || []).slice(0, 30).map(String); clo.late = d !== istDay();
       clo.sentAt = istTime() + (clo.late ? ((day.rep || {}).late ? ", day filled late " + istDay().slice(8) + "/" + istDay().slice(5, 7) : ", next day") : ""); clo._v = (clo._v || 0) + 1;
       rep.snaps = rep.snaps || {}; rep.snaps.cl = { at: istTime(), data: rep.rows || {}, mcAmt: rep.mcAmt || "", list: rep.list || [] }; rep._v = (rep._v || 0) + 1;
