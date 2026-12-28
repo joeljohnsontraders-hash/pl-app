@@ -909,9 +909,35 @@ const API = {
       days.push({ d: row.date, st, ok: !iss.length, iss, net: r2(e.net), book: (row.clo || {}).book || "" }); });
     const app = (await staff()).filter((x) => x.branch === b), appL = new Set(app.map((x) => x.name.trim().toLowerCase()));
     const sold = {}; (D.staffSales || []).forEach((x) => { sold[String(x.name).trim().toLowerCase()] = (x.days || []).reduce((t, v) => t + N(v), 0) + (x.bills || []).reduce((t, v) => t + N(v), 0); });
-    const list = (D.staffRows || []).filter((x) => x.name).map((x) => ({ r: x.r, name: x.name, role: x.role, salary: x.salary, inApp: appL.has(x.name.trim().toLowerCase()), sold: sold[x.name.trim().toLowerCase()] || 0 }));
+    const salK = {}; (await sql`select name, salary from app_staff where status = 'active' and branch = ${b}`).forEach((x) => { salK[x.name.trim().toLowerCase()] = x.salary == null ? null : Number(x.salary); });
+    const list = (D.staffRows || []).filter((x) => x.name).map((x) => ({ r: x.r, name: x.name, role: x.role, salary: x.salary, appSalary: salK[x.name.trim().toLowerCase()], inApp: appL.has(x.name.trim().toLowerCase()), sold: sold[x.name.trim().toLowerCase()] || 0 }));
     const missing = app.filter((x) => !list.some((y) => y.name.trim().toLowerCase() === x.name.trim().toLowerCase())).map((x) => ({ name: x.name, role: x.g === "O" ? "Manager" : x.g === "H" ? "Helper" : "Staff" }));
     return { month: D.month || "", days, list, missing, free: (D.staffRows || []).filter((x) => !x.name).length, at: Date.now() };
+  },
+  /* admin: base salaries live in the app (never sent to managers) */
+  async appSalaries(tok) { ctrl(await who(tok)); return (await sql`select id, branch, name, section, salary from app_staff where status = 'active' order by branch, ord`).map((x) => ({ id: x.id, branch: x.branch, name: x.name, g: x.section, salary: x.salary == null ? null : Number(x.salary) })); },
+  async appSetSalary(tok, id, v) { ctrl(await who(tok)); const n = String(v == null ? "" : v).trim() === "" ? null : Math.round(N(v)); if (n !== null && (n < 0 || n > 500000)) err("Check the salary.");
+    const r = await sql`update app_staff set salary = ${n} where id = ${String(id)} and status = 'active' returning id`; if (!r.length) err("Staff not found."); return { ok: true }; },
+  /* admin: make the book's staff list match the app — names, roles and base salaries */
+  async appBookSync(tok, b) {
+    ctrl(await who(tok)); if (BR.indexOf(b) < 0) err("Pick the branch.");
+    let D = await gas("getBook", [tok, BR.indexOf(b)]); if (typeof D === "string") D = JSON.parse(D);
+    const app = (await sql`select name, section, salary from app_staff where status = 'active' and branch = ${b} order by ord`).map((x) => ({ name: x.name, g: x.section, salary: x.salary == null ? null : Number(x.salary) }));
+    const key = (n) => String(n || "").trim().toLowerCase(), appK = {}; app.forEach((x) => { appK[key(x.name)] = x; });
+    const sold = {}; (D.staffSales || []).forEach((x) => { sold[key(x.name)] = (x.days || []).reduce((t, v) => t + N(v), 0) + (x.bills || []).reduce((t, v) => t + N(v), 0); });
+    const rows = (D.staffRows || []).slice().sort((p, q) => p.r - q.r), ops = [], free = [], done = { removed: [], added: [], salary: [], kept: [] };
+    rows.forEach((x) => { const k = key(x.name);
+      if (!k) { free.push(x.r); return; }
+      const a = appK[k];
+      if (a) { a.inBook = 1; if (a.salary !== null && N(x.salary) !== a.salary) { ops.push({ s: "STAFF", r: x.r, c: 4, v: a.salary }); done.salary.push(a.name + " " + a.salary); } return; }
+      if (!sold[k]) { [2, 3, 4, 7, 8].forEach((c) => ops.push({ s: "STAFF", r: x.r, c, v: "" })); free.push(x.r); done.removed.push(x.name); return; }
+      if (N(x.salary)) ops.push({ s: "STAFF", r: x.r, c: 4, v: "" }); done.kept.push(x.name); });
+    free.sort((p, q) => p - q);
+    app.filter((a) => !a.inBook).forEach((a) => { const r = free.shift(); if (!r) { done.full = 1; return; }
+      ops.push({ s: "STAFF", r, c: 2, v: a.name }, { s: "STAFF", r, c: 3, v: a.g === "O" ? "Manager" : a.g === "H" ? "Helper" : "Staff" }); if (a.salary !== null) ops.push({ s: "STAFF", r, c: 4, v: a.salary }); done.added.push(a.name); });
+    if (ops.length) { await gas("save", [tok, BR.indexOf(b), ops, "Staff list and salaries from the app"]); delete RETAIL[b]; }
+    done.noSalary = app.filter((a) => a.salary === null).map((a) => a.name);
+    return done;
   },
   /* admin: take a name off the book's staff list, or add an app staff member to it */
   async appBookStaff(tok, b, op, f) {
