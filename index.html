@@ -3304,6 +3304,15 @@ html:not(.adm) #app>.shell .wrap.has-x>.xside{max-height:none!important;overflow
 .ab-bars{display:flex;align-items:flex-end;gap:4px;height:160px;padding:10px 0 4px}
 .ab-c{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;min-width:0}.ab-c small{font-size:10px;color:#7D8796}
 .ab-s{flex:1;width:100%;max-width:26px;display:flex;flex-direction:column-reverse;border-radius:5px;overflow:hidden;background:rgba(255,255,255,.03)}.ab-s i{display:block;width:100%}
+.bk-top{display:flex;gap:10px;flex-wrap:wrap;grid-column:1/-1;margin:2px 0}
+.bk-day{border-top:1px solid rgba(255,255,255,.06);padding:12px 0}.bk-day:first-of-type{border-top:0}
+.bk-dh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bk-dh b{color:#F4F7FB;font-size:14px}
+.bk-day ul{margin:8px 0 0;padding-left:18px;color:#C9D2DE;font-size:13px;line-height:1.55}
+.bk-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.bk-ok{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 12px}.bk-ok span{min-width:30px;text-align:center;padding:5px 8px;border-radius:9px;background:rgba(61,214,140,.12);color:#3DD68C;font-weight:800;font-size:12px}
+.as-m.ok2{background:rgba(61,214,140,.14);color:#3DD68C}
+.m-ghost.sm{padding:6px 12px;font-size:12px}
+.m-pri{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;background:#1E9E63;border:0;color:#fff;font-size:12.5px;font-weight:750;white-space:nowrap;cursor:pointer}.m-pri:disabled,.m-ghost:disabled{opacity:.55}
 </style>
 </head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
@@ -4595,7 +4604,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 79;
+const APP_VER = 80;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -6258,7 +6267,7 @@ AV.more = () => { const tile = ([a, v, t, s2, i, bk]) => `<button class="m-tool"
   const grp = (t, sub, L) => `<section class="m-grp g-${t.toLowerCase()}"><div class="m-gh"><b>${t}</b><small>${sub}</small></div><div class="m-tools">${L.map(tile).join('')}</div></section>`;
   return { title: 'My account', eb: 'Admin', body: `<section class="m-me"><span class="m-av big">${esc(ini(S.me.name || 'N'))}</span><span><b>${esc(S.me.name || '')}</b><small>Admin · one login for everything</small></span><span class="m-mestat"><button data-a="ogo" data-v="ostaff"><b>${S.staff.length}</b><small>Staff</small></button><button data-a="ogo" data-v="people"><b>${(O.all.people || []).filter(p => p.role !== 'request').length}</b><small>Logins</small></button><button data-a="ogo" data-v="review"><b>${(O.all.review || []).length}</b><small>To approve</small></button></span><button class="m-ghost" data-a="logout">${ic('out', 15)}Sign out</button></section>
     <section class="m-card m-wsp2"><div class="m-ch">Open as<small>same login</small></div>${wspRows()}<label class="m-sel">${ic('home', 16)}<span>My branch</span><select data-mybr="1">${BR.map(x => `<option ${x === MYBR() ? 'selected' : ''}>${x}</option>`).join('')}</select></label></section>
-    <div class="m-grps">${grp('Money', 'Sales, profit and cash', [['ogo', 'money', 'Profit & loss', 'All branches, live', 'pl'], ['ogo', 'asales', 'Daily sales', 'Calendar, best days', 'sales'], ['ogo', 'apday', 'Profit by day', 'Day by day', 'chart'], ['aexp', '', 'Expenses', 'Heads, every entry', 'receipt'], ['ogo', 'ocash', 'Cash excess / short', 'Every day', 'cash'], ['book', 'checks', 'Month-end checks', 'Bank, UPI, card', 'check', 1], ['book', 'analysis', 'Data analysis', 'Pace, break-even, patterns', 'spark', 1]])}
+    <div class="m-grps">${grp('Money', 'Sales, profit and cash', [['ogo', 'money', 'Profit & loss', 'All branches, live', 'pl'], ['ogo', 'abook', 'Check P&L book', 'Book vs app, fix days', 'check'], ['ogo', 'asales', 'Daily sales', 'Calendar, best days', 'sales'], ['ogo', 'apday', 'Profit by day', 'Day by day', 'chart'], ['aexp', '', 'Expenses', 'Heads, every entry', 'receipt'], ['ogo', 'ocash', 'Cash excess / short', 'Every day', 'cash'], ['book', 'checks', 'Month-end checks', 'Bank, UPI, card', 'check', 1], ['book', 'analysis', 'Data analysis', 'Pace, break-even, patterns', 'spark', 1]])}
     ${grp('Staff', 'People, pay and attendance', [['ogo', 'ostaff', 'Staff & leaderboard', 'Targets, photos', 'staff'], ['ogo', 'aatt', 'Attendance', 'Month calendar', 'clock'], ['book', 'salary', 'Salary', 'Earned, paid, balance', 'wallet', 1], ['book', 'inc', 'Incentives', 'Service & product', 'spark', 1], ['ogo', 'oadv', 'Advances', 'This month', 'card'], ['ogo', 'osync', 'Book staff & products', 'Names, salary, retail list', 'sheet']])}
     ${grp('Stock', 'Products and consumables', [['ogo', 'ostock', 'Retail stock', 'Bills to approve, missing', 'box'], ['book', 'stock', 'Stock in the book', 'Opening, used, closing', 'box', 1]])}
     ${grp('Branches', 'Talk and watch', [['ogo', 'omsg', 'Messages', 'To the managers', 'chat'], ['ogo', 'live', 'Live', 'Who is on which page', 'eye'], ['book', 'notes', 'Notifications', 'From the book', 'bell', 1], ['ogo', 'aall', 'All branches', 'Side by side', 'chart']])}
@@ -7896,6 +7905,41 @@ AV.apday = () => { const md = v78Days().filter(d => d <= O.all.today), L = obr()
       <section class="m-card"><div class="m-ch">Every day<small>Sales = service + mem cards + retail</small></div><div class="aa-w"><table class="as-t"><thead><tr><th>Day</th><th></th><th>Sales</th><th>Expenses</th><th>Kept</th><th>Running</th></tr></thead><tbody>${tr || '<tr><td colspan="6">No entries yet.</td></tr>'}</tbody></table></div></section>
       <button class="m-link" data-a="oplbook">${ic('sheet', 18)}<span>Salary &amp; fixed costs are in the P&amp;L book</span>${ic('chev', 16)}</button>` }; };
 document.addEventListener('click', e => { const el = e.target.closest && e.target.closest('[data-go]'); if (!el) return; setTimeout(() => { S.page = el.dataset.go; render(); }, 0); }, true);
+
+/* v80: admin — check each branch's P&L book against the app, fix wrong days in one tap, and clean the book's staff list */
+const ABK = { r: {}, busy: {}, wr: {} };
+const abkBr = () => O.ob && O.ob !== 'All' ? O.ob : BR[0];
+function abkLoad(b, force) { if (ABK.busy[b] || (!force && ABK.r[b])) return; ABK.busy[b] = 1; if (force) ABK.r[b] = null; render();
+  call('appBookCheck', S.tok, b).then(r => { ABK.r[b] = r; }).catch(e => { ABK.r[b] = { err: e.message || 'Could not read the book.' }; }).finally(() => { ABK.busy[b] = 0; if (S.page === 'abook') render(); }); }
+const abkStL = { approved: 'Approved', changed: 'Changed, approve again', sent: 'Sent, not approved', open: 'Not sent', back: 'Sent back' };
+const abkFixable = x => x.st === 'approved' && x.iss.some(t => !/^No attendance marked/.test(t));
+AV.abook = () => { const b = abkBr(), R0 = ABK.r[b]; abkLoad(b);
+  const seg = `<div class="m-bseg">${BR.map(x => `<button class="${x === b ? 'on' : ''}" data-a="oseg" data-k="ob" data-v="${x}"><i style="background:${BCOL[x]}"></i>${x}</button>`).join('')}</div>`;
+  if (!R0 || ABK.busy[b]) return { title: 'Check P&L book', eb: b, top: seg, body: `<section class="m-card" style="text-align:center;padding:34px"><div class="spin"></div><div class="m-empty" style="margin-top:10px">Reading the ${esc(b)} P&amp;L book and comparing every day with the app…</div></section>` };
+  if (R0.err) return { title: 'Check P&L book', eb: b, top: seg, body: `<section class="m-card"><div class="m-empty">${esc(R0.err)}</div><button class="m-ghost" data-a="abkcheck">Try again</button></section>` };
+  const bad = R0.days.filter(x => !x.ok), good = R0.days.filter(x => x.ok), fx = bad.filter(abkFixable);
+  const dayCard = x => `<div class="bk-day"><div class="bk-dh"><b>${esc(dLabel(x.d))}</b><em class="as-m ${x.st === 'approved' ? 'ok2' : x.st === 'changed' ? 'cg' : 'na'}">${abkStL[x.st] || x.st}</em>${ABK.wr[b + x.d] ? '<em class="as-m lt">Writing…</em>' : ''}</div><ul>${x.iss.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+    <div class="bk-act">${abkFixable(x) ? `<button class="m-ghost" data-a="abkfix" data-b="${b}" data-v="${x.d}" ${ABK.wr[b + x.d] ? 'disabled' : ''}>${ic('sheet', 15)}Write this day again from the app</button>` : ''}${x.st !== 'approved' ? `<button class="m-ghost" data-a="rday" data-b="${b}" data-v="${x.d}">Open the closing</button>` : ''}</div></div>`;
+  const staffRow = x => `<div class="m-row"><span>${esc(x.name)}<small>${esc(x.role || '')} · ${x.salary ? 'salary ' + inr(x.salary) : '<b class="warnt">no salary</b>'}${x.inApp ? '' : x.sold ? ' · not in the app staff, has sales here' : ' · not in the app staff, no sales'}</small></span>${!x.inApp && !x.sold ? `<button class="m-ghost sm" data-a="abkrm" data-b="${b}" data-r="${x.r}" data-n="${esc(x.name)}">Remove</button>` : x.inApp ? '<b class="pos">✓</b>' : '<small>kept</small>'}</div>`;
+  return { title: 'Check P&L book', eb: b + ' · ' + esc(R0.month), top: seg,
+    body: `<section class="m-card aa-k"><div><small>Days that match</small><b>${good.length}</b></div><div class="${bad.length ? 'warn' : ''}"><small>Days that differ</small><b>${bad.length}</b></div><div><small>Checked</small><b style="font-size:15px">${new Date(R0.at).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}</b></div></section>
+      <div class="bk-top"><button class="m-ghost" data-a="abkcheck">${ic('today', 15)}Check again</button>${fx.length ? `<button class="m-pri" data-a="abkfixall" data-b="${b}">${ic('sheet', 15)}Write all ${fx.length} wrong day${fx.length > 1 ? 's' : ''} again from the app</button>` : ''}</div>
+      ${bad.length ? `<section class="m-card aa-card"><div class="m-ch">Days that differ</div>${bad.map(dayCard).join('')}</section>` : `<section class="m-card"><div class="m-empty">Every day in the book matches the app.</div></section>`}
+      ${good.length ? `<section class="m-card"><div class="m-ch">Days that match<small>${good.length}</small></div><div class="bk-ok">${good.map(x => `<span>${dnum(x.d)}</span>`).join('')}</div></section>` : ''}
+      <section class="m-card aa-card"><div class="m-ch">The book's staff list<small>${R0.list.length} names</small></div>${R0.list.map(staffRow).join('')}
+        ${R0.missing.map(x => `<div class="m-row"><span>${esc(x.name)}<small>in the app staff, not in the book</small></span><button class="m-ghost sm" data-a="abkadd" data-b="${b}" data-n="${esc(x.name)}" data-v="${esc(x.role)}" ${R0.free ? '' : 'disabled'}>Add to the book</button></div>`).join('')}</section>` }; };
+async function abkWrite(b, d) { ABK.wr[b + d] = 1; render(); try { await call('appReview', S.tok, b, d, 'bookwrite', {}); } catch (e) { delete ABK.wr[b + d]; toast(e.message || 'Could not write ' + dLabel(d)); render(); throw e; } }
+Object.assign(OACT, {
+  abkcheck() { const b = abkBr(); Object.keys(ABK.wr).forEach(k => { if (k.indexOf(b) === 0) delete ABK.wr[k]; }); abkLoad(b, true); },
+  async abkfix(el) { const b = el.dataset.b, d = el.dataset.v; try { await abkWrite(b, d); toast(dLabel(d) + ' is being written · check again in a minute'); setTimeout(() => { if (S.page === 'abook') OACT.abkcheck(); }, 45000); } catch (e) {} },
+  async abkfixall(el) { const b = el.dataset.b, R0 = ABK.r[b]; if (!R0) return; const L = R0.days.filter(abkFixable); el.disabled = true;
+    for (const x of L) { try { await abkWrite(b, x.d); await new Promise(r => setTimeout(r, 2500)); } catch (e) { break; } }
+    toast(L.length + ' day' + (L.length > 1 ? 's are' : ' is') + ' being written · checking again in a minute'); setTimeout(() => { if (S.page === 'abook') OACT.abkcheck(); }, 60000); },
+  async abkrm(el) { const b = el.dataset.b, n = el.dataset.n; el.disabled = true; el.textContent = 'Removing…';
+    try { await call('appBookStaff', S.tok, b, 'remove', { r: +el.dataset.r, name: n }); toast(n + ' removed from the ' + b + ' book'); abkLoad(b, true); } catch (e) { toast(e.message); el.disabled = false; el.textContent = 'Remove'; } },
+  async abkadd(el) { const b = el.dataset.b, n = el.dataset.n; el.disabled = true; el.textContent = 'Adding…';
+    try { await call('appBookStaff', S.tok, b, 'add', { name: n, role: el.dataset.v }); toast(n + ' added to the ' + b + ' book · type the salary in the book'); abkLoad(b, true); } catch (e) { toast(e.message); el.disabled = false; el.textContent = 'Add to the book'; } }
+});
 
 if ('serviceWorker' in navigator && !EMBED) navigator.serviceWorker.register('/sw.js').catch(() => {});
 boot();
