@@ -132,11 +132,35 @@ function bookDay(day) { const x = JSON.parse(JSON.stringify(day || {})); x.clo =
   const tg = rep.snaps && rep.snaps.cl && rep.snaps.cl.data ? rep.snaps.cl.data : (rep.rows = rep.rows || {});
   (Array.isArray(rep.late) ? rep.late : []).forEach((it) => { if (!it || !it.n || !(BN(it.svc) || BN(it.bills))) return; const r = tg[it.n] = tg[it.n] || {};
     r.svc = String(Math.round((BN(r.svc) + BN(it.svc)) * 100) / 100); r.bills = String(BN(r.bills) + BN(it.bills)); });
+  (Array.isArray(x.clo.acc) ? x.clo.acc : []).forEach((r) => { if (!r || !String(r.s || "").trim()) return; const nm = String(r.s).trim(), t = String(r.t || "").trim();
+    const has = (" " + t.toLowerCase().replace(/[^a-z0-9]+/g, " ") + " ").indexOf(" " + nm.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " ") >= 0;
+    r.t = has ? t || nm : (t ? t + " - " : "Advance - ") + nm; if (BN(r.d)) r.adv = 1; r.s = ""; });
   return x; }
+/* the book works out the expected cash from "Billing gross"; the app from the closing's total sales (a package paid earlier, or a sitting
+   paid by G-Pay, is in billing but not in the drawer). So the closing's total sales goes into "Billing gross", and the cash in the box on the 1st
+   is the app's opening cash for the 1st. */
+const totOf = (clo) => String((clo || {}).totSales == null ? "" : clo.totSales).trim() !== "" ? N(clo.totSales) : N((clo || {}).grossAuto);
+function notesOf(v) { let left = Math.max(0, Math.round(N(v))); return DEN.map((d) => { const k = Math.floor(left / d); left -= k * d; return k; }); }
+async function bookOpen1(b, ym) { const r = (await sql`select date, clo from app_days where branch = ${b} and date <= ${ym + "-01"} and date >= ${ym.slice(0, 5) + "01-01"} order by date desc limit 2`);
+  const d1 = r.find((x) => x.date === ym + "-01"), prev = r.find((x) => x.date < ym + "-01");
+  if (d1 && String((d1.clo || {}).openTyped || "").trim() !== "") return N(d1.clo.openTyped);
+  if (prev && prev.clo && prev.clo.den) return DEN.reduce((t, x) => t + x * N(prev.clo.den[x]), 0); return null; }
+async function bookCashOps(b, D, only) {
+  const mons = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], mm = String(D.month || "").split(" "), mi = mons.indexOf(mm[0]); if (mi < 0) return [];
+  const ym = mm[1] + "-" + String(mi + 1).padStart(2, "0"), sr = (D.layout || {}).srow || {}, ops = [];
+  const rows = await sql`select date, clo from app_days where branch = ${b} and date like ${ym + "%"}`;
+  rows.forEach((x) => { if (only && only.indexOf(x.date) < 0) return; const c = x.clo || {}; if (c.status !== "approved" && c.status !== "changed") return;
+    const dn = Number(x.date.slice(8, 10)), bk = (D.days || []).find((y) => y.d === dn), t = totOf(c); if (!bk || !sr[dn] || !(t > 0) || !(bk.raw || []).some((v) => v !== null && v !== "")) return;
+    if (Math.abs(N(bk.gross) - t) > 0.5) ops.push({ s: "DAY BOOK", r: Number(sr[dn]), c: 2, v: t }); });
+  if (!only || only.some((d) => d.slice(8) === "01")) { const o = await bookOpen1(b, ym), nc = (D.notesCash || []).filter((x) => DEN.indexOf(N(x.note)) >= 0);
+    if (o !== null && nc.length >= 9 && Math.abs(nc.reduce((t, x) => t + N(x.amt), 0) - o) > 0.5) { const k = notesOf(o); nc.forEach((x) => { const i = DEN.indexOf(N(x.note)); if (i >= 0) ops.push({ s: "SETUP", r: x.r, c: 7, v: k[i] }); }); } }
+  /* a staff name written into "Spread over" by an older app (it breaks the month split): cleared */
+  (D.cash || []).forEach((c) => { const sp = String(c.sp || "").trim(); if (sp && !/^\d+\s*month|^last month/i.test(sp)) ops.push({ s: "DAY BOOK", r: c.r, c: 9, v: "" }); });
+  return ops; }
 /* accounts-sheet rows marked "Bill of <day>" are sales; "Not sales" money in is not income */
 function bookAutoFix(day) { const out = {}, filled = (r) => Object.keys(r || {}).some((k) => k !== "y" && String(r[k] == null ? "" : r[k]).trim() !== "");
   (((day || {}).clo || {}).acc || []).filter(filled).forEach((r, i) => { const k = String(r.k || ""), key = "a" + i + "|" + String(r.t || "").toLowerCase().trim();
-    if (k.indexOf("late:") === 0) out[key] = "Sales outside billing"; else if (k === "ns" && N(r.c)) out[key] = "Cash from owner"; });
+    if (k.indexOf("late:") === 0) out[key] = "Sales outside billing"; else if (k === "ns" && N(r.c)) out[key] = "Cash from owner"; else if (r.adv) out[key] = "Staff advance"; });
   return out; }
 /* what the app writes into the P&L book for a day — worked out the same way the book does, to check the book */
 function bookExpect(day) {
@@ -195,12 +219,13 @@ async function bookJob(tok, u, b, d, fix, replace) {
   try {
     const [day, s] = await Promise.all([getDay(b, d), settings()]);
     const s2 = Object.assign({}, s, { catRules: {} }); Object.keys(s.catRules || {}).forEach((k) => s2.catRules[k] = bookCat(s.catRules[k]));
-    const fx = {}, fx0 = Object.assign(bookAutoFix(day), fix || {}); Object.keys(fx0).forEach((k) => fx[k] = bookCat(fx0[k]));
+    const bd = bookDay(day), fx = {}, fx0 = Object.assign(bookAutoFix(bd), fix || {}); Object.keys(fx0).forEach((k) => fx[k] = bookCat(fx0[k]));
     let r, n = 0;
-    const bd = bookDay(day); let pm = { miss: [], map: {}, add: [], addSt: [], ops: [] };
+    let pm = { miss: [], map: {}, add: [], addSt: [], ops: [] };
     try { pm = bookPlan(bd, await bookInfo(tok, b)); if (pm.ops.length) { await gas("save", [tok, BR.indexOf(b), pm.ops, ""]); delete RETAIL[b]; } } catch (e) { pm.ops = []; }
     for (;;) { try { r = await gas("appBookWrite", [tok, b, d, bd, s2, fx, replace]); break; } catch (e) { if (++n >= 3 || !/lock|timed out|busy/i.test(e.message)) throw e; await new Promise((ok) => setTimeout(ok, 4000)); } }
     if (r && r.needReplace) return await fin("replace", "the P&L book already has entries typed for this day. Open the day and tap Replace in P&L book.");
+    try { let D = await gas("getBook", [tok, BR.indexOf(b)]); if (typeof D === "string") D = JSON.parse(D); const ops = await bookCashOps(b, D, [d]); if (ops.length) await gas("save", [tok, BR.indexOf(b), ops, ""]); } catch (e) {}
     const notes = [(r.missing || []).length ? "not in STAFF SALES: " + r.missing.join(", ") : "", Object.keys(pm.map).length ? "products matched: " + Object.keys(pm.map).map((k) => k + " → " + pm.map[k]).join("; ") : "", pm.add.length ? "added to the book's retail list: " + pm.add.join(", ") : "", pm.addSt.length ? "added to the book's staff list: " + pm.addSt.join(", ") : "", pm.miss.length ? "left out (not a retail product in the book): " + pm.miss.join(", ") : ""].filter(Boolean);
     await fin("ok", "", notes.join(" · ") || "written");
     if (pm.miss.length) try { await lock(b + "|" + d, async (tx) => { await alert(tx, b, "book", b + " " + dNice(d) + ": written to the P&L book, but these were left out because they are salon-use products in the book, not retail (or the book's retail list is full): " + pm.miss.join(", ") + ". If one was really sold, add it to the book's retail list and tap Replace in P&L book.", "bookp|" + b + "|" + d); }); } catch (e) {}
@@ -247,11 +272,14 @@ function lateApply(list) {
     y.lateL.push({ from: x.date, kind: it.acc ? "bill" : "svc", n: it.n || "", t: it.t || "", a, b }); }); });
   return list;
 }
+/* money from products that came into the drawer that day: products typed that day (even if sold on an earlier day), not ones moved in from a later day */
+function prodCash(x) { const movedIn = (x.lateL || []).filter((l) => l.kind === "prod").reduce((t, l) => t + N(l.a), 0), typedLate = (x.late || []).filter((l) => l.p).reduce((t, l) => t + N(l.p.q) * N(l.p.p), 0);
+  return N(x.prod) - movedIn + typedLate; }
 function monthSums(list0, b, ym, full) {
   const list = list0.filter((x) => x.branch === b && String(x.date).slice(0, 7) === ym).sort((p, q) => p.date < q.date ? -1 : 1); let prev = null;
   const cashKeys = ["den", "openTyped", "tot", "exp", "gp", "cd", "accC", "accD", "adv", "expL", "accL", "issues", "note", "sentAt", "closed"];
   return list.map((x) => { const o = Object.assign({}, x); delete o.branch; delete o.hasClo;
-    if (x.hasClo) { if (full) { const open = x.openTyped !== "" ? N(x.openTyped) : (prev || 0), bal = open + x.tot + x.prod + x.accC - x.exp - x.accD - x.cd - x.gp;
+    if (x.hasClo) { if (full) { const open = x.openTyped !== "" ? N(x.openTyped) : (prev || 0), bal = open + x.tot + prodCash(x) + x.accC - x.exp - x.accD - x.cd - x.gp;
         Object.assign(o, { open, opened: x.openTyped !== "", bal, ex: x.den ? x.den - bal : null }); } if (x.den) prev = x.den; }
     if (!full) cashKeys.forEach((k) => delete o[k]);
     return o; });
@@ -893,6 +921,10 @@ const API = {
     (D.staffSales || []).forEach((x) => (x.days || []).forEach((v, j) => { const o = bk[j + 1]; if (o && (N(v) || N((x.bills || [])[j]))) o.sales[String(x.name).trim().toLowerCase()] = { n: x.name, s: N(v), b: N((x.bills || [])[j]) }; }));
     const rows = await sql`select date, att, rep, clo from app_days where branch = ${b} and date like ${ym + "%"} order by date`;
     const r2 = (v) => Math.round(v * 100) / 100, inr = (v) => "₹" + Math.round(v).toLocaleString("en-IN"), days = [];
+    const exA = {}; monthSums(await sums(ym, b), b, ym, true).forEach((x) => { if (x.ex !== null && x.ex !== undefined) exA[Number(String(x.date).slice(8, 10))] = x.ex; });
+    const bkD = {}; (D.days || []).forEach((x) => { bkD[x.d] = x; });
+    const o1 = await bookOpen1(b, ym), nb1 = (D.notesCash || []).filter((x) => DEN.indexOf(N(x.note)) >= 0).reduce((t, x) => t + N(x.amt), 0);
+    const spBad = (D.cash || []).filter((c) => { const sp = String(c.sp || "").trim(); return sp && !/^\d+\s*month|^last month/i.test(sp); }).map((c) => c.d);
     rows.forEach((row) => { const dn = Number(String(row.date).slice(8, 10)), day = { att: row.att, rep: row.rep, clo: row.clo }, st = (row.clo || {}).status || "open", e = bookExpect(day), k = bk[dn] || { filled: false };
       const any = e.net || e.out || e.inn || e.prod || e.hasAtt; if (!any && row.date >= today) return;
       const iss = [];
@@ -902,6 +934,12 @@ const API = {
         else {
           [["net", "Net sales"], ["card", "Card"], ["upi", "UPI / G-Pay"], ["den", "Cash counted"], ["out", "Money paid out"], ["inn", "Money received"], ["prod", "Products sold"]].forEach(([f, l]) => { if (Math.abs(N(k[f]) - e[f]) > 1) iss.push(l + ": book " + inr(N(k[f])) + ", app " + inr(e[f])); });
           const ko = k.offs.slice().sort((p, q) => p.toLowerCase() < q.toLowerCase() ? -1 : 1).join(", "), eo = e.offs.join(", "); if (ko.toLowerCase() !== eo.toLowerCase()) iss.push("Week off / leave: book " + (ko || "none").replace(/\|/g, " ") + " · app " + (eo || "none").replace(/\|/g, " "));
+          const bd0 = bkD[dn] || {}, t0 = totOf(row.clo); if (t0 > 0 && Math.abs(N(bd0.gross) - t0) > 1) iss.push("Total sales: book " + inr(N(bd0.gross)) + ", app " + inr(t0) + " (so the cash short / excess is wrong)");
+          if (dn === 1 && o1 !== null && Math.abs(nb1 - o1) > 1) iss.push("Cash in the box on the 1st: book " + inr(nb1) + ", app " + inr(o1));
+          if (exA[dn] !== undefined && bd0.diff !== null && bd0.diff !== undefined && Math.abs(N(bd0.diff) - exA[dn]) > 1) iss.push("Cash " + (exA[dn] < 0 ? "short" : "excess") + ": book " + (N(bd0.diff) < 0 ? "short " : "excess ") + inr(Math.abs(N(bd0.diff))) + ", app " + inr(Math.abs(exA[dn])));
+          if (spBad.indexOf(dn) >= 0) iss.push("A staff name is in the book's \"Spread over\" column.");
+          (((row.clo || {}).acc) || []).filter((a) => a && String(a.s || "").trim() && N(a.d)).forEach((a) => { const nm = String(a.s).trim().toLowerCase();
+            if (!(D.cash || []).some((c) => c.d === dn && String(c.staff || "").trim().toLowerCase() === nm && Math.abs(N(c.out) - N(a.d)) < 1)) iss.push(a.s + "'s advance " + inr(N(a.d)) + " is not under " + a.s + " in the book."); });
           new Set(Object.keys(e.sales).concat(Object.keys(k.sales))).forEach((nk) => { const a = e.sales[nk], c = k.sales[nk], nm = (a || c).n;
             if (a && !bookNames.has(nk)) { iss.push(nm + " is not in the book's staff list, so " + inr(a.s) + " of sales is missing."); return; }
             if (!a || !c || Math.abs(a.s - c.s) > 1 || a.b !== c.b) iss.push(nm + ": book " + (c ? inr(c.s) + " / " + c.b + " bills" : "nothing") + ", app " + (a ? inr(a.s) + " / " + a.b + " bills" : "nothing")); });
@@ -929,13 +967,15 @@ const API = {
     rows.forEach((x) => { const k = key(x.name);
       if (!k) { free.push(x.r); return; }
       const a = appK[k];
-      if (a) { a.inBook = 1; if (a.salary !== null && N(x.salary) !== a.salary) { ops.push({ s: "STAFF", r: x.r, c: 4, v: a.salary }); done.salary.push(a.name + " " + a.salary); } return; }
+      if (a) { a.inBook = 1; if (a.salary !== null && N(x.salary) !== a.salary) { ops.push({ s: "STAFF", r: x.r, c: 4, v: a.salary }); done.salary.push(a.name + " " + a.salary); }
+        if (!String(x.role || "").trim() || (x.role === "Staff" && a.g === "O")) ops.push({ s: "STAFF", r: x.r, c: 3, v: a.g === "O" ? "Manager" : a.g === "H" ? "Helper" : "Staff" }); return; }
       if (!sold[k]) { [2, 3, 4, 7, 8].forEach((c) => ops.push({ s: "STAFF", r: x.r, c, v: "" })); free.push(x.r); done.removed.push(x.name); return; }
       if (N(x.salary)) ops.push({ s: "STAFF", r: x.r, c: 4, v: "" }); done.kept.push(x.name); });
     free.sort((p, q) => p - q);
     app.filter((a) => !a.inBook).forEach((a) => { const r = free.shift(); if (!r) { done.full = 1; return; }
       ops.push({ s: "STAFF", r, c: 2, v: a.name }, { s: "STAFF", r, c: 3, v: a.g === "O" ? "Manager" : a.g === "H" ? "Helper" : "Staff" }); if (a.salary !== null) ops.push({ s: "STAFF", r, c: 4, v: a.salary }); done.added.push(a.name); });
-    if (ops.length) { await gas("save", [tok, BR.indexOf(b), ops, "Staff list and salaries from the app"]); delete RETAIL[b]; }
+    const cops = await bookCashOps(b, D); done.cash = cops.length; ops.push(...cops);
+    if (ops.length) { await gas("save", [tok, BR.indexOf(b), ops, "Staff list, salaries and cash from the app"]); delete RETAIL[b]; }
     done.noSalary = app.filter((a) => a.salary === null).map((a) => a.name);
     return done;
   },
