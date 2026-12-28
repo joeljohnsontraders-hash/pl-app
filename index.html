@@ -3313,6 +3313,10 @@ html:not(.adm) #app>.shell .wrap.has-x>.xside{max-height:none!important;overflow
 .as-m.ok2{background:rgba(61,214,140,.14);color:#3DD68C}
 .m-ghost.sm{padding:6px 12px;font-size:12px}
 .m-pri{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;background:#1E9E63;border:0;color:#fff;font-size:12.5px;font-weight:750;white-space:nowrap;cursor:pointer}.m-pri:disabled,.m-ghost:disabled{opacity:.55}
+.bk-sync .m-pri{margin:0 0 12px}.bk-prog{color:#9DB8FF;font-weight:700;font-size:13px;padding:0 0 12px}
+.bk-sal{cursor:text}.bk-in{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:0 10px;height:34px}
+.bk-in i{font-style:normal;color:#8A94A3}.bk-in input{width:90px;background:transparent!important;box-shadow:none!important;padding:0!important;height:auto!important;border:0;color:#F4F7FB;font:inherit;font-weight:800;text-align:right;outline:none}
+.bk-note{color:#9AA4B2;font-size:13px;line-height:1.5;padding:2px 0 12px;text-align:left}
 </style>
 </head><body>
 <div id="gti" class="hold" aria-hidden="true"><i class="gti-px"><img alt="" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230A1A2B%27/%3E%3C/svg%3E">Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon Green Trends Unisex Hair and Style Salon </i><div class="gti-st"><i style="left:10%;animation-delay:0.05s"></i><i style="left:30%;animation-delay:0.2s"></i><i style="left:56%;animation-delay:0s"></i><i style="left:76%;animation-delay:0.15s"></i><i style="left:93%;animation-delay:0.25s"></i></div><div class="gti-in"><div class="gti-stage">
@@ -4604,7 +4608,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 80;
+const APP_VER = 81;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -7920,7 +7924,7 @@ AV.abook = () => { const b = abkBr(), R0 = ABK.r[b]; abkLoad(b);
   const bad = R0.days.filter(x => !x.ok), good = R0.days.filter(x => x.ok), fx = bad.filter(abkFixable);
   const dayCard = x => `<div class="bk-day"><div class="bk-dh"><b>${esc(dLabel(x.d))}</b><em class="as-m ${x.st === 'approved' ? 'ok2' : x.st === 'changed' ? 'cg' : 'na'}">${abkStL[x.st] || x.st}</em>${ABK.wr[b + x.d] ? '<em class="as-m lt">Writing…</em>' : ''}</div><ul>${x.iss.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
     <div class="bk-act">${abkFixable(x) ? `<button class="m-ghost" data-a="abkfix" data-b="${b}" data-v="${x.d}" ${ABK.wr[b + x.d] ? 'disabled' : ''}>${ic('sheet', 15)}Write this day again from the app</button>` : ''}${x.st !== 'approved' ? `<button class="m-ghost" data-a="rday" data-b="${b}" data-v="${x.d}">Open the closing</button>` : ''}</div></div>`;
-  const staffRow = x => `<div class="m-row"><span>${esc(x.name)}<small>${esc(x.role || '')} · ${x.salary ? 'salary ' + inr(x.salary) : '<b class="warnt">no salary</b>'}${x.inApp ? '' : x.sold ? ' · not in the app staff, has sales here' : ' · not in the app staff, no sales'}</small></span>${!x.inApp && !x.sold ? `<button class="m-ghost sm" data-a="abkrm" data-b="${b}" data-r="${x.r}" data-n="${esc(x.name)}">Remove</button>` : x.inApp ? '<b class="pos">✓</b>' : '<small>kept</small>'}</div>`;
+  const staffRow = x => `<div class="m-row"><span>${esc(x.name)}<small>${esc(x.role || '')} · book ${x.salary ? inr(x.salary) : '<b class="warnt">no salary</b>'}${x.inApp ? (x.appSalary == null ? ' · app: not set' : num(x.salary) !== x.appSalary ? ' · <b class="warnt">app ' + inr(x.appSalary) + '</b>' : '') : ''}${x.inApp ? '' : x.sold ? ' · not in the app staff, has sales here' : ' · not in the app staff, no sales'}</small></span>${!x.inApp && !x.sold ? `<button class="m-ghost sm" data-a="abkrm" data-b="${b}" data-r="${x.r}" data-n="${esc(x.name)}">Remove</button>` : x.inApp ? '<b class="pos">✓</b>' : '<small>kept</small>'}</div>`;
   return { title: 'Check P&L book', eb: b + ' · ' + esc(R0.month), top: seg,
     body: `<section class="m-card aa-k"><div><small>Days that match</small><b>${good.length}</b></div><div class="${bad.length ? 'warn' : ''}"><small>Days that differ</small><b>${bad.length}</b></div><div><small>Checked</small><b style="font-size:15px">${new Date(R0.at).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}</b></div></section>
       <div class="bk-top"><button class="m-ghost" data-a="abkcheck">${ic('today', 15)}Check again</button>${fx.length ? `<button class="m-pri" data-a="abkfixall" data-b="${b}">${ic('sheet', 15)}Write all ${fx.length} wrong day${fx.length > 1 ? 's' : ''} again from the app</button>` : ''}</div>
@@ -7939,6 +7943,29 @@ Object.assign(OACT, {
     try { await call('appBookStaff', S.tok, b, 'remove', { r: +el.dataset.r, name: n }); toast(n + ' removed from the ' + b + ' book'); abkLoad(b, true); } catch (e) { toast(e.message); el.disabled = false; el.textContent = 'Remove'; } },
   async abkadd(el) { const b = el.dataset.b, n = el.dataset.n; el.disabled = true; el.textContent = 'Adding…';
     try { await call('appBookStaff', S.tok, b, 'add', { name: n, role: el.dataset.v }); toast(n + ' added to the ' + b + ' book · type the salary in the book'); abkLoad(b, true); } catch (e) { toast(e.message); el.disabled = false; el.textContent = 'Add to the book'; } }
+});
+
+/* v81: base salaries kept in the app (admin only) and one button that makes a branch's P&L book match the app */
+ABK.sal = null; ABK.salBusy = 0; ABK.sync = {};
+function abkSal() { if (ABK.sal || ABK.salBusy) return; ABK.salBusy = 1; call('appSalaries', S.tok).then(r => { ABK.sal = r; }).catch(() => { ABK.sal = []; }).finally(() => { ABK.salBusy = 0; if (S.page === 'abook') render(); }); }
+{ const av0 = AV.abook; AV.abook = function () { const V = av0.apply(this, arguments), b = abkBr(), R0 = ABK.r[b]; abkSal(); if (!R0 || R0.err || ABK.busy[b]) return V;
+    const L = (ABK.sal || []).filter(x => x.branch === b), tot = sum(L.map(x => num(x.salary))), st = ABK.sync[b];
+    const syncBox = `<section class="m-card aa-card bk-sync"><div class="m-ch">Make the ${esc(b)} book match the app</div><div class="bk-note">Staff names, roles and base salaries go into the book's staff list, names that are not ${esc(b)} staff come off, and every approved day that differs is written again from the app.</div>
+      ${st ? `<div class="bk-prog">${esc(st)}</div>` : `<button class="m-pri" data-a="abksync" data-b="${b}">${ic('sheet', 15)}Make the book match the app</button>`}</section>`;
+    const salBox = `<section class="m-card aa-card"><div class="m-ch">Base salary · ${esc(b)}<small>${inr(tot)} a month</small></div>${L.length ? L.map(x => `<label class="m-row bk-sal"><span>${esc(x.name)}<small>${GN[x.g] || ''}</small></span><span class="bk-in"><i>₹</i><input inputmode="numeric" data-sal="${esc(x.id)}" value="${x.salary == null ? '' : x.salary}" placeholder="Type" aria-label="Salary of ${esc(x.name)}"></span></label>`).join('') : '<div class="m-empty">Loading…</div>'}</section>`;
+    V.body = syncBox + V.body + salBox; return V; }; }
+document.addEventListener('change', async e => { const t = e.target; if (!t.dataset || !t.dataset.sal) return; const v = t.value.replace(/[₹,\s]/g, '');
+  try { await call('appSetSalary', S.tok, t.dataset.sal, v); const x = (ABK.sal || []).find(y => y.id === t.dataset.sal); if (x) x.salary = v === '' ? null : Math.round(+v); toast('Salary saved · press "Make the book match the app" to put it in the book'); render(); } catch (er) { toast(er.message || 'Could not save'); } });
+Object.assign(OACT, {
+  async abksync(el) { const b = el.dataset.b; ABK.sync[b] = 'Putting staff and salaries into the book…'; render();
+    try { const r = await call('appBookSync', S.tok, b);
+      const msg = [r.removed.length ? 'removed ' + r.removed.join(', ') : '', r.added.length ? 'added ' + r.added.join(', ') : '', r.salary.length ? r.salary.length + ' salaries set' : ''].filter(Boolean).join(' · ') || 'staff list already right';
+      const R0 = ABK.r[b], L = R0 ? R0.days.filter(abkFixable) : [];
+      for (let i = 0; i < L.length; i++) { ABK.sync[b] = 'Staff list done (' + msg + '). Writing day ' + (i + 1) + ' of ' + L.length + ' — ' + dLabel(L[i].d) + '…'; render(); try { await abkWrite(b, L[i].d); } catch (e) {} await new Promise(res => setTimeout(res, 2500)); }
+      ABK.sync[b] = 'Done (' + msg + (L.length ? ' · ' + L.length + ' day' + (L.length > 1 ? 's' : '') + ' written' : '') + '). Checking the book again in a minute…'; render();
+      if (r.noSalary && r.noSalary.length) toast('No salary yet for ' + r.noSalary.join(', '));
+      setTimeout(() => { delete ABK.sync[b]; if (S.page === 'abook') OACT.abkcheck(); }, 60000);
+    } catch (e) { ABK.sync[b] = ''; delete ABK.sync[b]; toast(e.message || 'Could not change the book'); render(); } }
 });
 
 if ('serviceWorker' in navigator && !EMBED) navigator.serviceWorker.register('/sw.js').catch(() => {});
