@@ -953,7 +953,7 @@ const API = {
     return { month: D.month || "", days, list, missing, free: (D.staffRows || []).filter((x) => !x.name).length, at: Date.now() };
   },
   /* admin: base salaries live in the app (never sent to managers) */
-  async appSalaries(tok) { ctrl(await who(tok)); return (await sql`select id, branch, name, section, salary from app_staff where status = 'active' order by branch, ord`).map((x) => ({ id: x.id, branch: x.branch, name: x.name, g: x.section, salary: x.salary == null ? null : Number(x.salary) })); },
+  async appSalaries(tok) { const u0 = await who(tok); if (["controller", "owner"].indexOf(role(u0)) < 0) err("No access."); return (await sql`select id, branch, name, section, salary, added_at, added_by, note from app_staff where status = 'active' order by branch, ord`).map((x) => ({ id: x.id, branch: x.branch, name: x.name, g: x.section, salary: x.salary == null ? null : Number(x.salary), joined: x.added_by !== "set-up" && x.added_by !== "controller" && String(x.note || "").indexOf("new") === 0 && x.added_at ? new Date(new Date(x.added_at).getTime() + 19800000).toISOString().slice(0, 10) : "" })); },
   async appSetSalary(tok, id, v) { ctrl(await who(tok)); const n = String(v == null ? "" : v).trim() === "" ? null : Math.round(N(v)); if (n !== null && (n < 0 || n > 500000)) err("Check the salary.");
     const r = await sql`update app_staff set salary = ${n} where id = ${String(id)} and status = 'active' returning id`; if (!r.length) err("Staff not found."); return { ok: true }; },
   /* admin: make the book's staff list match the app — names, roles and base salaries */
@@ -1065,7 +1065,7 @@ const API = {
   },
   async appAlertDone(tok, id) { ctrl(await who(tok)); await sql`update app_alerts set done = true where id = ${String(id)}`; return { ok: true }; },
   async appSetting(tok, k, v) {
-    ctrl(await who(tok)); const ok = ["slots", "gst", "woPer", "woMax", "remindMin", "lateMin", "closingAlert", "catRules", "mcRate", "strictAtt", "pastOpen"]; if (ok.indexOf(k) < 0) err("Unknown setting.");
+    ctrl(await who(tok)); const ok = ["slots", "gst", "woPer", "woMax", "remindMin", "lateMin", "closingAlert", "catRules", "mcRate", "strictAtt", "pastOpen", "payRules"]; if (ok.indexOf(k) < 0) err("Unknown setting.");
     if (k === "pastOpen") { const o = v || {}, op = {}; Object.keys(o.open || {}).forEach((b) => { if (BR.indexOf(b) >= 0) op[b] = (o.open[b] || []).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).slice(-40); }); v = { auto: o.auto !== false, open: op }; }
     if (k === "slots" && (!Array.isArray(v) || v.length !== 4 || v.some((t) => !/^\d{2}:\d{2}$/.test(t)))) err("Four times like 12:00.");
     await setSetting(sql, k, v); return settings();
