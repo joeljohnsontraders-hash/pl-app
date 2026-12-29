@@ -4608,7 +4608,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 82;
+const APP_VER = 83;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -7970,6 +7970,34 @@ Object.assign(OACT, {
 
 /* v82: the P&L book check and salary calls go to the app's own server */
 ['appBookCheck', 'appBookStaff', 'appBookSync', 'appSalaries', 'appSetSalary'].forEach(f => FAST.add(f));
+/* v83: the P&L book is kept matching the app by itself. When the admin opens the app (at most every 3 hours), each branch's book gets
+   the app's staff, base salaries, total sales and opening cash, and every approved day that still differs is written again from the app. */
+const abkRewrite = x => x.st === 'approved' && x.iss.some(t => !/^No attendance marked|^Cash (short|excess):/.test(t));
+async function abkMatch(b, say) {
+  const r = await call('appBookSync', S.tok, b);
+  say && say('checking every day');
+  const R1 = await call('appBookCheck', S.tok, b); ABK.r[b] = R1;
+  const L = R1.days.filter(abkRewrite);
+  for (let i = 0; i < L.length; i++) { say && say('writing ' + dLabel(L[i].d) + ' (' + (i + 1) + ' of ' + L.length + ')'); try { await call('appReview', S.tok, b, L[i].d, 'bookwrite', {}); } catch (e) {} await new Promise(res => setTimeout(res, 2500)); }
+  return { r, n: L.length };
+}
+function abkFresh(b) { const i = BR.indexOf(b); try { localStorage.removeItem('plbook_cache:' + i); } catch (e) {}
+  setTimeout(() => call('getBook', S.tok, i).then(raw => bookPrime(i, raw)).catch(() => {}), 1000);
+  const o = document.getElementById('bkov'); if (o && !o.classList.contains('on')) o.remove(); }
+OACT.abksync = async function (el) { const b = el.dataset.b; ABK.sync[b] = 'Putting staff, salaries, total sales and opening cash into the book…'; render();
+  try { const { r, n } = await abkMatch(b, t => { ABK.sync[b] = 'Book: ' + t + '…'; render(); });
+    const msg = [r.removed.length ? 'removed ' + r.removed.join(', ') : '', r.added.length ? 'added ' + r.added.join(', ') : '', r.salary.length ? r.salary.length + ' salaries set' : '', r.cash ? r.cash + ' cash cells set' : '', n ? n + ' day' + (n > 1 ? 's' : '') + ' written' : ''].filter(Boolean).join(' · ') || 'already matching';
+    ABK.sync[b] = 'Done: ' + msg + '. Checking the book again in a minute…'; render(); abkFresh(b);
+    if (r.noSalary && r.noSalary.length) toast('No salary yet for ' + r.noSalary.join(', '));
+    setTimeout(() => { delete ABK.sync[b]; if (S.page === 'abook') OACT.abkcheck(); }, 60000);
+  } catch (e) { delete ABK.sync[b]; toast(e.message || 'Could not change the book'); render(); } };
+let ABK_AUTO = 0;
+async function abkAuto() { if (ABK_AUTO || EMBED || !S.tok || !S.me || S.me.role !== 'controller') return; let last = 0; try { last = +localStorage.getItem('abk_auto') || 0; } catch (e) {}
+  if (Date.now() - last < 3 * 3600e3) return; ABK_AUTO = 1; try { localStorage.setItem('abk_auto', String(Date.now())); } catch (e) {}
+  for (const b of BR) { try { const R0 = await call('appBookCheck', S.tok, b); if (!R0.days.length) continue; const bad = R0.days.some(x => !x.ok) || R0.list.some(x => x.inApp ? (x.appSalary != null && num(x.salary) !== x.appSalary) : !x.sold) || R0.missing.length;
+      if (!bad) continue; await abkMatch(b); abkFresh(b); } catch (e) {} }
+  ABK_AUTO = 2; }
+setInterval(() => { if (!ABK_AUTO) abkAuto(); }, 15000);
 if ('serviceWorker' in navigator && !EMBED) navigator.serviceWorker.register('/sw.js').catch(() => {});
 boot();
 
