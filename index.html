@@ -4608,7 +4608,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 83;
+const APP_VER = 84;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -6707,7 +6707,7 @@ WV.wbranch = () => { const b = W.wb, td = O.all.today, sn = zSnaps(b, td), lk2 =
   return zHead({ sw: 1, lift: 1, hero: zHero(lk2 ? 'Today so far · ' + zSl(SLOTS.findIndex(s => s[0] === lk2)) + ' report' : 'Today so far', inr(c ? c.net : 0)) + steps })
     + `<main class="zs"><div class="zin"><div class="zlift zl4">${zk4([['Bills', c ? fmt(c.G.bills) : '–'], ['ABV', c && c.G.bills ? inr(c.G.svc / c.G.bills) : '–'], ['Target', c && c.G.tgt ? wpct(c.G.svc, c.G.tgt) + '%' : '–'], ['Staff in', inN || '–']])}</div>
     <div class="zgrid zsec">${ZACT.map(([p, i, t, l]) => `<button data-a="wgo" data-v="${p}">${zi(i, t)}<span>${l}</span></button>`).join('')}</div>
-    ${zsec(wMon(), zmore('data-a="wgo" data-v="wsales"', 'Sales'), `<div class="zbox"><div class="zk3"><button data-a="wgo" data-v="wsales"><small>Sales</small><b>${lk(month)}</b></button><button data-a="wgo" data-v="wexp"><small>Expenses</small><b>${lk(sum(days.map(x => x.exp)))}</b></button><button data-a="wgo" data-v="wpl"><small>${pl.full ? 'Profit so far' : 'Profit before salary'}</small><b class="${(pl.profit || 0) < 0 ? 'zneg' : 'zpos'}">${pl.none ? (pl.ready ? '–' : '…') : (pl.profit < 0 ? '−' : '') + lk(Math.abs(pl.profit))}</b></button></div>${wArea(days.map(x => x.net + x.prod), days.length ? [dLabel(days[0].d).slice(5), dLabel(days[days.length - 1].d).slice(5)] : [], undefined, 150)}</div>`)}
+    ${zsec(wMon(), zmore('data-a="wgo" data-v="wsales"', 'Sales'), `<div class="zbox"><div class="zk3"><button data-a="wgo" data-v="wsales"><small>Sales</small><b>${lk(month)}</b></button><button data-a="wgo" data-v="wexp"><small>Expenses</small><b>${lk(sum(wMoney().out.map(x => num(x.a))))}</b></button><button data-a="wgo" data-v="wpl"><small>${pl.full ? 'Profit so far' : 'Profit before salary'}</small><b class="${(pl.profit || 0) < 0 ? 'zneg' : 'zpos'}">${pl.none ? (pl.ready ? '–' : '…') : (pl.profit < 0 ? '−' : '') + lk(Math.abs(pl.profit))}</b></button></div>${wArea(days.map(x => x.net + x.prod), days.length ? [dLabel(days[0].d).slice(5), dLabel(days[days.length - 1].d).slice(5)] : [], undefined, 150)}</div>`)}
     ${zsec('Top staff this month', zmore('data-a="wgo" data-v="wstaff"', 'All staff'), brd.length ? `<div class="zppl">${brd.map(x => `<button data-a="wprof" data-v="${esc(x.id)}">${zini(x.n, b)}<b>${esc(x.n.split(' ')[0])}</b><small>${zk(x.svc)}</small></button>`).join('')}</div>` : zempty('No sales yet this month.'))}
     ${al.length ? zsec('Alerts', zmore('data-a="wgo" data-v="walerts"', 'All'), `<div class="zl">${al.map(a => zrow('', zi('info', 'b'), esc(a.text), esc(a.ts), '', '', 'w')).join('')}</div>`) : ''}</div></main>`; };
 /* ---------- all branches side by side ---------- */
@@ -7998,6 +7998,113 @@ async function abkAuto() { if (ABK_AUTO || EMBED || !S.tok || !S.me || S.me.role
       if (!bad) continue; await abkMatch(b); abkFresh(b); } catch (e) {} }
   ABK_AUTO = 2; }
 setInterval(() => { if (!ABK_AUTO) abkAuto(); }, 15000);
+/* v84: every page reads the entries; the P&L book is only a copy the app writes into.
+   Salary is worked out here from the base salary, attendance, sales and the accounts sheet. P&L counts approved days. */
+WGUESS.unshift([/salary/, 'Salary paid'], [/advance|\badv\b/, 'Staff advance'], [/incentive|\binc\b|\binc\.|\d+\s*k\s*inc/, 'Staff incentive']);
+const PAYR = () => Object.assign({ div: 30, tgt: 5, tgtM: 3, onTgt: 5, above: 10, lvl: 5000, pLow: 5, pHigh: 7 }, (S.settings && S.settings.payRules) || {});
+let SALQ = 0;
+function salGet() { if (ABK.sal) return ABK.sal; if (!SALQ && S.tok) { SALQ = 1; call('appSalaries', S.tok).then(r => { ABK.sal = r; }).catch(() => { ABK.sal = []; }).finally(() => { SALQ = 0; render(); }); } return null; }
+const pKey = n => String(n || '').trim().toLowerCase();
+const pWord = (t, n) => { const k = pKey(n).replace(/[^a-z0-9]+/g, ' ').trim(); return !!k && (' ' + String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ').indexOf(' ' + k + ' ') >= 0; };
+const pDim = () => new Date(+O.all.ym.slice(0, 4), +O.all.ym.slice(5, 7), 0).getDate();
+/* one branch's pay sheet for the month */
+function payRows(b) { const R = PAYR(), td = O.all.today, wp = num(S.settings.woPer) || 6, wm = num(S.settings.woMax) || 4, sal = salGet() || [];
+  const ppl = S.staff.filter(x => x.branch === b), days = mon(b).filter(x => x.date <= td), give = {};
+  const addG = (n, kind, a, d, t) => { const g = give[n] = give[n] || { adv: 0, paid: 0, items: [] }; g[kind] += a; g.items.push({ d, t, a, kind }); };
+  days.forEach(x => {
+    (x.accL || []).forEach(e => { if (!num(e.d) || /^late:|^ns$/.test(e.k || '')) return; const t = String(e.t || ''); let p = e.s ? ppl.find(q => pKey(q.name) === pKey(e.s)) : null;
+      if (!p) { if (!/advance|\badv\b|salary/i.test(t)) return; p = ppl.find(q => pWord(t, q.name)); } if (!p) return; addG(p.name, /salary/i.test(t) ? 'paid' : 'adv', num(e.d), x.date, t || 'Advance'); });
+    (x.expL || []).forEach(e => { const t = String(e.t || ''), kind = /salary/i.test(t) ? 'paid' : /advance|\badv\b/i.test(t) ? 'adv' : ''; if (!kind) return; const p = ppl.find(q => pWord(t, q.name)); if (p) addG(p.name, kind, num(e.a), x.date, t); }); });
+  return ppl.map(p => { const sr = sal.find(y => y.id === p.id) || sal.find(y => y.branch === b && pKey(y.name) === pKey(p.name)) || {}, base = num(sr.salary), noSal = sr.salary == null;
+    const dim = pDim(), j = sr.joined && sr.joined.slice(0, 7) === O.all.ym ? sr.joined : '', from = j ? +j.slice(8, 10) : 1, mBase = j ? Math.round(base * (dim - from + 1) / dim) : base;
+    let w = 0, o = 0, l = 0, nm = 0; days.forEach(x => { if (j && x.date < j) return; const s0 = ((x.att || {})[p.name] || {}).st; if (s0 === 'in' || s0 === 'ob') w++; else if (s0 === 'off') o++; else if (s0 === 'lv') l++; else if (x.date < td) nm++; });
+    const earnedOff = Math.min(wm, Math.max(0, Math.floor((dim - from + 1 - o - l) / wp))), extra = Math.max(0, o - earnedOff), leave = l + extra, cut = Math.round(base * leave / (num(R.div) || 30)), earned = mBase - cut;
+    let svc = 0, prod = 0; BR.forEach(bb => mon(bb).filter(x => x.date <= td).forEach(x => { svc += num((x.staff || {})[p.name]); (x.prods || []).forEach(q => { if (q.staff === p.name) prod += num(q.q) * num(q.p); }); }));
+    const tgt = base * (p.g === 'O' ? num(R.tgtM) : num(R.tgt)), si = tgt > 0 && svc >= tgt ? Math.round(base * num(R.onTgt) / 100 + (svc - tgt) * num(R.above) / 100) : 0;
+    const pi = Math.round(prod * (prod >= num(R.lvl) ? num(R.pHigh) : num(R.pLow)) / 100), g = give[p.name] || { adv: 0, paid: 0, items: [] };
+    return { b, n: p.name, g: p.g, id: p.id, base, mBase, joined: j, noSal, w, o, l, nm, earnedOff, extra, leave, cut, earned, svc, tgt, si, prod, pi, adv: g.adv, paid: g.paid, items: g.items, bal: earned + si + pi - g.adv - g.paid }; }); }
+/* the P&L from the approved entries (same shape the pages used before) */
+function aPL(list) { list = list || wbr(); const sal = salGet(); const td = O.all.today, dim = pDim(), lines = {}, order = [], add = (k, v) => { if (!v) return; if (!(k in lines)) { lines[k] = 0; order.push(k); } lines[k] += v; };
+  let svc = 0, prod = 0, cash = 0, lastD = '', nAp = 0, pend = 0, inn = 0;
+  list.forEach(b => { mon(b).forEach(x => { if (x.status === 'approved') { svc += num(x.net); prod += num(x.prod); nAp++; if (x.date > lastD) lastD = x.date; if (x.ex !== null && x.ex !== undefined) cash -= num(x.ex); } else if (x.date <= td && (x.sent || x.status !== 'open')) pend++; });
+    const M = wWith(b, wMoney); M.out.filter(x => x.st === 'approved').forEach(x => add('COSTS|' + x.c, num(x.a))); inn += sum(M.inn.filter(x => x.st === 'approved').map(x => num(x.a))); });
+  add('SALES|Services (billing)', svc); add('SALES|Products sold', prod);
+  if (Math.round(cash)) add('COSTS|Cash short / excess', cash);
+  const rows = list.flatMap(payRows), base = sum(rows.map(r => r.base)), earned = sum(rows.map(r => r.earned)), inc = sum(rows.map(r => r.si + r.pi));
+  add('SALARY|Salaries', earned); add('SALARY|Incentives (salary)', inc);
+  const sales = svc + prod, dayCost = sum(order.filter(k => /^COSTS/.test(k)).map(k => lines[k])), before = sales - dayCost;
+  const upTo = lastD ? +lastD.slice(8, 10) : 0, salSoFar = Math.round(earned * upTo / dim) + inc, soFar = before - salSoFar;
+  const salesPace = upTo ? sales / upTo * dim : 0, pace = upTo ? (before / upTo * dim) - earned - inc : 0;
+  return { ready: !!sal, errs: [], full: true, lines, order, sales, dayCost, before, fixed: earned + inc, soFar, salSoFar, pace, salesPace, profit: soFar, month: wMon(), pend, inn, rows, upTo, base, app: 1 }; }
+wPL = aPL;
+const aplName = k => k.split('|')[1];
+/* a line's detail: where the number comes from */
+function aplLine(k, list) { const [sk, nk] = k.split('|'); list = list || wbr(); let H = '';
+  if (sk === 'SALARY') { const R = list.flatMap(payRows).filter(r => r.base || r.si || r.pi);
+    H = R.map(r => `<div class="zr zst"><span class="zx"><b>${esc(r.n)}</b><small>${list.length > 1 ? r.b + ' · ' : ''}${nk === 'Salaries' ? `base ${inr(r.base)}${r.leave ? ' · ' + r.leave + ' leave −' + inr(r.cut) : ''}` : `service ${inr(r.svc)} / target ${inr(r.tgt)} · retail ${inr(r.prod)}`}</small></span><span class="zv">${inr(nk === 'Salaries' ? r.earned : r.si + r.pi)}</span></div>`).join(''); }
+  else if (sk === 'SALES') { H = list.map(b => { const v = sum(mon(b).filter(x => x.status === 'approved').map(x => num(nk === 'Products sold' ? x.prod : x.net))); return `<div class="zr zst"><span class="zx"><b>${b}</b></span><span class="zv">${inr(v)}</span></div>`; }).join(''); }
+  else if (nk === 'Cash short / excess') { H = list.flatMap(b => mon(b).filter(x => x.status === 'approved' && num(x.ex) && Math.abs(num(x.ex)) >= 1).map(x => ({ b, d: x.date, v: num(x.ex) }))).sort((a, b) => a.d < b.d ? 1 : -1).map(x => `<div class="zr zst"><span class="zx"><b>${dLabel(x.d)}</b><small>${list.length > 1 ? x.b + ' · ' : ''}${x.v < 0 ? 'short' : 'excess'}</small></span><span class="zv">${inr(Math.abs(x.v))}</span></div>`).join(''); }
+  else { H = list.flatMap(b => wWith(b, wMoney).out.filter(x => x.st === 'approved' && x.c === nk)).sort((a, b) => a.d < b.d ? 1 : -1).map(x => `<div class="zr zst"><span class="zx"><b>${esc(String(x.t).replace(/^\w/, c => c.toUpperCase()))}</b><small>${dLabel(x.d)}${list.length > 1 ? ' · ' + x.b : ''}</small></span><span class="zv">${inr(x.a)}</span></div>`).join(''); }
+  return `<div class="zl">${H || zempty('Nothing yet.')}</div>`; }
+/* ---------- owner: P&L ---------- */
+WV.wpl = () => { const P = aPL(), col = zth(W.wb)[0], neg = v => v < 0 ? 'zneg' : 'zpos', sg = v => (v < 0 ? '−' : '') + inr(Math.abs(v));
+  const rows = ks => ks.map(k => `<button class="zr zrs" data-a="wplline" data-k="${esc(k)}"><span class="zx"><b>${esc(aplName(k))}</b></span><span class="zv">${inr(P.lines[k])}</span><span class="zchv">${ic('chr')}</span></button>`).join('');
+  const tot = (t, v, c) => `<div class="zr zrs zsum"><span class="zx"><b>${t}</b></span><span class="zv ${c || ''}">${sg(v)}</span></div>`, K = re => P.order.filter(k => re.test(k) && Math.round(P.lines[k]) !== 0);
+  return zHead({ title: 'P&L', sw: 'all', month: 1, hero: zHero('Profit so far · ' + P.month, `<span class="${P.profit < 0 ? 'zneg2' : ''}">${P.profit < 0 ? '−' : ''}${lk(Math.abs(P.profit))}</span>`, [`Sales ${lk(P.sales)}`, `Day-to-day ${lk(P.dayCost)}`, `Salary so far ${lk(P.salSoFar)}`]) })
+    + `<main class="zs"><div class="zin">${P.pend ? `<div class="note n-warn">${P.pend} day${P.pend > 1 ? 's are' : ' is'} waiting for approval and not counted yet.</div>` : ''}
+    ${P.sales ? `<div class="zbox zdnw zlift2">${wDonut([{ v: Math.max(0, P.before), c: col }, { v: Math.max(0, P.dayCost), c: 'rgba(255,255,255,.14)' }], wpct(P.before, P.sales) + '%', 'kept')}<div class="zlgd"><div><span><i style="background:${col}"></i>Before salary</span><b class="${neg(P.before)}">${sg(P.before)}</b></div><div><span><i style="background:rgba(255,255,255,.3)"></i>Day-to-day</span><b>${inr(P.dayCost)}</b></div><div><span><i style="background:#8FA3BF"></i>Salary so far</span><b>${inr(P.salSoFar)}</b></div></div></div>` : ''}
+    ${W.wb === 'All' ? zsec('By branch', '', `<div class="zbox">${zhbars(BR.map(b => { const v = aPL([b]).profit; return { t: b, v: Math.abs(v), c: v < 0 ? '#D64545' : zth(b)[0], s: sg(v), at: `data-a="wpickgo" data-v="${b}" data-p="wpl"` }; }))}</div>`) : ''}
+    ${zsec('Sales', '', `<div class="zl">${rows(K(/^SALES/))}${tot('Net sales', P.sales)}</div>`)}
+    ${zsec('Day-to-day costs', '', `<div class="zl">${rows(K(/^COSTS/)) || '<div class="zr zrs"><span class="zx"><small>Nothing yet</small></span></div>'}${tot('Profit before salary', P.before, neg(P.before))}</div>`)}
+    ${zsec('Salary', '<span class="zcnt">full month</span>', `<div class="zl">${rows(K(/^SALARY/))}${tot('Salary counted so far (day by day)', -P.salSoFar)}${tot('Profit so far', P.soFar, neg(P.soFar))}</div>`)}
+    ${P.salesPace ? zsec('If the month goes like this', '', `<div class="zbox">${zk4([['Sales', lk(P.salesPace)], ['Profit', (P.pace < 0 ? '−' : '') + lk(Math.abs(P.pace)), P.pace < 0 ? 'zneg' : '']])}</div>`) : ''}
+    <p class="zfoot">Approved days only${P.inn ? ' · money in ' + inr(P.inn) + ' (sittings, cash from owner) is not counted as sales' : ''}</p></div></main>`; };
+OACT.wplline = el => { const k = el.dataset.k; openSheet(`<div class="zbsheet zdet"><h3>${esc(aplName(k))}</h3><div class="zdeth"><small>${wMon()}${W.wb && W.wb !== 'All' ? ' · ' + W.wb : ''}</small><b>${inr(aPL().lines[k] || 0)}</b></div>${aplLine(k)}</div>`); };
+/* ---------- admin: Money → P&L ---------- */
+{ const mo0 = AV.money; AV.money = function () { const V = mo0.apply(this, arguments); if ((O.mt || 'pl') !== 'pl') return V; const list = obr(), P = aPL(list), sg = v => (v < 0 ? '−' : '') + inr(Math.abs(v)), keep = P.sales ? Math.max(0, Math.min(100, Math.round(P.before / P.sales * 100))) : 0;
+    const K = re => P.order.filter(k => re.test(k) && Math.round(P.lines[k]) !== 0), rows = L => L.map(k => `<button class="m-row m-rowb" data-a="oplline" data-k="${esc(k)}"><span>${esc(aplName(k))}</span><b>${inr(P.lines[k])}</b>${ic('chev', 14)}</button>`).join('');
+    V.body = `${P.pend ? `<div class="note n-warn">${P.pend} day${P.pend > 1 ? 's are' : ' is'} waiting for approval and not counted yet.</div>` : ''}<section class="m-hero alt"><div class="m-hl"><small>Profit so far · ${esc(P.month)}</small><b class="${P.soFar < 0 ? 'neg' : ''}">${sg(P.soFar)}</b><span>Approved days · salary counted day by day</span></div>
+        <div class="m-ring" style="--p:${keep}"><b>${keep}%</b><small>kept before salary</small></div>
+        <div class="m-hchips"><span data-a="ogo" data-v="asales" role="button" tabindex="0"><small>Sales</small><b>${lk(P.sales)}</b></span><span data-a="otab" data-k="mt" data-v="exp" role="button" tabindex="0"><small>Day-to-day</small><b>${lk(P.dayCost)}</b></span><span data-a="ogo" data-v="asal" role="button" tabindex="0"><small>Salary so far</small><b>${lk(P.salSoFar)}</b></span></div></section>
+      ${list.length > 1 ? `<section class="m-card"><div class="m-ch">By branch</div>${list.map(b => { const v = aPL([b]).soFar; return `<button class="m-row m-rowb" data-a="oseg" data-k="ob" data-v="${b}"><span><i class="m-bd" style="background:${BCOL[b]}"></i>${b}</span><b class="${v < 0 ? 'neg' : 'pos'}">${sg(v)}</b>${ic('chev', 14)}</button>`; }).join('')}</section>` : ''}
+      <section class="m-card"><div class="m-ch">Sales</div>${rows(K(/^SALES/))}<div class="m-row tot"><span>Net sales</span><b>${inr(P.sales)}</b></div></section>
+      <section class="m-card"><div class="m-ch">Day-to-day costs</div>${rows(K(/^COSTS/)) || '<div class="m-empty">Nothing yet.</div>'}<div class="m-row tot"><span>Profit before salary</span><b class="${P.before < 0 ? 'neg' : 'pos'}">${sg(P.before)}</b></div></section>
+      <section class="m-card"><div class="m-ch">Salary <small>full month</small></div>${rows(K(/^SALARY/))}<div class="m-row"><span>Counted so far (day by day)</span><b>−${inr(P.salSoFar)}</b></div><div class="m-row tot"><span>Profit so far</span><b class="${P.soFar < 0 ? 'neg' : 'pos'}">${sg(P.soFar)}</b></div></section>
+      ${P.salesPace ? `<section class="m-card m-two"><div><small>Sales at this pace</small><b>${lk(P.salesPace)}</b></div><div><small>Profit at this pace</small><b class="${P.pace < 0 ? 'neg' : ''}">${(P.pace < 0 ? '−' : '') + lk(Math.abs(P.pace))}</b></div></section>` : ''}
+      ${P.inn ? `<div class="m-empty" style="text-align:left">Money in (${inr(P.inn)}: sittings, cash from owner) is not counted as sales — it is already in billing or is not income.</div>` : ''}`;
+    return V; }; }
+OACT.oplline = el => { const k = el.dataset.k; openSheet(`<h3>${esc(aplName(k))}</h3><div class="sub">${monthName(O.all.ym + '-01')}${O.ob !== 'All' ? ' · ' + O.ob : ''} · ${inr(aPL(obr()).lines[k] || 0)}</div><div class="ow-in">${aplLine(k, obr())}</div><div class="sha"><button class="btn" data-a="close">Close</button></div>`); };
+/* ---------- admin: Salary and Incentives ---------- */
+const asalT = (L, inc) => { const th = inc ? ['Staff', 'Service sales', 'Target', 'Service inc.', 'Retail sold', 'Retail inc.', 'Total'] : ['Staff', 'Base', 'Worked', 'Off / earned', 'Leave', 'Leave cut', 'Earned', 'Incentive', 'Advance', 'Paid', 'Balance'];
+  const tr = L.map(r => inc ? `<tr><th><b>${esc(r.n)}</b><small>${GN[r.g] || ''}</small></th><td>${inr(r.svc)}</td><td>${r.tgt ? inr(r.tgt) : '–'}</td><td>${r.si ? inr(r.si) : '–'}</td><td>${inr(r.prod)}</td><td>${r.pi ? inr(r.pi) : '–'}</td><td><b>${inr(r.si + r.pi)}</b></td></tr>`
+    : `<tr><th><b>${esc(r.n)}</b><small>${GN[r.g] || ''}${r.joined ? ' · joined ' + dLabel(r.joined) + ', paid ' + inr(r.mBase) : ''}${r.nm ? ' · <b class="warnt">' + r.nm + ' day' + (r.nm > 1 ? 's' : '') + ' not marked</b>' : ''}</small></th><td>${r.noSal ? '<b class="warnt">not set</b>' : inr(r.base)}</td><td>${r.w}</td><td class="${r.extra ? 'warnt' : ''}">${r.o}/${r.earnedOff}</td><td>${r.leave || '–'}</td><td>${r.cut ? '−' + inr(r.cut) : '–'}</td><td>${inr(r.earned)}</td><td>${r.si + r.pi ? inr(r.si + r.pi) : '–'}</td><td title="${esc(r.items.filter(i => i.kind === 'adv').map(i => dLabel(i.d) + ' ' + inr(i.a)).join(', '))}">${r.adv ? '−' + inr(r.adv) : '–'}</td><td title="${esc(r.items.filter(i => i.kind === 'paid').map(i => dLabel(i.d) + ' ' + inr(i.a)).join(', '))}">${r.paid ? '−' + inr(r.paid) : '–'}</td><td><b class="${r.bal < 0 ? 'negt' : ''}">${(r.bal < 0 ? '−' : '') + inr(Math.abs(r.bal))}</b></td></tr>`).join('');
+  const T = f => sum(L.map(f)), ft = inc ? `<tr class="tot"><th>Total</th><td>${inr(T(r => r.svc))}</td><td></td><td>${inr(T(r => r.si))}</td><td>${inr(T(r => r.prod))}</td><td>${inr(T(r => r.pi))}</td><td><b>${inr(T(r => r.si + r.pi))}</b></td></tr>`
+    : `<tr class="tot"><th>Total</th><td>${inr(T(r => r.base))}</td><td></td><td></td><td>${T(r => r.leave) || '–'}</td><td>${T(r => r.cut) ? '−' + inr(T(r => r.cut)) : '–'}</td><td>${inr(T(r => r.earned))}</td><td>${inr(T(r => r.si + r.pi))}</td><td>${T(r => r.adv) ? '−' + inr(T(r => r.adv)) : '–'}</td><td>${T(r => r.paid) ? '−' + inr(T(r => r.paid)) : '–'}</td><td><b>${inr(T(r => r.bal))}</b></td></tr>`;
+  return `<div class="aa-w"><table class="as-t sal-t"><thead><tr>${th.map(t => `<th>${t}</th>`).join('')}</tr></thead><tbody>${tr}${ft}</tbody></table></div>`; };
+const asalView = inc => () => { const sal = salGet(), R = PAYR(), list = obr();
+  const tabs = `<div class="m-tabs"><button class="${inc ? '' : 'on'}" data-a="ogo" data-v="asal">Salary</button><button class="${inc ? 'on' : ''}" data-a="ogo" data-v="ainc">Incentives</button></div>`;
+  if (!sal) return { title: inc ? 'Incentives' : 'Salary', eb: wMon(), top: tabs + v78Seg(), body: `<section class="m-card" style="text-align:center;padding:30px"><div class="spin"></div></section>` };
+  const all = list.flatMap(payRows), secs = list.map(b => { const L = all.filter(r => r.b === b); return L.length ? `<section class="m-card aa-card"><div class="m-ch"><span><i class="m-bd" style="background:${BCOL[b]}"></i>${b}</span><small>${inc ? inr(sum(L.map(r => r.si + r.pi))) + ' incentive' : inr(sum(L.map(r => r.bal))) + ' to pay'}</small></div>${asalT(L, inc)}</section>` : ''; }).join('');
+  const rules = `<section class="m-card aa-card"><div class="m-ch">Salary rules<small>used for every branch</small></div><div class="f2 pr-f">
+      ${[['div', 'Salary per day = base ÷'], ['tgt', 'Service target = base ×'], ['tgtM', 'Target for OM / manager = base ×'], ['onTgt', 'On reaching target: % of base'], ['above', '+ % of service above target'], ['lvl', 'Retail level ₹'], ['pLow', 'Retail % below the level'], ['pHigh', 'Retail % from the level']].map(([k, t]) => `<div class="fl"><label for="pr_${k}">${t}</label><input id="pr_${k}" inputmode="decimal" value="${esc(R[k])}"></div>`).join('')}</div>
+      <div class="m-empty" style="text-align:left">Week offs: one for every ${num(S.settings.woPer) || 6} days worked, up to ${num(S.settings.woMax) || 4} a month (App settings). Extra week offs count as leave. Advances and salary paid come from the accounts sheet and expenses that name the staff.</div><button class="btn" data-a="prsave">Save rules</button></section>`;
+  return { title: inc ? 'Incentives' : 'Salary', eb: wMon() + ' · from the entries', top: tabs + v78Seg(),
+    body: `<section class="m-card aa-k">${inc ? `<div><small>Service incentive</small><b>${lk(sum(all.map(r => r.si)))}</b></div><div><small>Retail incentive</small><b>${lk(sum(all.map(r => r.pi)))}</b></div><div><small>Staff</small><b>${all.length}</b></div>` : `<div><small>Base salaries</small><b>${lk(sum(all.map(r => r.base)))}</b></div><div><small>Earned this month</small><b>${lk(sum(all.map(r => r.earned + r.si + r.pi)))}</b></div><div><small>Balance to pay</small><b>${lk(sum(all.map(r => r.bal)))}</b></div>`}</section>
+      ${all.some(r => r.noSal) ? `<div class="note n-warn">No base salary yet for ${esc(all.filter(r => r.noSal).map(r => r.n).join(', '))}. Type it on the Check P&amp;L book page.</div>` : ''}${secs || '<section class="m-card"><div class="m-empty">No staff.</div></section>'}${inc ? '' : rules}` }; };
+AV.asal = asalView(0); AV.ainc = asalView(1);
+OACT.prsave = async () => { const o = {}; ['div', 'tgt', 'tgtM', 'onTgt', 'above', 'lvl', 'pLow', 'pHigh'].forEach(k => { const v = num(val('pr_' + k)); if (v >= 0) o[k] = v; });
+  try { S.settings = await call('appSetting', S.tok, 'payRules', o); O.all.settings = S.settings; toast('Salary rules saved'); render(); } catch (e) { toast(e.message || 'Could not save'); } };
+/* ---------- the book buttons open the app's own pages; the book itself opens only from "Open the P&L book" ---------- */
+{ const bk0 = OACT.book, MAP = { pnl: ['money', 'pl'], salary: ['asal'], inc: ['ainc'], att: ['aatt'], sales: ['asales'], pday: ['apday'], checks: ['abook'], all: ['aall'], exp: ['money', 'exp'], staff: ['ostaff'], analysis: ['apday'] };
+  OACT.book = function (el) { const m = !el.dataset.raw && MAP[el.dataset.v]; if (!m || !S.me || S.me.role !== 'controller') return bk0.call(this, el); if (m[1]) O.mt = m[1]; S.page = m[0]; closeSheet(); render(); }; }
+OACT.oplbook = () => bookOpen('pnl');
+{ const mr0 = AV.more; AV.more = function () { const V = mr0.apply(this, arguments);
+    V.body = V.body.replace(/<button class="m-tool" data-a="book" data-v="(checks|analysis|stock|notes|review|people|upload)"[\s\S]*?<\/button>/g, '')
+      .replace(/data-a="book" data-v="salary"([^>]*)>/, 'data-a="ogo" data-v="asal"$1>').replace(/data-a="book" data-v="inc"([^>]*)>/, 'data-a="ogo" data-v="ainc"$1>')
+      .replace(/(<button class="m-tool" data-a="book" data-v="settings"[^>]*>)[\s\S]*?<\/button>/, '<button class="m-tool" data-a="book" data-v="pnl" data-raw="1"><span class="m-ti">' + ic('sheet', 19) + '</span><b>Open the P&amp;L book</b><small>The copy the app writes into</small><span class="m-tch">' + ic('chev', 15) + '</span></button>')
+      .replace(/<em>book<\/em>/g, ''); return V; }; }
+{ const pd0 = AV.apday; AV.apday = function () { const V = pd0.apply(this, arguments); V.body = V.body.replace(/<button class="m-link" data-a="oplbook">[\s\S]*?<\/button>/, `<button class="m-link" data-a="ogo" data-v="asal">${ic('wallet', 18)}<span>Salary and incentives<small>From the entries</small></span>${ic('chev', 16)}</button>`); return V; }; }
+document.head.insertAdjacentHTML('beforeend', '<style>.sal-t th small{display:block;font-weight:500;opacity:.7;font-size:11px}.sal-t td,.sal-t th{white-space:nowrap}.sal-t tr.tot th,.sal-t tr.tot td{font-weight:700;border-top:1px solid rgba(127,127,127,.35)}.pr-f{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:6px 0 10px}</style>');
 if ('serviceWorker' in navigator && !EMBED) navigator.serviceWorker.register('/sw.js').catch(() => {});
 boot();
 
