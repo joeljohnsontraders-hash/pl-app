@@ -4608,7 +4608,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 86;
+const APP_VER = 87;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -8105,6 +8105,22 @@ OACT.oplbook = () => bookOpen('pnl');
       .replace(/<em>book<\/em>/g, ''); return V; }; }
 { const pd0 = AV.apday; AV.apday = function () { const V = pd0.apply(this, arguments); V.body = V.body.replace(/<button class="m-link" data-a="oplbook">[\s\S]*?<\/button>/, `<button class="m-link" data-a="ogo" data-v="asal">${ic('wallet', 18)}<span>Salary and incentives<small>From the entries</small></span>${ic('chev', 16)}</button>`); return V; }; }
 document.head.insertAdjacentHTML('beforeend', '<style>.zabh{display:inline-flex;align-items:center;gap:8px}.zabh i{width:9px;height:9px;border-radius:50%;display:inline-block}.sal-t th small{display:block;font-weight:500;opacity:.7;font-size:11px}.sal-t td,.sal-t th{white-space:nowrap}.sal-t tr.tot th,.sal-t tr.tot td{font-weight:700;border-top:1px solid rgba(127,127,127,.35)}.pr-f{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:6px 0 10px}</style>');
+/* v87: owner Salary page — each staff member's base, leave, incentive, advances and balance, from the entries */
+WV.wsal = () => { const sal = salGet(), L = wbr(), rows = sal ? L.flatMap(payRows) : [], T = f => sum(rows.map(f)), sg = v => (v < 0 ? '−' : '') + inr(Math.abs(v));
+  const person = r => zrow(`data-a="wsalp" data-b="${r.b}" data-v="${esc(r.n)}"`, zini(r.n, r.b), esc(r.n), [r.noSal ? 'base not set' : 'base ' + inr(r.base), r.leave ? r.leave + ' leave −' + inr(r.cut) : '', r.si + r.pi ? 'incentive ' + inr(r.si + r.pi) : '', r.adv + r.paid ? 'paid ' + inr(r.adv + r.paid) : ''].filter(Boolean).join(' · '), sg(r.bal), 'to pay');
+  const body = !sal ? zspin() : !rows.length ? zempty('No staff.') : L.map(b => { const R = rows.filter(r => r.b === b); return R.length ? zsec(L.length > 1 ? `<span class="zabh"><i style="background:${zth(b)[0]}"></i>${b}</span>` : 'Staff', `<span class="zcnt">${sg(sum(R.map(r => r.bal)))}</span>`, `<div class="zl">${R.map(person).join('')}</div>`) : ''; }).join('');
+  return zHead({ title: 'Salary', sw: 'all', month: 1, hero: zHero('Balance to pay · ' + wMon(), sg(T(r => r.bal)), [`Base ${lk(T(r => r.base))}`, `Earned ${lk(T(r => r.earned))}`, `Incentive ${lk(T(r => r.si + r.pi))}`, `Paid ${lk(T(r => r.adv + r.paid))}`]) })
+    + `<main class="zs"><div class="zin">${W.wb === 'All' && rows.length ? zsec('By branch', '', `<div class="zbox">${zhbars(BR.map(b => { const v = sum(rows.filter(r => r.b === b).map(r => r.bal)); return { t: b, v: Math.abs(v), c: zth(b)[0], s: sg(v), at: `data-a="wpickgo" data-v="${b}" data-p="wsal"` }; }))}</div>`) : ''}${body}</div></main>`; };
+OACT.wsalp = el => { const r = payRows(el.dataset.b).find(x => x.n === el.dataset.v); if (!r) return; const sg = v => (v < 0 ? '−' : '') + inr(Math.abs(v));
+  const li = (t, v, c) => `<div class="zr zrs"><span class="zx"><b>${t}</b></span><span class="zv ${c || ''}">${v}</span></div>`;
+  const its = k => r.items.filter(i => i.kind === k).map(i => `<div class="zr zst"><span class="zx"><b>${esc(String(i.t).replace(/^\w/, c => c.toUpperCase()))}</b><small>${dLabel(i.d)}</small></span><span class="zv">${inr(i.a)}</span></div>`).join('');
+  openSheet(`<div class="zbsheet zdet"><h3>${esc(r.n)}</h3><div class="zdeth"><small>${r.b} · ${wMon()}</small><b>${sg(r.bal)}</b><span class="zcnt">balance to pay</span></div>
+    <div class="zl">${li('Base salary', r.noSal ? 'Not set' : inr(r.base))}${r.joined ? li('Joined ' + dLabel(r.joined), inr(r.mBase)) : ''}${li('Days worked', r.w)}${li('Week offs · earned', r.o + ' · ' + r.earnedOff, r.extra ? 'zneg' : '')}${li('Leave', r.leave ? r.leave + ' day' + (r.leave > 1 ? 's' : '') : '–')}${r.cut ? li('Leave cut', '−' + inr(r.cut), 'zneg') : ''}${li('Salary earned', inr(r.earned))}</div>
+    <div class="zdeth" style="margin-top:14px"><small>Incentive</small></div><div class="zl">${li('Service sales', inr(r.svc) + (r.tgt ? ' / ' + inr(r.tgt) : ''))}${li('Service incentive', r.si ? inr(r.si) : '–')}${li('Retail sold', inr(r.prod))}${li('Retail incentive', r.pi ? inr(r.pi) : '–')}</div>
+    ${r.adv + r.paid ? `<div class="zdeth" style="margin-top:14px"><small>Already paid</small></div><div class="zl">${its('adv')}${its('paid')}</div>` : ''}
+    <div class="zl" style="margin-top:14px">${li('Balance to pay', sg(r.bal), r.bal < 0 ? 'zneg' : 'zpos')}</div></div>`); };
+ZSIDE.splice(ZSIDE.findIndex(x => x[0] === 'wstaff') + 1, 0, ['wsal', 'wallet', 'Salary']);
+{ const i = ZACT.findIndex(x => x[0] === 'wadv'); if (i >= 0) ZACT[i] = ['wsal', 'wallet', 'g', 'Salary']; }
 if ('serviceWorker' in navigator && !EMBED) navigator.serviceWorker.register('/sw.js').catch(() => {});
 boot();
 
