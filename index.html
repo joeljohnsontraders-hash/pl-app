@@ -3646,7 +3646,8 @@ function gCard(o, sub, per) { const tot = o.G.svc + o.L.svc || 1, tile = (g, t, 
     <div class="g2e" style="display:grid;gap:12px;margin-top:12px">${tile('G', 'Gents', '#2D4E9E')}${tile('L', 'Ladies', '#E0217A')}</div>${per || ''}</section>`; }
 
 /* ---------------- manager model ---------------- */
-const people = () => S.staff.filter(x => x.branch === ME()).map(x => ({ id: x.id, n: x.name, g: x.g, t: x.t, from: '', isNew: x.isNew }));
+/* staff added after a day are not asked for on that day (a new joiner is not marked for days before joining) */
+const people = () => S.staff.filter(x => x.branch === ME() && !(x.since && S.today && x.since > WD() && !((((S.days[WD()] || {}).att || {}).att || {})[x.name] || {}).st)).map(x => ({ id: x.id, n: x.name, g: x.g, t: x.t, from: '', isNew: x.isNew }));
 const typedIn = n => { const v = (R().rows || {})[n]; return !!v && ['svc', 'man', 'bills', 'kids', 'mc', 'rev'].some(f => !blank(v[f])) || !!(v && Array.isArray(v.prod) && v.prod.length); };
 const isIn = p => A().attDone ? (A().att[p.n] || {}).st === 'in' : !['off', 'lv', 'ob'].includes((A().att[p.n] || {}).st);
 /* the report has one OM line, called OM, never the OM staff names; housekeeping is never in the report */
@@ -4608,7 +4609,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 87;
+const APP_VER = 88;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
