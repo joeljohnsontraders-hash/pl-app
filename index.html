@@ -4608,7 +4608,7 @@ function brefDots() { const r = R().rows || {}; document.querySelectorAll('.bref
   const same = (a === '' || Math.abs(num(x.svc) - num(a)) < 0.01) && (b === '' || num(x.bills) === num(b)), d = tr.querySelector('.bdot'); if (d) { d.classList.toggle('ok', same); d.classList.toggle('df', !same); } }); }
 
 /* ---------------- inbox: messages from the admin, app updates, and what is still to do ---------------- */
-const APP_VER = 84;
+const APP_VER = 85;
 const IK = { update: ['spark', 'b'], msg: ['chat', 'n'], flag: ['flag', 'r'], back: ['undo', 'r'], ok: ['check', 'g'], stock: ['box', 'p'], info: ['bell', 'n'] };
 S.inbox = { items: [], read: 0, last: 0, ver: { v: 0 }, loaded: false };
 const unreadN = () => S.inbox.items.filter(x => x.seq > S.inbox.read).length;
@@ -6696,7 +6696,7 @@ WV.whome = () => {
     ${zsec('Choose a branch', '', `<div class="zbrs">${BR.map(b => `<button data-a="wpickgo" data-v="${b}" data-p="wbranch"><span class="zrw">${zring(b, td)}${zbav(b)}</span><b>${b}</b><small>${zk(wTodayNet(b))}</small></button>`).join('')}</div>`)}
     ${zsec('Today\'s reports', `<span class="zlg">${zdot('ok')}Sent ${zdot('miss')}Missing</span>`, `<div class="zbox">${zMatrix(td)}</div>`)}
     ${zsec('Quick look', '', `<div class="zgrid">${[['wnight', '', 'moon', 'v', 'Last night'], ['wpickgo', 'wcompare', 'chart', 'b', 'Compare'], ['wpickgo', 'wpl', 'pl', 'g', 'P&L'], ['wpickgo', 'wstaff', 'staff', 'p', 'Staff']].map(([a, p, i, t, l]) => `<button data-a="${a}" ${p ? `data-v="All" data-p="${p}"` : ''}>${zi(i, t)}<span>${l}</span></button>`).join('')}</div>`)}
-    ${fy.length ? zsec('For you', zmore('data-a="wgo" data-v="walerts"', 'All alerts'), `<div class="zl">${fy.join('')}</div>`) : ''}</div></main>`;
+</div></main>`;
 };
 /* ---------- one branch ---------- */
 const ZACT = [['wrep', 'sheet', 'b', 'Reports'], ['wclosing', 'wallet', 'p', 'Closing'], ['wsales', 'sales', 'g', 'Sales'], ['wpl', 'pl', 't', 'P&L'], ['wexp', 'receipt', 'y', 'Expenses'], ['wstaff', 'staff', 'v', 'Staff'], ['watt', 'clock', 'b', 'Attendance'], ['wstock', 'box', 'y', 'Stock'], ['wcash', 'cash', 'g', 'Cash'], ['wadv', 'card', 'p', 'Advances'], ['wmonths', 'cal', 't', 'Months'], ['walerts', 'bell', 'n', 'Alerts']];
