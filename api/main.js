@@ -69,7 +69,8 @@ async function slotGate(u, d, slot) {
   const p = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date()).split(":").map(Number);
   if (p[0] * 60 + p[1] < open) { const oh = Math.floor(open / 60), om = open % 60; err("The " + ({ s12: "12 pm", s2: "2 pm", s5: "5 pm", s7: "7 pm" }[slot]) + " report opens at " + ((oh % 12) || 12) + ":" + String(om).padStart(2, "0") + (oh < 12 ? " am" : " pm") + "."); }
 }
-async function staff(q = sql) { return (await q`select id, branch, name, section, target, added_by, note, des, pv from app_staff where status = 'active' order by ord`).map((x) => ({ id: x.id, branch: x.branch, name: x.name, g: x.section, t: x.target == null ? 0 : Number(x.target) || 0, des: x.des || "", pv: Number(x.pv) || 0,
+async function staff(q = sql) { return (await q`select id, branch, name, section, target, added_by, added_at, note, des, pv from app_staff where status = 'active' order by ord`).map((x) => ({ id: x.id, branch: x.branch, name: x.name, g: x.section, t: x.target == null ? 0 : Number(x.target) || 0, des: x.des || "", pv: Number(x.pv) || 0,
+  since: x.added_by !== "set-up" && x.added_at ? new Date(new Date(x.added_at).getTime() + 19800000).toISOString().slice(0, 10) : "",
   isNew: x.added_by !== "set-up" && x.added_by !== "controller" && String(x.note || "").indexOf("new") === 0 })); }
 async function stock(b, q = sql) { const rows = b ? await q`select * from app_stock where branch = ${b} order by ord` : await q`select * from app_stock order by ord`;
   return rows.map((x) => ({ branch: x.branch, n: x.product, pid: x.pid || "", mrp: Number(x.mrp) || 0, c: Number(x.count) || 0, locked: !!x.locked, by: x.added_by || "" })); }
